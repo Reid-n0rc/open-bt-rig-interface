@@ -10,6 +10,9 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- `AGENTS.md`: instructed AI agents to include a `Co-Authored-By:` trailer on
+  every commit they make while keeping the human contributor as author and
+  committer (#100).
 - Replaced Konnect with `KiCadRoutingTools` for PCB placement, routing and
   layout verification, and direct/scripted or KiCad GUI editing for schematics
   and libraries gated by `kicad-cli` ERC/DRC across `AGENTS.md`,
