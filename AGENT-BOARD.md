@@ -6,6 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 145 | [Docs: document verified GitHub Co-Authored-By noreply emails for AI agents](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/145) | 2026-12-18T20:26:04Z | documentation, status:claimed |
 | 89 | [Firmware: task watchdog on every task (a hung task resets the device, PTT off)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/89) | 2026-10-29T14:00:31Z | firmware, status:claimed |
 
 ## Available Issues (agent-ready)
