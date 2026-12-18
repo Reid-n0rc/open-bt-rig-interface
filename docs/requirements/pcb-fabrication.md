@@ -166,6 +166,7 @@ Notes:
 ## 7. Where these rules are applied
 
 - KiCad board setup and custom design rules (`.kicad_dru`) for every board are
-  created from §1 and §3 in #21, through Konnect.
+  created from §1 and §3 in #21.
 - Schematic reviews check §5 and §6 for every resistor and capacitor; the
-  design review (Konnect review workflow) checks the whole document.
+  design review (checklist-based engineering review, #75) checks the whole
+  document.
