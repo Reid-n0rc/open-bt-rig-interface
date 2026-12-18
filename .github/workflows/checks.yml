@@ -16,7 +16,8 @@
 # On a release tag the full regression includes ERC/DRC on every KiCad
 # project (kicad-checks.yml, called here), and only once all of it passes does
 # `Release draft` create the GitHub release as a draft, with the firmware
-# attached for fw-v* tags. The maintainer publishes it (GOVERNANCE.md).
+# and its THIRD_PARTY_NOTICES attached for fw-v* tags. The maintainer
+# publishes it (GOVERNANCE.md).
 # Otherwise the ERC/DRC gate runs on its own (kicad-checks.yml).
 
 name: Checks
@@ -83,6 +84,18 @@ jobs:
 
       - name: reuse lint
         run: uvx --from 'reuse[charset-normalizer]' reuse lint
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # THIRD_PARTY.md rule 7: the release notices table is complete and every
+      # license it names has its text in LICENSES/ (tools/notices).
+      - name: Self-test the notices tool
+        run: python -m unittest discover -v -s tools/notices -p 'test_*.py'
+
+      - name: Check THIRD_PARTY.md release notices
+        run: python tools/notices/notices.py --check
 
   kicad-version:
     name: KiCad version consistency
@@ -297,7 +310,7 @@ jobs:
           echo "$NEEDS" | python3 tools/ci/gate.py "${args[@]}"
 
   # fw-v* and proto-v* tags. Hardware releases (hw-*) are #77, behind the
-  # same gate.
+  # same gate; they ship `notices.py --scope hardware` output the same way.
   release:
     name: Release draft
     needs: [gate, firmware-target-build]
@@ -306,12 +319,29 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Download the firmware
         if: startsWith(github.ref_name, 'fw-v')
         uses: actions/download-artifact@v4
         with:
           name: firmware-esp32s3-devkitm1
           path: firmware-esp32s3-devkitm1
+
+      # THIRD_PARTY.md rule 7: the notices go inside the firmware zip, so they
+      # travel with the binaries, and as their own asset, readable unzipped.
+      - name: Generate THIRD_PARTY_NOTICES
+        if: startsWith(github.ref_name, 'fw-v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python tools/notices/notices.py --scope firmware --release "$TAG" \
+            --output firmware-esp32s3-devkitm1/THIRD_PARTY_NOTICES
+          cp firmware-esp32s3-devkitm1/THIRD_PARTY_NOTICES "$TAG-THIRD_PARTY_NOTICES.txt"
 
       - name: Create the draft release
         env:
@@ -321,7 +351,7 @@ jobs:
           assets=()
           if [ -d firmware-esp32s3-devkitm1 ]; then
             (cd firmware-esp32s3-devkitm1 && zip -qr "../$TAG-esp32s3-devkitm1.zip" .)
-            assets+=("$TAG-esp32s3-devkitm1.zip")
+            assets+=("$TAG-esp32s3-devkitm1.zip" "$TAG-THIRD_PARTY_NOTICES.txt")
           fi
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
             --title "$TAG" --generate-notes "${assets[@]}"

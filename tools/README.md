@@ -15,6 +15,14 @@ Job selection and the merge gate for `.github/workflows/checks.yml` (see `AGENTS
 - `gate.py`: `CI gate`, from the workflow's `needs` context: every job that ran passed, `Select checks` succeeded, and the full regression skipped nothing (except the tag-only jobs off a tag).
 - `test_*.py`: unit tests (`python3 -m unittest discover -s tools/ci -p 'test_*.py'`).
 
+## notices
+
+`THIRD_PARTY_NOTICES` for releases ([`THIRD_PARTY.md`](../THIRD_PARTY.md) rule 7), Python standard library only. CI runs the tests and the check in `.github/workflows/checks.yml` (`REUSE lint`); `Release draft` generates the firmware notices for `fw-v*` tags and ships them inside the firmware zip and as `<tag>-THIRD_PARTY_NOTICES.txt`.
+
+- `notices.py`: reads the "Release notices" table in `THIRD_PARTY.md` and writes, for one scope, each component's name, version, license, copyright lines and upstream notice file, then each license text from `LICENSES/` once. `python3 tools/notices/notices.py --scope firmware --release fw-v1.0.0 -o build/THIRD_PARTY_NOTICES` (`--scope hardware` for hardware bundles, #77); `--check` fails on a missing license text, an empty required field, an `OR` license, a missing notice file, or a shipped "Currently included" row without notice rows.
+- `upstream/`: upstream notice files reproduced verbatim (NimBLE `NOTICE`, Picolibc's COPYING), pinned and listed in `THIRD_PARTY.md`; `REUSE.toml` gives them their own licenses.
+- `test_notices.py`: unit tests with string fixtures, plus a check of the real ledger (`python3 -m unittest discover -s tools/notices -p 'test_*.py'`).
+
 ## kicad_ci
 
 KiCad CI checks (see `AGENTS.md`, Build and test). The ERC/DRC merge gate used by `.github/workflows/kicad-checks.yml`:
