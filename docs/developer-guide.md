@@ -1,10 +1,11 @@
 # Developer guide
 
-This is the practical *how-to* for working on open-bt-rig-interface, for people and
-AI agents alike. The **rules** live in [`AGENTS.md`](../AGENTS.md) and the short
-version in [`CONTRIBUTING.md`](../CONTRIBUTING.md). This guide links to both
-rather than repeating them. If this guide and `AGENTS.md` disagree, `AGENTS.md`
-wins; please open an issue so the guide gets fixed.
+This is the practical *how-to* for human contributors and AI agents. Shared
+contributor requirements live in [`CONTRIBUTING.md`](../CONTRIBUTING.md) and
+[`GOVERNANCE.md`](../GOVERNANCE.md); AI-agent-specific operating rules live in
+[`AGENTS.md`](../AGENTS.md). This guide links to those rules rather than repeating
+them. If shared guidance conflicts, follow CONTRIBUTING.md and GOVERNANCE.md and
+open an issue to fix the documentation.
 
 Before any design work, read
 [`docs/requirements/constraints.md`](requirements/constraints.md).
@@ -27,10 +28,10 @@ Before any design work, read
 |---|---|---|
 | git ≥ 2.34 | Version control, SSH commit signing | Signed commits are preferred, not required (see below) |
 | [GitHub CLI `gh`](https://cli.github.com/) | Issues, PRs, checks | `gh auth login` |
-| [KiCad](https://www.kicad.org/download/) **≥ 10.0.6** | Schematic/PCB | Must match [`KICAD_VERSION`](../KICAD_VERSION) |
+| [KiCad](https://www.kicad.org/download/) | Schematic/PCB | Use the pinned version in [`KICAD_VERSION`](../KICAD_VERSION); keep KiCad 11 out until KiCadRoutingTools supports it |
 | `kicad-cli` | ERC/DRC and exports from the shell | Ships with KiCad (paths below) |
 | [`uv`](https://docs.astral.sh/uv/) | Runs `reuse` without a global install | `uvx --from 'reuse[charset-normalizer]' reuse lint` |
-| [KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools) | Rust-accelerated PCB placement, routing, and layout verification toolkit (CLI + KiCad plugin, MIT) | Clone and install per its README (see [AGENTS.md](../AGENTS.md#hardware-kicad)) |
+| [KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools) | Rust-accelerated PCB placement, routing, and layout verification toolkit (CLI + KiCad plugin, MIT) | Clone and install per its README (see [Contributing → Hardware contributions](../CONTRIBUTING.md#hardware-contributions)) |
 | Firmware SDK | Device firmware | **TBD**: chosen by the module decision (#7) and set up in #14 |
 
 ### `kicad-cli` location
@@ -95,15 +96,17 @@ Every directory has a `README.md` explaining its purpose. Read it before adding 
 **Licensing and governance:** this guide deliberately doesn't restate license
 terms. Which license applies to which path, and any commercial-use or
 governance terms, are defined in [`LICENSE`](../LICENSE),
-[`REUSE.toml`](../REUSE.toml) and [`AGENTS.md`](../AGENTS.md#licensing-reuse),
-plus [`COMMERCIAL.md`](../COMMERCIAL.md) and [`GOVERNANCE.md`](../GOVERNANCE.md).
+[`REUSE.toml`](../REUSE.toml), [`CONTRIBUTING.md`](../CONTRIBUTING.md#third-party-material),
+[`COMMERCIAL.md`](../COMMERCIAL.md), and [`GOVERNANCE.md`](../GOVERNANCE.md).
 
 ---
 
 ## 3. From issue to merged PR
 
-The full rules are in [AGENTS.md → Workflow](../AGENTS.md#workflow) and
-[AGENTS.md → Multi-agent concurrency](../AGENTS.md#multi-agent-concurrency).
+The shared workflow and parallel-work rules are in
+[CONTRIBUTING.md](../CONTRIBUTING.md#picking-up-work) and
+[CONTRIBUTING.md → Parallel work and ownership](../CONTRIBUTING.md#parallel-work-and-ownership). AI agents also follow
+[AGENTS.md](../AGENTS.md) for agent-specific operating rules.
 Step by step:
 
 1. **Pick or open an issue.** No change without one. Open issues use the
@@ -160,7 +163,7 @@ Run what applies to your change before pushing. CI runs the same checks:
 (`KiCad ERC/DRC gate`). On a PR to `dev` only the areas you changed are checked
 (a skipped job still reports); PRs to `main`, pushes and release tags run the
 full regression, and a release draft is made only after it passes
-([AGENTS.md → Build and test](../AGENTS.md#build-and-test)).
+(see the checks and commands in this section).
 
 **CI scripts (when you change `tools/ci/` or the workflows):**
 ```sh
@@ -172,8 +175,7 @@ python3 -m unittest discover -s tools/ci -p 'test_*.py'
 uvx --from 'reuse[charset-normalizer]' reuse lint
 ```
 Every new file needs SPDX headers or must be covered by
-[`REUSE.toml`](../REUSE.toml). Which license a path gets is defined there and in
-[AGENTS.md → Licensing](../AGENTS.md#licensing-reuse).
+[`REUSE.toml`](../REUSE.toml) and [`CONTRIBUTING.md`](../CONTRIBUTING.md#contributor-terms).
 
 **KiCad version consistency (every PR):**
 ```sh
@@ -251,7 +253,7 @@ and `python3 tools/protocol/make_vectors.py --check`.
 ### Research or decision issue
 1. Answer every question in the issue, with a source for each claim. Check the
    license of any design or code you look at and follow the third-party rules
-   in [AGENTS.md → Licensing](../AGENTS.md#licensing-reuse): reuse only
+   in [CONTRIBUTING.md → Third-party material](../CONTRIBUTING.md#third-party-material): reuse only
    license-compatible material, keeping its notices and recording it in
    [`THIRD_PARTY.md`](../THIRD_PARTY.md). GPL, LGPL, AGPL and
    unlicensed sources are **facts only, never copied**.
@@ -276,7 +278,7 @@ and `python3 tools/protocol/make_vectors.py --check`.
    point at personal global libraries.
 3. Keep the silkscreen template intact: project name, variant (`${VARIANT}`), `${REVISION}`,
    `${ISSUE_DATE}`, "Designed by Reid Crowe, N0RC", and the license mark
-   required by [AGENTS.md](../AGENTS.md#hardware-kicad).
+   required by [CONTRIBUTING.md → Hardware contributions](../CONTRIBUTING.md#hardware-contributions).
 4. **Variants:** R and M are KiCad design variants of one board
    ([ADR-0006](decisions/ADR-0006-variants-and-board-strategy.md)). Change
    fitting or per-variant values in the schematic with that variant selected,
@@ -289,7 +291,7 @@ and `python3 tools/protocol/make_vectors.py --check`.
 ### Firmware change
 Portable logic goes in `firmware/app/` with host tests in `firmware/test/`, and
 SDK glue in `firmware/platform/<sdk>/`. **PTT fail-safes are mandatory**, and
-every new code path needs a test ([AGENTS.md → Firmware](../AGENTS.md#firmware)).
+every new code path needs a test ([CONTRIBUTING.md → Firmware and protocol contributions](../CONTRIBUTING.md#firmware-and-protocol-contributions)).
 The SDK is ESP-IDF v6.0.3 on the ESP32-S3; build, test and flash commands are
 in [section 4](#4-local-checks), and the layout in
 [`firmware/README.md`](../firmware/README.md). Hardware access goes through
