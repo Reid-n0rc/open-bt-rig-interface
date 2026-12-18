@@ -118,6 +118,7 @@ tracking issue lists what is planned and in what order.
 
 ## Documentation contributions
 
+- Follow the shared [issue, PR, and documentation style guide](docs/style-guide.md).
 - Keep docs app-neutral: this project serves any host application.
 - Mark unverified values as **(verify)** and link the issue that will confirm them.
 - Record significant decisions as ADRs using
@@ -165,6 +166,7 @@ expectations; see [`GOVERNANCE.md`](GOVERNANCE.md).
 
 ## More information
 
+- Issue, PR, and documentation style: [style guide](docs/style-guide.md).
 - Environment setup, local checks and recipes: [developer guide](docs/developer-guide.md).
 - Roles, decisions, merging and releases: [`GOVERNANCE.md`](GOVERNANCE.md).
 - Commercial use: [`COMMERCIAL.md`](COMMERCIAL.md).
