@@ -22,6 +22,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 143 | [docs: refine agent monitor and contributor style](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/143) | 2026-12-18T19:55:08Z | — |
 | 141 | [docs: polish repository agent monitor dashboard](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/141) | 2026-12-18T19:50:56Z | status:needs-review |
 | 139 | [ci: preserve rendered board during branch switch](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/139) | 2026-12-18T18:29:25Z | status:needs-review |
 | 137 | [ci: provide token to agent board renderer](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/137) | 2026-12-18T18:25:48Z | status:needs-review |
@@ -41,5 +42,4 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 117 | [docs: sync docs/roadmap.md, docs/compliance/fcc.md, and #22 with current dev architecture](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/117) | 2026-12-18T16:30:49Z | — |
 | 104 | [docs: agents may merge or approve PRs when the maintainer asks (#103)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/104) | 2026-12-18T16:24:08Z | — |
 | 102 | [docs, tools: agent-agnostic multi-agent concurrency protocol and coord helper](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/102) | 2026-12-18T16:18:22Z | — |
-| 101 | [docs: require AI agents to add Co-Authored-By trailer on commits in AGENTS.md](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/101) | 2026-12-18T16:13:35Z | — |
 
