@@ -36,6 +36,7 @@
 #include "sdkconfig.h"
 #include "services/gap/ble_svc_gap.h"
 #include "services/gatt/ble_svc_gatt.h"
+#include "watched_task.h"
 
 /* The cap must map to the ESP-IDF level it names, and the controller's
  * default level (used before the first esp_ble_tx_power_set) must not be

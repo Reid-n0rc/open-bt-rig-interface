@@ -70,6 +70,7 @@ advertises as "Rig Interface" with the Rig Interface service UUID
 | Bluetooth | [`main/ble.c`](main/ble.c) | NimBLE host; the GATT service with the SPEC §13.1 UUIDs; LE Secure Connections, "Just Works", bonds only in the pairing window; the TX power cap |
 | Status LED | [`main/status_led.c`](main/status_led.c) | The DevKitM-1's RGB LED via the RMT bytes encoder |
 | Radio USB port | [`main/radio_usb.c`](main/radio_usb.c) | USB host (esp-usb, hubs on), pinned in [`main/idf_component.yml`](main/idf_component.yml). Each device that enumerates goes to the core, which picks its serial interfaces as ports 1–4 ([`usb_radio.h`](../../app/include/usb_radio.h)); a worker task opens them with the CP210x, FTDI, CH34x or CDC-ACM driver, sets RTS/DTR and line settings, and sends the bytes. RTS/DTR are inactive on open. Unplugging closes the ports, which drops any PTT from them |
+| Task watchdog | [`main/watched_task.h`](main/watched_task.h), [`main/watched_task.c`](main/watched_task.c) | Authoritative registry (`k_watched_tasks[]`) and TWDT subscription trampoline (`watched_task_create()`) for all 6 long-lived application tasks; poisons raw `xTaskCreate*` calls at compile time |
 
 **NimBLE, not Bluedroid:** the L2CAP CoC transport (SPEC §13.3) needs it.
 The flow follows ESP-IDF's
@@ -83,9 +84,10 @@ when the store is full, NimBLE's `ble_store_util_status_rr` removes the
 **oldest** bond for the new one
 ([source](../../../docs/references/index.md#esp-idf-nimble-store-util)).
 
-**Radio USB port (#43):** the USB transfers run in their own task because
-esp-usb's control-transfer timeout (5 s) is longer than the task watchdog's
-(3 s); the app task waits at most 300 ms, for a port open. FTDI RTS/DTR are
+**Radio USB port (#43):** USB transfers run in their own worker task
+(`usb_serial`) so blocking transfers never stall `app_main` (which waits at
+most 300 ms for a port open); `usb_serial` is itself watched by the 3 s task
+watchdog (see [Task watchdog (TWDT)](#task-watchdog-twdt)). FTDI RTS/DTR are
 sent by this code as the modem-control request (request 1, mask in the high
 byte, as Linux's `ftdi_sio.h` defines it, facts only) because esp-usb's FTDI
 driver sends request 2 with other values **(verify on an FTDI radio)**. The
@@ -147,7 +149,7 @@ SPEC §8.5). A firmware lock-up is caught by the ESP32-S3's own watchdogs
 |---|---|---|
 | RTC watchdog, from the second-stage bootloader until `app_main()` | on, 9 s | `CONFIG_BOOTLOADER_WDT_ENABLE`, `CONFIG_BOOTLOADER_WDT_TIME_MS` ([Kconfig](../../../docs/references/index.md#esp-idf-bootloader-kconfig)) |
 | Interrupt watchdog | on, 300 ms | `CONFIG_ESP_INT_WDT`, `CONFIG_ESP_INT_WDT_TIMEOUT_MS` ([Kconfig](../../../docs/references/index.md#esp-idf-system-kconfig)) |
-| Task watchdog: the app task and both idle tasks | on, 3 s, **panics (resets)** on timeout | `CONFIG_ESP_TASK_WDT_EN`, `_INIT`, `_PANIC`, `_TIMEOUT_S`, `_CHECK_IDLE_TASK_CPU0/1` |
+| Task watchdog: all 6 application tasks and both idle tasks | on, 3 s, **panics (resets)** on timeout | `CONFIG_ESP_TASK_WDT_EN`, `_INIT`, `_PANIC`, `_TIMEOUT_S`, `_CHECK_IDLE_TASK_CPU0/1` |
 
 - `main.c` refuses to build (`#error`) if the task watchdog isn't enabled at
   startup with a panic on timeout, if the interrupt or boot watchdog is off,
@@ -160,6 +162,41 @@ SPEC §8.5). A firmware lock-up is caught by the ESP32-S3's own watchdogs
   that to `PTT_STATUS` reason `WATCHDOG` and reports it to the next session
   (`app_boot_reason()`, host-tested). Brownout and panic resets report
   `FAULT`.
+
+### Task watchdog (TWDT)
+
+Every long-lived application task in `main/` is subscribed to the TWDT and
+bounds its blocking waits to ≤ 500 ms so an idle task feeds the watchdog well
+inside the 3 s window (#89):
+
+| Task | Source | Role | Bounded wait |
+|---|---|---|---|
+| `main` (`app_main`) | [`main/main.c`](main/main.c) | App state machine, event loop, `app_tick()`, status LED, BLE publish | ≤ 10 ms (`xQueueReceive`, shorter for the CAT batch deadline) |
+| `button` | [`main/hal_esp.c`](main/hal_esp.c) | Polls the pairing button GPIO and posts `EVT_PAIR_BUTTON` | 50 ms (`vTaskDelay`) |
+| `uart_rx` | [`main/hal_esp.c`](main/hal_esp.c) | Reads SERIAL-jack UART1 (port 0) and posts `EVT_SERIAL_RX` | 1 ms open / 20 ms closed (mutex wait ≤ 500 ms) |
+| `usb_lib` | [`main/radio_usb.c`](main/radio_usb.c) | Pumps USB Host Library events (hubs included) | ≤ 500 ms (`usb_host_lib_handle_events`) |
+| `usb_serial` | [`main/radio_usb.c`](main/radio_usb.c) | Opens, closes, and configures radio USB ports 1–4; applies RTS/DTR; drains TX buffers | ≤ 500 ms (`ulTaskNotifyTake`, 10 ms during TX backoff) |
+| `usb_client` | [`main/radio_usb.c`](main/radio_usb.c) | Opens new USB devices, reads descriptors, and posts attach/detach to `app_main` | ≤ 500 ms (`usb_host_client_handle_events`) |
+
+- **Reset behavior:** `CONFIG_ESP_TASK_WDT_TIMEOUT_S=3` and
+  `CONFIG_ESP_TASK_WDT_PANIC=y` reset the chip if any subscribed task hangs.
+  A full chip reset is safer than restarting a single FreeRTOS task that holds
+  driver or USB host state. Any unexpected exit of a long-lived watched task
+  also aborts to force a fail-safe reset. On reboot, the bootloader hook drives
+  PTT low and the next session receives reset reason `WATCHDOG` (SPEC §8.5;
+  aborts report `FAULT`).
+- **USB control-transfer timeout (#89):** `espressif/usb_host_cdc_acm` 2.4.1
+  hardcodes `CDC_ACM_CTRL_TIMEOUT_MS = 5000` ms with no Kconfig override.
+  Keeping `usb_serial` on the 3 s TWDT intentionally treats a >3 s radio USB
+  stall as a fail-safe reset; healthy radios answer `SET_CONTROL_LINE_STATE`
+  and `SET_LINE_CODING` in <5 ms.
+- **Compile-time enforcement:** every long-lived task in `main/` is listed in
+  `k_watched_tasks[]` in [`main/watched_task.c`](main/watched_task.c) and
+  created via `watched_task_create()`. `#pragma GCC poison` on `xTaskCreate*`
+  in [`main/watched_task.h`](main/watched_task.h) rejects unregistered direct
+  task creation at compile time. SDK-owned stack tasks (NimBLE's `host_task`
+  and `cdc_acm_host`'s internal task) manage their own blocking loops outside
+  this 6-task `main/` registry.
 
 ## Firmware version
 
