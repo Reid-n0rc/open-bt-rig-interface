@@ -285,6 +285,22 @@ static void test_audio_full_drops_oldest(void)
     TEST_ASSERT_EQUAL_HEX8(0xA0, take_frame(NULL));
 }
 
+static void test_frame_buffer_limit(void)
+{
+    uint8_t large_rings[TXQ_CLASSES][256];
+    txq_buf_t rings[TXQ_CLASSES] = {
+        {large_rings[0], sizeof(large_rings[0])},
+        {large_rings[1], sizeof(large_rings[1])},
+        {large_rings[2], sizeof(large_rings[2])},
+    };
+    uint8_t small_frame[64];
+    txq_init(&q, rings, (txq_buf_t){small_frame, sizeof(small_frame)});
+
+    /* This frame fits its ring but not the temporary encoding buffer. */
+    TEST_ASSERT_EQUAL_INT(TXQ_ERR_TOO_BIG, push(TXQ_AUDIO, 65, 0xA1));
+    TEST_ASSERT_EQUAL_UINT32(0, q.audio_dropped);
+}
+
 static void test_audio_make_room_before_encoding(void)
 {
     /* The audio sender makes room first, so it knows whether the frame it
@@ -370,6 +386,7 @@ int main(void)
     RUN_TEST(test_cat_full_is_reported);
     RUN_TEST(test_audio_full_drops_oldest);
     RUN_TEST(test_audio_make_room_before_encoding);
+    RUN_TEST(test_frame_buffer_limit);
     RUN_TEST(test_wraparound);
     RUN_TEST(test_reset_drops_everything);
     RUN_TEST(test_real_frames_round_trip);
