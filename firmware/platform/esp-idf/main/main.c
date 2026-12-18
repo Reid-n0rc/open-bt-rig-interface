@@ -21,7 +21,6 @@
 #include "esp_idf_version.h"
 #include "esp_log.h"
 #include "esp_system.h"
-#include "esp_task_wdt.h"
 #include "events.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -32,11 +31,15 @@
 #include "radio_usb.h"
 #include "sdkconfig.h"
 #include "status_led.h"
+#include "watched_task.h"
 
 /* The watchdogs must stay on and must reset the chip (maintainer decision,
  * 2026-09-25; SPEC §8.5). */
 #if !CONFIG_ESP_TASK_WDT_EN || !CONFIG_ESP_TASK_WDT_INIT || !CONFIG_ESP_TASK_WDT_PANIC
 #error "The task watchdog must be enabled at startup and must panic (reset) on timeout"
+#endif
+#if !CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0 || !CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1
+#error "The task watchdog must monitor both CPU idle tasks"
 #endif
 #if !CONFIG_ESP_INT_WDT
 #error "The interrupt watchdog must be enabled"
@@ -47,6 +50,12 @@
 #if CONFIG_ESP_TASK_WDT_TIMEOUT_S > 5
 #error "Task watchdog timeout must be a few seconds at most"
 #endif
+
+_Static_assert(WTASK_COUNT == 6,
+               "update main.c and docs when adding or removing a watched task");
+#define APP_LOOP_WAIT_MS 10u
+_Static_assert(APP_LOOP_WAIT_MS <= WATCHED_TASK_WAIT_MS,
+               "app_main loop wait must not exceed WATCHED_TASK_WAIT_MS");
 
 static const char *TAG = "main";
 
@@ -213,6 +222,11 @@ void app_main(void)
     }
     ESP_ERROR_CHECK(err);
 
+    /* Subscribe app_main early so hangs during driver/USB/BLE startup also
+     * trip the TWDT and reset the chip with PTT off. */
+    watched_task_subscribe_self(WTASK_APP);
+    watched_task_feed();
+
     s_queue = xQueueCreate(16, sizeof(evt_t));
     configASSERT(s_queue);
 
@@ -232,6 +246,7 @@ void app_main(void)
     hal_esp_button_init();
     hal_esp_serial_init();
     /* The radio USB port (Bluetooth mode). Ports 1-4 are the app's table. */
+    watched_task_feed();
     err = radio_usb_start(&s_app.radio_usb);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "radio USB host unavailable: %s", esp_err_to_name(err));
@@ -239,23 +254,29 @@ void app_main(void)
     uint8_t info[PROTO_INFO_LEN];
     app_info(&s_app, info);
     ble_publish(info, app_pairing_open(&s_app));
+    watched_task_feed();
     ESP_ERROR_CHECK(ble_start("Rig Interface"));
 
     /* The app task is this one: it must run at least every 50 ms for the PTT
-     * timers, and it feeds the task watchdog. */
-    ESP_ERROR_CHECK(esp_task_wdt_add(NULL));
+     * timers, and it feeds the task watchdog alongside every other main/ task. */
+    watched_task_feed();
     for (;;) {
         evt_t e;
-        /* Wake by the CAT batch deadline (SPEC §7.3) or after 10 ms. */
-        TickType_t wait = pdMS_TO_TICKS(10);
+        /* Wake by the CAT batch deadline (SPEC §7.3) or after APP_LOOP_WAIT_MS,
+         * always capped at WATCHED_TASK_WAIT_MS so the TWDT is fed on time. */
+        uint32_t wait_ms = APP_LOOP_WAIT_MS;
         uint64_t due = app_next_deadline_us(&s_app, hal_time_us());
         if (due != UINT64_MAX) {
             uint64_t t = hal_time_us();
-            uint64_t left_ms = due > t ? (due - t + 999u) / 1000u : 0;
-            if (left_ms < 10u) {
-                wait = pdMS_TO_TICKS(left_ms);
+            uint64_t left_ms = due > t ? (due - t + 999u) / 1000u : 0u;
+            if (left_ms < wait_ms) {
+                wait_ms = (uint32_t)left_ms;
             }
         }
+        if (wait_ms > WATCHED_TASK_WAIT_MS) {
+            wait_ms = WATCHED_TASK_WAIT_MS;
+        }
+        TickType_t wait = pdMS_TO_TICKS(wait_ms);
         if (xQueueReceive(s_queue, &e, wait) == pdTRUE) {
             drain_ctrl();
             handle(&e);
@@ -270,6 +291,6 @@ void app_main(void)
         hal_status_led_set(app_led(&s_app, now));
         app_info(&s_app, info);
         ble_publish(info, app_pairing_open(&s_app));
-        esp_task_wdt_reset();
+        watched_task_feed();
     }
 }
