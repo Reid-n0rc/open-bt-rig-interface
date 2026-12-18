@@ -10,6 +10,15 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Third-party notices (#113): `tools/notices/notices.py` builds
+  `THIRD_PARTY_NOTICES` from the new "Release notices" table in
+  `THIRD_PARTY.md` and `LICENSES/`, checked on every PR (`REUSE lint` job) and
+  shipped with `fw-v*` release drafts (inside the firmware zip and as its own
+  asset). Added the Apache-2.0, BSD-3-Clause and CC-BY-SA-4.0 texts, the
+  vendored NimBLE NOTICE and Picolibc COPYING, and the
+  `hardware/lib/third_party/` convention: items adapted from the KiCad
+  libraries keep CC-BY-SA-4.0 instead of the non-commercial hardware default.
+
 - Enclosure, ADR-0010 (proposed): plain OpenSCAD 2021.01 source in
   `hardware/enclosure/` for variants R (PETG) and M (ASA, vehicle flanges),
   driven by one board parameter file (`common/board.scad`, placeholder values

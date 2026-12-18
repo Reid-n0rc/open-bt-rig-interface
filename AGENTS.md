@@ -194,6 +194,7 @@ automates the same steps without adding harness lock-in.
 | `firmware/` (including its READMEs) | PolyForm-Noncommercial-1.0.0 (non-commercial) |
 | `protocol/` spec + golden vectors, `tools/`, CI | MIT |
 | `docs/` and other `*.md` | CC-BY-4.0 |
+| `hardware/lib/third_party/` (items copied or adapted from the KiCad libraries, and its README) | CC-BY-SA-4.0 (the upstream license; see [`THIRD_PARTY.md`](THIRD_PARTY.md)) |
 
 - The hardware and firmware are **source-available, not "open source"**:
   commercial use needs a commercial license ([`COMMERCIAL.md`](COMMERCIAL.md)).
@@ -273,6 +274,9 @@ Run the same commands locally before pushing:
   `idf.py -p <UART port> flash monitor` through the dev kit's USB-to-UART port
   ([`firmware/platform/esp-idf/README.md`](firmware/platform/esp-idf/README.md)).
   CI jobs: **`Firmware host tests`**, **`Firmware coverage`** and **`Firmware target build (ESP-IDF)`**.
+- Third-party notices: `python3 tools/notices/notices.py --check` and
+  `python3 -m unittest discover -s tools/notices -p 'test_*.py'`; every license
+  `THIRD_PARTY.md` names needs its text in `LICENSES/`.
 - Reference library: `python3 tools/refs/refs.py check` (manifest valid, index current);
   `python3 tools/refs/refs.py fetch` downloads local copies into the gitignored
   `docs/references/cache/`. Cite third-party documents through
