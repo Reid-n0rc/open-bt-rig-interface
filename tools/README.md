@@ -53,3 +53,9 @@ Git + GitHub-native coordination helper for concurrent contributors and agents (
 
 - `coord.py`: `python3 tools/coord/coord.py <status|claim|heartbeat|release|cleanup>` (`--help` for options). `status [--json]` lists active/stale claims, open PRs, and worktrees; `claim` checks conflicts, posts a Claim Comment, applies `status:claimed`, verifies earliest-comment winner, and optionally creates a sibling worktree (`--worktree`); `heartbeat` extends the lease; `release` posts `Release:` and removes `status:claimed`; `cleanup` dry-runs stale worktree/branch removal (`--apply` to delete).
 - `test_coord.py`: unit tests covering claim parsing, race tie-breaking, lease liveness, area overlap/KiCad Tier B conflicts, worktree/cleanup logic, and mocked CLI flows with zero network calls (`python3 -m unittest discover -v -s tools/coord -p 'test_*.py'`).
+## enclosure
+
+Headless export of the 3D-printed enclosures ([ADR-0010](../docs/decisions/ADR-0010-enclosure-cad.md)). CI runs it in `.github/workflows/checks.yml` (`Enclosure export`) with OpenSCAD 2021.01 and uploads the files as the `enclosure-exports` artifact.
+
+- `export_enclosures.py`: finds every `hardware/enclosure/<V>/enclosure_<V>.scad`, runs the fit check (enclosure ∩ board model must be empty), and exports each part in `export_parts` as STL and 3MF into `build/enclosure/` (gitignored). Any OpenSCAD warning or failed assert fails it. `--list` shows the variants without OpenSCAD.
+- `test_export_enclosures.py`: checks the script finds both variants and builds the right commands (`python3 -m unittest discover -s tools/enclosure -p 'test_*.py'`); no OpenSCAD needed.

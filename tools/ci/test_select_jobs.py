@@ -28,31 +28,36 @@ class IsFullTests(unittest.TestCase):
 class SelectTests(unittest.TestCase):
     def test_docs_only_checks_no_area(self):
         self.assertEqual(sj.select(["docs/x.md", "README.md", "hardware/README.md"]),
-                         {"full": False, "firmware": False, "protocol": False})
+                         {"full": False, "firmware": False, "protocol": False, "enclosure": False})
 
     def test_firmware_change(self):
         self.assertEqual(sj.select(["firmware/app/src/ptt.c"]),
-                         {"full": False, "firmware": True, "protocol": False})
+                         {"full": False, "firmware": True, "protocol": False, "enclosure": False})
 
     def test_protocol_change_feeds_the_firmware_tests(self):
         for path in ("protocol/vectors/caps.json", "tools/protocol/proto_codec.py"):
             self.assertEqual(sj.select([path]),
-                             {"full": False, "firmware": True, "protocol": True}, path)
+                             {"full": False, "firmware": True, "protocol": True, "enclosure": False}, path)
 
     def test_cat_loopback_is_protocol_only(self):
         self.assertEqual(sj.select(["tools/cat_loopback/cat_loopback.py"]),
-                         {"full": False, "firmware": False, "protocol": True})
+                         {"full": False, "firmware": False, "protocol": True, "enclosure": False})
+
+    def test_enclosure_change(self):
+        for path in ("hardware/enclosure/common/board.scad", "tools/enclosure/export_enclosures.py"):
+            self.assertEqual(sj.select([path]),
+                             {"full": False, "firmware": False, "protocol": False, "enclosure": True}, path)
 
     def test_ci_changes_are_a_full_regression(self):
         for path in (".github/workflows/checks.yml", "tools/ci/select_jobs.py"):
             self.assertEqual(sj.select(["docs/x.md", path]),
-                             {"full": True, "firmware": True, "protocol": True}, path)
+                             {"full": True, "firmware": True, "protocol": True, "enclosure": True}, path)
 
     def test_other_workflows_and_kicad_ci_are_not_global_here(self):
         # kicad-checks.yml and tools/kicad_ci/ select their own ERC/DRC work.
         self.assertEqual(sj.select([".github/workflows/kicad-checks.yml",
                                     "tools/kicad_ci/run_checks.py"]),
-                         {"full": False, "firmware": False, "protocol": False})
+                         {"full": False, "firmware": False, "protocol": False, "enclosure": False})
 
     def test_prefix_needs_the_directory(self):
         self.assertFalse(sj.select(["firmware.md"])["firmware"])
@@ -62,7 +67,7 @@ class SelectTests(unittest.TestCase):
 
     def test_full_turns_every_area_on(self):
         self.assertEqual(sj.select([], full=True),
-                         {"full": True, "firmware": True, "protocol": True})
+                         {"full": True, "firmware": True, "protocol": True, "enclosure": True})
 
 
 class MainTests(unittest.TestCase):
@@ -85,15 +90,15 @@ class MainTests(unittest.TestCase):
         self.assertEqual(
             self.run_main("--event", "pull_request", "--base-ref", "dev",
                           "--changed-files", str(changed)),
-            {"full": "false", "firmware": "true", "protocol": "false"})
+            {"full": "false", "firmware": "true", "protocol": "false", "enclosure": "false"})
 
     def test_push_needs_no_changed_files(self):
         self.assertEqual(self.run_main("--event", "push"),
-                         {"full": "true", "firmware": "true", "protocol": "true"})
+                         {"full": "true", "firmware": "true", "protocol": "true", "enclosure": "true"})
 
     def test_pr_to_main_ignores_the_changed_files(self):
         self.assertEqual(self.run_main("--event", "pull_request", "--base-ref", "main"),
-                         {"full": "true", "firmware": "true", "protocol": "true"})
+                         {"full": "true", "firmware": "true", "protocol": "true", "enclosure": "true"})
 
     def test_filtered_pr_without_changed_files_is_an_error(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):

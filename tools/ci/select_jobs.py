@@ -22,6 +22,7 @@ from pathlib import Path
 AREAS: dict[str, tuple[str, ...]] = {
     "firmware": ("firmware/", "protocol/", "tools/protocol/"),
     "protocol": ("protocol/", "tools/protocol/", "tools/cat_loopback/"),
+    "enclosure": ("hardware/enclosure/", "tools/enclosure/"),
 }
 GLOBAL_PREFIXES = ("tools/ci/",)
 GLOBAL_FILES = {".github/workflows/checks.yml"}
