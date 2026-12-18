@@ -6,7 +6,6 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 109 | [Firmware / Security & Safety: fix BLE security, PTT fail-safe concurrency, audio framing, and clock-sync drift defects](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/109) | 2026-12-18T16:24:15Z | bug, firmware, protocol, status:claimed |
 
 ## Available Issues (agent-ready)
 
@@ -17,12 +16,13 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-18T20:29:33Z | status:needs-review |
 
 ## Recently Merged
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 146 | [docs: document verified GitHub Co-Authored-By emails for AI agents](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/146) | 2026-12-18T20:27:21Z | — |
+| 146 | [docs: document verified GitHub Co-Authored-By emails for AI agents](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/146) | 2026-12-18T20:27:21Z | status:needs-review |
 | 144 | [docs: make agent guidance AI-specific](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/144) | 2026-12-18T20:03:36Z | status:needs-review |
 | 143 | [docs: refine agent monitor and contributor style](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/143) | 2026-12-18T19:55:08Z | status:needs-review |
 | 141 | [docs: polish repository agent monitor dashboard](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/141) | 2026-12-18T19:50:56Z | status:needs-review |
