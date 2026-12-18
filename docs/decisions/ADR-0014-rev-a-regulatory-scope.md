@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # ADR-0014: Revision A regulatory scope: a non-commercial reference design; market obligations sit with whoever places units on a market
 
-- **Status:** proposed
+- **Status:** accepted (2026-12-18, with the maintainer decisions below)
 - **Date:** 2026-12-18
 - **Issue:** #108 (parent #116; related #64, #80, #81, #113, #115)
 - **Supersedes:** the parts of [ADR-0009](ADR-0009-eu-compliance.md) listed in §7
@@ -15,6 +15,26 @@ marked **(lawyer)** or **(lab)** need that person's confirmation, and items
 marked **(unverified)** could not be checked against a primary source in this
 work. Nothing here states that the product complies with any rule; only the
 maintainer states compliance status ([`GOVERNANCE.md`](../../GOVERNANCE.md)).
+
+## Maintainer decisions (2026-12-18)
+
+- **D1, D2, D4:** accepted as written (§2).
+- **D3 and question 2, regional TX power by hardware jumper.** The board carries
+  a region jumper (US / EU) that the firmware reads at boot:
+  - **EU:** cap **+6 dBm** for now (§4); it may be changed in firmware after
+    testing (#115 antenna gain, or a manufacturer's own e.i.r.p. measurement).
+  - **US:** the **maximum the module's FCC grant permits**: 10.3 dBm conducted,
+    so **+9 dBm**, the highest ESP-IDF step at or below it. Power above the
+    grant isn't covered by the modular authorization without a new filing.
+  - A manufacturer placing units on the EU market should make the region
+    setting not user-changeable (for example a solder jumper fitted at
+    assembly), because RED expects that a user can't set the radio out of
+    compliance.
+- **Question 1:** the maintainer doesn't plan to sell or regularly give away
+  units, boards or kits; if that changes, §3.3 applies.
+- **Question 4:** the EN 18031-1 work ends at a short plan (#64's second
+  acceptance criterion changes accordingly).
+- **Question 5:** public releases carry only the development-profile image.
 
 ## Context
 
@@ -231,15 +251,16 @@ Conducted ceiling = 9.96 dBm − gain:
 
 Decision for Rev A:
 
-1. Replace the 2.33 dBi working figure with **3.96 dBi** in `ble_power.h` and
-   keep the cap at **+6 dBm** (`ESP_PWR_LVL_P6`). This is a no-change result for
-   the radio and corrects the stated basis.
+1. Replace the 2.33 dBi working figure with **3.96 dBi** in `ble_power.h`.
+   The cap is set per region by the board's region jumper (maintainer
+   decision): **EU +6 dBm** (`ESP_PWR_LVL_P6`), **US +9 dBm** (the highest
+   step within the FCC grant's 10.3 dBm conducted).
 2. Close the 3.96 or 4.54 question in #115 from **two** sources: Espressif's
    report R2112A1104-R1V1, and the public FCC exhibits for this FCC ID (the 2022
    test report and RF-exposure exhibit, and the "Antenna Gain Info" exhibit of
    the 2025-12-24 permissive change), opened in a browser. If the -1's gain is
-   4.54 dBi, the cap becomes **+3 dBm**. **(maintainer:** accept +6 dBm with zero
-   nominal margin until then, or ship +3 dBm now and raise it later.**)**
+   4.54 dBi, the EU cap becomes **+3 dBm**; the US cap is unaffected. (Maintainer
+   decision: EU stays at +6 dBm until then, changeable in firmware.)
 3. Because the 3.96 dBi case has no margin and the applied power can be up to
    2 dB under the request, the EU figure a manufacturer declares must come from
    its **own e.i.r.p. measurement** (§3.3) **(lab)**.
