@@ -1,3 +1,4 @@
+<!-- Use docs/style-guide.md for issue and PR writing conventions. -->
 Closes #
 
 ## Summary
