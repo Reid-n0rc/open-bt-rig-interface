@@ -10,6 +10,16 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Multi-agent concurrency protocol and repository hygiene: agent-agnostic
+  workflow in `AGENTS.md`, `CONTRIBUTING.md` and `docs/developer-guide.md`
+  covering horizontal concurrency vs. vertical delegation, sibling git
+  worktrees (`../open-bt-rig-interface-wt/<issue#>-<slug>`), GitHub-native
+  claims/leases/tie-breaking with workflow labels (`status:claimed`,
+  `status:blocked`, `status:needs-review`), and serialization rules for shared
+  docs and KiCad Tier A/B files; optional `tools/coord/coord.py` helper and
+  unit tests; `.gitattributes` disabling 3-way auto-merge (`-merge`) on KiCad
+  files; `.gitignore` updated for top-level `/build/` and local agent/IDE
+  scratch directories (#99).
 - `AGENTS.md`: instructed AI agents to include a `Co-Authored-By:` trailer on
   every commit they make while keeping the human contributor as author and
   committer (#100).

@@ -102,23 +102,33 @@ plus [`COMMERCIAL.md`](../COMMERCIAL.md) and [`GOVERNANCE.md`](../GOVERNANCE.md)
 
 ## 3. From issue to merged PR
 
-The full rules are in [AGENTS.md → Workflow](../AGENTS.md#workflow). Step by step:
+The full rules are in [AGENTS.md → Workflow](../AGENTS.md#workflow) and
+[AGENTS.md → Multi-agent concurrency](../AGENTS.md#multi-agent-concurrency).
+Step by step:
 
 1. **Pick or open an issue.** No change without one. Open issues use the
    templates in `.github/ISSUE_TEMPLATE/`. Issues labeled `human-task` need a
    person (hardware, accounts, a bench) and aren't for agents. The overall
    order of work is tracked in the roadmap issue (#22).
-2. **Plan.** Write the plan in the issue (or in the PR description for small
-   changes) before editing anything. Check the issue's *Verify first* items.
-   If one turns out false, stop and comment on the issue.
-3. **Branch from `dev`:**
+2. **Check active claims, claim and plan.** Check open PRs and `status:claimed`
+   issues for overlapping `Exclusive-Areas` (shared docs or KiCad Tier A/B
+   files), then post a structured Claim Comment (`Agent`, `Branch`,
+   `Lease-Until`, `Exclusive-Areas`, `Plan`), apply `status:claimed` and
+   re-read comments to verify you hold the earliest timestamp. Check the
+   issue's *Verify first* items; if one turns out false, stop and comment on
+   the issue. You can do this with plain `gh` or the optional helper
+   `python3 tools/coord/coord.py` (`status`, `claim`, `heartbeat`, `release`,
+   `cleanup`).
+3. **Create a sibling worktree and branch from `origin/dev`:**
+   Keep the primary checkout clean on `dev` and run each active issue in a
+   sibling worktree outside the repository tree:
    ```sh
    git fetch origin
-   git switch -c <type>/<issue#>-<slug> origin/dev   # e.g. hw/9-cat-ptt-circuits
+   git worktree add ../open-bt-rig-interface-wt/<issue#>-<slug> \
+     -b <type>/<issue#>-<slug> origin/dev   # e.g. hw/9-cat-ptt-circuits
    ```
-   Types: `hw`, `fw`, `proto`, `docs`, `ci`, `enc`, `research`. Git worktrees
-   (`git worktree add ../<repo>-<slug> -b <branch> origin/dev`) keep parallel
-   work separate.
+   Types: `hw`, `fw`, `proto`, `docs`, `ci`, `enc`, `research`. Remove the
+   worktree and merged local branch once the PR merges or work is abandoned.
 4. **Commit** (signed if you can) and check before pushing:
    ```sh
    git log --format='%h %G? %s' origin/dev..HEAD   # G = good signature; N = unsigned (allowed)
@@ -131,10 +141,12 @@ The full rules are in [AGENTS.md → Workflow](../AGENTS.md#workflow). Step by s
 
    …"
    ```
-   Fill in the PR template checklist.
+   Fill in the PR template checklist and swap the issue label from
+   `status:claimed` to `status:needs-review`.
 7. **Merge.** Required checks must pass, and the ruleset requires a PR (signatures
    are preferred, not enforced). `dev` is the default branch, so `Closes #N` closes the issue when
-   the PR merges. Merged branches are deleted automatically.
+   the PR merges. Merged branches are deleted automatically; clean up the local
+   worktree and branch afterwards.
 8. **Releases** go from `dev` to `main` through a release PR ([section 6](#6-releases-and-tags)).
 
 ---

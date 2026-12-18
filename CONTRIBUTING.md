@@ -69,7 +69,11 @@ tracking issue lists what is planned and in what order.
 
 ## Picking up work
 
-- Search open issues first. Comment on an issue to claim it before you start.
+- Search open issues and open PRs first to avoid overlapping work. Claim an
+  issue before editing by posting a structured Claim Comment (declaring any
+  `Exclusive-Areas`), applying the `status:claimed` label, and working in an
+  isolated sibling worktree (`../open-bt-rig-interface-wt/<issue#>-<slug>`);
+  see [`AGENTS.md` → Multi-agent concurrency](AGENTS.md#multi-agent-concurrency).
 - One issue per PR. If the work grows, split it into new issues.
 - Signed commits (SSH or GPG) are preferred, not required.
 - **AI agents take only agent-sized issues that aren't labeled `human-task`.**
