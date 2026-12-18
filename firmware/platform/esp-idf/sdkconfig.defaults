@@ -18,8 +18,13 @@ CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
 CONFIG_BT_NIMBLE_EXT_ADV=n
 CONFIG_BT_NIMBLE_SECURITY_ENABLE=y
 CONFIG_BT_NIMBLE_SM_SC=y
+# Enforce LE Secure Connections Only (int option in IDF v6.0.3 Kconfig; SPEC §15.1, REQ-HOST-014).
+CONFIG_BT_NIMBLE_SM_SC_ONLY=1
 CONFIG_BT_NIMBLE_NVS_PERSIST=y
 CONFIG_BT_NIMBLE_MAX_BONDS=8
+# 8 bonded hosts can use multiple CCCDs each (Service Changed + TX); give ample
+# room so CCCD writes from bonded peers never overflow and evict a bond.
+CONFIG_BT_NIMBLE_MAX_CCCDS=32
 CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=247
 
 # BLE TX power: the controller's default level is the firmware cap, +6 dBm

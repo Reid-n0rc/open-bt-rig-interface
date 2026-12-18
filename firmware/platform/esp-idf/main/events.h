@@ -24,12 +24,19 @@ typedef enum {
     EVT_RADIO_USB_ATTACH, /* a device on the radio USB port: transport = its address,
                              data = its usb_radio_desc_t (#43) */
     EVT_RADIO_USB_DETACH, /* that device went away: transport = its address */
+    EVT_CTRL_WAKE,        /* wake poke for the undroppable control-event bitmask */
 } evt_type_t;
+
+/* Control-event bits: coalesced in an atomic bitmask so link-loss and bond
+ * transitions can never be dropped even if the stream queue is full. */
+#define CTRL_EVT_TRANSPORT_CLOSED (1u << 0) /* GATT transport closed / unsubscribed */
+#define CTRL_EVT_BOND_ADDED       (1u << 1) /* new BLE bond persisted */
 
 typedef struct {
     uint8_t type;      /* evt_type_t */
     uint8_t transport; /* HAL_TRANSPORT_*, the serial port or the USB address */
     uint16_t len;
+    uint32_t gen;      /* transport session generation (used for GATT EVT_RX) */
     uint8_t data[EVT_DATA_MAX];
 } evt_t;
 
@@ -37,5 +44,17 @@ typedef struct {
  * split). Returns false if the queue is full (the bytes are lost and counted
  * as a frame error by the receiver when the frame fails its CRC). */
 bool evt_post(evt_type_t type, uint8_t transport, const uint8_t *data, size_t len);
+
+/* Like evt_post(), tagging each queued chunk with a transport session
+ * generation so stale chunks from a closed/unsubscribed link can be dropped. */
+bool evt_post_gen(evt_type_t type, uint8_t transport, uint32_t gen, const uint8_t *data,
+                  size_t len);
+
+/* Atomically sets CTRL_EVT_* bits and pokes the app task without blocking.
+ * Control events are never dropped even if the stream queue is full. */
+void evt_post_ctrl(uint32_t mask);
+
+/* Atomically reads and clears all pending CTRL_EVT_* bits. */
+uint32_t evt_take_ctrl(void);
 
 #endif /* EVENTS_H */
