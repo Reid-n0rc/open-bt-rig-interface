@@ -6,8 +6,6 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 145 | [Docs: document verified GitHub Co-Authored-By noreply emails for AI agents](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/145) | 2026-12-18T20:26:04Z | documentation, status:claimed |
-| 89 | [Firmware: task watchdog on every task (a hung task resets the device, PTT off)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/89) | 2026-10-29T14:00:31Z | firmware, status:claimed |
 
 ## Available Issues (agent-ready)
 
@@ -23,6 +21,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 146 | [docs: document verified GitHub Co-Authored-By emails for AI agents](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/146) | 2026-12-18T20:27:21Z | — |
 | 144 | [docs: make agent guidance AI-specific](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/144) | 2026-12-18T20:03:36Z | status:needs-review |
 | 143 | [docs: refine agent monitor and contributor style](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/143) | 2026-12-18T19:55:08Z | status:needs-review |
 | 141 | [docs: polish repository agent monitor dashboard](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/141) | 2026-12-18T19:50:56Z | status:needs-review |
@@ -42,5 +41,4 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 119 | [licensing: THIRD_PARTY_NOTICES generator, license texts, CC-BY-SA library convention (#113)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/119) | 2026-12-18T16:47:10Z | — |
 | 118 | [fw(esp-idf): harden BLE security, undroppable control events, and non-blocking radio USB PTT (#109, part 1)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/118) | 2026-12-18T16:45:11Z | — |
 | 117 | [docs: sync docs/roadmap.md, docs/compliance/fcc.md, and #22 with current dev architecture](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/117) | 2026-12-18T16:30:49Z | — |
-| 104 | [docs: agents may merge or approve PRs when the maintainer asks (#103)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/104) | 2026-12-18T16:24:08Z | — |
 
