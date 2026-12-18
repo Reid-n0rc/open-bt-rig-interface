@@ -34,7 +34,7 @@ Decisions are weighed against these principles, in order:
 | **Maintainer** | Reid Crowe, N0RC ([@Reid-n0rc](https://github.com/Reid-n0rc)) | Everything below, plus: merge PRs, cut releases, appoint or remove reviewers, set priorities, make final decisions, grant commercial licenses, change governance. The maintainer is the project's final decision-maker. |
 | **Reviewer** | Appointed by the maintainer, listed in this file | Review and approve PRs; merge PRs the maintainer delegates to them. Can't cut releases or change governance. |
 | **Contributor** | Anyone | Open issues, propose plans, submit PRs, review and comment. |
-| **AI agent** | Automated assistants working on a contributor's behalf | Prepare plans, issues, branches, commits and PRs under `AGENTS.md`. **Can't merge, approve, release, or do `human-task` work** (anything needing a person, physical hardware, test equipment or accounts). A person is always accountable for an agent's output. |
+| **AI agent** | Automated assistants working on a contributor's behalf | Prepare plans, issues, branches, commits and PRs under `AGENTS.md`. Merge or approve PRs only as the [merge policy](#merge-policy) allows. **Can't release or do `human-task` work** (anything needing a person, physical hardware, test equipment or accounts). A person is always accountable for an agent's output. |
 
 Current reviewers: *none yet.*
 
@@ -63,6 +63,9 @@ Current reviewers: *none yet.*
   changes and DRC for PCB changes.
 - Only the maintainer, or a reviewer the maintainer delegates to, merges PRs.
   Authors, human or agent, don't merge their own PRs unless they're the maintainer.
+- An AI agent may merge or approve a PR when the maintainer explicitly tells it
+  to. The merge conditions above still apply, and the maintainer stays
+  accountable for the result.
 
 ## Release policy
 

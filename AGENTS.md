@@ -7,8 +7,8 @@ SPDX-License-Identifier: CC-BY-4.0
 
 This is the single source of rules for anyone (human or AI agent) working in this
 repo. `CLAUDE.md` only points here. Roles and authority (who merges, who releases,
-and what agents may not do) are in [`GOVERNANCE.md`](GOVERNANCE.md). In short,
-agents never merge, approve, release or take `human-task` work.
+and what agents may not do) are in [`GOVERNANCE.md`](GOVERNANCE.md); follow them
+from there.
 
 The project is an open **hardware + firmware** Bluetooth interface between an
 amateur-radio transceiver and a host, carrying CAT serial, PTT (RTS/DTR) and
@@ -16,9 +16,43 @@ audio. Read [`docs/requirements/constraints.md`](docs/requirements/constraints.m
 before any design work. The project is **app-neutral**: don't tie any design,
 name or protocol to a particular host application.
 
+## Persona and delegation
+
+This section applies to AI agents; human contributors follow the repository
+rules directly.
+
+- **Lead persona:** The lead AI agent operates as a **very senior electrical
+  engineer** (principal-level across RF and amateur-radio interfacing, analog
+  and power electronics, EMC and galvanic isolation, embedded systems, and
+  product safety). It owns the technical plan, system-level architecture,
+  safety and fail-safe integrity, requirements compliance, and pre-PR
+  engineering review.
+- **Plan and delegate every task:** Plan every task first into clearly bounded
+  subtasks, and delegate each subtask to a subagent that is an expert in the
+  narrow field of that subtask (for example: KiCad schematic or PCB layout,
+  RF/EMC and galvanic isolation, automotive or USB-C power electronics,
+  embedded C / ESP-IDF firmware, BLE protocol specification, enclosure CAD, or
+  CI, licensing, and documentation).
+- **Specialist briefing before work starts:** Before a delegated agent begins
+  work, the lead engineer must explicitly tell it that it is an expert in the
+  narrow field of its subtask, and state its exact scope, inputs, acceptance
+  criteria, and applicable repository rules (`AGENTS.md`,
+  [`docs/requirements/constraints.md`](docs/requirements/constraints.md),
+  safety and PTT fail-safe rules, KiCad tooling and ERC/DRC rules, and REUSE
+  licensing).
+- **Review and integration:** The lead senior electrical engineer reviews every
+  delegated agent's output against project constraints, safety principles, and
+  required checks before integrating, committing, or opening a PR.
+
 ## Workflow
 
-- **Plan first.** Write the plan (in the issue or the PR description) before changing anything.
+- **Plan first.** Write the plan (in the issue or the PR description) before
+  changing anything. AI agents break the plan into clearly bounded subtasks and
+  delegate each one to a domain-expert subagent (see
+  [Persona and delegation](#persona-and-delegation)).
+- **Test-driven development.** Write the test first and watch it fail, then
+  write the code that makes it pass, then refactor. This applies to firmware,
+  protocol and tools alike; a bug fix starts with a test that reproduces it.
 - **No change without an issue.** Each issue is one agent-sized task. Work that
   needs a person, hardware or an account is labeled `human-task` and is not for agents.
 - **Branch per issue**, named `<type>/<issue#>-<slug>` (for example
@@ -32,20 +66,80 @@ name or protocol to a particular host application.
   If your environment signs automatically, keep it on: don't pass `--no-gpg-sign`
   or change signing config. If signing fails, report it rather than silently
   committing unsigned.
+- **Co-author attribution on agent commits:** AI agents must add a
+  `Co-Authored-By: <Agent/Model Name> <noreply@...>` trailer to every commit
+  they make, keeping the human contributor as git author and committer and
+  keeping commit signing enabled if configured.
 - Research and decision issues end in a written artifact: a findings doc
   or an ADR in [`docs/decisions/`](docs/decisions/) (copy `ADR-0000-template.md`).
 - If an issue's "Verify first" fact turns out false, stop and comment on the
   issue instead of guessing.
+
+## Multi-agent concurrency
+
+This protocol is agent-agnostic: it works identically for human contributors
+and any AI agent harness using plain `git` and `gh`. The optional helper
+`tools/coord/coord.py` (`status`, `claim`, `heartbeat`, `release`, `cleanup`)
+automates the same steps without adding harness lock-in.
+
+- **Horizontal concurrency vs. vertical delegation:** Multiple independent lead
+  agents (or humans) may work on separate issues concurrently. Each issue has
+  **one** lead owner who holds the claim, worktree, branch, commits and PR. Any
+  delegated specialist subagents working within an issue operate inside the
+  lead's worktree on strictly disjoint files and never create their own
+  worktrees, branches, commits or PRs.
+- **Worktree isolation:** Keep the primary checkout clean on `dev`. Run each
+  active issue in a sibling worktree outside the repository tree at
+  `../open-bt-rig-interface-wt/<issue#>-<slug>`, on branch
+  `<type>/<issue#>-<slug>` branched from `origin/dev`. Remove the worktree and
+  merged local branch once the PR merges or work is abandoned.
+- **GitHub-native claim, lease and tie-breaker:** Coordination uses the
+  workflow labels `status:claimed`, `status:blocked` and `status:needs-review`:
+  1. Before editing, run `git fetch origin` and check open PRs and
+     `status:claimed` issues for overlapping exclusive areas.
+  2. Post a structured Claim Comment with fields `Agent`, `Branch`,
+     `Lease-Until` (default +4 h UTC), `Exclusive-Areas` and `Plan`, then apply
+     `status:claimed`.
+  3. Immediately re-read the issue comments. If two contributors claim
+     concurrently, the **earliest comment timestamp wins**; the later claimant
+     posts a withdrawal comment and picks another issue.
+  4. A lease stays active while `now < Lease-Until`, a commit was pushed to the
+     declared remote branch within 4 h, or an open PR exists. Renew long tasks
+     with a push or a `Heartbeat: Lease-Until <UTC>` comment. Expired leases
+     with no recent push and no open PR may be taken over with a `Takeover`
+     comment.
+  5. When opening the PR, swap `status:claimed` → `status:needs-review`.
+- **Shared and non-mergeable file serialization:**
+  - **Shared docs:** Declare `AGENTS.md`, `CHANGELOG.md`,
+    `docs/requirements/requirements.md`, `docs/requirements/constraints.md`,
+    `THIRD_PARTY.md` or `docs/references/manifest.json` in `Exclusive-Areas:`
+    whenever editing them. If another active claim or PR holds the same file,
+    coordinate/rebase or defer (`status:blocked`).
+  - **KiCad Tier A (parallel-safe, one owner per file in `Exclusive-Areas:`):**
+    per-block hierarchical sub-sheets (`*.kicad_sch` other than the root
+    schematic), per-footprint `.kicad_mod` files and per-model 3D files.
+  - **KiCad Tier B (strictly single-writer serialized):** `*.kicad_pcb`,
+    `*.kicad_pro`, root board `*.kicad_sch`, `sym-lib-table`, `fp-lib-table`
+    and shared `*.kicad_sym` libraries. Never hold two active claims or PRs
+    editing the same Tier B file on a board revision. [`.gitattributes`](.gitattributes)
+    disables silent 3-way auto-merge (`-merge`) on KiCad S-expression and
+    project files.
 
 ## Hardware (KiCad)
 
 - **KiCad ≥ 10.0.6.** [`KICAD_VERSION`](KICAD_VERSION) is authoritative. If you
   save files with a newer KiCad, bump it in the same PR. The documented version
   must match the checked-in files.
-- **All KiCad changes go through the Konnect MCP tools** (`mcp__konnect__*`).
-  Never hand-edit `.kicad_*` files. Load the `konnect` skill first, then the
-  task skill: `kicad-schematic`, `kicad-pcb`, `kicad-library`, `kicad-review`,
-  `kicad-manufacture`. For full reviews use the `kicad-design-review-agent`.
+- **PCB placement, routing, and layout verification:** use
+  [`KiCadRoutingTools`](https://github.com/drandyhaas/KiCadRoutingTools) (CLI or
+  KiCad plugin) and/or the KiCad GUI.
+- **Schematics and project libraries:** create and edit `.kicad_sch`,
+  `.kicad_sym`, and `.pretty` files directly, via scripts, or in the KiCad GUI,
+  and verify every change with `kicad-cli` ERC/DRC.
+- **Design reviews:** run checklist-based engineering reviews against
+  [`docs/requirements/pcb-fabrication.md`](docs/requirements/pcb-fabrication.md),
+  [`docs/requirements/requirements.md`](docs/requirements/requirements.md), and
+  the ADRs (using `kicad-cli` and `KiCadRoutingTools` checks).
 - Layout: `hardware/boards/<board>/rev<X>/` per board revision. Revision A is
   **one board, `hardware/boards/interface/revA/`, with KiCad 10 design variants
   `R` and `M`** ([ADR-0006](docs/decisions/ADR-0006-variants-and-board-strategy.md)).
@@ -82,6 +176,9 @@ name or protocol to a particular host application.
   keepalive expiry and after a watchdog reset (lock-up), plus a user-configurable
   maximum-TX timer (default 5 minutes, no upper limit, can be disabled; see
   ADR-0007). Every new code path gets a test.
+- **Full coverage:** the host tests run every line and every branch of
+  `firmware/app/` (CI `Firmware coverage` fails below 100%). A branch no test
+  can reach is removed or made a compile-time check, not excluded.
 
 ## Protocol
 
@@ -123,14 +220,32 @@ name or protocol to a particular host application.
   are exported with `--variant <variant>`. A copper change is a new `rev<X>`
   for every variant; a BOM or fitting change on the same copper bumps that
   variant's minor version ([ADR-0006](docs/decisions/ADR-0006-variants-and-board-strategy.md)).
-- Firmware: `fw-v<semver>`.
+- Firmware: `fw-v<semver>`. The firmware version is taken from this tag at build
+  time (`git describe`, [`firmware/cmake/fw_version.cmake`](firmware/cmake/fw_version.cmake))
+  and reported in `DEVICE_INFO`; CI builds the image on the tag push.
 - Protocol: `proto-v<semver>`.
 
 ## Build and test
 
 CI runs `.github/workflows/checks.yml` and `kicad-checks.yml` on every PR and on
-pushes to `dev`/`main`. Required checks: **`REUSE lint`**, **`KiCad version
-consistency`**, **`Silkscreen revision check`** and **`KiCad ERC/DRC gate`**.
+pushes to `dev`/`main`. CI is plain GitHub Actions; it never depends on an AI
+agent or service. Required checks: **`REUSE lint`**, **`KiCad version
+consistency`**, **`Silkscreen revision check`**, **`KiCad ERC/DRC gate`** and
+**`CI gate`**.
+
+- **PRs to `dev` run only what they change.** `tools/ci/select_jobs.py` maps
+  the changed paths to areas (firmware, protocol); the jobs of untouched
+  areas are skipped. REUSE, the KiCad version and silkscreen checks always
+  run, and the ERC/DRC gate picks its own projects. A change to the CI itself
+  (`checks.yml`, `tools/ci/`) runs everything.
+- **Full regression before a release.** PRs to `main`, pushes to `dev`/`main`,
+  release tags (`fw-v*`, `hw-*`, `proto-v*`) and manual runs check every area;
+  on a tag that includes ERC/DRC on every project. `CI gate`
+  (`tools/ci/gate.py`) fails if any job that ran didn't pass, or if the full
+  regression skipped one. Only after it passes does `Release draft` create the
+  GitHub release for a `fw-v*` / `proto-v*` tag, as a draft with the firmware
+  attached; the maintainer publishes it.
+
 Run the same commands locally before pushing:
 
 - KiCad CLI (macOS): `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
@@ -145,8 +260,19 @@ Run the same commands locally before pushing:
   Checks each `hardware/boards/<board>/rev<X>/` PCB against the silkscreen rules
   above (including declared design variants and `${VARIANT}`); on `hw-*` tags a
   board in `rev<X>` must declare the tag's variant.
-- CI script self-tests: `python3 -m unittest discover -s tools/kicad_ci -p 'test_*.py'`.
+- CI script self-tests: `python3 -m unittest discover -s tools/kicad_ci -p 'test_*.py'`
+  and `python3 -m unittest discover -s tools/ci -p 'test_*.py'`.
   Their KiCad fixtures are strings inside the tests; never commit `.kicad_*` fixtures.
+- Coordination helper self-tests: `python3 -m unittest discover -s tools/coord -p 'test_*.py'`.
+- Firmware host tests (PTT controller, codec against every golden vector):
+  `cmake -S firmware/test -B build/fw-test && cmake --build build/fw-test && ctest --test-dir build/fw-test --output-on-failure`.
+- Firmware coverage (`pip install gcovr==8.8`):
+  `cmake -S firmware/test -B build/fw-cov -DFW_TEST_COVERAGE=ON && cmake --build build/fw-cov && cmake --build build/fw-cov --target coverage`.
+- Firmware target build: ESP-IDF v6.0.3 (or `docker run … espressif/idf:v6.0.3`),
+  then `cd firmware/platform/esp-idf && idf.py build`; flash with
+  `idf.py -p <UART port> flash monitor` through the dev kit's USB-to-UART port
+  ([`firmware/platform/esp-idf/README.md`](firmware/platform/esp-idf/README.md)).
+  CI jobs: **`Firmware host tests`**, **`Firmware coverage`** and **`Firmware target build (ESP-IDF)`**.
 - Reference library: `python3 tools/refs/refs.py check` (manifest valid, index current);
   `python3 tools/refs/refs.py fetch` downloads local copies into the gitignored
   `docs/references/cache/`. Cite third-party documents through
@@ -177,4 +303,4 @@ changes**, before anything merges into `dev` or `main`.
     python3 tools/kicad_ci/run_checks.py --project-json '<one matrix entry>' --out /tmp/kicad-reports
   ```
 
-  Or run ERC/DRC from Konnect (`verification` toolset) or the KiCad GUI.
+  Or run ERC/DRC from the KiCad GUI.

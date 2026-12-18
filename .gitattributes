@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: MIT
+
+# Prevent silent 3-way text auto-merge corruption on KiCad files while keeping diffs readable.
+*.kicad_pcb -merge
+*.kicad_sch -merge
+*.kicad_sym -merge
+*.kicad_pro -merge

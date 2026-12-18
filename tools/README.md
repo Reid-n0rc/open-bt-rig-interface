@@ -7,6 +7,14 @@ SPDX-License-Identifier: CC-BY-4.0
 
 Repository scripts and checks (KiCad version check, silkscreen revision check, release helpers). License: MIT.
 
+## ci
+
+Job selection and the merge gate for `.github/workflows/checks.yml` (see `AGENTS.md`, Build and test). Python standard library only.
+
+- `select_jobs.py`: which areas (firmware, protocol) a run checks. A PR to `dev` checks the areas its changed files touch; PRs to `main`, pushes, release tags, manual runs and changes to the CI itself are the full regression.
+- `gate.py`: `CI gate`, from the workflow's `needs` context: every job that ran passed, `Select checks` succeeded, and the full regression skipped nothing (except the tag-only jobs off a tag).
+- `test_*.py`: unit tests (`python3 -m unittest discover -s tools/ci -p 'test_*.py'`).
+
 ## kicad_ci
 
 KiCad CI checks (see `AGENTS.md`, Build and test). The ERC/DRC merge gate used by `.github/workflows/kicad-checks.yml`:
@@ -32,6 +40,19 @@ Reference encoder/decoder for [`protocol/SPEC.md`](../protocol/SPEC.md), Python 
 - `make_vectors.py`: writes `protocol/vectors/*.json` from its examples; `--check` fails if they're out of date.
 - `test_proto_codec.py`: round-trips every vector (`python3 -m unittest discover -s tools/protocol -p 'test_*.py'`).
 
+## cat_loopback
+
+Dev-kit loopback test for the CAT bridge (#15, [`protocol/SPEC.md`](../protocol/SPEC.md) §7). With the SERIAL-jack UART's TX wired to its RX, `cat_loopback.py` connects over Bluetooth LE, opens port 0, sends random bytes within the device's credit and checks that the same bytes come back. Needs `bleak` (MIT) on the host: `pip install bleak==0.22.3`; it is never part of a firmware image.
+
+- `cat_loopback.py`: `python3 tools/cat_loopback/cat_loopback.py --bytes 4096 --baud 115200` (`--help` for options). Exit code 0 means a byte-exact loopback.
+- `test_cat_loopback.py`: the protocol logic against a simulated device, no hardware (`python3 -m unittest discover -s tools/cat_loopback -p 'test_*.py'`). CI runs it in `Protocol vectors`.
+
+## coord
+
+Git + GitHub-native coordination helper for concurrent contributors and agents (#99), Python standard library only. Wraps `git` and `gh` to manage structured issue claims, lease heartbeats, exclusive-area conflict checks (including KiCad Tier B single-writer files), sibling worktrees, and stale worktree/branch cleanup.
+
+- `coord.py`: `python3 tools/coord/coord.py <status|claim|heartbeat|release|cleanup>` (`--help` for options). `status [--json]` lists active/stale claims, open PRs, and worktrees; `claim` checks conflicts, posts a Claim Comment, applies `status:claimed`, verifies earliest-comment winner, and optionally creates a sibling worktree (`--worktree`); `heartbeat` extends the lease; `release` posts `Release:` and removes `status:claimed`; `cleanup` dry-runs stale worktree/branch removal (`--apply` to delete).
+- `test_coord.py`: unit tests covering claim parsing, race tie-breaking, lease liveness, area overlap/KiCad Tier B conflicts, worktree/cleanup logic, and mocked CLI flows with zero network calls (`python3 -m unittest discover -v -s tools/coord -p 'test_*.py'`).
 ## enclosure
 
 Headless export of the 3D-printed enclosures ([ADR-0010](../docs/decisions/ADR-0010-enclosure-cad.md)). CI runs it in `.github/workflows/checks.yml` (`Enclosure export`) with OpenSCAD 2021.01 and uploads the files as the `enclosure-exports` artifact.

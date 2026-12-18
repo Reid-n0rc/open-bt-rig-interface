@@ -21,6 +21,44 @@ and tagged independently (see `AGENTS.md`).
   settings documented. `tools/enclosure/export_enclosures.py` runs a fit check
   and exports STL/3MF per variant; new CI job `Enclosure export` uploads them
   as artifacts (not committed) (#19).
+- Multi-agent concurrency protocol and repository hygiene: agent-agnostic
+  workflow in `AGENTS.md`, `CONTRIBUTING.md` and `docs/developer-guide.md`
+  covering horizontal concurrency vs. vertical delegation, sibling git
+  worktrees (`../open-bt-rig-interface-wt/<issue#>-<slug>`), GitHub-native
+  claims/leases/tie-breaking with workflow labels (`status:claimed`,
+  `status:blocked`, `status:needs-review`), and serialization rules for shared
+  docs and KiCad Tier A/B files; optional `tools/coord/coord.py` helper and
+  unit tests; `.gitattributes` disabling 3-way auto-merge (`-merge`) on KiCad
+  files; `.gitignore` updated for top-level `/build/` and local agent/IDE
+  scratch directories (#99).
+- `AGENTS.md`: instructed AI agents to include a `Co-Authored-By:` trailer on
+  every commit they make while keeping the human contributor as author and
+  committer (#100).
+- Replaced Konnect with `KiCadRoutingTools` for PCB placement, routing and
+  layout verification, and direct/scripted or KiCad GUI editing for schematics
+  and libraries gated by `kicad-cli` ERC/DRC across `AGENTS.md`,
+  `CONTRIBUTING.md`, `docs/developer-guide.md`, issue/PR templates,
+  requirements (`REQ-TOOL-002` withdrawn, `REQ-TOOL-005` added), `docs/roadmap.md`,
+  and hardware READMEs (#97).
+- `AGENTS.md`: added `Persona and delegation` requiring the lead AI agent to
+  act as a very senior electrical engineer, plan every task into bounded
+  subtasks, delegate each to a domain-expert subagent with an explicit
+  specialist briefing, and review all outputs before integration (#95).
+- Firmware core, HAL skeleton, host tests and firmware CI. `firmware/app`
+  (portable C): the protocol codec for every SPEC 0.1.0 message, config key
+  and TLV, tested against every golden vector; the PTT controller implementing
+  SPEC §8 (keepalive, RTS/DTR arming, max TX with lockout and the 0 = off
+  setting, every PTT-off reason including `WATCHDOG`, config changes that
+  never assert PTT); configuration with SPEC defaults and ranges; sessions and
+  dispatch; hooks for the CAT bridge, clock sync, audio, the pairing window
+  and the #64 security stores (fail closed). `firmware/test`: CMake + Unity
+  host tests with ASan/UBSan. `firmware/platform/esp-idf`: ESP-IDF v6.0.3 on
+  the ESP32-S3-DevKitM-1 (pin map in `BOARD.md`) with NimBLE, the SPEC GATT
+  service, a bootloader hook that drives the PTT pin low, the internal
+  watchdogs locked on, and one BLE TX power cap of +6 dBm for all markets.
+  Firmware version from `fw-v*` tags. CI jobs `Firmware host tests` and
+  `Firmware target build (ESP-IDF)` (binary uploaded as an artifact). OTA is a
+  proposal only (signed images and secure boot required) (#14).
 - Variants and board strategy, ADR-0006 (proposed): revision A is one board,
   `hardware/boards/interface/revA/`, with KiCad 10 design variants `R` and `M`
   (they differ in the power input chain and the isolation fitting). Tags

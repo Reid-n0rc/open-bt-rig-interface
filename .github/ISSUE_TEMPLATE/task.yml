@@ -16,7 +16,7 @@ body:
     attributes: { label: Current behavior, description: "Real files, sheets, parts." }
   - type: textarea
     id: proposed
-    attributes: { label: Proposed behavior, description: "Files to create/edit, and steps. KiCad changes go through Konnect only." }
+    attributes: { label: Proposed behavior, description: "Files to create/edit, and steps. See AGENTS.md for KiCad and KiCadRoutingTools workflow." }
     validations: { required: true }
   - type: textarea
     id: verify
