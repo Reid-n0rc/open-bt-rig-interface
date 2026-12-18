@@ -38,7 +38,7 @@ rules directly.
   narrow field of its subtask, and state its exact scope, inputs, acceptance
   criteria, and applicable repository rules (`AGENTS.md`,
   [`docs/requirements/constraints.md`](docs/requirements/constraints.md),
-  safety and PTT fail-safe rules, Konnect-only KiCad editing, and REUSE
+  safety and PTT fail-safe rules, KiCad tooling and ERC/DRC rules, and REUSE
   licensing).
 - **Review and integration:** The lead senior electrical engineer reviews every
   delegated agent's output against project constraints, safety principles, and
