@@ -16,8 +16,9 @@ alike. For environment setup, local checks and recipes, see the
    ruleset doesn't enforce signatures; PRs are still required for `main` and `dev`.
 5. **Open a PR to `dev`** with `Closes #N` and fill in the PR template. `main` is
    updated only by release PRs.
-6. KiCad work uses **KiCad ≥ 10.0.6** through the Konnect tools. Keep
-   [`KICAD_VERSION`](KICAD_VERSION) in step with the files.
+6. KiCad work uses **KiCad ≥ 10.0.6**, with `KiCadRoutingTools` for PCB
+   placement/routing and direct/scripted edits or the KiCad GUI for schematics
+   and libraries. Keep [`KICAD_VERSION`](KICAD_VERSION) in step with the files.
 7. Add SPDX/REUSE licensing for every new file (`uvx reuse lint`).
 8. Record any material brought in from another project (code, KiCad library
    items, copied text or figures, a firmware dependency) in
@@ -80,8 +81,10 @@ tracking issue lists what is planned and in what order.
 
 - Use the KiCad version in [`KICAD_VERSION`](KICAD_VERSION) (10.0.6 or newer). If
   you save files with a newer KiCad, bump `KICAD_VERSION` in the same PR.
-- AI agents make every KiCad change through the Konnect tools and never
-  hand-edit `.kicad_*` files (see [`AGENTS.md`](AGENTS.md)).
+- Use `KiCadRoutingTools` (and/or the KiCad GUI) for PCB placement and routing;
+  edit schematics and project libraries directly, via scripts, or in the KiCad
+  GUI; verify all changes with `kicad-cli` ERC/DRC (see
+  [`AGENTS.md`](AGENTS.md)).
 - **ERC must pass for any schematic change and DRC must pass for any PCB
   change.** Until the CI gate is required, paste your local
   `kicad-cli sch erc` / `kicad-cli pcb drc` output in the PR.

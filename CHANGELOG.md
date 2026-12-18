@@ -10,6 +10,12 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Replaced Konnect with `KiCadRoutingTools` for PCB placement, routing and
+  layout verification, and direct/scripted or KiCad GUI editing for schematics
+  and libraries gated by `kicad-cli` ERC/DRC across `AGENTS.md`,
+  `CONTRIBUTING.md`, `docs/developer-guide.md`, issue/PR templates,
+  requirements (`REQ-TOOL-002` withdrawn, `REQ-TOOL-005` added), `docs/roadmap.md`,
+  and hardware READMEs (#97).
 - Firmware core, HAL skeleton, host tests and firmware CI. `firmware/app`
   (portable C): the protocol codec for every SPEC 0.1.0 message, config key
   and TLV, tested against every golden vector; the PTT controller implementing

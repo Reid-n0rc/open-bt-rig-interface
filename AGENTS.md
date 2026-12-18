@@ -42,10 +42,16 @@ name or protocol to a particular host application.
 - **KiCad ≥ 10.0.6.** [`KICAD_VERSION`](KICAD_VERSION) is authoritative. If you
   save files with a newer KiCad, bump it in the same PR. The documented version
   must match the checked-in files.
-- **All KiCad changes go through the Konnect MCP tools** (`mcp__konnect__*`).
-  Never hand-edit `.kicad_*` files. Load the `konnect` skill first, then the
-  task skill: `kicad-schematic`, `kicad-pcb`, `kicad-library`, `kicad-review`,
-  `kicad-manufacture`. For full reviews use the `kicad-design-review-agent`.
+- **PCB placement, routing, and layout verification:** use
+  [`KiCadRoutingTools`](https://github.com/drandyhaas/KiCadRoutingTools) (CLI or
+  KiCad plugin) and/or the KiCad GUI.
+- **Schematics and project libraries:** create and edit `.kicad_sch`,
+  `.kicad_sym`, and `.pretty` files directly, via scripts, or in the KiCad GUI,
+  and verify every change with `kicad-cli` ERC/DRC.
+- **Design reviews:** run checklist-based engineering reviews against
+  [`docs/requirements/pcb-fabrication.md`](docs/requirements/pcb-fabrication.md),
+  [`docs/requirements/requirements.md`](docs/requirements/requirements.md), and
+  the ADRs (using `kicad-cli` and `KiCadRoutingTools` checks).
 - Layout: `hardware/boards/<board>/rev<X>/` per board revision. Revision A is
   **one board, `hardware/boards/interface/revA/`, with KiCad 10 design variants
   `R` and `M`** ([ADR-0006](docs/decisions/ADR-0006-variants-and-board-strategy.md)).
@@ -183,4 +189,4 @@ changes**, before anything merges into `dev` or `main`.
     python3 tools/kicad_ci/run_checks.py --project-json '<one matrix entry>' --out /tmp/kicad-reports
   ```
 
-  Or run ERC/DRC from Konnect (`verification` toolset) or the KiCad GUI.
+  Or run ERC/DRC from the KiCad GUI.
