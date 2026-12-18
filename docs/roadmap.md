@@ -109,11 +109,11 @@ corrected or has a follow-up issue.
 
 ### Phase 4: Hardware
 
-- #21 KiCad 10 project setup via Konnect: one board, `hardware/boards/interface/revA/`, with design variants R and M ([ADR-0006](decisions/ADR-0006-variants-and-board-strategy.md)); title block, `${VARIANT}`/`${REVISION}` silkscreen, libs, jobset
+- #21 KiCad 10 project setup: one board, `hardware/boards/interface/revA/`, with design variants R and M ([ADR-0006](decisions/ADR-0006-variants-and-board-strategy.md)); title block, `${VARIANT}`/`${REVISION}` silkscreen, libs, jobset
 - Per-block schematic issues (radio module, audio, CAT/PTT/RTS/DTR, USB routing (hub, switches, USB-C), power R, power M, connectors). *Created after Phase 2.*
 - Parts list with distributor stock and lifecycle checks (Digi-Key, Mouser, LCSC). *To be created.*
-- Design review (Konnect review workflow). *To be created.*
-- PCB layout of the one board, both variants (antenna keep-out, EMC). *To be created.*
+- #75 Design review (checklist-based engineering review: schematic freeze and pre-fab)
+- #76 PCB layout of the one board, both variants (placement and routing with `KiCadRoutingTools` / KiCad GUI; antenna keep-out, EMC)
 - Release workflow: fab outputs exported with `--variant <variant>` (from the jobset where it supports variants), attached to `hw-<variant>-rev<X>-v<semver>` releases. *To be created.*
 
 **Exit criteria:**
@@ -202,7 +202,7 @@ flowchart LR
   I44 -.-> I18
   I13 --> I45["#45 Host BT bridge (later)"]
   I16 --> I45
-  I12 --> I21["#21 KiCad setup via Konnect"]
+  I12 --> I21["#21 KiCad setup"]
   I7 --> I21
   I3 --> I21
   I12 --> I19["#19 Enclosure"]

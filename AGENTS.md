@@ -16,9 +16,43 @@ audio. Read [`docs/requirements/constraints.md`](docs/requirements/constraints.m
 before any design work. The project is **app-neutral**: don't tie any design,
 name or protocol to a particular host application.
 
+## Persona and delegation
+
+This section applies to AI agents; human contributors follow the repository
+rules directly.
+
+- **Lead persona:** The lead AI agent operates as a **very senior electrical
+  engineer** (principal-level across RF and amateur-radio interfacing, analog
+  and power electronics, EMC and galvanic isolation, embedded systems, and
+  product safety). It owns the technical plan, system-level architecture,
+  safety and fail-safe integrity, requirements compliance, and pre-PR
+  engineering review.
+- **Plan and delegate every task:** Plan every task first into clearly bounded
+  subtasks, and delegate each subtask to a subagent that is an expert in the
+  narrow field of that subtask (for example: KiCad schematic or PCB layout,
+  RF/EMC and galvanic isolation, automotive or USB-C power electronics,
+  embedded C / ESP-IDF firmware, BLE protocol specification, enclosure CAD, or
+  CI, licensing, and documentation).
+- **Specialist briefing before work starts:** Before a delegated agent begins
+  work, the lead engineer must explicitly tell it that it is an expert in the
+  narrow field of its subtask, and state its exact scope, inputs, acceptance
+  criteria, and applicable repository rules (`AGENTS.md`,
+  [`docs/requirements/constraints.md`](docs/requirements/constraints.md),
+  safety and PTT fail-safe rules, KiCad tooling and ERC/DRC rules, and REUSE
+  licensing).
+- **Review and integration:** The lead senior electrical engineer reviews every
+  delegated agent's output against project constraints, safety principles, and
+  required checks before integrating, committing, or opening a PR.
+
 ## Workflow
 
-- **Plan first.** Write the plan (in the issue or the PR description) before changing anything.
+- **Plan first.** Write the plan (in the issue or the PR description) before
+  changing anything. AI agents break the plan into clearly bounded subtasks and
+  delegate each one to a domain-expert subagent (see
+  [Persona and delegation](#persona-and-delegation)).
+- **Test-driven development.** Write the test first and watch it fail, then
+  write the code that makes it pass, then refactor. This applies to firmware,
+  protocol and tools alike; a bug fix starts with a test that reproduces it.
 - **No change without an issue.** Each issue is one agent-sized task. Work that
   needs a person, hardware or an account is labeled `human-task` and is not for agents.
 - **Branch per issue**, named `<type>/<issue#>-<slug>` (for example
@@ -92,10 +126,16 @@ automates the same steps without adding harness lock-in.
 - **KiCad ≥ 10.0.6.** [`KICAD_VERSION`](KICAD_VERSION) is authoritative. If you
   save files with a newer KiCad, bump it in the same PR. The documented version
   must match the checked-in files.
-- **All KiCad changes go through the Konnect MCP tools** (`mcp__konnect__*`).
-  Never hand-edit `.kicad_*` files. Load the `konnect` skill first, then the
-  task skill: `kicad-schematic`, `kicad-pcb`, `kicad-library`, `kicad-review`,
-  `kicad-manufacture`. For full reviews use the `kicad-design-review-agent`.
+- **PCB placement, routing, and layout verification:** use
+  [`KiCadRoutingTools`](https://github.com/drandyhaas/KiCadRoutingTools) (CLI or
+  KiCad plugin) and/or the KiCad GUI.
+- **Schematics and project libraries:** create and edit `.kicad_sch`,
+  `.kicad_sym`, and `.pretty` files directly, via scripts, or in the KiCad GUI,
+  and verify every change with `kicad-cli` ERC/DRC.
+- **Design reviews:** run checklist-based engineering reviews against
+  [`docs/requirements/pcb-fabrication.md`](docs/requirements/pcb-fabrication.md),
+  [`docs/requirements/requirements.md`](docs/requirements/requirements.md), and
+  the ADRs (using `kicad-cli` and `KiCadRoutingTools` checks).
 - Layout: `hardware/boards/<board>/rev<X>/` per board revision. Revision A is
   **one board, `hardware/boards/interface/revA/`, with KiCad 10 design variants
   `R` and `M`** ([ADR-0006](docs/decisions/ADR-0006-variants-and-board-strategy.md)).
@@ -181,8 +221,24 @@ automates the same steps without adding harness lock-in.
 ## Build and test
 
 CI runs `.github/workflows/checks.yml` and `kicad-checks.yml` on every PR and on
-pushes to `dev`/`main`. Required checks: **`REUSE lint`**, **`KiCad version
-consistency`**, **`Silkscreen revision check`** and **`KiCad ERC/DRC gate`**.
+pushes to `dev`/`main`. CI is plain GitHub Actions; it never depends on an AI
+agent or service. Required checks: **`REUSE lint`**, **`KiCad version
+consistency`**, **`Silkscreen revision check`**, **`KiCad ERC/DRC gate`** and
+**`CI gate`**.
+
+- **PRs to `dev` run only what they change.** `tools/ci/select_jobs.py` maps
+  the changed paths to areas (firmware, protocol); the jobs of untouched
+  areas are skipped. REUSE, the KiCad version and silkscreen checks always
+  run, and the ERC/DRC gate picks its own projects. A change to the CI itself
+  (`checks.yml`, `tools/ci/`) runs everything.
+- **Full regression before a release.** PRs to `main`, pushes to `dev`/`main`,
+  release tags (`fw-v*`, `hw-*`, `proto-v*`) and manual runs check every area;
+  on a tag that includes ERC/DRC on every project. `CI gate`
+  (`tools/ci/gate.py`) fails if any job that ran didn't pass, or if the full
+  regression skipped one. Only after it passes does `Release draft` create the
+  GitHub release for a `fw-v*` / `proto-v*` tag, as a draft with the firmware
+  attached; the maintainer publishes it.
+
 Run the same commands locally before pushing:
 
 - KiCad CLI (macOS): `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
@@ -194,7 +250,8 @@ Run the same commands locally before pushing:
   Checks each `hardware/boards/<board>/rev<X>/` PCB against the silkscreen rules
   above (including declared design variants and `${VARIANT}`); on `hw-*` tags a
   board in `rev<X>` must declare the tag's variant.
-- CI script self-tests: `python3 -m unittest discover -s tools/kicad_ci -p 'test_*.py'`.
+- CI script self-tests: `python3 -m unittest discover -s tools/kicad_ci -p 'test_*.py'`
+  and `python3 -m unittest discover -s tools/ci -p 'test_*.py'`.
   Their KiCad fixtures are strings inside the tests; never commit `.kicad_*` fixtures.
 - Coordination helper self-tests: `python3 -m unittest discover -s tools/coord -p 'test_*.py'`.
 - Firmware host tests (PTT controller, codec against every golden vector):
@@ -234,4 +291,4 @@ changes**, before anything merges into `dev` or `main`.
     python3 tools/kicad_ci/run_checks.py --project-json '<one matrix entry>' --out /tmp/kicad-reports
   ```
 
-  Or run ERC/DRC from Konnect (`verification` toolset) or the KiCad GUI.
+  Or run ERC/DRC from the KiCad GUI.

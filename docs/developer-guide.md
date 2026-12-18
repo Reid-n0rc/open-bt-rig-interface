@@ -30,7 +30,7 @@ Before any design work, read
 | [KiCad](https://www.kicad.org/download/) **≥ 10.0.6** | Schematic/PCB | Must match [`KICAD_VERSION`](../KICAD_VERSION) |
 | `kicad-cli` | ERC/DRC and exports from the shell | Ships with KiCad (paths below) |
 | [`uv`](https://docs.astral.sh/uv/) | Runs `reuse` without a global install | `uvx --from 'reuse[charset-normalizer]' reuse lint` |
-| [Konnect](https://github.com/Reid-n0rc/Konnect) | KiCad MCP server that agents **must** use for KiCad changes | Load the `konnect` skill first (see [`AGENTS.md`](../AGENTS.md#hardware-kicad)) |
+| [KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools) | Rust-accelerated PCB placement, routing, and layout verification toolkit (CLI + KiCad plugin, MIT) | Clone and install per its README (see [AGENTS.md](../AGENTS.md#hardware-kicad)) |
 | Firmware SDK | Device firmware | **TBD**: chosen by the module decision (#7) and set up in #14 |
 
 ### `kicad-cli` location
@@ -156,9 +156,16 @@ Step by step:
 Run what applies to your change before pushing. CI runs the same checks:
 `.github/workflows/checks.yml` (`REUSE lint`, `KiCad version consistency`,
 `Silkscreen revision check`, `Protocol vectors`, `Firmware host tests`,
-`Firmware target build (ESP-IDF)`) and `.github/workflows/kicad-checks.yml`
-(`KiCad ERC/DRC gate`). They all always report, so they can be required status
-checks.
+`Firmware target build (ESP-IDF)`, `CI gate`) and `.github/workflows/kicad-checks.yml`
+(`KiCad ERC/DRC gate`). On a PR to `dev` only the areas you changed are checked
+(a skipped job still reports); PRs to `main`, pushes and release tags run the
+full regression, and a release draft is made only after it passes
+([AGENTS.md → Build and test](../AGENTS.md#build-and-test)).
+
+**CI scripts (when you change `tools/ci/` or the workflows):**
+```sh
+python3 -m unittest discover -s tools/ci -p 'test_*.py'
+```
 
 **Licensing (every PR):**
 ```sh
@@ -185,16 +192,16 @@ must quote `KICAD_MIN_VERSION`. If you saved files with a newer KiCad, bump
 kicad-cli sch erc --severity-all --exit-code-violations --format json \
   -o erc.json hardware/boards/<board>/rev<X>/<board>.kicad_sch
 
-kicad-cli pcb drc --schematic-parity --severity-all --exit-code-violations \
-  --format json -o drc.json hardware/boards/<board>/rev<X>/<board>.kicad_pcb
+kicad-cli pcb drc --schematic-parity --refill-zones --severity-all \
+  --exit-code-violations --format json -o drc.json \
+  hardware/boards/<board>/rev<X>/<board>.kicad_pcb
 ```
 CI runs the same checks with the scripts in [`tools/kicad_ci/`](../tools/kicad_ci/),
 inside the `kicad/kicad` image pinned by `KICAD_VERSION`. Their unit tests:
 `python3 -m unittest discover -s tools/kicad_ci -p 'test_*.py'`.
 
 A nonzero exit code means violations. Fix them, or document an intentional
-exclusion in the KiCad project (not in CI), and say why in the PR. Agents can run
-the same checks through Konnect's review tools.
+exclusion in the KiCad project (not in CI), and say why in the PR.
 
 **Silkscreen revision (hardware PRs):**
 ```sh
@@ -259,9 +266,11 @@ and `python3 tools/protocol/make_vectors.py --check`.
    Record alternates.
 
 ### Hardware change (KiCad)
-1. **Agents: Konnect only.** Load the `konnect` skill, then the task skill
-   (`kicad-schematic`, `kicad-pcb`, `kicad-library`, `kicad-review`,
-   `kicad-manufacture`). Never hand-edit `.kicad_*` files.
+1. **Editing and routing:** edit schematics (`.kicad_sch`) and project libraries
+   (`.kicad_sym`, `.pretty`) directly, via scripts, or in the KiCad GUI; use
+   [`KiCadRoutingTools`](https://github.com/drandyhaas/KiCadRoutingTools) (CLI
+   or KiCad plugin) and/or the KiCad GUI for PCB placement and routing; verify
+   every change with `kicad-cli` ERC/DRC.
 2. Put new symbols, footprints and 3D models in `hardware/lib/…`, referenced
    through the project library tables with `${KIPRJMOD}`-relative paths. Never
    point at personal global libraries.
