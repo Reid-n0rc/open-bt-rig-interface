@@ -156,6 +156,8 @@ static void test_init_sanitizes_config(void)
     TEST_ASSERT_EQUAL_UINT16(PTT_KEEPALIVE_DEFAULT_MS, p.cfg.keepalive_ms);
     TEST_ASSERT_EQUAL_UINT32(PTT_MAX_TX_DEFAULT_S, p.cfg.max_tx_s);
     ptt_init(&p, &bad, NULL, 0, PTT_R_BOOT); /* no ops: must not crash */
+    TEST_ASSERT_TRUE(key());
+    ptt_all_off(&p, PTT_R_LINK_LOST, now);
 }
 
 /* --- PTT_SET (§8.1) --- */
@@ -234,12 +236,73 @@ static void test_repeated_ptt_set_counts_as_keepalive(void)
 
 static void test_modem_lines_count_as_keepalive(void)
 {
-    TEST_ASSERT_TRUE(key());
+    /* Repeating an actively keying PTT line refreshes the keepalive. */
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_TRUE(out.closure);
     for (int i = 0; i < 10; i++) {
         run_until(now + 2000, 50);
-        ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+        ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
     }
     TEST_ASSERT_TRUE(out.closure);
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_FALSE(out.closure);
+
+    /* Repeating an active pass-through line also refreshes the keepalive. */
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_DTR, out.radio[1]);
+    for (int i = 0; i < 5; i++) {
+        run_until(now + 2000, 50);
+        ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    }
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_DTR, out.radio[1]);
+}
+
+static void test_unrelated_modem_lines_do_not_refresh_keepalive(void)
+{
+    /* MODEM_LINES(port=0, lines=0) while PTT_SET is active must not refresh keepalive. */
+    TEST_ASSERT_TRUE(key());
+    run_until(now + 2000, 50);
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    run_until(now + 1000, 50);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_KEEPALIVE_TIMEOUT, last()->reason);
+
+    /* An ignored line (DTR on port 0) must not refresh keepalive. */
+    TEST_ASSERT_TRUE(key());
+    run_until(now + 2000, 50);
+    ptt_lines(&p, 0, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    run_until(now + 1000, 50);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_KEEPALIVE_TIMEOUT, last()->reason);
+
+    /* A BLOCKED PTT line (RTS on freshly opened port 0) must not refresh keepalive. */
+    ptt_port_opened(&p, 0, now);
+    TEST_ASSERT_TRUE(key());
+    run_until(now + 2000, 50);
+    ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    run_until(now + 1000, 50);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_KEEPALIVE_TIMEOUT, last()->reason);
+
+    /* Unrelated MODEM_LINES while TONE is active must not refresh keepalive. */
+    TEST_ASSERT_TRUE(ptt_tone(&p, true, now));
+    run_until(now + 2000, 50);
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    run_until(now + 1000, 50);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_KEEPALIVE_TIMEOUT, last()->reason);
+
+    /* A dropped pass-through line resent while PTT_SET is active must not refresh keepalive. */
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    run_until(now + 3000, 50); /* port 1 pass-through dropped by timeout */
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    TEST_ASSERT_TRUE(key());
+    run_until(now + 2000, 50);
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    run_until(now + 1000, 50);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_KEEPALIVE_TIMEOUT, last()->reason);
 }
 
 static void test_ptt_set_zero_is_not_a_keepalive(void)
@@ -493,7 +556,84 @@ static void test_passthrough_follows_host_and_needs_keepalive(void)
     run_until(now + 3000, 50);
     TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
     TEST_ASSERT_EQUAL_UINT8(PTT_R_KEEPALIVE_TIMEOUT, last()->reason);
-    /* The host restates its lines: they pass through again. */
+    /* Resending cached asserted pass-through lines must not re-key before deassertion. */
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    ptt_lines(&p, 1, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    /* Once all pass-through lines on the port are observed deasserted, re-keying works. */
+    ptt_lines(&p, 1, 0, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_DTR, out.radio[1]);
+}
+
+static void test_passthrough_rekey_guard_ignores_non_pass_lines(void)
+{
+    cfg.rts_action[1] = PTT_ACT_PASS;
+    cfg.dtr_action[1] = PTT_ACT_IGNORE;
+    start();
+    ptt_lines(&p, 1, PTT_LINE_RTS | PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_RTS, out.radio[1]);
+    run_until(now + 3000, 50);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    /* Cached RTS=1 stays inhibited even alongside ignored DTR. */
+    ptt_lines(&p, 1, PTT_LINE_RTS | PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    /* Dropping RTS (the only PASS line on port 1) while ignored DTR stays high clears inhibit. */
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    ptt_lines(&p, 1, PTT_LINE_RTS | PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_RTS, out.radio[1]);
+}
+
+static void test_idle_passthrough_port_not_inhibited_after_timeout(void)
+{
+    /* A keepalive timeout on PTT_SET must not spuriously inhibit an idle pass-through port. */
+    TEST_ASSERT_TRUE(key());
+    run_until(now + 3000, 50);
+    TEST_ASSERT_FALSE(out.closure);
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_DTR, out.radio[1]);
+}
+
+static void test_passthrough_remap_recomputes_inhibit(void)
+{
+    /* Port 1 rts=PASS times out while DTR=0; remapping to rts=IGNORE, dtr=PASS
+     * clears the stale pass_dropped so the first legitimate DTR=1 passes through. */
+    cfg.rts_action[1] = PTT_ACT_PASS;
+    cfg.dtr_action[1] = PTT_ACT_IGNORE;
+    start();
+    ptt_lines(&p, 1, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_RTS, out.radio[1]);
+    run_until(now + 3000, 50);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+
+    ptt_config_t next = cfg;
+    next.rts_action[1] = PTT_ACT_IGNORE;
+    next.dtr_action[1] = PTT_ACT_PASS;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    ptt_lines(&p, 1, PTT_LINE_RTS | PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_DTR, out.radio[1]);
+
+    /* Remapping onto an already-asserted PASS line still stays inhibited until deasserted. */
+    cfg.rts_action[1] = PTT_ACT_PASS;
+    cfg.dtr_action[1] = PTT_ACT_IGNORE;
+    start();
+    ptt_lines(&p, 1, PTT_LINE_RTS | PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_RTS, out.radio[1]);
+    run_until(now + 3000, 50);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+
+    next = cfg;
+    next.rts_action[1] = PTT_ACT_IGNORE;
+    next.dtr_action[1] = PTT_ACT_PASS;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    ptt_lines(&p, 1, 0, PTT_ORIGIN_PROTOCOL, now);
     ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
     TEST_ASSERT_EQUAL_UINT8(PTT_LINE_DTR, out.radio[1]);
 }
@@ -851,12 +991,12 @@ static void test_target_change_never_asserts(void)
     TEST_ASSERT_EQUAL_UINT(0, out.nstatus);
 }
 
-static void test_timer_change_keeps_ptt(void)
+static void test_timer_tightening_keeps_ptt(void)
 {
     TEST_ASSERT_TRUE(key());
     ptt_config_t next = cfg;
-    next.keepalive_ms = 5000;
-    next.max_tx_s = 600;
+    next.keepalive_ms = 2000;
+    next.max_tx_s = 60;
     ptt_configure(&p, &next, now);
     TEST_ASSERT_TRUE(out.closure);
     TEST_ASSERT_EQUAL_UINT(0, out.nstatus);
@@ -867,6 +1007,127 @@ static void test_timer_change_keeps_ptt(void)
     ptt_tick(&p, now + 1);
     TEST_ASSERT_FALSE(out.closure);
     TEST_ASSERT_EQUAL_UINT8(PTT_R_MAX_TX, last()->reason);
+
+    /* Enabling max TX from disabled (0 -> 10) tightens the guard and keeps PTT. */
+    cfg.max_tx_s = PTT_MAX_TX_DISABLED;
+    start();
+    TEST_ASSERT_TRUE(key());
+    run_with_keepalive(now + 15000);
+    next = cfg;
+    next.max_tx_s = 10;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_TRUE(out.closure);
+    ptt_tick(&p, now + 1);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MAX_TX, last()->reason);
+}
+
+static void test_max_tx_disabled_or_lengthened_mid_tx_releases(void)
+{
+    /* Disabling max TX mid-key-down releases PTT cleanly. */
+    TEST_ASSERT_TRUE(key());
+    ptt_config_t next = cfg;
+    next.max_tx_s = PTT_MAX_TX_DISABLED;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(0, p.sources);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MODE_CHANGE, last()->reason);
+    TEST_ASSERT_EQUAL_UINT32(PTT_MAX_TX_DISABLED, p.cfg.max_tx_s);
+
+    /* Lengthening max TX mid-key-down releases PTT cleanly. */
+    start();
+    TEST_ASSERT_TRUE(key());
+    next = cfg;
+    next.max_tx_s = 600;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(0, p.sources);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MODE_CHANGE, last()->reason);
+    TEST_ASSERT_EQUAL_UINT32(600, p.cfg.max_tx_s);
+
+    /* Disabling max TX while a pass-through line is asserted releases it and inhibits re-key. */
+    start();
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_DTR, out.radio[1]);
+    next = cfg;
+    next.max_tx_s = PTT_MAX_TX_DISABLED;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    TEST_ASSERT_EQUAL_UINT8(0, p.sources);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MODE_CHANGE, last()->reason);
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(0, out.radio[1]);
+    ptt_lines(&p, 1, 0, PTT_ORIGIN_PROTOCOL, now);
+    ptt_lines(&p, 1, PTT_LINE_DTR, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_DTR, out.radio[1]);
+}
+
+static void test_keepalive_lengthened_mid_tx_releases(void)
+{
+    /* Lengthening keepalive mid-key-down releases PTT cleanly. */
+    TEST_ASSERT_TRUE(key());
+    ptt_config_t next = cfg;
+    next.keepalive_ms = 5000;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(0, p.sources);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MODE_CHANGE, last()->reason);
+    TEST_ASSERT_EQUAL_UINT16(5000, p.cfg.keepalive_ms);
+
+    /* Changing timers while unkeyed never asserts PTT or emits status. */
+    out.nstatus = 0;
+    next.keepalive_ms = 8000;
+    next.max_tx_s = PTT_MAX_TX_DISABLED;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT(0, out.nstatus);
+}
+
+static void test_line_map_to_ignore_does_not_bypass_max_tx_lockout(void)
+{
+    cfg.max_tx_s = 10;
+    start();
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    run_with_keepalive(now + 10000);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_TRUE(p.locked_out);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MAX_TX, last()->reason);
+
+    /* Remapping the stuck line to IGNORE must not silently clear lockout. */
+    ptt_config_t next = cfg;
+    next.rts_action[0] = PTT_ACT_IGNORE;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+
+    /* Keying via PTT_SET is still refused while the stuck line has not deasserted. */
+    ptt_status_t st;
+    TEST_ASSERT_TRUE(ptt_set(&p, true, now, &st));
+    TEST_ASSERT_EQUAL_UINT8(0, st.state);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, st.reason);
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_TRUE(p.locked_out);
+
+    /* Resending the line still asserted keeps lockout; deasserting it clears lockout. */
+    ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_FALSE(p.locked_out);
+    TEST_ASSERT_TRUE(key());
+    TEST_ASSERT_TRUE(out.closure);
+
+    /* Same for a pass-through line remapped to IGNORE during lockout, cleared by port close. */
+    cfg.max_tx_s = 10;
+    start();
+    ptt_lines(&p, 1, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    run_with_keepalive(now + 10000);
+    TEST_ASSERT_TRUE(p.locked_out);
+    next = cfg;
+    next.rts_action[1] = PTT_ACT_IGNORE;
+    ptt_configure(&p, &next, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_port_closed(&p, 1, now);
+    TEST_ASSERT_FALSE(p.locked_out);
 }
 
 /* --- Tone sequence source (§11) --- */
@@ -1008,6 +1269,7 @@ int main(void)
     RUN_TEST(test_keepalive_messages_hold_ptt);
     RUN_TEST(test_repeated_ptt_set_counts_as_keepalive);
     RUN_TEST(test_modem_lines_count_as_keepalive);
+    RUN_TEST(test_unrelated_modem_lines_do_not_refresh_keepalive);
     RUN_TEST(test_ptt_set_zero_is_not_a_keepalive);
     RUN_TEST(test_keepalive_window_starts_with_first_source);
     RUN_TEST(test_keepalive_timeout_keeps_native_lines);
@@ -1027,6 +1289,9 @@ int main(void)
     RUN_TEST(test_native_lock_ignores_native_lines);
     RUN_TEST(test_usb_reset_releases_native_lines);
     RUN_TEST(test_passthrough_follows_host_and_needs_keepalive);
+    RUN_TEST(test_passthrough_rekey_guard_ignores_non_pass_lines);
+    RUN_TEST(test_idle_passthrough_port_not_inhibited_after_timeout);
+    RUN_TEST(test_passthrough_remap_recomputes_inhibit);
     RUN_TEST(test_passthrough_not_armed_at_port_open);
     RUN_TEST(test_passthrough_counts_toward_max_tx);
     RUN_TEST(test_radio_ports_default_to_passthrough);
@@ -1048,7 +1313,10 @@ int main(void)
     RUN_TEST(test_line_map_change_while_keyed_releases);
     RUN_TEST(test_line_map_change_never_asserts);
     RUN_TEST(test_target_change_never_asserts);
-    RUN_TEST(test_timer_change_keeps_ptt);
+    RUN_TEST(test_timer_tightening_keeps_ptt);
+    RUN_TEST(test_max_tx_disabled_or_lengthened_mid_tx_releases);
+    RUN_TEST(test_keepalive_lengthened_mid_tx_releases);
+    RUN_TEST(test_line_map_to_ignore_does_not_bypass_max_tx_lockout);
     RUN_TEST(test_tone_source);
     RUN_TEST(test_tone_needs_keepalive);
     RUN_TEST(test_tone_refused_in_lockout);
