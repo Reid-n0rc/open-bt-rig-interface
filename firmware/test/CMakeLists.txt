@@ -16,6 +16,12 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 option(FW_TEST_SANITIZE "Build the host tests with ASan and UBSan" ON)
 option(FW_TEST_COVERAGE "Instrument firmware/app with gcov; adds the `coverage` target" OFF)
+option(FW_FUZZ "Also build the libFuzzer targets in fuzz/ (needs Clang; see README)" OFF)
+
+if(FW_FUZZ AND (FW_TEST_COVERAGE OR NOT FW_TEST_SANITIZE))
+    message(FATAL_ERROR "FW_FUZZ needs the sanitizers: use it without FW_TEST_COVERAGE "
+                        "and with FW_TEST_SANITIZE (the default)")
+endif()
 
 # The coverage build has no sanitizers: their checks add branches of their own.
 if(FW_TEST_SANITIZE AND NOT FW_TEST_COVERAGE AND NOT MSVC)
@@ -92,6 +98,11 @@ fw_test(test_modules)
 
 add_test(NAME test_fw_version
          COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_LIST_DIR}/test_fw_version.cmake)
+
+# Fuzz targets for the protocol and config parsers (#114), only on request.
+if(FW_FUZZ)
+    add_subdirectory(fuzz)
+endif()
 
 # Coverage gate (#90): every line and every branch of firmware/app is run by
 # the tests. `cmake --build <dir> --target coverage` runs the tests, then

@@ -10,6 +10,14 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Firmware fuzzing (#114, part 1): libFuzzer targets with ASan/UBSan in
+  `firmware/test/fuzz/` for the stream decoder, every payload decoder, the
+  codec helpers and the stored configuration, seeded from `protocol/vectors/`;
+  CI job `Firmware fuzz smoke` (seed replay plus 60 s per target). It found a
+  `cfg_deserialize` bug, now fixed: a blob whose record count overran its data
+  returned -1 but kept the records already applied, so a corrupt blob could
+  leave the max-TX timer off.
+
 - KiCad variant checks (#112): `tools/kicad_ci/check_variant_netlists.py`
   (39 tests) exports a netlist per design variant and checks fitting (symbol
   and footprint DNP agree; the new `VariantOnly` field) and that no fitted part

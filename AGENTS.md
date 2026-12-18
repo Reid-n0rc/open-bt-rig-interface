@@ -278,6 +278,9 @@ Run the same commands locally before pushing:
   `cmake -S firmware/test -B build/fw-test && cmake --build build/fw-test && ctest --test-dir build/fw-test --output-on-failure`.
 - Firmware coverage (`pip install gcovr==8.8`):
   `cmake -S firmware/test -B build/fw-cov -DFW_TEST_COVERAGE=ON && cmake --build build/fw-cov && cmake --build build/fw-cov --target coverage`.
+- Firmware fuzzing (clang with libFuzzer; Apple clang falls back to a seed-replay driver):
+  `cmake -S firmware/test -B build/fw-fuzz -DFW_FUZZ=ON && cmake --build build/fw-fuzz && ctest --test-dir build/fw-fuzz -L fuzz`,
+  then `cmake --build build/fw-fuzz --target fuzz-smoke` for 60 s per target.
 - Firmware target build: ESP-IDF v6.0.3 (or `docker run … espressif/idf:v6.0.3`),
   then `cd firmware/platform/esp-idf && idf.py build`; flash with
   `idf.py -p <UART port> flash monitor` through the dev kit's USB-to-UART port
