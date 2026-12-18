@@ -74,7 +74,7 @@ Maintainer direction (2026-12-18): adopt the fixes #107 proposes, verify each
 with evidence, and mark any replacement as a deviation.
 
 **Dependencies on the parallel ADRs.** ADR-0011 (#105, power, PR #124) and
-ADR-0012 (#106, PR #125) are decided but not merged. This ADR assumes: a
+ADR-0012 (#106, PR #125) are decided and merged into `dev`. This ADR relies on those accepted decisions:
 single 3.3 V buck near 2.3 MHz stays; variant M's pre-protection nets still
 see up to about 150 V transients; and the only rail added after the input
 chains is ADR-0012's switched 5 V for the radio's VBUS (150 mA), which is one
