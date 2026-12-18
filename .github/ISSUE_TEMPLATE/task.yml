@@ -29,6 +29,18 @@ body:
     id: out
     attributes: { label: Out of scope }
   - type: textarea
+    id: allowed_files
+    attributes: { label: Allowed Target Files / Directories }
+    validations: { required: true }
+  - type: textarea
+    id: plan
+    attributes: { label: Implementation Plan, description: Required by GOVERNANCE.md; ordered steps and ownership. }
+    validations: { required: true }
+  - type: input
+    id: verification_command
+    attributes: { label: Verification Command, default: "cmake -S firmware/test -B build/fw-test && cmake --build build/fw-test && ctest --test-dir build/fw-test --output-on-failure" }
+    validations: { required: true }
+  - type: textarea
     id: acceptance
     attributes: { label: Acceptance criteria, description: "Checkboxes." }
     validations: { required: true }

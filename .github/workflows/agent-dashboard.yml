@@ -1,0 +1,48 @@
+name: Agent dashboard board
+on:
+  issues: {types: [opened, edited, labeled, unlabeled, closed, reopened]}
+  pull_request: {types: [opened, edited, labeled, unlabeled, closed, reopened, synchronize]}
+  issue_comment: {types: [created]}
+  workflow_dispatch: {}
+concurrency:
+  group: agent-board-${{ github.ref }}
+  cancel-in-progress: false
+permissions: {contents: write, issues: read, pull-requests: read}
+jobs:
+  render:
+    if: github.event.repository.default_branch == 'main' || github.ref_name == 'dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dev}
+      - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+        run: |
+          gh issue list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,assignees > /tmp/issues.json
+          gh pr list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,headRefOid > /tmp/prs.json
+      - run: |
+          python3 - <<'PY'
+          import json
+          issues=json.load(open('/tmp/issues.json')); prs=json.load(open('/tmp/prs.json'))
+          def names(x): return ', '.join(y['name'] for y in x['labels']) or '—'
+          def table(title, rows):
+              out=f'## {title}\n\n| # | Item | Updated | Labels |\n|---:|---|---|---|\n'
+              for x in rows: out+=f"| {x['number']} | [{x['title']}]({x['url']}) | {x.get('createdAt','—')} | {names(x)} |\n"
+              return out+'\n'
+          claims=[x for x in issues+prs if 'status:claimed' in [y['name'] for y in x['labels']]]
+          ready=[x for x in issues if 'agent-ready' in [y['name'] for y in x['labels']]]
+          review=[x for x in prs if 'status:needs-review' in [y['name'] for y in x['labels']]]
+          merged=json.loads(__import__('subprocess').check_output(['gh','pr','list','--repo',__import__('os').environ['GH_REPO'],'--state','merged','--limit','20','--json','number,title,url,labels,createdAt']))
+          with open('AGENT-BOARD.md','w') as f:
+              f.write('# Agent Board\n\nLive dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/\n\n')
+              f.write(table('Active Claims',claims)+table('Available Issues (agent-ready)',ready)+table('PRs Awaiting Review',review)+table('Recently Merged',merged))
+          PY
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add AGENT-BOARD.md
+          if ! git diff --cached --quiet; then
+            git checkout -B automation/agent-board
+            git commit -m 'docs: refresh agent board [skip ci]'
+            git push --force-with-lease origin automation/agent-board
+            gh pr create --base dev --head automation/agent-board --title 'docs: refresh agent board' --body 'Automated event-driven agent board update. [skip ci]' || true
+          fi
