@@ -22,10 +22,12 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 137 | [ci: provide token to agent board renderer](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/137) | 2026-12-18T18:25:48Z | — |
+| 139 | [ci: preserve rendered board during branch switch](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/139) | 2026-12-18T18:29:25Z | — |
+| 137 | [ci: provide token to agent board renderer](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/137) | 2026-12-18T18:25:48Z | status:needs-review |
 | 135 | [docs: clarify explicitly delegated agent merges](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/135) | 2026-12-18T18:18:00Z | — |
 | 133 | [ci: fix agent board renderer context](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/133) | 2026-12-18T18:11:31Z | — |
 | 131 | [ci: add multi-agent orchestration dashboard and runner](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/131) | 2026-12-18T17:56:18Z | status:needs-review |
+| 129 | [fw/proto: one AUDIO_FRAME per ATT PDU, outbound priority queue, clock-sync drift (#111 part A)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/129) | 2026-12-18T17:32:14Z | status:needs-review |
 | 126 | [tools(dev): add agent-neutral local session watchdog with TDD unit tests (#92)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/126) | 2026-12-18T17:06:36Z | status:needs-review |
 | 125 | [docs(adr): ADR-0012 PTT safety, isolation, audio and radio USB, proposed (#106)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/125) | 2026-12-18T17:06:20Z | — |
 | 124 | [docs(adr): ADR-0011 power revision for variants M and R, proposed (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/124) | 2026-12-18T17:00:50Z | — |
@@ -40,6 +42,4 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 102 | [docs, tools: agent-agnostic multi-agent concurrency protocol and coord helper](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/102) | 2026-12-18T16:18:22Z | — |
 | 101 | [docs: require AI agents to add Co-Authored-By trailer on commits in AGENTS.md](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/101) | 2026-12-18T16:13:35Z | — |
 | 98 | [docs: replace Konnect with KiCadRoutingTools and direct/scripted KiCad workflow](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/98) | 2026-12-18T16:10:19Z | — |
-| 96 | [docs: define senior electrical engineer persona and specialist delegation in AGENTS.md](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/96) | 2026-12-18T16:01:18Z | — |
-| 94 | [fw: 100% line and branch coverage of firmware/app, with a CI gate (#90, part 1)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/94) | 2026-10-29T19:52:13Z | firmware, ci |
 
