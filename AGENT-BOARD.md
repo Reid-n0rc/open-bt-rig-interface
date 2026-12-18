@@ -6,6 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 149 | [CI / KiCad: add ADR-0013 critical-net lock check, pin-map check, KICADROUTINGTOOLS_VERSION, and variant netlist default](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/149) | 2026-12-18T20:52:31Z | ci, status:claimed |
 
 ## Available Issues (agent-ready)
 
