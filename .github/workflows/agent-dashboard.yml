@@ -44,9 +44,9 @@ jobs:
           git fetch origin dev:refs/remotes/origin/dev
           if git ls-remote --exit-code --heads origin automation/agent-board >/dev/null 2>&1; then
             git fetch origin automation/agent-board:refs/remotes/origin/automation/agent-board
-            git checkout -B automation/agent-board origin/automation/agent-board
+            git checkout -f -B automation/agent-board origin/automation/agent-board
           else
-            git checkout -B automation/agent-board origin/dev
+            git checkout -f -B automation/agent-board origin/dev
           fi
           cp /tmp/AGENT-BOARD.md AGENT-BOARD.md
           git add AGENT-BOARD.md
