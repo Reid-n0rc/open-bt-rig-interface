@@ -21,7 +21,13 @@ Use this guide for GitHub issues, pull requests, and contributor-facing document
 - Target `dev` and include `Closes #N`.
 - Start with a concise summary, then describe changes and verification. Preserve the ordered implementation plan required by governance.
 - Keep checklist items brief and mark only work actually completed.
-- If AI generated or materially assisted the contribution, identify the tool and model. Match the established form, for example: `🤖 Generated with [Claude Code](https://claude.com/claude-code)` or `> AI disclosure: AI-assisted content generated with OpenAI Codex (GPT-6).` Commit attribution follows `AGENTS.md`.
+- If AI generated or materially assisted the contribution, identify the tool and model. Match the established form, for example: `🤖 Generated with [Claude Code](https://claude.com/claude-code)` or `> AI disclosure: AI-assisted content generated with OpenAI Codex (GPT-6).` Commit attribution follows `AGENTS.md`, using verified GitHub `User` noreply addresses so GitHub resolves co-authors cleanly in the Contributors sidebar:
+
+| Agent | Verified `Co-Authored-By:` trailer |
+|---|---|
+| Claude | `Co-Authored-By: <Claude Model> <noreply@anthropic.com>` (or `<81847+claude@users.noreply.github.com>`) |
+| OpenAI Codex | `Co-Authored-By: <OpenAI Codex Model> <267193182+codex@users.noreply.github.com>` |
+| Google Gemini / Antigravity | `Co-Authored-By: <Gemini / Antigravity Model> <200291788+gemini-code-assist@users.noreply.github.com>` |
 
 ## Prose and page presentation
 

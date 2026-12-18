@@ -44,6 +44,11 @@ operating rules.
 - For every agent-authored commit, add a
   `Co-Authored-By: <Agent/Model Name> <noreply@...>` trailer. Keep signing enabled
   if configured; if signing fails, report it instead of silently disabling it.
+  Use verified GitHub `User` noreply addresses so GitHub resolves co-authors
+  cleanly in the Contributors sidebar:
+  - Claude: `noreply@anthropic.com` (or `81847+claude@users.noreply.github.com`)
+  - OpenAI Codex: `267193182+codex@users.noreply.github.com`
+  - Google Gemini / Antigravity: `200291788+gemini-code-assist@users.noreply.github.com`
 - Disclose AI-generated or materially AI-assisted issue/PR content by naming the
   tool and model, using the format in [`docs/style-guide.md`](docs/style-guide.md).
 - Follow the authority limits and explicit delegation rules in
