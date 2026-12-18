@@ -16,6 +16,10 @@ and tagged independently (see `AGENTS.md`).
   `CONTRIBUTING.md`, `docs/developer-guide.md`, issue/PR templates,
   requirements (`REQ-TOOL-002` withdrawn, `REQ-TOOL-005` added), `docs/roadmap.md`,
   and hardware READMEs (#97).
+- `AGENTS.md`: added `Persona and delegation` requiring the lead AI agent to
+  act as a very senior electrical engineer, plan every task into bounded
+  subtasks, delegate each to a domain-expert subagent with an explicit
+  specialist briefing, and review all outputs before integration (#95).
 - Firmware core, HAL skeleton, host tests and firmware CI. `firmware/app`
   (portable C): the protocol codec for every SPEC 0.1.0 message, config key
   and TLV, tested against every golden vector; the PTT controller implementing
