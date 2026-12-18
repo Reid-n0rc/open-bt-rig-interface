@@ -5,9 +5,9 @@ on:
   issue_comment: {types: [created]}
   workflow_dispatch: {}
 concurrency:
-  group: agent-board-${{ github.ref }}
+  group: agent-board
   cancel-in-progress: false
-permissions: {contents: write, issues: read, pull-requests: read}
+permissions: {contents: write, issues: read, pull-requests: write}
 jobs:
   render:
     if: github.event.repository.default_branch == 'main' || github.ref_name == 'dev'
@@ -19,7 +19,8 @@ jobs:
         run: |
           gh issue list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,assignees > /tmp/issues.json
           gh pr list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,headRefOid > /tmp/prs.json
-      - run: |
+      - env: {GH_REPO: '${{ github.repository }}'}
+        run: |
           python3 - <<'PY'
           import json
           issues=json.load(open('/tmp/issues.json')); prs=json.load(open('/tmp/prs.json'))
@@ -38,11 +39,19 @@ jobs:
           PY
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: |
+          cp AGENT-BOARD.md /tmp/AGENT-BOARD.md
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin dev:refs/remotes/origin/dev
+          if git ls-remote --exit-code --heads origin automation/agent-board >/dev/null 2>&1; then
+            git fetch origin automation/agent-board:refs/remotes/origin/automation/agent-board
+            git checkout -B automation/agent-board origin/automation/agent-board
+          else
+            git checkout -B automation/agent-board origin/dev
+          fi
+          cp /tmp/AGENT-BOARD.md AGENT-BOARD.md
           git add AGENT-BOARD.md
           if ! git diff --cached --quiet; then
-            git checkout -B automation/agent-board
             git commit -m 'docs: refresh agent board [skip ci]'
-            git push --force-with-lease origin automation/agent-board
+            git push origin automation/agent-board
             gh pr create --base dev --head automation/agent-board --title 'docs: refresh agent board' --body 'Automated event-driven agent board update. [skip ci]' || true
           fi
