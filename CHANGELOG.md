@@ -20,6 +20,9 @@ and tagged independently (see `AGENTS.md`).
   unit tests; `.gitattributes` disabling 3-way auto-merge (`-merge`) on KiCad
   files; `.gitignore` updated for top-level `/build/` and local agent/IDE
   scratch directories (#99).
+- `AGENTS.md`: instructed AI agents to include a `Co-Authored-By:` trailer on
+  every commit they make while keeping the human contributor as author and
+  committer (#100).
 - Replaced Konnect with `KiCadRoutingTools` for PCB placement, routing and
   layout verification, and direct/scripted or KiCad GUI editing for schematics
   and libraries gated by `kicad-cli` ERC/DRC across `AGENTS.md`,
