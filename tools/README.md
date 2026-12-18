@@ -72,3 +72,15 @@ Headless export of the 3D-printed enclosures ([ADR-0010](../docs/decisions/ADR-0
 
 - `export_enclosures.py`: finds every `hardware/enclosure/<V>/enclosure_<V>.scad`, runs the fit check (enclosure ∩ board model must be empty), and exports each part in `export_parts` as STL and 3MF into `build/enclosure/` (gitignored). Any OpenSCAD warning or failed assert fails it. `--list` shows the variants without OpenSCAD.
 - `test_export_enclosures.py`: checks the script finds both variants and builds the right commands (`python3 -m unittest discover -s tools/enclosure -p 'test_*.py'`); no OpenSCAD needed.
+
+## dev
+
+Optional local development helpers (#92), Python standard library only. **Never used by CI/CD** — CI runs plain GitHub Actions with zero AI-agent or external service dependency.
+
+- `agent_watchdog.py`: agent-neutral process watchdog that wraps any local agent command (`--cmd` or positional command after `--`). Restarts stalled runs on hang (`--idle`, default 15 min, checking stdout/stderr and working-tree progress), sleeps and resumes on usage limits (configurable regex with reset-time parsing or 1 h→5 h exponential backoff), restarts crashes up to `--max-restarts` (default 3), logs restarts to `.agent-watchdog.log` (gitignored), and accepts an optional JSON `--config`. Example with Claude Code:
+
+  ```sh
+  python3 tools/dev/agent_watchdog.py --resume-cmd 'claude -p "Continue from the current branch." --continue' -- claude -p "<task>"
+  ```
+
+- `test_*.py`: unit tests (`python3 -m unittest discover -s tools/dev -p 'test_*.py'`), run in `.github/workflows/checks.yml` with plain Python and no AI or network calls.

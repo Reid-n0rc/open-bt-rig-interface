@@ -58,6 +58,9 @@ jobs:
       - name: Self-test the CI scripts
         run: python -m unittest discover -v -s tools/ci -p 'test_*.py'
 
+      - name: Self-test the dev watchdog helper
+        run: python -m unittest discover -v -s tools/dev -p 'test_*.py'
+
       - name: Select the areas to check
         id: select
         env:
