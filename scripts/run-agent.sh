@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: MIT
 set -euo pipefail
 mode=solve agent=claude target= custom_cmd=
 while (($#)); do case "$1" in --mode) mode=$2; shift 2;; --agent) agent=$2; shift 2;; --target) target=$2; shift 2;; --command) custom_cmd=$2; shift 2;; -h|--help) echo 'run-agent.sh --mode solve|review --agent claude|gemini|opencode|custom [--target N]'; exit 0;; *) echo "Unknown option: $1" >&2; exit 2;; esac; done
