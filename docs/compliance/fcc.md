@@ -92,9 +92,14 @@ From the hardware design guidelines §1.3.2–1.3.3 and the datasheet §4.5 and 
 - **EN** must not float. Use an RC delay, usually **10 kΩ / 1 µF**, tuned to the
   supply's ramp. The rails must be stable for at least 50 µs before EN goes high,
   and EN must be held low at least 50 µs to reset.
-- *Project rule:* the window watchdog (TPS3430, [`core-devices.md`](../research/core-devices.md) §3)
-  can drive EN or hold PTT off, but PTT safety must not depend on the module
-  booting ([`constraints.md`](../requirements/constraints.md) §6).
+- *Project rule:* the voltage supervisor (TPS3839G33,
+  [ADR-0003](../decisions/ADR-0003-radio-interface-circuits.md)) drives EN and
+  gates the PhotoMOS PTT drive alongside a hardware pull-down on `PTT_REQ`, so
+  PTT stays off during power-on, reset and brownout without depending on the
+  module booting ([`constraints.md`](../requirements/constraints.md) §6).
+  Firmware lock-up recovery uses the ESP32-S3's internal watchdogs (which reset
+  the MCU and return `PTT_REQ` to its pulled-off default); no external window
+  watchdog is fitted.
 
 ### 1.5 USB and programming
 
