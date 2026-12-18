@@ -333,9 +333,10 @@ and editions are confirmed in [#10](https://github.com/Reid-n0rc/open-bt-rig-int
 | ID | Requirement | Rationale | Ver. | Status | Trace |
 |---|---|---|---|---|---|
 | REQ-TOOL-001 | Hardware files shall use KiCad ≥ 10.0.7, matching [`KICAD_VERSION`](../../KICAD_VERSION), enforced by CI. | [constraints §13](constraints.md#13-tooling-and-documentation). | T | confirmed | #3, #21 / #3 |
-| REQ-TOOL-002 | All KiCad changes shall go through the Konnect MCP tools. | [`AGENTS.md`](../../AGENTS.md#hardware-kicad). | I | confirmed | #21 / PR review |
+| REQ-TOOL-002 | *Withdrawn (2026-12-18):* Konnect is no longer used by the project (#97); replaced by REQ-TOOL-005. | [`AGENTS.md`](../../AGENTS.md#hardware-kicad) (#97). | — | withdrawn | — |
 | REQ-TOOL-003 | ERC shall pass when a schematic changes, and DRC when a PCB changes, before a merge into `dev` or `main`. | [`AGENTS.md`](../../AGENTS.md#ercdrc-merge-gate-required). | T | confirmed | #26 / #26 |
 | REQ-TOOL-004 | Every file shall carry SPDX headers or be covered by `REUSE.toml`, and `reuse lint` shall pass. | [`AGENTS.md`](../../AGENTS.md#licensing-reuse). | T | confirmed | #3 / #3 |
+| REQ-TOOL-005 | PCB placement and routing shall use `KiCadRoutingTools` (and/or the KiCad GUI), and schematics and project libraries may be edited directly, via scripts, or in the KiCad GUI, with all KiCad changes verified by `kicad-cli` ERC/DRC. | [constraints §13](constraints.md#13-tooling-and-documentation), [`AGENTS.md`](../../AGENTS.md#hardware-kicad). | I | confirmed | #21, #76 / PR review |
 
 ## 16. Traceability
 
@@ -361,15 +362,16 @@ are named by their roadmap item.
 | [#18](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/18) 👤 Audio bench test | Verify | REQ-GEN-001, REQ-GEN-002, REQ-HOST-001 to -004, REQ-HOST-009, REQ-HOST-010, REQ-CAT-006, REQ-PTT-001, REQ-AUD-003, -004, -006, -008, -013, -015 |
 | [#19](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/19) Enclosure | Design | REQ-REG-004, REQ-REG-005, REQ-REG-010, REQ-MECH-001 to -005, REQ-ENV-003 |
 | [#20](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/20) 👤 Print and fit check | Verify | REQ-REG-004, REQ-REG-005, REQ-REG-010, REQ-MECH-001 to -004, REQ-MECH-006, REQ-MECH-008, REQ-ENV-003 |
-| [#21](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/21) KiCad setup | Design | REQ-RIF-001, REQ-RIF-009, REQ-ISO-003, REQ-REG-002, REQ-REG-003, REQ-REG-005, REQ-REG-007, REQ-EMC-009, REQ-FW-008, REQ-MECH-007, REQ-MFG-001 to -003, REQ-MFG-009, REQ-TOOL-001, REQ-TOOL-002 |
+| [#21](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/21) KiCad setup | Design | REQ-RIF-001, REQ-RIF-009, REQ-ISO-003, REQ-REG-002, REQ-REG-003, REQ-REG-005, REQ-REG-007, REQ-EMC-009, REQ-FW-008, REQ-MECH-007, REQ-MFG-001 to -003, REQ-MFG-009, REQ-TOOL-001, REQ-TOOL-005 |
 | [#26](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/26) ERC/DRC merge gate | Design, verify | REQ-TOOL-003 |
 | [#43](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/43) Firmware USB host (Bluetooth mode) | Design, verify | REQ-GEN-003, REQ-GEN-004, REQ-CAT-004, REQ-PTT-003, REQ-AUD-001, REQ-AUD-002, REQ-AUD-008, REQ-RIF-006, REQ-FW-007 |
 | [#44](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/44) Firmware wired USB-C mode | Design, verify | REQ-GEN-002 to -004, REQ-HOST-001 to -003, REQ-HOST-006 to -010, REQ-HOST-013, REQ-PTT-002, REQ-PTT-005, REQ-PTT-009, REQ-AUD-003, REQ-AUD-006, REQ-AUD-008, REQ-RIF-008, REQ-PWR-004, REQ-FW-005 to -007 |
 | [#45](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/45) Host Bluetooth bridge (later) | Design | REQ-HOST-005 |
 | [#59](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/59) EU compliance (ADR-0009) | Design | REQ-REG-007 to -013, REQ-EMC-008, REQ-EMC-009 |
 | [#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64) Product security to CRA level (plan for EN 18031-1) | Design, verify | REQ-HOST-015 to -017, REQ-FW-006, REQ-REG-012, REQ-REG-013 |
+| [#75](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/75) Design review | Verify | REQ-REG-002, REQ-EMC-002, REQ-MFG-001, -002, -004 to -007 |
+| [#76](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/76) PCB layout | Design | REQ-TOOL-005 |
 | Parts list (to be created) | Verify | REQ-MFG-007, REQ-MFG-008, REQ-MFG-010, REQ-REG-009 |
-| Design review (to be created) | Verify | REQ-REG-002, REQ-EMC-002, REQ-MFG-001, -002, -004 to -007 |
 | Release workflow (to be created) | Verify | REQ-MFG-009, REQ-REG-013 |
 | User documentation (to be created) | Design, verify | REQ-REG-011 |
 | Bring-up (Phase 6, to be created) | Verify | REQ-GEN-001, -003, -004, REQ-HOST-009, REQ-CAT-002, -004, -007, REQ-PTT-004, -005, -008, REQ-AUD-001, -007, -010 to -012, REQ-RIF-002, -003, -005, -006, REQ-ISO-001, REQ-PWR-002 to -005, REQ-PWR-010 to -016, REQ-EMC-001, -003, -004, REQ-ENV-001, REQ-ENV-002 |
@@ -492,7 +494,7 @@ one requirement. Update this list when either document changes.
 **§13 Tooling and documentation**
 
 - [x] KiCad ≥ 10.0.7, KICAD_VERSION enforced by CI: REQ-TOOL-001
-- [x] KiCad changes through Konnect: REQ-TOOL-002
+- [x] PCB placement/routing with `KiCadRoutingTools` (or KiCad GUI), schematics/libraries edited directly, via scripts, or in KiCad GUI, verified by `kicad-cli` ERC/DRC: REQ-TOOL-005 (REQ-TOOL-002 withdrawn)
 - [x] Silkscreen content, revision not hard-coded: REQ-MECH-007
 - [x] Variants share one core design, recorded decision: REQ-GEN-006
 

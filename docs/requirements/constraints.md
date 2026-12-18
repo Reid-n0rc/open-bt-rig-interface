@@ -291,7 +291,11 @@ The device operates next to HF transmitters of 100 W or more.
 
 - **KiCad ≥ 10.0.7.** The documented version must match the checked-in files
   ([`KICAD_VERSION`](../../KICAD_VERSION)), enforced by CI.
-- All KiCad changes go through the Konnect MCP tools (see [`AGENTS.md`](../../AGENTS.md)).
+- **PCB placement and routing** use
+  [`KiCadRoutingTools`](https://github.com/drandyhaas/KiCadRoutingTools) (and/or
+  the KiCad GUI); **schematics and project libraries** are edited directly, via
+  scripts, or in the KiCad GUI. All KiCad changes are verified through
+  `kicad-cli` ERC/DRC (see [`AGENTS.md`](../../AGENTS.md#hardware-kicad)).
 - **PCB silkscreen:** project name, variant, `${REVISION}`, `${ISSUE_DATE}`,
   "Designed by Reid Crowe, N0RC", and the license mark. The revision is never
   hard-coded.

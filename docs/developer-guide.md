@@ -30,7 +30,7 @@ Before any design work, read
 | [KiCad](https://www.kicad.org/download/) **≥ 10.0.7** | Schematic/PCB | Must match [`KICAD_VERSION`](../KICAD_VERSION) |
 | `kicad-cli` | ERC/DRC and exports from the shell | Ships with KiCad (paths below) |
 | [`uv`](https://docs.astral.sh/uv/) | Runs `reuse` without a global install | `uvx --from 'reuse[charset-normalizer]' reuse lint` |
-| [Konnect](https://github.com/Reid-n0rc/Konnect) | KiCad MCP server that agents **must** use for KiCad changes | Load the `konnect` skill first (see [`AGENTS.md`](../AGENTS.md#hardware-kicad)) |
+| [KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools) | Rust-accelerated PCB placement, routing, and layout verification toolkit (CLI + KiCad plugin, MIT) | Clone and install per its README (see [AGENTS.md](../AGENTS.md#hardware-kicad)) |
 | Firmware SDK | Device firmware | **TBD**: chosen by the module decision (#7) and set up in #14 |
 
 ### `kicad-cli` location
@@ -102,23 +102,33 @@ plus [`COMMERCIAL.md`](../COMMERCIAL.md) and [`GOVERNANCE.md`](../GOVERNANCE.md)
 
 ## 3. From issue to merged PR
 
-The full rules are in [AGENTS.md → Workflow](../AGENTS.md#workflow). Step by step:
+The full rules are in [AGENTS.md → Workflow](../AGENTS.md#workflow) and
+[AGENTS.md → Multi-agent concurrency](../AGENTS.md#multi-agent-concurrency).
+Step by step:
 
 1. **Pick or open an issue.** No change without one. Open issues use the
    templates in `.github/ISSUE_TEMPLATE/`. Issues labeled `human-task` need a
    person (hardware, accounts, a bench) and aren't for agents. The overall
    order of work is tracked in the roadmap issue (#22).
-2. **Plan.** Write the plan in the issue (or in the PR description for small
-   changes) before editing anything. Check the issue's *Verify first* items.
-   If one turns out false, stop and comment on the issue.
-3. **Branch from `dev`:**
+2. **Check active claims, claim and plan.** Check open PRs and `status:claimed`
+   issues for overlapping `Exclusive-Areas` (shared docs or KiCad Tier A/B
+   files), then post a structured Claim Comment (`Agent`, `Branch`,
+   `Lease-Until`, `Exclusive-Areas`, `Plan`), apply `status:claimed` and
+   re-read comments to verify you hold the earliest timestamp. Check the
+   issue's *Verify first* items; if one turns out false, stop and comment on
+   the issue. You can do this with plain `gh` or the optional helper
+   `python3 tools/coord/coord.py` (`status`, `claim`, `heartbeat`, `release`,
+   `cleanup`).
+3. **Create a sibling worktree and branch from `origin/dev`:**
+   Keep the primary checkout clean on `dev` and run each active issue in a
+   sibling worktree outside the repository tree:
    ```sh
    git fetch origin
-   git switch -c <type>/<issue#>-<slug> origin/dev   # e.g. hw/9-cat-ptt-circuits
+   git worktree add ../open-bt-rig-interface-wt/<issue#>-<slug> \
+     -b <type>/<issue#>-<slug> origin/dev   # e.g. hw/9-cat-ptt-circuits
    ```
-   Types: `hw`, `fw`, `proto`, `docs`, `ci`, `enc`, `research`. Git worktrees
-   (`git worktree add ../<repo>-<slug> -b <branch> origin/dev`) keep parallel
-   work separate.
+   Types: `hw`, `fw`, `proto`, `docs`, `ci`, `enc`, `research`. Remove the
+   worktree and merged local branch once the PR merges or work is abandoned.
 4. **Commit** (signed if you can) and check before pushing:
    ```sh
    git log --format='%h %G? %s' origin/dev..HEAD   # G = good signature; N = unsigned (allowed)
@@ -131,10 +141,12 @@ The full rules are in [AGENTS.md → Workflow](../AGENTS.md#workflow). Step by s
 
    …"
    ```
-   Fill in the PR template checklist.
+   Fill in the PR template checklist and swap the issue label from
+   `status:claimed` to `status:needs-review`.
 7. **Merge.** Required checks must pass, and the ruleset requires a PR (signatures
    are preferred, not enforced). `dev` is the default branch, so `Closes #N` closes the issue when
-   the PR merges. Merged branches are deleted automatically.
+   the PR merges. Merged branches are deleted automatically; clean up the local
+   worktree and branch afterwards.
 8. **Releases** go from `dev` to `main` through a release PR ([section 6](#6-releases-and-tags)).
 
 ---
@@ -144,9 +156,16 @@ The full rules are in [AGENTS.md → Workflow](../AGENTS.md#workflow). Step by s
 Run what applies to your change before pushing. CI runs the same checks:
 `.github/workflows/checks.yml` (`REUSE lint`, `KiCad version consistency`,
 `Silkscreen revision check`, `Protocol vectors`, `Firmware host tests`,
-`Firmware target build (ESP-IDF)`) and `.github/workflows/kicad-checks.yml`
-(`KiCad ERC/DRC gate`). They all always report, so they can be required status
-checks.
+`Firmware target build (ESP-IDF)`, `CI gate`) and `.github/workflows/kicad-checks.yml`
+(`KiCad ERC/DRC gate`). On a PR to `dev` only the areas you changed are checked
+(a skipped job still reports); PRs to `main`, pushes and release tags run the
+full regression, and a release draft is made only after it passes
+([AGENTS.md → Build and test](../AGENTS.md#build-and-test)).
+
+**CI scripts (when you change `tools/ci/` or the workflows):**
+```sh
+python3 -m unittest discover -s tools/ci -p 'test_*.py'
+```
 
 **Licensing (every PR):**
 ```sh
@@ -173,16 +192,16 @@ must quote `KICAD_MIN_VERSION`. If you saved files with a newer KiCad, bump
 kicad-cli sch erc --severity-all --exit-code-violations --format json \
   -o erc.json hardware/boards/<board>/rev<X>/<board>.kicad_sch
 
-kicad-cli pcb drc --schematic-parity --severity-all --exit-code-violations \
-  --format json -o drc.json hardware/boards/<board>/rev<X>/<board>.kicad_pcb
+kicad-cli pcb drc --schematic-parity --refill-zones --severity-all \
+  --exit-code-violations --format json -o drc.json \
+  hardware/boards/<board>/rev<X>/<board>.kicad_pcb
 ```
 CI runs the same checks with the scripts in [`tools/kicad_ci/`](../tools/kicad_ci/),
 inside the `kicad/kicad` image pinned by `KICAD_VERSION`. Their unit tests:
 `python3 -m unittest discover -s tools/kicad_ci -p 'test_*.py'`.
 
 A nonzero exit code means violations. Fix them, or document an intentional
-exclusion in the KiCad project (not in CI), and say why in the PR. Agents can run
-the same checks through Konnect's review tools.
+exclusion in the KiCad project (not in CI), and say why in the PR.
 
 **Silkscreen revision (hardware PRs):**
 ```sh
@@ -247,9 +266,11 @@ and `python3 tools/protocol/make_vectors.py --check`.
    Record alternates.
 
 ### Hardware change (KiCad)
-1. **Agents: Konnect only.** Load the `konnect` skill, then the task skill
-   (`kicad-schematic`, `kicad-pcb`, `kicad-library`, `kicad-review`,
-   `kicad-manufacture`). Never hand-edit `.kicad_*` files.
+1. **Editing and routing:** edit schematics (`.kicad_sch`) and project libraries
+   (`.kicad_sym`, `.pretty`) directly, via scripts, or in the KiCad GUI; use
+   [`KiCadRoutingTools`](https://github.com/drandyhaas/KiCadRoutingTools) (CLI
+   or KiCad plugin) and/or the KiCad GUI for PCB placement and routing; verify
+   every change with `kicad-cli` ERC/DRC.
 2. Put new symbols, footprints and 3D models in `hardware/lib/…`, referenced
    through the project library tables with `${KIPRJMOD}`-relative paths. Never
    point at personal global libraries.
