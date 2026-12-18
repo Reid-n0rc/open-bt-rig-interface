@@ -10,6 +10,9 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- `AGENTS.md`: instructed AI agents to include a `Co-Authored-By:` trailer on
+  every commit they make while keeping the human contributor as author and
+  committer (#100).
 - `AGENTS.md`: added `Persona and delegation` requiring the lead AI agent to
   act as a very senior electrical engineer, plan every task into bounded
   subtasks, delegate each to a domain-expert subagent with an explicit

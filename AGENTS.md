@@ -63,6 +63,10 @@ rules directly.
   If your environment signs automatically, keep it on: don't pass `--no-gpg-sign`
   or change signing config. If signing fails, report it rather than silently
   committing unsigned.
+- **Co-author attribution on agent commits:** AI agents must add a
+  `Co-Authored-By: <Agent/Model Name> <noreply@...>` trailer to every commit
+  they make, keeping the human contributor as git author and committer and
+  keeping commit signing enabled if configured.
 - Research and decision issues end in a written artifact: a findings doc
   or an ADR in [`docs/decisions/`](docs/decisions/) (copy `ADR-0000-template.md`).
 - If an issue's "Verify first" fact turns out false, stop and comment on the
