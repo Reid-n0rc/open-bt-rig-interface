@@ -130,23 +130,41 @@ static void session_end(app_t *app, uint8_t reason)
      * mapping are kept. */
     proto_rx_reset(&app->rx[app->active]);
     app->active = 0;
+    app->authorized = false;
     app->version_ok = false;
 }
 
 static void handle_hello(app_t *app, uint8_t transport, const proto_msg_t *m)
 {
     const proto_hello_t *h = &m->u.hello;
+    bool ver_ok;
+    if (PROTO_VERSION_MAJOR == 0) {
+        ver_ok = h->proto_major == 0 && h->proto_minor == PROTO_VERSION_MINOR;
+    } else {
+        ver_ok = h->proto_major == PROTO_VERSION_MAJOR;
+    }
+    /* A Bluetooth host is authorized by its bond (the BLE layer delivers RX
+     * only from bonded, encrypted links); a wired host needs AUTH (§15.2). */
+    bool preauth = transport == HAL_TRANSPORT_GATT || transport == HAL_TRANSPORT_L2CAP;
+
+    /* Protect an active authorized session from takeover by an unauthenticated
+     * transport or an incompatible-version HELLO (§4.2, §15.2). */
+    if (app->active && app->authorized) {
+        if (transport != app->active && !preauth) {
+            send_result_on(app, transport, m->type, m->token, PROTO_ERR_NOT_AUTHORIZED);
+            return;
+        }
+        if (!ver_ok) {
+            send_result_on(app, transport, m->type, m->token, PROTO_ERR_VERSION_MISMATCH);
+            return;
+        }
+    }
+
     session_end(app, PTT_R_LINK_LOST); /* a new HELLO restarts the session */
 
     app->active = transport;
-    /* A Bluetooth host is authorized by its bond (the BLE layer delivers RX
-     * only from bonded, encrypted links); a wired host needs AUTH (§15.2). */
-    app->authorized = transport == HAL_TRANSPORT_GATT || transport == HAL_TRANSPORT_L2CAP;
-    if (PROTO_VERSION_MAJOR == 0) {
-        app->version_ok = h->proto_major == 0 && h->proto_minor == PROTO_VERSION_MINOR;
-    } else {
-        app->version_ok = h->proto_major == PROTO_VERSION_MAJOR;
-    }
+    app->authorized = preauth;
+    app->version_ok = ver_ok;
     uint16_t mp = h->max_payload;
     if (mp < PROTO_MIN_PAYLOAD_LIMIT) {
         mp = PROTO_MIN_PAYLOAD_LIMIT;
@@ -264,6 +282,7 @@ static void send_caps(app_t *app, uint8_t token)
 #define STATUS_F_UTC_FRESH (1u << 3)
 #define STATUS_F_AUDIO_RUNNING (1u << 5)
 #define STATUS_F_PAIRING_OPEN (1u << 6)
+#define STATUS_F_AUTHORIZED (1u << 7)
 #define STATUS_F_HW_MASK (1u << 4) /* bits 0-2 come from the radio USB port */
 
 static void send_status(app_t *app, uint8_t token)
@@ -290,6 +309,9 @@ static void send_status(app_t *app, uint8_t token)
     }
     if (pairing_is_open(&app->pairing)) {
         s->flags |= STATUS_F_PAIRING_OPEN;
+    }
+    if (app->authorized) {
+        s->flags |= STATUS_F_AUTHORIZED;
     }
     s->audio_path = link.audio_path;
     s->supply_mv = link.supply_mv;
@@ -337,6 +359,11 @@ static void apply_side_effects(app_t *app, uint8_t key)
         hal_serial_jack_mode(app->cfg.serial_jack_mode); /* never asserts PTT (§6.2) */
     } else if (key == PROTO_KEY_BLE_TX_POWER) {
         hal_ble_tx_power_set(ble_power_step_dbm(app->cfg.ble_tx_power));
+    } else if (key == PROTO_KEY_WIRED_PROFILE && app->host_link == HAL_LINK_WIRED &&
+               app->cfg.wired_profile != 1) {
+        /* Leaving the serial profile drops any native port 0 keying/lockout
+         * before app_native_lines() stops forwarding port 0. */
+        ptt_lines(&app->ptt, 0, 0, PTT_ORIGIN_NATIVE, ms(app->now_us));
     }
     /* HOST_MODE, WIRED_PROFILE and USB_NET_SUBNET take effect at the next
      * mode evaluation or enumeration (#44); PAIRING_WINDOW_S the next time
@@ -415,6 +442,29 @@ static void handle_auth(app_t *app, const proto_msg_t *m)
         }
     }
     send(app, &r);
+}
+
+static void handle_factory_reset(app_t *app, const proto_msg_t *m)
+{
+    if (m->u.factory_reset.confirm != PROTO_FACTORY_RESET_CONFIRM) {
+        reply_result(app, m->type, m->token, PROTO_ERR_BAD_VALUE);
+        return;
+    }
+    int rc = sec_factory_reset();
+    if (rc != PROTO_OK) {
+        reply_result(app, m->type, m->token, rc);
+        return;
+    }
+    cfg_defaults(&app->cfg, app->board);
+    int save_rc = persist(app);
+    app->persisted = false;
+    reply_result(app, m->type, m->token, save_rc);
+    session_end(app, PTT_R_LINK_LOST); /* drops PTT, closes ports, stops audio */
+    apply_ptt_config(app);
+    hal_serial_jack_mode(app->cfg.serial_jack_mode);
+    hal_ble_tx_power_set(ble_power_step_dbm(app->cfg.ble_tx_power));
+    clock_sync_init(&app->clock);
+    pairing_init(&app->pairing);
 }
 
 /* --- Wired-mode availability (SPEC §14) --- */
@@ -618,9 +668,8 @@ static void dispatch(app_t *app, const proto_msg_t *m)
         rc = PROTO_ERR_UNSUPPORTED; /* the bond and host stores are #64 */
         break;
     case PROTO_FACTORY_RESET:
-        rc = m->u.factory_reset.confirm == PROTO_FACTORY_RESET_CONFIRM ? sec_factory_reset()
-                                                                       : PROTO_ERR_BAD_VALUE;
-        break;
+        handle_factory_reset(app, m);
+        return;
     default: /* a device -> host message sent to the device */
         rc = PROTO_ERR_UNKNOWN_TYPE;
         break;
@@ -718,8 +767,9 @@ void app_init(app_t *app, const board_t *board, uint8_t host_link, uint8_t boot_
     for (unsigned i = 0; i <= HAL_TRANSPORT_MAX; i++) {
         proto_rx_init(&app->rx[i], on_frame, on_frame_error, app);
     }
-    /* Power-on opens the pairing window (SPEC §13.5). */
-    if (board->pairing_triggers & BOARD_PAIR_POWER_ON) {
+    /* Power-on opens the pairing window only when factory-fresh (no stored
+     * bonds, SPEC §13.5). Once bonded, a local button press is required. */
+    if ((board->pairing_triggers & BOARD_PAIR_POWER_ON) && sec_bond_count() == 0) {
         pairing_open_local(&app->pairing, app->cfg.pairing_window_s, ms(now_us));
     }
 }
@@ -765,7 +815,18 @@ uint64_t app_next_deadline_us(const app_t *app, uint64_t now_us)
 void app_native_lines(app_t *app, uint8_t port, uint8_t lines, uint64_t now_us)
 {
     app->now_us = now_us;
-    if (app->host_link != HAL_LINK_WIRED || (port != 0 && port != PTT_PORT_CONTROL)) {
+    if (app->host_link != HAL_LINK_WIRED) {
+        return;
+    }
+    /* Native port 0 (SERIAL-jack bridge) exists only in the serial profile
+     * (SPEC §14.1); port 0x0F is the wired control port (§14.3).
+     * WIRED_PORT_LOCK >= 1 is enforced inside ptt_lines() via native_locked
+     * so line deassertions still clear a MAX_TX lockout. */
+    if (port == 0) {
+        if (app->cfg.wired_profile != 1) {
+            return;
+        }
+    } else if (port != PTT_PORT_CONTROL) {
         return;
     }
     ptt_lines(&app->ptt, port, lines, PTT_ORIGIN_NATIVE, ms(now_us));

@@ -170,6 +170,9 @@ static bool all_requests_released(const ptt_t *p)
         return false;
     }
     for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
+        if (p->port[i].lockout_lines) {
+            return false;
+        }
         for (int j = 0; j < 2; j++) {
             if (action(p, i, j) != PTT_ACT_IGNORE && (p->port[i].host_lines & line_bit[j])) {
                 return false;
@@ -315,12 +318,11 @@ void ptt_lines(ptt_t *p, uint8_t port, uint8_t lines, uint8_t origin, uint64_t n
     uint8_t rises = (uint8_t)(now_lines & (uint8_t)~old);
     uint8_t info = PTT_R_NONE;
     uint8_t reason = REASON_AUTO;
+    bool pass_asserted = false;
+    bool port_keying = false;
 
-    if (origin == PTT_ORIGIN_PROTOCOL) {
-        p->keepalive_ms = now_ms; /* MODEM_LINES refreshes the keepalive (§8.2) */
-    }
     pp->origin = origin;
-    pp->pass_dropped = false; /* the host restates its lines */
+    pp->lockout_lines = (uint8_t)(pp->lockout_lines & now_lines);
 
     for (int j = 0; j < 2; j++) {
         uint8_t bit = line_bit[j];
@@ -354,11 +356,20 @@ void ptt_lines(ptt_t *p, uint8_t port, uint8_t lines, uint8_t origin, uint64_t n
                 }
                 break;
             }
+            if (*arm == PTT_KEYING) {
+                port_keying = true;
+            }
         } else if (act == PTT_ACT_PASS) { /* radio ports only (ptt_config_sanitize) */
+            if (level) {
+                pass_asserted = true;
+            }
             if ((rises & bit) && p->locked_out) {
                 info = PTT_R_LOCKED_OUT;
             }
         }
+    }
+    if (!pass_asserted) {
+        pp->pass_dropped = false;
     }
     pp->host_lines = now_lines;
 
@@ -367,6 +378,9 @@ void ptt_lines(ptt_t *p, uint8_t port, uint8_t lines, uint8_t origin, uint64_t n
         block_port(p, idx);
         reason = PTT_R_PORT_CLOSED;
     }
+    if (origin == PTT_ORIGIN_PROTOCOL && (port_keying || pass_out(p, idx))) {
+        p->keepalive_ms = now_ms; /* active line on this port refreshes keepalive (§8.2) */
+    }
     update(p, now_ms, reason, info);
 }
 
@@ -374,6 +388,7 @@ static void reset_port(ptt_t *p, int idx, uint8_t origin)
 {
     p->port[idx].host_lines = 0;
     p->port[idx].origin = origin;
+    p->port[idx].lockout_lines = 0;
     p->port[idx].pass_dropped = false;
     block_port(p, idx);
 }
@@ -447,6 +462,7 @@ static void release_all(ptt_t *p)
         if (p->port[i].origin == PTT_ORIGIN_PROTOCOL) {
             p->port[i].host_lines = 0; /* §8.7: every port closes */
         }
+        p->port[i].lockout_lines = 0;
         p->port[i].pass_dropped = false;
         block_port(p, i);
     }
@@ -464,6 +480,10 @@ void ptt_configure(ptt_t *p, const ptt_config_t *cfg, uint64_t now_ms)
     ptt_config_t next = *cfg;
     ptt_config_sanitize(&next);
     bool targets_changed = next.targets != p->cfg.targets || next.usb_port != p->cfg.usb_port;
+    bool max_tx_weakened =
+        p->cfg.max_tx_s != PTT_MAX_TX_DISABLED &&
+        (next.max_tx_s == PTT_MAX_TX_DISABLED || next.max_tx_s > p->cfg.max_tx_s);
+    bool keepalive_weakened = next.keepalive_ms > p->cfg.keepalive_ms;
     bool map_changed[PTT_NUM_PORTS];
     bool any_map_changed = false;
     for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
@@ -474,27 +494,43 @@ void ptt_configure(ptt_t *p, const ptt_config_t *cfg, uint64_t now_ms)
         any_map_changed = any_map_changed || map_changed[i];
     }
 
-    if (p->on && (targets_changed || any_map_changed)) {
-        /* Release PTT first (§8.5). Requests stay as they are for the lockout. */
+    if (p->on && (targets_changed || any_map_changed || max_tx_weakened || keepalive_weakened)) {
+        /* Release PTT first (§8.5); never weaken a running TX guard mid-key-down. */
         p->set_active = false;
         p->set_requested = false;
         p->tone_active = false;
         p->tone_requested = false;
         for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
             block_port(p, i);
-            p->port[i].pass_dropped = true;
+            if (pass_out(p, i)) {
+                p->port[i].pass_dropped = true;
+            }
         }
         update(p, now_ms, PTT_R_MODE_CHANGE, PTT_R_NONE);
     }
-    for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
-        if (map_changed[i]) {
-            /* A newly mapped line must be seen deasserted first, and a newly
-             * passed-through line waits for the host's next line update. */
-            block_port(p, i);
-            p->port[i].pass_dropped = true;
+    if (p->locked_out) {
+        /* Keep asserted mapped lines in the lockout even if remapped to IGNORE. */
+        for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
+            for (int j = 0; j < 2; j++) {
+                if (action(p, i, j) != PTT_ACT_IGNORE &&
+                    (p->port[i].host_lines & line_bit[j])) {
+                    p->port[i].lockout_lines = (uint8_t)(p->port[i].lockout_lines | line_bit[j]);
+                }
+            }
         }
     }
     p->cfg = next;
+    for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
+        if (map_changed[i]) {
+            /* A newly mapped line must be seen deasserted first, and a newly
+             * passed-through line waits until all pass-through lines deassert. */
+            block_port(p, i);
+            p->port[i].pass_dropped = false;
+            if (pass_out(p, i)) {
+                p->port[i].pass_dropped = true;
+            }
+        }
+    }
     update(p, now_ms, PTT_R_MODE_CHANGE, PTT_R_NONE);
 }
 
@@ -508,7 +544,9 @@ void ptt_tick(ptt_t *p, uint64_t now_ms)
         p->tone_requested = false; /* the device cancels its own sequence */
         for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
             block_port(p, i);
-            p->port[i].pass_dropped = true;
+            if (pass_out(p, i)) {
+                p->port[i].pass_dropped = true;
+            }
         }
         p->locked_out = true;
         update(p, now_ms, PTT_R_MAX_TX, PTT_R_NONE);
@@ -524,7 +562,9 @@ void ptt_tick(ptt_t *p, uint64_t now_ms)
         for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
             if (p->port[i].origin == PTT_ORIGIN_PROTOCOL) {
                 block_port(p, i);
-                p->port[i].pass_dropped = true;
+                if (pass_out(p, i)) {
+                    p->port[i].pass_dropped = true;
+                }
             }
         }
         update(p, now_ms, PTT_R_KEEPALIVE_TIMEOUT, PTT_R_NONE);

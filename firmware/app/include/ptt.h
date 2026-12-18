@@ -109,10 +109,11 @@ typedef struct {
 } ptt_ops_t;
 
 typedef struct {
-    uint8_t host_lines;  /* last line state from the host (PTT_LINE_*) */
-    uint8_t origin;      /* ptt_origin of the last update */
-    uint8_t arm[2];      /* [0] DTR, [1] RTS: ptt_arm */
-    bool pass_dropped;   /* pass-through held off until the next update */
+    uint8_t host_lines;    /* last line state from the host (PTT_LINE_*) */
+    uint8_t origin;        /* ptt_origin of the last update */
+    uint8_t arm[2];        /* [0] DTR, [1] RTS: ptt_arm */
+    uint8_t lockout_lines; /* lines held from a MAX_TX lockout */
+    bool pass_dropped;     /* pass-through held off until all pass-through lines deassert */
 } ptt_port_t;
 
 typedef struct {
@@ -156,8 +157,9 @@ bool ptt_set(ptt_t *p, bool state, uint64_t now_ms, ptt_status_t *st);
 /* KEEPALIVE. */
 void ptt_keepalive(ptt_t *p, uint64_t now_ms);
 
-/* A line update: MODEM_LINES (origin PROTOCOL, refreshes the keepalive) or
- * a native CDC-ACM line change (origin NATIVE). */
+/* A line update: MODEM_LINES (origin PROTOCOL; refreshes the keepalive only
+ * when this port has an active PTT or pass-through line) or a native CDC-ACM
+ * line change (origin NATIVE). */
 void ptt_lines(ptt_t *p, uint8_t port, uint8_t lines, uint8_t origin, uint64_t now_ms);
 
 /* SERIAL_OPEN on a port: its lines restart BLOCKED and deasserted. */
@@ -177,8 +179,9 @@ void ptt_tone_done(ptt_t *p, uint64_t now_ms);
  * (PTT_R_FAULT). */
 void ptt_all_off(ptt_t *p, uint8_t reason, uint64_t now_ms);
 
-/* New configuration. A change to the targets or a line map releases PTT
- * first; no configuration change ever asserts PTT. */
+/* New configuration. A change to the targets, a line map, or lengthening or
+ * disabling a TX safety timer while keyed releases PTT first; no configuration
+ * change ever asserts PTT. */
 void ptt_configure(ptt_t *p, const ptt_config_t *cfg, uint64_t now_ms);
 
 /* Runs the keepalive and max-TX timers. Call at least every 50 ms. The
