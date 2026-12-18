@@ -274,6 +274,9 @@ Run the same commands locally before pushing:
   and `python3 -m unittest discover -s tools/ci -p 'test_*.py'`.
   Their KiCad fixtures are strings inside the tests; never commit `.kicad_*` fixtures.
 - Coordination helper self-tests: `python3 -m unittest discover -s tools/coord -p 'test_*.py'`.
+- Agent watchdog self-tests: `python3 -m unittest discover -s tools/dev -p 'test_*.py'`
+  (`tools/dev/agent_watchdog.py` is an optional local agent-session watchdog;
+  never used by CI).
 - Firmware host tests (PTT controller, codec against every golden vector):
   `cmake -S firmware/test -B build/fw-test && cmake --build build/fw-test && ctest --test-dir build/fw-test --output-on-failure`.
 - Firmware coverage (`pip install gcovr==8.8`):
