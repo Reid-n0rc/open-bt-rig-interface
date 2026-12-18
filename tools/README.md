@@ -29,6 +29,11 @@ KiCad CI checks (see `AGENTS.md`, Build and test). The ERC/DRC merge gate used b
 
 - `select_projects.py`: works out which projects need ERC and/or DRC from the changed files, and reads the pinned image tag from `KICAD_VERSION`.
 - `run_checks.py`: runs `kicad-cli sch erc` / `pcb drc` for one project, writes JSON reports and logs, and summarises the results.
+- `check_variant_netlists.py`: ERC and DRC have no `--variant` option, so this exports each declared design variant's netlist (`kicad-cli sch export netlist --variant <V>`) and checks it. Fitting: a part with a `VariantOnly` field (for example `M`) is fitted in exactly the variants it lists, each footprint is DNP in the same variants as its symbol, and the schematic and board declare the same variants. Isolation, for the isolated variants (`--isolated-variant`, default `M`): no fitted part connects `GND` and `GND_ISO` (`--gnd-net`, `--iso-net`), directly or through 0 Ω links, except isolation-barrier parts named with `--allow-bridge` or carrying an `IsolationBarrier` field. Passes when there are no projects or no variants. Writes the netlists and each variant's not-fitted list (`<slug>-<variant>.dnp.txt`) to `--out`.
+
+Release post-processing (not yet called by a workflow; the hardware release export, #77, will call it):
+
+- `strip_dnp_paste.py`: KiCad plots the same paste layer for every variant, so this removes the paste of a variant's DNP parts from exported `F_Paste`/`B_Paste` Gerbers and leaves every other byte unchanged. The DNP list comes from the variant's netlist (`--netlist <file> --variant <V>`), `--dnp-file` or `--dnp R1,R2`. It needs the `%TO.C,<refdes>*%` component attributes, so export without `--no-netlist`; a paste Gerber without them, or a file that isn't a paste layer, is refused. Example: `python3 tools/kicad_ci/strip_dnp_paste.py --netlist interface-M.net --variant M --out-dir gerbers-M/ gerbers/*-F_Paste.gtp gerbers/*-B_Paste.gbp`.
 
 Used by `.github/workflows/checks.yml`:
 

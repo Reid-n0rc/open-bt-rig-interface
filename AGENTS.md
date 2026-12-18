@@ -147,6 +147,15 @@ automates the same steps without adding harness lock-in.
   field overrides go in the variant, never as copies of the board. The
   `<Default>` variant (every footprint fitted) is for ERC, DRC and review, never
   for fabrication.
+- **Variant fields for CI** (`tools/kicad_ci/check_variant_netlists.py`, run in
+  the ERC/DRC job because ERC and DRC have no `--variant` option): give a
+  symbol a `VariantOnly` field (for example `M`, or `R, M`) when it may be
+  fitted only in those variants, and an `IsolationBarrier` field (any text,
+  such as the barrier rating) when it legitimately spans `GND` and `GND_ISO`
+  (USB isolator, isolated DC-DC, Y-capacitor). In every isolated variant (M by
+  default) any other fitted part on both grounds fails the check. Paste
+  Gerbers keep paste on DNP pads even with `--variant`; release exports strip
+  it with `tools/kicad_ci/strip_dnp_paste.py` (#77).
 - Project-local libraries go in `hardware/lib/{symbols,footprints,3dmodels}/`,
   referenced through project library tables with `${KIPRJMOD}`-relative paths.
 - **PCB silkscreen must show:** project name, variant, `${REVISION}`,
