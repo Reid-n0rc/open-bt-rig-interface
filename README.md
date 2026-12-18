@@ -13,6 +13,10 @@ and **audio**.
 > **Status:** planning and research. No hardware or firmware yet. See the open
 > issues.
 
+## Agent activity
+
+[Live dashboard](https://reid-n0rc.github.io/open-bt-rig-interface/) · [Markdown board](AGENT-BOARD.md)
+
 ## Host support (target)
 
 See [ADR-0008](docs/decisions/ADR-0008-host-links-esp32-s3.md):

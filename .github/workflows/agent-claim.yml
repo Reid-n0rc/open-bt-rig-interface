@@ -1,0 +1,40 @@
+name: Agent claims
+on: {issue_comment: {types: [created]}}
+permissions: {issues: write, pull-requests: write}
+jobs:
+  claim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Parse and apply claim command
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          IS_PR: ${{ github.event.issue.pull_request != null }}
+          COMMENT: ${{ github.event.comment.body }}
+          ACTOR: ${{ github.actor }}
+          COMMENTER: ${{ github.event.comment.user.login }}
+          ASSOCIATION: ${{ github.event.comment.author_association }}
+        run: |
+          set -euo pipefail
+          [[ "$COMMENTER" == "$ACTOR" ]] || exit 1
+          case "$COMMENT" in
+            /claim)
+              [[ "$IS_PR" == false ]] || exit 0
+              gh issue view "$NUMBER" --repo "$GH_REPO" --json labels --jq '.labels[].name' | grep -qx 'status:claimed' && exit 1
+              gh issue edit "$NUMBER" --repo "$GH_REPO" --add-label status:claimed
+              gh issue comment "$NUMBER" --repo "$GH_REPO" --body "Claim lock requested by @$ACTOR. Post Agent, Branch, Lease-Until, Exclusive-Areas and Plan; earliest claim comment wins." ;;
+            /unclaim)
+              [[ "$IS_PR" == false ]] || exit 0
+              OWNER=$(gh issue view "$NUMBER" --repo "$GH_REPO" --json comments --jq '[.comments[] | select(.body|contains("Claim lock requested by @"))][-1].body')
+              [[ "$OWNER" == *"@$ACTOR"* || "$ASSOCIATION" == OWNER || "$ASSOCIATION" == MEMBER ]] || exit 1
+              gh issue edit "$NUMBER" --repo "$GH_REPO" --remove-label status:claimed ;;
+            /claim-review)
+              [[ "$IS_PR" == true ]] || exit 0
+              gh pr view "$NUMBER" --repo "$GH_REPO" --json labels --jq '.labels[].name' | grep -qx 'status:claimed' && exit 1
+              gh pr edit "$NUMBER" --repo "$GH_REPO" --add-label status:claimed
+              gh issue comment "$NUMBER" --repo "$GH_REPO" --body "Review claim locked by @$ACTOR." ;;
+            /unclaim-review)
+              [[ "$IS_PR" == true ]] || exit 0
+              gh pr edit "$NUMBER" --repo "$GH_REPO" --remove-label status:claimed ;;
+          esac
