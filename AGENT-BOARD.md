@@ -22,6 +22,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 141 | [docs: polish repository agent monitor dashboard](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/141) | 2026-12-18T19:50:56Z | — |
 | 139 | [ci: preserve rendered board during branch switch](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/139) | 2026-12-18T18:29:25Z | status:needs-review |
 | 137 | [ci: provide token to agent board renderer](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/137) | 2026-12-18T18:25:48Z | status:needs-review |
 | 135 | [docs: clarify explicitly delegated agent merges](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/135) | 2026-12-18T18:18:00Z | — |
@@ -41,5 +42,4 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 104 | [docs: agents may merge or approve PRs when the maintainer asks (#103)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/104) | 2026-12-18T16:24:08Z | — |
 | 102 | [docs, tools: agent-agnostic multi-agent concurrency protocol and coord helper](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/102) | 2026-12-18T16:18:22Z | — |
 | 101 | [docs: require AI agents to add Co-Authored-By trailer on commits in AGENTS.md](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/101) | 2026-12-18T16:13:35Z | — |
-| 98 | [docs: replace Konnect with KiCadRoutingTools and direct/scripted KiCad workflow](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/98) | 2026-12-18T16:10:19Z | — |
 
