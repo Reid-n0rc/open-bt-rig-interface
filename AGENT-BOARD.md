@@ -1,3 +1,45 @@
 # Agent Board
 
-Updated by GitHub Actions.
+Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
+
+## Active Claims
+
+| # | Item | Updated | Labels |
+|---:|---|---|---|
+| 89 | [Firmware: task watchdog on every task (a hung task resets the device, PTT off)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/89) | 2026-10-29T14:00:31Z | firmware, status:claimed |
+
+## Available Issues (agent-ready)
+
+| # | Item | Updated | Labels |
+|---:|---|---|---|
+
+## PRs Awaiting Review
+
+| # | Item | Updated | Labels |
+|---:|---|---|---|
+
+## Recently Merged
+
+| # | Item | Updated | Labels |
+|---:|---|---|---|
+| 137 | [ci: provide token to agent board renderer](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/137) | 2026-12-18T18:25:48Z | — |
+| 135 | [docs: clarify explicitly delegated agent merges](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/135) | 2026-12-18T18:18:00Z | — |
+| 133 | [ci: fix agent board renderer context](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/133) | 2026-12-18T18:11:31Z | — |
+| 131 | [ci: add multi-agent orchestration dashboard and runner](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/131) | 2026-12-18T17:56:18Z | status:needs-review |
+| 126 | [tools(dev): add agent-neutral local session watchdog with TDD unit tests (#92)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/126) | 2026-12-18T17:06:36Z | status:needs-review |
+| 125 | [docs(adr): ADR-0012 PTT safety, isolation, audio and radio USB, proposed (#106)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/125) | 2026-12-18T17:06:20Z | — |
+| 124 | [docs(adr): ADR-0011 power revision for variants M and R, proposed (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/124) | 2026-12-18T17:00:50Z | — |
+| 123 | [fw: libFuzzer harness for protocol/config parsers; fix cfg_deserialize (#114 part 1)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/123) | 2026-12-18T16:59:25Z | — |
+| 122 | [docs(adr): ADR-0013 4-layer stack-up, isolation on both variants, layout QA gates, proposed (#107)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/122) | 2026-12-18T16:56:19Z | — |
+| 121 | [docs(adr): ADR-0014 Rev A regulatory scope, proposed (#108)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/121) | 2026-12-18T16:52:03Z | — |
+| 120 | [ci(kicad): per-variant netlist check and DNP paste stripper (#112)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/120) | 2026-12-18T16:51:31Z | — |
+| 119 | [licensing: THIRD_PARTY_NOTICES generator, license texts, CC-BY-SA library convention (#113)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/119) | 2026-12-18T16:47:10Z | — |
+| 118 | [fw(esp-idf): harden BLE security, undroppable control events, and non-blocking radio USB PTT (#109, part 1)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/118) | 2026-12-18T16:45:11Z | — |
+| 117 | [docs: sync docs/roadmap.md, docs/compliance/fcc.md, and #22 with current dev architecture](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/117) | 2026-12-18T16:30:49Z | — |
+| 104 | [docs: agents may merge or approve PRs when the maintainer asks (#103)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/104) | 2026-12-18T16:24:08Z | — |
+| 102 | [docs, tools: agent-agnostic multi-agent concurrency protocol and coord helper](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/102) | 2026-12-18T16:18:22Z | — |
+| 101 | [docs: require AI agents to add Co-Authored-By trailer on commits in AGENTS.md](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/101) | 2026-12-18T16:13:35Z | — |
+| 98 | [docs: replace Konnect with KiCadRoutingTools and direct/scripted KiCad workflow](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/98) | 2026-12-18T16:10:19Z | — |
+| 96 | [docs: define senior electrical engineer persona and specialist delegation in AGENTS.md](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/96) | 2026-12-18T16:01:18Z | — |
+| 94 | [fw: 100% line and branch coverage of firmware/app, with a CI gate (#90, part 1)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/94) | 2026-10-29T19:52:13Z | firmware, ci |
+
