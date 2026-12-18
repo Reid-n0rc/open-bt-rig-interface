@@ -22,6 +22,8 @@ operating rules.
 - Before design work, read [`docs/requirements/constraints.md`](docs/requirements/constraints.md).
 - Use [`docs/style-guide.md`](docs/style-guide.md) for issue, PR, and documentation
   style.
+- Hardware work uses **KiCad ≥ 10.0.6** as pinned by [`KICAD_VERSION`](KICAD_VERSION);
+  follow the shared workflow in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Agent responsibilities
 

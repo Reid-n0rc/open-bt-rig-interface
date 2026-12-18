@@ -5,11 +5,11 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Governance
 
-This document says **who decides what** in open-bt-rig-interface. *How* to do the
-work (issues, branches, commits, PRs) is in [`AGENTS.md`](AGENTS.md); this
-document doesn't repeat those rules. Where the two appear to disagree, raise an
-issue. Until it's resolved, `AGENTS.md` governs day-to-day work and this document
-governs authority.
+This document says **who decides what** in open-bt-rig-interface. Shared
+contribution workflow and requirements are in [`CONTRIBUTING.md`](CONTRIBUTING.md)
+and the [developer guide](docs/developer-guide.md); this document doesn't repeat
+those rules. AI agents also follow [`AGENTS.md`](AGENTS.md) for agent-specific
+operating rules. Where shared guidance conflicts, raise an issue for the maintainer.
 
 ## Scope and principles
 
@@ -34,7 +34,7 @@ Decisions are weighed against these principles, in order:
 | **Maintainer** | Reid Crowe, N0RC ([@Reid-n0rc](https://github.com/Reid-n0rc)) | Everything below, plus: merge PRs, cut releases, appoint or remove reviewers, set priorities, make final decisions, grant commercial licenses, change governance. The maintainer is the project's final decision-maker. |
 | **Reviewer** | Appointed by the maintainer, listed in this file | Review and approve PRs; merge PRs the maintainer delegates to them. Can't cut releases or change governance. |
 | **Contributor** | Anyone | Open issues, propose plans, submit PRs, review and comment. |
-| **AI agent** | Automated assistants working on a contributor's behalf | Prepare plans, issues, branches, commits and PRs under `AGENTS.md`. Merge or approve PRs only as the [merge policy](#merge-policy) allows. **Can't release or do `human-task` work** (anything needing a person, physical hardware, test equipment or accounts). A person is always accountable for an agent's output. |
+| **AI agent** | Automated assistants working on a contributor's behalf | Prepare plans, issues, branches, commits and PRs following [`CONTRIBUTING.md`](CONTRIBUTING.md) and the additional operating rules in `AGENTS.md`. Merge or approve PRs only as the [merge policy](#merge-policy) allows. **Can't release or do `human-task` work** (anything needing a person, physical hardware, test equipment or accounts). A person is always accountable for an agent's output. |
 
 Current reviewers: *none yet.*
 
@@ -71,7 +71,7 @@ Current reviewers: *none yet.*
 
 - **Release authority belongs to the maintainer alone.** Only the maintainer opens
   and merges the `dev` → `main` release PR and creates release tags (`hw-…`, `fw-…`,
-  `proto-…`, using the scheme in [`AGENTS.md`](AGENTS.md#releases-and-tags)).
+  `proto-…`, using the scheme in the [developer guide](docs/developer-guide.md#6-releases-and-tags)).
   Reviewers and agents may prepare release notes but can't release.
 - A **hardware release** (`hw-<variant>-rev<X>-v…`) needs all of the following:
   - clean ERC and DRC;
