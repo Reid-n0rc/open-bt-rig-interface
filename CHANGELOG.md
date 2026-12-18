@@ -10,6 +10,14 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- KiCad variant checks (#112): `tools/kicad_ci/check_variant_netlists.py`
+  (39 tests) exports a netlist per design variant and checks fitting (symbol
+  and footprint DNP agree; the new `VariantOnly` field) and that no fitted part
+  bridges `GND` and `GND_ISO` in isolated variants unless it has an
+  `IsolationBarrier` field; runs in the ERC/DRC job. `strip_dnp_paste.py`
+  (26 tests) removes DNP footprints' paste objects from Gerber X2 paste layers,
+  for the hardware release export (#77).
+
 - Third-party notices (#113): `tools/notices/notices.py` builds
   `THIRD_PARTY_NOTICES` from the new "Release notices" table in
   `THIRD_PARTY.md` and `LICENSES/`, checked on every PR (`REUSE lint` job) and

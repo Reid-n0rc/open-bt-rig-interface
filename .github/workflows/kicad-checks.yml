@@ -5,6 +5,11 @@
 # pass when a PCB changes. `KiCad ERC/DRC gate` always reports, so it can be a
 # required status check: it passes when there is nothing to check (no KiCad
 # changes, or no boards yet). Rules live in tools/kicad_ci/select_projects.py.
+#
+# ERC and DRC have no --variant option (ADR-0006), so each selected project
+# also gets tools/kicad_ci/check_variant_netlists.py: per-variant fitting and
+# GND / GND_ISO isolation, from `kicad-cli sch export netlist --variant <V>`.
+# It passes when a project declares no design variants.
 
 name: KiCad checks
 
@@ -94,6 +99,13 @@ jobs:
         env:
           PROJECT_JSON: ${{ toJSON(matrix.project) }}
         run: python3 tools/kicad_ci/run_checks.py --out kicad-reports
+
+      # Runs even when ERC/DRC found violations, so one push shows both results.
+      - name: Check per-variant netlists (fitting, ground isolation)
+        if: ${{ !cancelled() }}
+        env:
+          PROJECT_JSON: ${{ toJSON(matrix.project) }}
+        run: python3 tools/kicad_ci/check_variant_netlists.py --out kicad-reports
 
       - name: Upload reports
         if: always()
