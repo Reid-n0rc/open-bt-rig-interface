@@ -10,6 +10,15 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Protocol 0.2.0 and firmware (#111 part A): every `AUDIO_FRAME` fits one
+  ATT PDU (`AUDIO.max_frame_samples` is the PCM16 limit for the active link:
+  115 samples at ATT_MTU 247; 8 ms / 96 samples recommended at 12 kHz);
+  `AUDIO_START` format checks; new outbound priority queue `txq` (SPEC §3.5:
+  control, then CAT, then audio, whole frames only, partial sends resumed);
+  clock sync estimates drift from successive `TIME_SET`s and stays fresh only
+  while the predicted error is within ±20 ms (REQ-TIM-002), replacing the
+  fixed 10-minute window. Golden vectors regenerated.
+
 - Firmware fuzzing (#114, part 1): libFuzzer targets with ASan/UBSan in
   `firmware/test/fuzz/` for the stream decoder, every payload decoder, the
   codec helpers and the stored configuration, seeded from `protocol/vectors/`;

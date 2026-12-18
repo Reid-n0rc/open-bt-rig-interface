@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Host-device protocol codec (protocol/SPEC.md 0.1.0).
+ * Host-device protocol codec (protocol/SPEC.md 0.2.0).
  *
  *   message struct  --proto_encode-->  wire bytes = COBS(type|token|payload|CRC) 0x00
  *   wire bytes      --proto_rx_feed--> frames (type, token, payload) --proto_decode--> struct
@@ -27,7 +27,7 @@ extern "C" {
 
 /* SPEC §4.1 */
 #define PROTO_VERSION_MAJOR 0
-#define PROTO_VERSION_MINOR 1
+#define PROTO_VERSION_MINOR 2
 #define PROTO_VERSION_PATCH 0
 
 /* SPEC §12.2: every implementation must be able to parse 1024. */

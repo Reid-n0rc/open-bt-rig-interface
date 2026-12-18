@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Smaller modules: BLE TX power cap, pairing window, clock sync, CAT bridge
+ * Smaller modules: BLE TX power cap, pairing window, CAT bridge
  * skeleton, radio USB interface selection, audio and security stubs,
  * reset-reason mapping.
  */
@@ -12,7 +12,6 @@
 #include "audio.h"
 #include "ble_power.h"
 #include "cat.h"
-#include "clock_sync.h"
 #include "fake_hal.h"
 #include "pairing.h"
 #include "security.h"
@@ -89,33 +88,7 @@ static void test_pairing_window(void)
     TEST_ASSERT_FALSE(pairing_is_open(&pw));
 }
 
-/* --- Clock sync (SPEC §10) --- */
-
-static void test_clock_sync(void)
-{
-    clock_sync_t c;
-    clock_sync_init(&c);
-    proto_time_req_t req = {1000000};
-    proto_time_resp_t resp;
-    clock_sync_resp(&req, 55000000, 55000120, &resp);
-    TEST_ASSERT_EQUAL_UINT64(1000000, resp.host_t1);
-    TEST_ASSERT_EQUAL_UINT64(55000000, resp.device_t2);
-    TEST_ASSERT_EQUAL_UINT64(55000120, resp.device_t3);
-
-    uint64_t dev;
-    TEST_ASSERT_FALSE(clock_sync_fresh(&c, 60000000));
-    TEST_ASSERT_FALSE(clock_sync_utc_to_device(&c, 1, 60000000, &dev));
-
-    proto_time_set_t set = {55000060, 1790000000000000ull, 8000};
-    TEST_ASSERT_EQUAL_INT(PROTO_ERR_BAD_VALUE, clock_sync_set(&c, &set, 50000000)); /* future */
-    TEST_ASSERT_EQUAL_INT(PROTO_OK, clock_sync_set(&c, &set, 60000000));
-    TEST_ASSERT_TRUE(clock_sync_fresh(&c, 60000000));
-    TEST_ASSERT_TRUE(clock_sync_utc_to_device(&c, 1790000015000000ull, 60000000, &dev));
-    TEST_ASSERT_EQUAL_UINT64(55000060ull + 15000000ull, dev);
-    TEST_ASSERT_FALSE(clock_sync_utc_to_device(&c, 1, 60000000, &dev)); /* before the mapping */
-    /* Stale after 10 minutes. */
-    TEST_ASSERT_FALSE(clock_sync_fresh(&c, 60000000 + CLOCK_FRESH_US));
-}
+/* Clock sync (SPEC §10) is in test_clock_sync.c. */
 
 /* --- CAT bridge skeleton (SPEC §7) --- */
 
@@ -577,7 +550,7 @@ static void test_audio_stubs(void)
 {
     audio_t a;
     audio_init(&a);
-    proto_audio_start_t req = {1, 0, 12000, 120, 0, 0};
+    proto_audio_start_t req = {1, 0, 12000, 96, 0, 0}; /* 8 ms: fits one PDU */
     proto_audio_status_t st;
     TEST_ASSERT_EQUAL_INT(PROTO_ERR_UNSUPPORTED, audio_start(&a, &board, &req, &st));
     TEST_ASSERT_EQUAL_UINT8(0, st.state);
@@ -638,7 +611,6 @@ int main(void)
     RUN_TEST(test_ble_cap_is_within_fcc_and_eu_limits);
     RUN_TEST(test_ble_step_never_exceeds_cap);
     RUN_TEST(test_pairing_window);
-    RUN_TEST(test_clock_sync);
     RUN_TEST(test_cat_ports_and_open);
     RUN_TEST(test_cat_set);
     RUN_TEST(test_cat_credit_and_overflow);
