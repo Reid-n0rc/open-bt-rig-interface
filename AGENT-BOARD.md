@@ -6,6 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 142 | [Make AGENTS.md agent-specific and keep shared rules in contributor docs](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/142) | 2026-12-18T19:51:20Z | documentation, status:claimed |
 | 89 | [Firmware: task watchdog on every task (a hung task resets the device, PTT off)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/89) | 2026-10-29T14:00:31Z | firmware, status:claimed |
 
 ## Available Issues (agent-ready)
@@ -22,7 +23,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 143 | [docs: refine agent monitor and contributor style](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/143) | 2026-12-18T19:55:08Z | — |
+| 143 | [docs: refine agent monitor and contributor style](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/143) | 2026-12-18T19:55:08Z | status:needs-review |
 | 141 | [docs: polish repository agent monitor dashboard](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/141) | 2026-12-18T19:50:56Z | status:needs-review |
 | 139 | [ci: preserve rendered board during branch switch](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/139) | 2026-12-18T18:29:25Z | status:needs-review |
 | 137 | [ci: provide token to agent board renderer](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/137) | 2026-12-18T18:25:48Z | status:needs-review |
