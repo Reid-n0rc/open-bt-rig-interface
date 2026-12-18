@@ -3,12 +3,56 @@ SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# ADR-0013: 4-layer JLC04161H-7628 stack-up, isolation fitted on both variants, and the layout and pin-map QA gates
+# ADR-0013: 4-layer JLC04161H-7628 stack-up, no isolation barrier, and the layout and pin-map QA gates
 
 - **Status:** proposed
 - **Date:** 2026-12-18
 - **Issue:** #107 (parent #116)
 - **Supersedes:** parts of [ADR-0006](ADR-0006-variants-and-board-strategy.md), listed in [What this supersedes](#what-this-supersedes-in-adr-0006). The one-board, two-variant strategy stands.
+
+## Maintainer decisions (2026-12-18)
+
+Recorded on PR #122, and on PR #125 for isolation. The text below is revised
+to match.
+
+- **No galvanic isolation on either variant.** The audio transformers, the
+  serial isolators, the isolated supplies and the ADuM4160 are removed
+  (ADR-0012). REQ-ISO-001 is withdrawn for both variants. There is no
+  isolation barrier or moat. PTT still switches through the PhotoMOS. The
+  draft's "isolation fitted on both variants" decision, its variant R options
+  and deviation D1 are moot.
+- **Accepted:** the 4-layer JLC04161H-7628 stack-up and layer use; 0.8 mm
+  clearance and creepage for variant M nets above 50 V; the critical-net lock
+  gate; the pin-map gate; per-block libraries.
+- **Pin-map second check:** a different agent may do it, never the one that
+  entered the map.
+- **Both new scripts become required checks** once they exist.
+
+### New in this revision (for maintainer review)
+
+Choices made while applying those decisions, which the maintainer did not
+pick:
+
+1. **PTT PhotoMOS spacing:** with one ground, its output side gets no rule
+   beyond the default clearances (Decision 2).
+2. **`CRIT_AUDIO`** now requires each single-ended audio path to be routed
+   together with its ground return (Decision 3).
+3. **Required checks** are added to the branch ruleset in the PR that lands
+   the scripts, #21 (Decision 5).
+4. **Reference designators:** the 800s, planned for the isolation sheet, are
+   left unused rather than reassigned (Decision 6).
+5. **REQ-ISO-002** is withdrawn along with REQ-ISO-001, and **REQ-TOOL-008**
+   is reduced to DNP exclusion only.
+6. **`constraints.md` §6 and §8** edits are listed here, with the wording left
+   to ADR-0012.
+7. **#73** is called obsolete (close or repurpose), and **#69** loses the
+   ADuM4160 footprint.
+8. **#112:** the `--isolated-variant` option is kept for a future isolated
+   board; only its default changes to none.
+9. **ADR-0006 Decision 6:** its note that the variant name tells a user which
+   isolation they have is marked void.
+10. **Area estimate:** ≈ 600 mm² is taken off ADR-0006's figure for the
+    removed blocks; ADR-0012's added parts are not counted.
 
 ## Context
 
@@ -29,14 +73,12 @@ schematic capture (#21, #66–#73) and layout (#76):
 Maintainer direction (2026-12-18): adopt the fixes #107 proposes, verify each
 with evidence, and mark any replacement as a deviation.
 
-**Assumptions about the parallel drafts.** ADR-0011 (#105, power) and ADR-0012
-(#106, isolation, audio, radio USB) are not final. This ADR assumes: a single
-3.3 V buck near 2.3 MHz stays; variant M's pre-protection nets still see up to
-about 150 V transients; the jack isolators stay in narrow SOIC-8 (ISO7721DR,
-ISO1540DR) with a transformer-coupled isolated supply; and no rail above
-5.5 V exists after the input chains. If ADR-0012 changes isolator packages,
-only the barrier figure in Decision 2 changes. If it adds a 5 V rail, it is one
-more pour on L3.
+**Dependencies on the parallel ADRs.** ADR-0011 (#105, power, PR #124) and
+ADR-0012 (#106, PR #125) are decided but not merged. This ADR assumes: a
+single 3.3 V buck near 2.3 MHz stays; variant M's pre-protection nets still
+see up to about 150 V transients; and the only rail added after the input
+chains is ADR-0012's switched 5 V for the radio's VBUS (150 mA), which is one
+more pour or wide track on L3.
 
 ### Findings checked
 
@@ -46,8 +88,8 @@ more pour on L3.
 | 1b | A 90 Ω pair on 1.6 mm 2-layer needs about 2.5 mm traces | **Wrong figure, conclusion holds** | 2D field-solver estimate (finite difference, 25 µm mask, Dk 4.5, h 1.53 mm): 90 Ω differential at about **0.75 mm width / 0.15 mm gap**. About 2.9 mm is the 50 Ω single-ended width. But that pair couples to its partner, not to a plane 1.5 mm away, so any slot in the bottom pour becomes its return path, and 0.75 mm traces must neck down to reach 0.5 mm-pitch pads |
 | 1c | 2 layers cannot hold an unbroken ground reference with this part set | **Holds as engineering judgement, not proven by layout** | ADR-0006's own estimate puts ≈ 3,530 mm² of parts on a ≈ 66 × 66 mm board with top-side assembly: about 81 % of the top side. Nearly all routing then goes to the bottom layer, which is the only ground reference. That trips pcb-fabrication §2 criterion 2 (ground under the buck, audio and USB). No layout was done to prove failure of USB SI or CISPR 25 |
 | 1d | 4 layers cost about $5 more per prototype batch | **Partly (advertised prices, not a live quote)** | JLCPCB advertises 5 boards ≤ 100 × 100 mm from $2 (1–2 layers) and from $7 (4 layers). R and M bare boards are ordered separately (silkscreen differs), so about **+$10 per prototype round**. **(verify at order time)** |
-| 2a | constraints §6 / REQ-ISO-001 contradict ADR-0006's variant R fitting | **Holds** | ADR-0002, ADR-0003 and ADR-0006 open question 1 all record it as unresolved |
-| 2b | 0402 DNP links across the barrier leave a 0.5 mm copper gap | **Holds; the "5 mm barrier" has no source** | KiCad `R_0402_1005Metric`: pad gap 0.48 mm. No document in this repo sets a barrier width. The chosen narrow SOIC-8 isolators already limit it: KiCad's generic `SOIC-8_3.9x4.9mm` land pattern has a 3.0 mm pad gap (package creepage 4 mm, [ISO7721](../references/index.md#ti-iso7721-ds), [ISO1540](../references/index.md#ti-iso1540-ds)). 1206 gives 1.8 mm, 2512 gives 4.7 mm |
+| 2a | constraints §6 / REQ-ISO-001 contradict ADR-0006's variant R fitting | **Holds; resolved by withdrawing REQ-ISO-001** | ADR-0002, ADR-0003 and ADR-0006 open question 1 all record it as unresolved |
+| 2b | 0402 DNP links across the barrier leave a 0.5 mm copper gap | **Holds; moot (no barrier). The "5 mm barrier" has no source** | KiCad `R_0402_1005Metric`: pad gap 0.48 mm. No document in this repo sets a barrier width. The chosen narrow SOIC-8 isolators already limit it: KiCad's generic `SOIC-8_3.9x4.9mm` land pattern has a 3.0 mm pad gap (package creepage 4 mm, [ISO7721](../references/index.md#ti-iso7721-ds), [ISO1540](../references/index.md#ti-iso1540-ds)). 1206 gives 1.8 mm, 2512 gives 4.7 mm |
 | 2c | KiCad 10.0.6 variant exports keep paste on DNP pads, risking bridging | **Partly** | The paste behaviour is ADR-0006's recorded 10.0.6 check, not repeated here (the local `kicad-cli` is now 11.0.0). Paste on an empty pad reflows to a dome on that pad; it does not narrow a pad-to-pad gap, and bridging across a mask dam is unlikely. The real costs are solder balls from the large exposed pads of unfitted WSON/SON parts and worse rework. Stripping is good practice, not a safety fix |
 | 3a | `sch erc` and `pcb drc` take no `--variant` in 10.0.6 | **Holds (per ADR-0006), not re-run** | Local 11.0.0: `pcb drc` has gained `--variant`, `sch erc` has not. CI is pinned to 10.0.6, so the gate still checks only `<Default>` |
 | 3b | `KiCadRoutingTools` is an A* autorouter that can pass DRC and fail EMC | **Holds** | Its README (v0.24.18, commit `9aac810`, MIT): "Rust-accelerated A* autorouter", KiCad 9 and 10 |
@@ -55,18 +97,34 @@ more pour on L3.
 | 3d | `kicad-cli sch export netlist --variant` exists for a per-variant check | **Holds** | ADR-0006 check on 10.0.6; still present in 11.0.0 |
 | 4 | Per-block symbol libraries and reference ranges avoid collisions | **Holds** | [`AGENTS.md`](../../AGENTS.md#multi-agent-concurrency) makes shared `.kicad_sym` files and the lib tables single-writer (Tier B); one library per block has one owner |
 
+### The 4-layer case re-checked without isolation
+
+Removing isolation doesn't weaken finding 1; it strengthens the ground
+argument.
+
+| Reason for 4 layers | Without isolation |
+|---|---|
+| Unbroken ground reference | **More important.** The board ground is now the only bond between the radio's ground (both jack sleeves, USB-A shell) and the host's (USB-C). Cable common-mode HF current and the single-ended audio return cross it, so its impedance sets the noise added to the audio. A slotted bottom pour is the worst case for that |
+| Top-side fill | Dropping the transformers and jack-isolation blocks (≈ 600 mm² in ADR-0006's estimate) leaves ≈ 2,930 mm²: about 67 % of a 66 × 66 mm board, and back near 80 % if the board shrinks to match. Routing still lands mostly on the other outer layer |
+| USB high-speed pairs | Unchanged: hub and switches stay |
+| Buck and 18.432 / 2.304 MHz clocks | Unchanged, except that the isolated-supply switcher and its clock branch are gone |
+| Antenna keep-out | Unchanged; it is now the only cut in L2 |
+
+So the stack-up decision stands. What goes away is the plane pull-back at the
+barrier, the `GND_ISO` island and every barrier rule.
+
 ## Options considered
 
 | Option | Pros | Cons | Sources |
 |---|---|---|---|
-| **Layers: 4, JLC04161H-7628 (chosen)** | Unbroken L2 ground 0.21 mm under every top-side net; 90 Ω pairs at about 0.25 mm; no thin-board handling | ≈ +$5 per 5-board batch; inner planes need pull-back at the antenna and barrier | Finding 1 |
+| **Layers: 4, JLC04161H-7628 (chosen)** | Unbroken L2 ground 0.21 mm under every top-side net; 90 Ω pairs at about 0.25 mm; no thin-board handling | ≈ +$5 per 5-board batch; inner planes need pull-back at the antenna | Finding 1 |
 | Layers: 2, 1.6 mm (ADR-0006) | Cheapest | Ground reference lost under ≈ 81 % top-side fill; a respin costs weeks and a full assembly order | Finding 1c |
-| Layers: 2, 0.8–1.0 mm | 90 Ω at a practical width | Same ground problem; flexes under the jacks and 7.5 mm transformers | pcb-fabrication §2 |
+| Layers: 2, 0.8–1.0 mm | 90 Ω at a practical width | Same ground problem; flexes under the jacks | pcb-fabrication §2 |
 | Stack-up: JLC04161H-3313 or -1080 (thinner prepreg) | Narrower 90 Ω pairs | Not the default stack-up; no need at these pitches | JLCPCB impedance page |
 | Layer order: Sig / GND / GND / Sig | Both outer layers over ground | Power routed as traces on outer layers that are already full | — |
-| **Variant R: fit isolation (chosen)** | Meets REQ-ISO-001 as written; no part straddles the barrier; one audio and serial path to validate | R BOM about +$7 to +$8 at 100 pieces **(estimate; isolated-supply parts depend on ADR-0012)**, plus feeder fees for the extended parts | ADR-0002 and the radio-interface-circuits parts table (LCSC prices, 2026-09) |
-| Variant R: relax REQ-ISO-001, 1206 or 2512 links | Cheaper R | Wired-mode R joins computer and radio grounds (the ground loop §6 exists to prevent); ten or more 2512 links ≈ 250 mm²; barrier cut to 1.8 mm (1206) | Finding 2b |
-| Variant R: third variant `R-ISO` (ADR-0006 open question 1) | Keeps a cheap R | Keeps the straddling links on the shared copper | ADR-0006 |
+| **Isolation: none on either variant (maintainer decision, ADR-0012)** | No barrier, no straddling parts, no isolated supply or its HF lines; smaller board | Wired-USB ground loops are left to an external isolator | PR #125 |
+| Isolation: fit on both variants (this ADR's draft) | Met REQ-ISO-001 as written | **Moot.** R BOM about +$7 to +$8 | Draft |
+| Isolation: relax REQ-ISO-001 on R with 1206 or 2512 links (#107's alternative) | Cheaper R | **Moot** | #107 |
 | **DNP paste: strip per variant in the release export (chosen, #112)** | Works for any assembler; checked by CI | A post-processing step to maintain | Finding 2c |
 | DNP paste: leave it | No tooling | Solder on unfitted exposed pads | ADR-0006 |
 | **Routing: manual and locked critical nets, autorouter for the rest (chosen)** | Uses the tool where it is safe; lock is enforced by the tool and by CI | Two-phase layout | Finding 3c |
@@ -81,7 +139,7 @@ more pour on L3.
 |---|---|---|
 | L1 `F.Cu` | 1 oz (0.035 mm) | All parts; **every critical net**; short non-critical routing |
 | — | 7628 prepreg, 0.2104 mm, Dk 4.4 | |
-| L2 `In1.Cu` | 0.5 oz (0.0152 mm) | **Ground plane. No tracks.** Cut only by the antenna keep-out and the isolation barrier; the jack domain has its own `GND_ISO` island |
+| L2 `In1.Cu` | 0.5 oz (0.0152 mm) | **Ground plane. No tracks.** One net, `GND`, for the whole board, cut only by the antenna keep-out |
 | — | Core, 1.065 mm, Dk 4.6 | |
 | L3 `In2.Cu` | 0.5 oz | 3.3 V and analog-rail pours, non-critical routing; remaining area flooded with ground and stitched |
 | — | 7628 prepreg, 0.2104 mm | |
@@ -106,35 +164,26 @@ Total 1.586 mm (ordered as 1.6 mm). Rules:
 - The module's antenna keep-out clears **all four layers**
   ([fcc.md §1.1](../compliance/fcc.md#11-placement-and-antenna-keep-out)).
 
-### 2. Isolation is fitted on both variants; nothing else crosses the barrier
+### 2. No isolation barrier; high-voltage spacing; DNP paste
 
-- **Variants R and M both fit** the audio transformers, ISO7721, ISO1540 and
-  the isolated jack supply. The variants now differ only in the power input
-  chain and in field overrides.
-- **The 0 Ω audio bypass and isolator-replacement links are deleted from the
-  design**, footprints included.
-- **Barrier rule.** A copper-free moat on all four layers separates the jack
-  domain from the device domain. Only parts rated for isolation straddle it
-  (transformers, isolators, PhotoMOS, the supply transformer). No 0 Ω link,
-  net tie, test jumper or DNP footprint may. Device-side and jack-side copper
-  never overlap on different layers: an overlap adds about 18 pF/cm² across
-  the prepreg and 3.8 pF/cm² across the core, which couples HF common-mode
-  current around the barrier.
-- **This is functional isolation** (ground-loop and RF common-mode control,
-  REQ-EMC-003). Every circuit on both sides is under 60 V DC, so it is not a
-  safety barrier and no safety creepage applies.
+- **There is no isolation barrier, moat or `GND_ISO` net** (maintainer
+  decision). The board has one ground. The audio transformers, serial
+  isolators, isolated supplies and every 0 Ω bypass or link footprint that
+  stood in for them are not on the board, on either variant. The variants
+  differ only in the power input chain and in field overrides.
+- **PTT still closes through the PhotoMOS** (ADR-0012). Its output side now
+  returns to board ground, so it needs no spacing beyond the default rules.
 
-> **Deviation D1 (barrier width).** #107 describes a "5 mm barrier". That
-> width is not reachable with the chosen parts: the narrow SOIC-8 isolators
-> have a 3.0 mm pad gap on KiCad's land pattern and 4 mm package creepage
-> (finding 2b). **Replacement:** minimum conductor spacing across the barrier
-> **≥ 3.0 mm everywhere, pads included; the moat is drawn 4.0 mm wide**
-> except under the isolators. A 5 mm barrier would need wide-body isolators
-> (ISO7721 DWV; ISO1540 appears to exist only in narrow SOIC-8, **verify**), which is ADR-0012's call.
+> **Deviation D1 (barrier width): moot (no isolation).** Kept for the record.
+> #107 describes a "5 mm barrier". That width was not reachable with the
+> narrow SOIC-8 isolators then chosen (3.0 mm pad gap on KiCad's land
+> pattern, 4 mm package creepage, finding 2b), and the draft replaced it with
+> ≥ 3.0 mm conductor spacing and a 4.0 mm moat. With no isolators and no
+> barrier, neither figure applies.
 
 - **Variant M's nets above 50 V** (connector to the protection MOSFET, the
   TVS stack, C_in, the VS clamp) get **≥ 0.8 mm clearance and creepage on
-  every layer, pads of unfitted parts included**, and no 0402 or 0603 part
+  every layer, pads of unfitted parts included** (accepted), and no 0402 or 0603 part
   between such a net and any other (0805 minimum, 1206 preferred). Basis:
   IPC-2221B Table 6-1 for 101–150 V, 0.6 mm uncoated external conductors and
   0.8 mm uncoated component terminations **(figures from memory; verify
@@ -142,8 +191,8 @@ Total 1.586 mm (ordered as 1.6 mm). Rules:
   rail after the protection (≤ 40 V) keeps ≥ 0.5 mm.
 - **DNP paste.** Each variant's release paste layer has no aperture on that
   variant's DNP pads. The stripper and its check are #112, run by the release
-  workflow (#77). With isolation fitted everywhere, the DNP set is only the
-  other variant's power input sheet.
+  workflow (#77). With no isolation parts, the DNP set is only the other
+  variant's power input sheet.
 
 ### 3. Critical nets are placed and routed by hand, locked, then checked
 
@@ -152,12 +201,11 @@ the project file):
 
 | Class | Nets |
 |---|---|
-| `CRIT_SW` | Buck input loop, switch node, boot; isolated-supply primary and rectifier |
+| `CRIT_SW` | Buck input loop, switch node, boot |
 | `CRIT_CLK` | 18.432 MHz, 2.304 MHz and its branches, hub crystal |
 | `CRIT_USB` | Every USB D+/D− segment |
-| `CRIT_AUDIO` | Codec analog inputs and outputs to the AUDIO jack, analog rails and references |
+| `CRIT_AUDIO` | Codec analog inputs and outputs to the AUDIO jack, analog rails and references (single-ended against board ground, so the path and its return are routed together) |
 | `CRIT_HV` | Variant M nets above 50 V |
-| `CRIT_ISO` | Every jack-domain net |
 | `CRIT_PTT` | `PTT_REQ`, supervisor reset, PTT gate output and PhotoMOS drive |
 
 **Layout runs in two phases, each its own PR** (the `.kicad_pcb` is
@@ -165,7 +213,7 @@ single-writer):
 
 1. **Critical phase, by hand in the KiCad GUI.** Place every part. Route every
    `CRIT_*` net; `CRIT_SW`, `CRIT_CLK`, `CRIT_USB` and `CRIT_AUDIO` stay on L1
-   (pours and their vias excepted). Draw the rule areas `KEEPOUT_ANTENNA` and `MOAT_ISO`.
+   (pours and their vias excepted). Draw the rule area `KEEPOUT_ANTENNA`.
    Lock all of it with KiCad's own lock flag. Generate the lock manifest
    (below).
 2. **Autoroute phase.** `KiCadRoutingTools` routes the remaining nets, with:
@@ -186,22 +234,23 @@ single-writer):
 | A footprint with a pad on a `CRIT_*` net, or with the symbol field `LayoutLock` = `yes` (module, connectors, mounting holes), is not locked | `.kicad_pcb` |
 | A `CRIT_SW`, `CRIT_CLK`, `CRIT_USB` or `CRIT_AUDIO` net has a track off L1, or a `CRIT_USB` net has a via | `.kicad_pcb` |
 | A `CRIT_*` net is unrouted | `kicad-cli pcb drc` JSON, unconnected items |
-| `KEEPOUT_ANTENNA` or `MOAT_ISO` is missing, unlocked, or doesn't cover all copper layers | `.kicad_pcb` |
+| `KEEPOUT_ANTENNA` is missing, unlocked, or doesn't cover all copper layers | `.kicad_pcb` |
 | The stack-up isn't four copper layers with the Decision 1 thicknesses (±5 %) | `.kicad_pcb` `stackup` |
 | The locked geometry differs from `critical-routing.lock.json` beside the board (a hash per `CRIT_*` net and per locked footprint pose) | both files |
 
 The manifest is written by `check_critical_locks.py --write`. A PR that
 changes it shows the changed nets in the diff, so re-routing a critical net is
 always a reviewed act and an autoroute PR cannot do it silently. The clearance
-side is plain DRC: `.kicad_dru` rules give `CRIT_ISO` ≥ 3.0 mm and `CRIT_HV`
-≥ 0.8 mm (clearance and creepage) to every other class, and the
-[ERC/DRC gate](../../AGENTS.md#ercdrc-merge-gate-required) already fails on them
+side is plain DRC: a `.kicad_dru` rule gives `CRIT_HV` ≥ 0.8 mm (clearance
+and creepage) to every other class, and the
+[ERC/DRC gate](../../AGENTS.md#ercdrc-merge-gate-required) already fails on it
 **(verify the `creepage` constraint in 10.0.6 in #21)**.
 
 ### 4. Pin-map gate for every symbol and footprint
 
 A script can only compare two independent entries, so the datasheet is entered
-a second time, by a second person or agent.
+a second time and checked by someone else: a person or a different agent,
+never the one that entered the map (maintainer decision).
 
 - **Pin map:** one file per part, `hardware/lib/pinmaps/<part>.csv`: pad
   number, pin name, electrical type, optional expected-net pattern (power,
@@ -230,8 +279,9 @@ schematic PDF and, once a board exists, the STEP per variant. The reviewer
 compares land-pattern dimensions, pin 1 and 3D orientation with the datasheet
 and ticks it in the PR.
 
-**Per-variant netlists** (DNP exclusion, no `GND` ↔ `GND_ISO` continuity) are
-#112. With this ADR, **both R and M are isolated variants** there.
+**Per-variant netlists** (DNP exclusion) are #112. **No variant is isolated**,
+so its ground-continuity check has nothing to test (see
+[Effects on open issues](#effects-on-open-issues)).
 
 ### 5. When each check runs
 
@@ -244,8 +294,9 @@ and ticks it in the PR.
 | #76 autoroute PRs | DRC with parity; `check_critical_locks.py` with the manifest unchanged |
 | Pre-fabrication (#75 pass 2) and release (#77) | All of the above; #112 paste strip per variant |
 
-Both scripts run in `kicad-checks.yml` beside ERC/DRC. Making them required
-checks in the branch ruleset is the maintainer's step.
+Both scripts run in `kicad-checks.yml` beside ERC/DRC. **They become required
+checks as soon as they exist** (maintainer decision); adding them to the
+branch ruleset is the maintainer's step, in the PR that lands them (#21).
 
 ### 6. Parallel schematic work
 
@@ -254,25 +305,27 @@ checks in the branch ruleset is the maintainer's step.
   library and its sheet file. Footprints are already one file each.
 - **Reference designators by sheet:** module 100s, audio 200s, SERIAL and PTT
   300s, USB 400s, regulator and clock 500s, `power_in_R` 600s, `power_in_M`
-  700s, isolation 800s, root sheet and connectors 900s.
+  700s, root sheet and connectors 900s. The 800s, planned for the isolation
+  sheet, stay unused.
 
 ## What this supersedes in ADR-0006
 
 | ADR-0006 part | Status |
 |---|---|
 | Option B, one board with design variants `R` and `M`; "Verify first" table | **Stands** |
-| Decision 1 (variants, `<Default>` never fabricated), 4 (tags), 6 (silkscreen), 7 (enclosures) | **Stand** |
-| Decision 2 (folder layout, sheet split) | Stands, except "isolation parts and their 0 Ω links are marked per symbol": **superseded** (no isolation part is DNP). Per-block libraries added (Decision 6 here) |
-| Decision 3 (fitting table) | Rows for the shared core, DC connector, `power_in_R`, `power_in_M` and output links **stand**. The four rows for audio transformers, audio bypass, isolators and jack supply, and their 0 Ω links: **superseded** (fitted on both; links deleted) |
+| Decision 1 (variants, `<Default>` never fabricated), 4 (tags), 6 (silkscreen), 7 (enclosures) | **Stand**. Decision 6's note that the variant name tells a user which isolation they have is void: neither has any |
+| Decision 2 (folder layout, sheet split) | Stands, except the isolation sheet and "isolation parts and their 0 Ω links are marked per symbol": **superseded** (no isolation parts exist). Per-block libraries added (Decision 6 here) |
+| Decision 3 (fitting table) | Rows for the shared core, DC connector, `power_in_R`, `power_in_M` and output links **stand**. The four rows for audio transformers, audio bypass, isolators and jack supply, and their 0 Ω links: **superseded** (removed from the design on both variants, ADR-0012) |
 | Decision 5 (power-entry strip, fuse as variant selector, output links) | **Stands**; the ≥ 0.8 mm rule applies to its M-side nets |
-| Context: "2-layer boards"; size estimate's 2-layer allowance | **Superseded** (4 layers). The area figures stand as estimates |
+| Context: "2-layer boards"; size estimate's 2-layer allowance | **Superseded** (4 layers). The area figures stand as estimates, less ≈ 600 mm² for the removed transformer and jack-isolation blocks |
 | Consequences, CI: "ERC/DRC check the superset" needs no more | **Extended** by #112 and Decisions 3–5 here |
 | Consequences, manufacturing: paste on DNP pads left open | **Superseded** (stripped, #112) |
-| Open question 1 (variant R isolation), including the `R-ISO` idea | **Closed** by Decision 2 |
-| Open questions 2 and 4 (ADuM4160, M on USB-C alone) | Not decided here: ADR-0012 and ADR-0011 |
+| Open question 1 (variant R isolation), including the `R-ISO` idea | **Closed**: no isolation on either variant, REQ-ISO-001 withdrawn |
+| Open question 2 (ADuM4160) | **Closed** by ADR-0012: removed |
+| Open question 4 (M on USB-C alone) | Not decided here: ADR-0011 |
 
-ADR-0002's and ADR-0003's "DNP with 0 Ω bypass on R" fitting is superseded by
-Decision 2 as well; ADR-0012 should restate it.
+ADR-0002's and ADR-0003's isolation fitting ("fitted on M, DNP with 0 Ω bypass
+on R") is superseded by ADR-0012, not by this ADR.
 
 ## Consequences
 
@@ -285,13 +338,13 @@ Decision 2 as well; ADR-0012 should restate it.
 | REQ-MFG-004 | Replace the clearance clause with: "≥ 0.8 mm clearance and creepage on nets that can exceed 50 V, pads of unfitted parts included; ≥ 0.5 mm on the protected input rail." |
 | REQ-MFG-011 (new) | "USB high-speed pairs shall be 90 Ω ± 10 % differential, routed on L1 over unbroken ground, with the geometry from JLCPCB's calculator recorded in the design notes." Ver. A, I |
 | REQ-MFG-012 (new) | "Each variant's fabrication paste layer shall have no aperture on a pad of a part that variant doesn't fit." Ver. T (#112) |
-| REQ-ISO-001 | Replace with: "The AUDIO and SERIAL jacks shall be galvanically isolated from the rest of the device on every revision A variant." |
-| REQ-ISO-002 | Withdraw (no un-isolated build exists) |
-| REQ-ISO-004 (new) | "The isolation barrier shall be free of copper on every layer, with ≥ 3.0 mm between device-side and jack-side conductors (pads included) and no overlap between layers; only isolation-rated parts shall straddle it." Ver. T (DRC), I |
+| REQ-ISO-001 | **Withdraw** for both variants (maintainer decision 2026-12-18, ADR-0012): no galvanic isolation of the AUDIO and SERIAL jacks |
+| REQ-ISO-002 | **Withdraw** (it only qualified REQ-ISO-001) |
+| REQ-ISO-003 | Withdrawal belongs to ADR-0012 (ADuM4160 removed); listed so the ISO group is promoted together |
 | REQ-TOOL-005 | Add: "at a pinned `KiCadRoutingTools` version, and only after the critical nets are routed by hand and locked" |
 | REQ-TOOL-006 (new) | "Tracks, vias and footprints of critical net classes shall be locked and shall match the checked-in lock manifest; CI shall fail otherwise." Ver. T |
-| REQ-TOOL-007 (new) | "Every schematic part other than two-pad non-polarised passives shall have a pin map entered from its datasheet and checked by a second person or agent; CI shall fail when symbol, footprint or netlist disagree with it." Ver. T, I |
-| REQ-TOOL-008 (new) | "CI shall check each variant's netlist for DNP exclusion and for no continuity between device ground and jack ground." Ver. T (#112) |
+| REQ-TOOL-007 (new) | "Every schematic part other than two-pad non-polarised passives shall have a pin map entered from its datasheet and checked by a second person or a different agent; CI shall fail when symbol, footprint or netlist disagree with it." Ver. T, I |
+| REQ-TOOL-008 (new) | "CI shall check each variant's netlist for DNP exclusion." Ver. T (#112) |
 
 ### Proposed edits to `pcb-fabrication.md` and `constraints.md`
 
@@ -303,10 +356,10 @@ Decision 2 as well; ADR-0012 should restate it.
 | §1 Not used | Remove "impedance control on 2 layers"; add "impedance services beyond naming the standard stack-up" |
 | §2 | Retitle "Stack-up"; replace the 2-or-4 criteria with the Decision 1 table and rules; keep the module-integration item |
 | §3 last paragraph | 0.8 mm / 0.5 mm high-voltage rule from Decision 2; the 0805 minimum part size |
-| §3 (new subsection) | Isolation barrier rule from Decision 2 |
 | §4 | Add: per-variant paste stripping (#112); R and M bare boards ordered separately |
-| §7 | Add net classes, `.kicad_dru` barrier and high-voltage rules, and the two scripts |
-| constraints §6 | "Required on every variant"; delete "Optional only for variant R…" |
+| §7 | Add net classes, the `.kicad_dru` high-voltage rule, and the two scripts (required checks) |
+| constraints §6 | Replace the two galvanic-isolation bullets with: no galvanic isolation on either variant; PTT closes through a PhotoMOS; wired-USB ground loops are left to an external isolator. Wording owned by ADR-0012 |
+| constraints §8 | Drop "isolated per §6" from the analog audio path (ADR-0012) |
 | constraints §12 | "4 layers (JLC04161H-7628)" |
 | constraints §13 | Add the lock rule, the pinned tool version and the pin-map gate; cite this ADR beside ADR-0006 |
 
@@ -317,18 +370,18 @@ need matching lines.
 
 | Issue | Effect |
 |---|---|
-| #21 | 4-layer stack-up and layer names; `CRIT_*` net classes; `.kicad_dru` rules; per-block libraries and reference ranges; both scripts; `KICADROUTINGTOOLS_VERSION`; 90 Ω geometry from JLCPCB's calculator; confirm on 10.0.6 the `creepage` constraint and that the tool's saved files pass `check_kicad_version.py` |
+| #21 | 4-layer stack-up and layer names; `CRIT_*` net classes; `.kicad_dru` rules; per-block libraries and reference ranges; both scripts; `KICADROUTINGTOOLS_VERSION`; 90 Ω geometry from JLCPCB's calculator; both scripts added to the required checks; no isolation sheet, `GND_ISO` net or barrier rule; confirm on 10.0.6 the `creepage` constraint and that the tool's saved files pass `check_kicad_version.py` |
 | #66 | Antenna keep-out on four layers; module pin map |
-| #67 | Transformers fitted on both variants; bypass path and its single-ended validation removed |
+| #67 | No transformers or bypass links on either variant; one single-ended audio path, redesigned per ADR-0012; `CRIT_AUDIO` |
 | #68 | `CRIT_PTT` nets named; pin maps |
-| #69 | `CRIT_USB` on every pair; hub and switches placed for straight L1 runs |
+| #69 | `CRIT_USB` on every pair; hub and switches placed for straight L1 runs; no ADuM4160 footprint |
 | #70 | `CRIT_SW` and `CRIT_CLK`; hot loop on L1 over L2 |
 | #71, #72 | Sheet-level DNP unchanged; `CRIT_HV` and 0805-minimum rule on M's input (values per ADR-0011) |
-| #73 | Fitted on both variants; 0 Ω links removed; barrier rule in the sheet notes (parts per ADR-0012) |
+| #73 | Obsolete: no jack isolation block. Close or repurpose per ADR-0012 |
 | #75 | Checklist gains the two scripts' reports, the visual pin review and the lock manifest |
 | #76 | Retitle to 4 layers; split into the critical phase and the autoroute phase |
 | #77 | Calls #112's paste stripper; order notes name `JLC04161H-7628` |
-| #112 | Isolated variants are R and M; DNP exclusion covers only the power sheets |
+| #112 | **No variant is isolated.** `check_variant_netlists.py`'s default `--isolated-variant M` must become none: that check requires a `GND_ISO` net, which no longer exists, so the default would fail on the real board. Keep the option for a future isolated board. DNP exclusion covers only the two power sheets |
 
 ### Risks to verify
 
@@ -339,8 +392,9 @@ need matching lines.
 - **Price** of the 4-layer batch and of naming the stack-up, on the live quote.
 - **Trace geometry**, against JLCPCB's calculator.
 - **IPC-2221B figures**, against the standard.
-- **Variant R cost and power.** The isolated supply's 0.25 W allocation is now
-  also in R's USB-C budget (ADR-0005, ADR-0011).
+- **Audio on a shared ground.** With no transformers, audio quality next to
+  a transmitter depends on the L2 plane and on ADR-0012's redesigned
+  coupling. ADR-0012 may add nets to `CRIT_AUDIO`.
 - **Local KiCad.** The maintainer's `kicad-cli` reports 11.0.0 while
   `KICAD_VERSION` pins 10.0.6. Saving a board from 11 would change the file
   format and require the version bump in the same PR.
@@ -350,12 +404,6 @@ need matching lines.
 
 ### Open questions for the maintainer
 
-1. Accept the variant R cost increase (≈ $7 to $8 per board), or choose the
-   relaxed-requirement alternative with 2512 links?
-2. Accept the 3.0 mm / 4.0 mm barrier (deviation D1), or ask ADR-0012 for
-   wide-body isolators?
-3. Accept tightening REQ-MFG-004 from 0.5 mm to 0.8 mm on nets above 50 V?
-4. Make `check_critical_locks` and `check_pinmap` required checks in the
-   ruleset?
-5. May the second pin-map check be done by a different agent, or must it be a
-   person?
+None. The draft's five questions were answered on PR #122 (see
+[Maintainer decisions](#maintainer-decisions-2026-12-18)). The items under
+"Risks to verify" remain open as checks, not decisions.
