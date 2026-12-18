@@ -15,6 +15,7 @@ hardware/**/production/
 *.drl
 
 # Firmware build output
+/build/
 firmware/**/build/
 firmware/**/.pio/
 firmware/**/sdkconfig
@@ -31,6 +32,12 @@ AGENTS.local.md
 CLAUDE.local.md
 .venv/
 __pycache__/
+
+# Local agent/IDE scratch and harness-managed worktrees
+.worktrees/
+.claude/
+.codex/
+.cursor/
 
 # OS junk
 .DS_Store

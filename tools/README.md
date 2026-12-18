@@ -38,3 +38,10 @@ Dev-kit loopback test for the CAT bridge (#15, [`protocol/SPEC.md`](../protocol/
 
 - `cat_loopback.py`: `python3 tools/cat_loopback/cat_loopback.py --bytes 4096 --baud 115200` (`--help` for options). Exit code 0 means a byte-exact loopback.
 - `test_cat_loopback.py`: the protocol logic against a simulated device, no hardware (`python3 -m unittest discover -s tools/cat_loopback -p 'test_*.py'`). CI runs it in `Protocol vectors`.
+
+## coord
+
+Git + GitHub-native coordination helper for concurrent contributors and agents (#99), Python standard library only. Wraps `git` and `gh` to manage structured issue claims, lease heartbeats, exclusive-area conflict checks (including KiCad Tier B single-writer files), sibling worktrees, and stale worktree/branch cleanup.
+
+- `coord.py`: `python3 tools/coord/coord.py <status|claim|heartbeat|release|cleanup>` (`--help` for options). `status [--json]` lists active/stale claims, open PRs, and worktrees; `claim` checks conflicts, posts a Claim Comment, applies `status:claimed`, verifies earliest-comment winner, and optionally creates a sibling worktree (`--worktree`); `heartbeat` extends the lease; `release` posts `Release:` and removes `status:claimed`; `cleanup` dry-runs stale worktree/branch removal (`--apply` to delete).
+- `test_coord.py`: unit tests covering claim parsing, race tie-breaking, lease liveness, area overlap/KiCad Tier B conflicts, worktree/cleanup logic, and mocked CLI flows with zero network calls (`python3 -m unittest discover -v -s tools/coord -p 'test_*.py'`).

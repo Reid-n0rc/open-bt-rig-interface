@@ -37,6 +37,56 @@ name or protocol to a particular host application.
 - If an issue's "Verify first" fact turns out false, stop and comment on the
   issue instead of guessing.
 
+## Multi-agent concurrency
+
+This protocol is agent-agnostic: it works identically for human contributors
+and any AI agent harness using plain `git` and `gh`. The optional helper
+`tools/coord/coord.py` (`status`, `claim`, `heartbeat`, `release`, `cleanup`)
+automates the same steps without adding harness lock-in.
+
+- **Horizontal concurrency vs. vertical delegation:** Multiple independent lead
+  agents (or humans) may work on separate issues concurrently. Each issue has
+  **one** lead owner who holds the claim, worktree, branch, commits and PR. Any
+  delegated specialist subagents working within an issue operate inside the
+  lead's worktree on strictly disjoint files and never create their own
+  worktrees, branches, commits or PRs.
+- **Worktree isolation:** Keep the primary checkout clean on `dev`. Run each
+  active issue in a sibling worktree outside the repository tree at
+  `../open-bt-rig-interface-wt/<issue#>-<slug>`, on branch
+  `<type>/<issue#>-<slug>` branched from `origin/dev`. Remove the worktree and
+  merged local branch once the PR merges or work is abandoned.
+- **GitHub-native claim, lease and tie-breaker:** Coordination uses the
+  workflow labels `status:claimed`, `status:blocked` and `status:needs-review`:
+  1. Before editing, run `git fetch origin` and check open PRs and
+     `status:claimed` issues for overlapping exclusive areas.
+  2. Post a structured Claim Comment with fields `Agent`, `Branch`,
+     `Lease-Until` (default +4 h UTC), `Exclusive-Areas` and `Plan`, then apply
+     `status:claimed`.
+  3. Immediately re-read the issue comments. If two contributors claim
+     concurrently, the **earliest comment timestamp wins**; the later claimant
+     posts a withdrawal comment and picks another issue.
+  4. A lease stays active while `now < Lease-Until`, a commit was pushed to the
+     declared remote branch within 4 h, or an open PR exists. Renew long tasks
+     with a push or a `Heartbeat: Lease-Until <UTC>` comment. Expired leases
+     with no recent push and no open PR may be taken over with a `Takeover`
+     comment.
+  5. When opening the PR, swap `status:claimed` → `status:needs-review`.
+- **Shared and non-mergeable file serialization:**
+  - **Shared docs:** Declare `AGENTS.md`, `CHANGELOG.md`,
+    `docs/requirements/requirements.md`, `docs/requirements/constraints.md`,
+    `THIRD_PARTY.md` or `docs/references/manifest.json` in `Exclusive-Areas:`
+    whenever editing them. If another active claim or PR holds the same file,
+    coordinate/rebase or defer (`status:blocked`).
+  - **KiCad Tier A (parallel-safe, one owner per file in `Exclusive-Areas:`):**
+    per-block hierarchical sub-sheets (`*.kicad_sch` other than the root
+    schematic), per-footprint `.kicad_mod` files and per-model 3D files.
+  - **KiCad Tier B (strictly single-writer serialized):** `*.kicad_pcb`,
+    `*.kicad_pro`, root board `*.kicad_sch`, `sym-lib-table`, `fp-lib-table`
+    and shared `*.kicad_sym` libraries. Never hold two active claims or PRs
+    editing the same Tier B file on a board revision. [`.gitattributes`](.gitattributes)
+    disables silent 3-way auto-merge (`-merge`) on KiCad S-expression and
+    project files.
+
 ## Hardware (KiCad)
 
 - **KiCad ≥ 10.0.6.** [`KICAD_VERSION`](KICAD_VERSION) is authoritative. If you
@@ -146,6 +196,7 @@ Run the same commands locally before pushing:
   board in `rev<X>` must declare the tag's variant.
 - CI script self-tests: `python3 -m unittest discover -s tools/kicad_ci -p 'test_*.py'`.
   Their KiCad fixtures are strings inside the tests; never commit `.kicad_*` fixtures.
+- Coordination helper self-tests: `python3 -m unittest discover -s tools/coord -p 'test_*.py'`.
 - Firmware host tests (PTT controller, codec against every golden vector):
   `cmake -S firmware/test -B build/fw-test && cmake --build build/fw-test && ctest --test-dir build/fw-test --output-on-failure`.
 - Firmware target build: ESP-IDF v6.0.3 (or `docker run … espressif/idf:v6.0.3`),

@@ -10,6 +10,16 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Multi-agent concurrency protocol and repository hygiene: agent-agnostic
+  workflow in `AGENTS.md`, `CONTRIBUTING.md` and `docs/developer-guide.md`
+  covering horizontal concurrency vs. vertical delegation, sibling git
+  worktrees (`../open-bt-rig-interface-wt/<issue#>-<slug>`), GitHub-native
+  claims/leases/tie-breaking with workflow labels (`status:claimed`,
+  `status:blocked`, `status:needs-review`), and serialization rules for shared
+  docs and KiCad Tier A/B files; optional `tools/coord/coord.py` helper and
+  unit tests; `.gitattributes` disabling 3-way auto-merge (`-merge`) on KiCad
+  files; `.gitignore` updated for top-level `/build/` and local agent/IDE
+  scratch directories (#99).
 - Firmware core, HAL skeleton, host tests and firmware CI. `firmware/app`
   (portable C): the protocol codec for every SPEC 0.1.0 message, config key
   and TLV, tested against every golden vector; the PTT controller implementing
