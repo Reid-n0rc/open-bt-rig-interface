@@ -22,13 +22,18 @@ import proto_codec as pc
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "protocol" / "vectors"
 
+# 96 PCM16LE samples of a 1 kHz triangle wave at 12 kHz (12 samples a period,
+# peak 9000): integers only, so the bytes are the same everywhere.
+AUDIO_8MS_DATA = b"".join((9000 - 3000 * abs(i % 12 - 6)).to_bytes(2, "little", signed=True)
+                          for i in range(96)).hex()
+
 # (vector name, message, token, fields, note)
 EXAMPLES = [
     ("hello", "HELLO", 1,
-     {"proto_major": 0, "proto_minor": 1, "proto_patch": 0, "max_payload": 1024, "flags": 0},
+     {"proto_major": 0, "proto_minor": 2, "proto_patch": 0, "max_payload": 1024, "flags": 0},
      "Host opens a session and states its protocol version."),
     ("device_info", "DEVICE_INFO", 1,
-     {"proto_major": 0, "proto_minor": 1, "proto_patch": 0, "fw_major": 0, "fw_minor": 1,
+     {"proto_major": 0, "proto_minor": 2, "proto_patch": 0, "fw_major": 0, "fw_minor": 1,
       "fw_patch": 0, "variant": "R", "hw_revision": "A", "max_payload": 1024,
       "build": "0.1.0+g1a2b3c4"},
      "Reply to HELLO. build is free UTF-8 text."),
@@ -42,7 +47,7 @@ EXAMPLES = [
         {"tlv": "RADIO_USB_SERIAL", "port": 2, "chip": 1, "vid": 0x10C4, "pid": 0xEA70,
          "interface": 1, "tx_buffer": 512},
         {"tlv": "AUDIO", "directions": 3, "codecs": 1, "rates": 3, "paths": 3,
-         "max_frame_samples": 480, "tx_buffer_samples": 2400},
+         "max_frame_samples": 115, "tx_buffer_samples": 2400},
         {"tlv": "PTT", "outputs": 7, "keepalive_min_ms": 500, "keepalive_max_ms": 10000,
          "max_tx_min_s": 10},
         {"tlv": "TONE", "max_symbols": 256, "max_tone_index": 15, "shaping": 3,
@@ -191,13 +196,13 @@ EXAMPLES = [
      "Reported after a watchdog reset: the ESP32-S3 watchdog reset the device after a lock-up; PTT went off."),
     ("keepalive", "KEEPALIVE", 0, {}, "Refreshes every protocol PTT source."),
     ("audio_start_rx", "AUDIO_START", 26,
-     {"direction": 1, "codec": 0, "sample_rate": 12000, "frame_samples": 120, "codec_param": 0,
+     {"direction": 1, "codec": 0, "sample_rate": 12000, "frame_samples": 96, "codec_param": 0,
       "start_time_us": 0},
-     "RX (radio to host) 12 kHz PCM, 10 ms frames, start now."),
+     "RX (radio to host) 12 kHz PCM, 8 ms frames (205 wire bytes: one ATT_MTU 247 notification), start now."),
     ("audio_start_tx_scheduled", "AUDIO_START", 27,
-     {"direction": 2, "codec": 0, "sample_rate": 16000, "frame_samples": 160, "codec_param": 0,
+     {"direction": 2, "codec": 0, "sample_rate": 16000, "frame_samples": 112, "codec_param": 0,
       "start_time_us": 1234567890},
-     "TX 16 kHz PCM; sample 0 plays at device time 1234567890 us."),
+     "TX 16 kHz PCM, 7 ms frames (237 wire bytes); sample 0 plays at device time 1234567890 us."),
     ("audio_start_lc3", "AUDIO_START", 28,
      {"direction": 1, "codec": 1, "sample_rate": 16000, "frame_samples": 160, "codec_param": 40,
       "start_time_us": 0},
@@ -206,6 +211,9 @@ EXAMPLES = [
     ("audio_frame", "AUDIO_FRAME", 0,
      {"seq": 7, "timestamp": 840, "flags": 0, "data": "0000ff7f0180fffe"},
      "Four PCM16LE samples (0, 32767, -32767, -257) at sample index 840."),
+    ("audio_frame_8ms", "AUDIO_FRAME", 0,
+     {"seq": 1, "timestamp": 96, "flags": 0, "data": AUDIO_8MS_DATA},
+     "A whole 8 ms frame at 12 kHz: 96 PCM16LE samples, 205 bytes on the wire (SPEC 9.4)."),
     ("audio_frame_gap", "AUDIO_FRAME", 0,
      {"seq": 65535, "timestamp": 4294967200, "flags": 1, "data": "01000200"},
      "Discontinuity flag set; seq and timestamp near their wrap points."),
@@ -307,9 +315,11 @@ def build() -> dict[str, dict]:
         "stream": _stream_example(),
     }
 
-    info = {"proto_major": 0, "proto_minor": 1, "proto_patch": 0, "flags": 1, "psm": 0x0080}
-    info_open = {"proto_major": 0, "proto_minor": 1, "proto_patch": 0, "flags": 3, "psm": 0x0080}
+    info = {"proto_major": 0, "proto_minor": 2, "proto_patch": 0, "flags": 1, "psm": 0x0080}
+    info_open = {"proto_major": 0, "proto_minor": 2, "proto_patch": 0, "flags": 3, "psm": 0x0080}
     wire = bytes.fromhex(next(m["wire_hex"] for m in messages if m["name"] == "caps_full"))
+    audio_wire = bytes.fromhex(next(m["wire_hex"] for m in messages
+                                    if m["name"] == "audio_frame_8ms"))
     gatt = {
         **header,
         "info": {"fields": info, "value_hex": pc.encode_info(info).hex(),
@@ -321,6 +331,15 @@ def build() -> dict[str, dict]:
             "wire_hex": wire.hex(),
             "chunks_hex": [c.hex() for c in pc.chunk(wire, 23)],
             "note": "The CAPS reply split into 20-byte notifications (ATT_MTU 23, the minimum).",
+        },
+        "audio_one_pdu": {
+            "att_mtu": 247,
+            "pdu": 244,
+            "max_frame_bytes": pc.audio_max_frame_bytes(244, 256),
+            "max_pcm_samples": pc.audio_max_frame_bytes(244, 256) // 2,
+            "wire_hex": audio_wire.hex(),
+            "note": "SPEC 9.4: an AUDIO_FRAME fits one notification. At ATT_MTU 247 a frame "
+                    "carries at most 231 data bytes (115 PCM16 samples); the 8 ms frame is one PDU.",
         },
     }
     return {"messages.json": {**header, "messages": messages},

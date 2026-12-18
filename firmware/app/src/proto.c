@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Host-device protocol codec (protocol/SPEC.md 0.1.0). See proto.h.
+ * Host-device protocol codec (protocol/SPEC.md 0.2.0). See proto.h.
  */
 #include "proto.h"
 
