@@ -443,6 +443,26 @@ static void test_storage_stops_at_truncated_record(void)
     TEST_ASSERT_EQUAL_INT(1, cfg_deserialize(&loaded, &board, blob, n));
 }
 
+/* Found by fuzz_cfg (#114): a blob whose record count runs past its records
+ * is invalid (-1), and cfg.h promises the defaults then. The records read
+ * before the end must not stay applied (here: the max-TX timer turned off). */
+static void test_storage_invalid_count_leaves_defaults(void)
+{
+    proto_config_t c = rec(PROTO_KEY_MAX_TX_S, 0);
+    c.value.max_tx_s.s = 0;
+    TEST_ASSERT_EQUAL_INT(PROTO_OK, cfg_set(&cfg, &board, &c));
+    uint8_t blob[CFG_BLOB_MAX];
+    size_t n = cfg_serialize(&cfg, blob, sizeof(blob));
+    blob[3] = 200;
+    uint16_t crc = proto_crc16(blob, n - 2);
+    blob[n - 2] = (uint8_t)crc;
+    blob[n - 1] = (uint8_t)(crc >> 8);
+    cfg_t loaded, defaults;
+    cfg_defaults(&defaults, &board);
+    TEST_ASSERT_EQUAL_INT(-1, cfg_deserialize(&loaded, &board, blob, n));
+    TEST_ASSERT_EQUAL_MEMORY(&defaults, &loaded, sizeof(loaded));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -463,5 +483,6 @@ int main(void)
     RUN_TEST(test_storage_rechecks_every_value);
     RUN_TEST(test_storage_stops_at_unknown_key);
     RUN_TEST(test_storage_stops_at_truncated_record);
+    RUN_TEST(test_storage_invalid_count_leaves_defaults);
     return UNITY_END();
 }

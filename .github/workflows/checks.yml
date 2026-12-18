@@ -208,6 +208,41 @@ jobs:
           path: build/fw-cov/coverage.txt
           if-no-files-found: ignore
 
+  firmware-fuzz:
+    name: Firmware fuzz smoke
+    needs: changes
+    if: needs.changes.outputs.firmware == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the fw-v* tags give the firmware version
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # libFuzzer with ASan and UBSan on the protocol and config parsers
+      # (#114): every seed from protocol/vectors, then 60 s per target.
+      - name: Build the fuzz targets and replay the seeds
+        env:
+          CC: clang
+        run: |
+          cmake -S firmware/test -B build/fw-fuzz -DFW_FUZZ=ON -DFW_FUZZ_REQUIRE_LIBFUZZER=ON
+          cmake --build build/fw-fuzz --parallel
+          ctest --test-dir build/fw-fuzz -L fuzz --output-on-failure
+
+      - name: Bounded fuzzing
+        run: cmake --build build/fw-fuzz --target fuzz-smoke
+
+      - name: Upload findings
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-fuzz-findings
+          path: build/fw-fuzz/fuzz/artifacts/
+          if-no-files-found: ignore
+
   firmware-target-build:
     name: Firmware target build (ESP-IDF)
     needs: changes
@@ -293,7 +328,7 @@ jobs:
   gate:
     name: CI gate
     needs: [changes, reuse, kicad-version, silkscreen, protocol, firmware-host-tests,
-            firmware-coverage, firmware-target-build, enclosure, kicad-release]
+            firmware-coverage, firmware-fuzz, firmware-target-build, enclosure, kicad-release]
     if: always()
     runs-on: ubuntu-latest
     steps:
