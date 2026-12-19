@@ -82,6 +82,26 @@ fixes. Once releases exist, the latest release of each line (`hw-*`, `fw-*`,
 `proto-*`) will be supported; older releases get fixes only for safety issues
 where practical.
 
+## Regulatory scope
+
+This project publishes a source-available, non-commercial reference design. It
+is **not** a manufacturer placing products on any market and makes **no**
+commitment to EU Cyber Resilience Act (CRA) Article 14 reporting timelines or to
+a fixed support period ([ADR-0014](docs/decisions/ADR-0014-rev-a-regulatory-scope.md)).
+The acknowledgement and assessment times above are volunteer goals only.
+
+Any commercial licensee or manufacturer placing units, boards, or kits on a
+market must run its own vulnerability-handling process, support period, and
+CRA Article 14 reporting under its own contact details (see
+[`COMMERCIAL.md`](COMMERCIAL.md) and
+[`docs/compliance/commercial-licensee.md`](docs/compliance/commercial-licensee.md)).
+Manufacturers may report upstream vulnerabilities affecting this reference
+design through this policy (supporting CRA Article 13(6)).
+
+This policy is engineering and operational guidance, **not legal advice**, and
+states no regulatory compliance for any build; only the maintainer states
+project compliance status ([`GOVERNANCE.md`](GOVERNANCE.md)).
+
 ## Scope notes
 
 - Third-party components (SDKs, libraries, module firmware) keep their own
@@ -89,3 +109,11 @@ where practical.
   this project is affected.
 - The FCC-certified radio module's RF behavior is the module vendor's
   responsibility; integration mistakes in this project are in scope.
+- **Physical download access (`D` and `T` units):** On development / self-build
+  (`D`) and RF/EMC test (`T`) units, no eFuses are burned, so reflashing
+  through UART0 ROM download mode or JTAG with physical access is by design and
+  is **not** a vulnerability. Bypassing the firmware update signature check
+  without physical download access **is** in scope. Commercial
+  production-locked (`P`) units are locked on the manufacturer's own production
+  line using the manufacturer's own Secure Boot v2 signing keys and secure
+  download mode ([ADR-0014 §5](docs/decisions/ADR-0014-rev-a-regulatory-scope.md#5-efuse-and-secure-boot-strategy)).

@@ -67,6 +67,41 @@ what you plan to build or sell, the expected volume, and your organization. You
 can also open a GitHub issue titled "Commercial license inquiry" to start the
 conversation. Don't put confidential details in a public issue.
 
+## Regulatory responsibilities
+
+A commercial license removes only the non-commercial copyright restriction. It
+transfers **no** regulatory compliance status, certification, or compliance
+warranty. Nothing in this repository claims that any build complies with any
+standard; compliance notes in this repository are engineering analysis, **not
+legal advice**, and only the maintainer states project compliance status
+([`GOVERNANCE.md`](GOVERNANCE.md)).
+
+- **Licensee as manufacturer:** Any commercial licensee placing products, kits,
+  or units on a market is the manufacturer of what it supplies and carries all
+  United States (FCC), European Union (RED, RoHS, REACH, WEEE, GPSR, CRA, EU
+  economic operator), and automotive/vehicular (EN 301 489 vehicular clauses,
+  UN R10) compliance obligations at its own cost. See
+  [ADR-0014 §3.3](docs/decisions/ADR-0014-rev-a-regulatory-scope.md#33-what-a-commercial-manufacturer-must-do-itself)
+  and the [commercial licensee compliance checklist](docs/compliance/commercial-licensee.md).
+- **EU firmware supply terms (CRA):** Under European Commission CRA guidance
+  (C/2026/6013), licensing source code for payment as a product can trigger CRA
+  manufacturer obligations on the licensor because the firmware's
+  non-commercial license is not CRA-qualifying free and open-source software
+  ([ADR-0014 Deviation D1](docs/decisions/ADR-0014-rev-a-regulatory-scope.md#2-deviations-from-the-fixes-proposed-in-108)).
+  Before any commercial firmware license covering the EU market is granted, the
+  parties must decide—with legal advice—how firmware is supplied under the CRA.
+- **Production security and signing keys:** Public firmware releases carry only
+  the unlocked development profile and burn no eFuses. Commercial manufacturers
+  must generate and guard their own Secure Boot v2 signing keys and apply the
+  opt-in production eFuse profile (Secure Boot v2, release-mode flash
+  encryption, JTAG disabled, direct boot disabled, secure download mode,
+  anti-rollback) on their own production line
+  ([ADR-0014 §5](docs/decisions/ADR-0014-rev-a-regulatory-scope.md#5-efuse-and-secure-boot-strategy)).
+- **Vulnerability handling:** Commercial manufacturers must operate their own
+  vulnerability-handling process, support period, and CRA Article 14 reporting,
+  and may report upstream vulnerabilities affecting the reference design through
+  [`SECURITY.md`](SECURITY.md).
+
 ## Third-party components
 
 Third-party components (libraries, SDKs, reference designs) keep their own

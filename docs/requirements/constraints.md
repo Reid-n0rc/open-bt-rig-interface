@@ -119,7 +119,9 @@ Design guidance (confirmed in the power-front-end issue):
 - input common-mode choke plus pi filter;
 - **low-EMI conversion** (silent-switcher or spread-spectrum), with the switching
   frequency chosen and filtered so it doesn't land on HF amateur bands;
-- target CISPR 25 Class 3 or better conducted and radiated emissions;
+- CISPR 25 **Class 3** as the pass level (pre-scan) for conducted and radiated
+  emissions, with **Class 5** as the conducted design target at the supply input
+  (margin reported; `#80`, [ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md));
 - vibration-rated, locking connectors.
 
 ### 3.3 Radio-sourced / USB-C input (variant R)
@@ -147,25 +149,55 @@ radio's USB port gets no power, §3.1). Use the higher USB-C current advertised 
 
 ## 4. Regulatory
 
-- **FCC-certified radio module required.** Record its FCC ID. Follow the
-  module's integration guide exactly: approved antenna type and gain, keep-out
-  area, RF trace layout.
-- The end product needs **FCC Part 15 Subpart B** (unintentional radiator,
-  Class B) SDoC, and a "Contains FCC ID: …" label.
-- **EU conformity is required** for every variant (decision change,
-  [ADR-0009](../decisions/ADR-0009-eu-compliance.md); details in
-  [`../compliance/eu.md`](../compliance/eu.md)): Radio Equipment Directive
-  2014/53/EU (safety and RF exposure, EMC, spectrum), RoHS, REACH Art. 33,
-  WEEE marking, and the Cyber Resilience Act for units placed on the market
-  from 2027-12-11. EU declaration of conformity and CE marking, by Module A
-  where the harmonised standards allow.
-- **BLE TX power** stays within both the FCC grant (10.3 dBm conducted) and the
-  module's EU type examination (9.96 dBm e.i.r.p.), which keeps it below
-  EN 300 328's 10 dBm e.i.r.p. adaptivity threshold.
-- Every part is RoHS-compliant, with RoHS and REACH SVHC status in the BOM notes.
-- ISED: optional, later.
-- No metal over the module antenna, unless the module is certified with an
-  external antenna.
+- **Revision A scope ([ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md)):**
+  Revision A is a non-commercial reference design for self-build. The project
+  does not place units on any market, does not CE-mark or apply WEEE markings in
+  project artwork or silkscreen, and makes no compliance claim.
+- **FCC-certified radio module required** (`2AC7Z-ESPS3MINI1`, ESP32-S3-MINI-1-N8;
+  [`../compliance/fcc.md`](../compliance/fcc.md)): use only the module's integral
+  PCB antenna (no antenna change), follow keep-out and enclosure clearance
+  (`fcc.md` §1.1–1.2), keep Wi-Fi off, observe 20 cm separation (fixed or mobile
+  use only), and place no metal over the module antenna (unless certified with an
+  external antenna). Project regulatory label artwork carries only the "Contains
+  FCC ID: 2AC7Z-ESPS3MINI1" label, and neither project artwork nor PCB silkscreen
+  carries a CE mark or WEEE symbol.
+- **Regional BLE TX-power jumper (`#128`, ADR-0014):** the board carries a US/EU
+  region jumper read at boot. **US** is capped at **+9 dBm** (highest ESP-IDF step
+  ≤ 10.3 dBm conducted FCC grant limit); **EU** is capped at **+6 dBm** on the
+  **3.96 dBi (verify, `#115`)** integral PCB antenna gain basis (≤ 9.96 dBm e.i.r.p.
+  module EU test and below EN 300 328's 10 dBm adaptivity threshold), falling to
+  **+3 dBm** if `#115` confirms 4.54 dBi. The host protocol can only lower BLE TX
+  power below the active regional cap, never raise it. Commercial EU units must
+  make the region setting non-user-changeable and verify e.i.r.p. by measurement.
+- **Design hooks kept for a commercial manufacturer:**
+  - **Parts:** every part is RoHS-compliant with the distributor's RoHS status
+    in the BOM notes, and REACH SVHC status recorded where published.
+  - **Enclosure label space:** sized for the FCC ID label and for EU markings
+    (CE, WEEE, type/serial number, manufacturer and EU economic operator address);
+    EU markings are applied only by a manufacturer.
+  - **EMC and firmware security design targets:** FCC Part 15B Class B,
+    EN 55032 Class B, EN 301 489-1/-17, variant M CISPR 25 (§3.2), and CRA Annex I
+    Part I firmware and protocol controls (`#64`) as engineering design targets,
+    plus a build option to remove the USB network function (ADR-0014 §3.4).
+  - **Firmware security profiles and eFuses:** the unlocked development profile is
+    the default (burns no eFuses; public releases carry only the development-profile
+    image, with signed release images checked on update and UART0 download open);
+    production security options (Secure Boot v2, flash encryption, JTAG and
+    direct-boot disable, secure download mode, anti-rollback) live in a separate
+    opt-in configuration (ADR-0014 §5).
+  - **Engineering tests (measurements, not compliance claims):** FCC Part 15B
+    Class B pre-scan and KDB 996369 D04 spot check (`#81`), and variant M bench
+    robustness and pre-scan (`#80`), recorded when equipment or a lab is available.
+- **Market obligations sit with any commercial licensee or manufacturer**
+  ([`../compliance/commercial-licensee.md`](../compliance/commercial-licensee.md),
+  [`COMMERCIAL.md`](../../COMMERCIAL.md)): FCC Part 15B SDoC (47 CFR 15.101) and
+  KDB 996369 D04 spot check for marketed US units; and for EU market placement,
+  Radio Equipment Directive (RED) conformity assessment, EU declaration of
+  conformity and CE marking, RoHS technical documentation (EN IEC 63000), WEEE
+  marking and registration, EU economic operator, GPSR, CRA conformity, Art. 14
+  reporting and ≥ 5-year support period, and any UN R10 applicability reading and
+  vehicular declaration.
+- **ISED:** optional, later.
 
 ## 5. RF environment
 
@@ -259,9 +291,12 @@ The device operates next to HF transmitters of 100 W or more.
 - No radio-specific logic in the core (transparent CAT).
 - The protocol is versioned, with capability discovery. Configuration happens
   over Bluetooth.
-- Signed firmware updates that the user can install are required for EU
-  conformity (Cyber Resilience Act, [ADR-0009](../decisions/ADR-0009-eu-compliance.md));
-  OTA remains optional.
+- Every release image is signed and verified by the firmware before accepting an
+  update, targeting the Cyber Resilience Act design controls
+  ([ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md)); OTA remains
+  optional. The default development build burns no eFuses; production security
+  options (Secure Boot v2, flash encryption, secure download mode) live in a
+  separate opt-in configuration.
 
 ## 11. Environmental and mechanical
 
@@ -273,7 +308,8 @@ The device operates next to HF transmitters of 100 W or more.
 - **3D-printed enclosure:** parametric CAD source in `hardware/enclosure/`,
   printable without supports where possible, antenna keep-out respected, mounting
   and strain relief, space for the FCC ID label and the EU markings (CE,
-  WEEE, type or serial number, manufacturer and EU operator address). STL/3MF are generated and
+  WEEE, type or serial number, manufacturer and EU operator address; EU markings
+  are applied only by a manufacturer). STL/3MF are generated and
   attached to releases.
 - Size target: **TBD by maintainer.**
 
