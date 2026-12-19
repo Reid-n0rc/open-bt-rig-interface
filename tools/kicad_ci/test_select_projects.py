@@ -57,6 +57,19 @@ class SelectTests(unittest.TestCase):
         self.assertEqual((entry["erc"], entry["drc"]), (False, True))
         self.assertEqual(entry["pcb"], f"{BOARD}/board.kicad_pcb")
 
+    def test_critical_routing_lock_change_runs_drc_only(self):
+        iface = "hardware/boards/interface/revA"
+        make_tree(self.root, [
+            f"{iface}/interface.kicad_pro",
+            f"{iface}/interface.kicad_sch",
+            f"{iface}/interface.kicad_pcb",
+            f"{iface}/critical-routing.lock.json",
+        ])
+        plan = self.plan([f"{iface}/critical-routing.lock.json"])
+        self.assertEqual(len(plan), 1)
+        self.assertEqual((plan[0]["erc"], plan[0]["drc"]), (False, True))
+        self.assertEqual(plan[0]["pcb"], f"{iface}/interface.kicad_pcb")
+
     def test_project_wide_files_run_both(self):
         make_tree(self.root, FULL_PROJECT + [f"{BOARD}/board.kicad_dru", f"{BOARD}/fp-lib-table"])
         for changed in (f"{BOARD}/board.kicad_pro", f"{BOARD}/board.kicad_dru",
