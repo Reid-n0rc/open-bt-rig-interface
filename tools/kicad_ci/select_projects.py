@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: MIT
 """Decide which KiCad projects need ERC and/or DRC for a set of changed files.
 
-Rules: a changed schematic triggers ERC, a changed PCB triggers DRC, and
-project-wide files trigger both. Library, CI-script, workflow and
-KICAD_VERSION changes trigger every check on every project.
+Rules: a changed schematic triggers ERC, a changed PCB or critical-routing lock
+manifest triggers DRC, and project-wide files trigger both. Library, CI-script,
+workflow and KICAD_VERSION changes trigger every check on every project.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from pathlib import Path, PurePosixPath
 HARDWARE_DIR = "hardware"
 ERC_SUFFIXES = {".kicad_sch"}
 DRC_SUFFIXES = {".kicad_pcb"}
+DRC_NAMES = {"critical-routing.lock.json"}
 BOTH_SUFFIXES = {".kicad_pro", ".kicad_dru"}
 BOTH_NAMES = {"sym-lib-table", "fp-lib-table"}
 GLOBAL_PREFIXES = ("hardware/lib/", "tools/kicad_ci/")
@@ -65,7 +66,7 @@ def wanted_checks(path: str) -> tuple[bool, bool] | None:
     p = PurePosixPath(path)
     if p.suffix in ERC_SUFFIXES:
         return True, False
-    if p.suffix in DRC_SUFFIXES:
+    if p.suffix in DRC_SUFFIXES or p.name in DRC_NAMES:
         return False, True
     if p.suffix in BOTH_SUFFIXES or p.name in BOTH_NAMES:
         return True, True
