@@ -6,7 +6,6 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 149 | [CI / KiCad: add ADR-0013 critical-net lock check, pin-map check, KICADROUTINGTOOLS_VERSION, and variant netlist default](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/149) | 2026-12-18T20:52:31Z | ci, status:claimed |
 
 ## Available Issues (agent-ready)
 
@@ -17,6 +16,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-18T20:47:50Z | status:needs-review |
 | 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-18T20:29:33Z | status:needs-review |
 
 ## Recently Merged
