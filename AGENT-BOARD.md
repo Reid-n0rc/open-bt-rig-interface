@@ -6,6 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 151 | [Docs: apply accepted ADR-0014 regulatory scope, commercial licensee checklist, and requirement edits](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/151) | 2026-12-19T02:31:55Z | documentation, status:claimed |
 
 ## Available Issues (agent-ready)
 
