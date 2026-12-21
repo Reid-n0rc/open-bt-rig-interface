@@ -6,7 +6,6 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 127 | [Firmware (esp-idf): SC-only mode blocks all bonded Just Works hosts; two concurrency defects from #118 review](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/127) | 2026-12-18T17:13:49Z | bug, firmware, status:claimed |
 
 ## Available Issues (agent-ready)
 
