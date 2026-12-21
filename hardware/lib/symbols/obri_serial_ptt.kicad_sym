@@ -506,6 +506,87 @@
 						(font
 							(size 1.27 1.27))))))
 		(embedded_fonts no))
+	(symbol "CDSOD323-T15C"
+		(pin_names
+			(offset 0.508))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at -2.54 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "CDSOD323-T15C"
+			(at -2.54 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.bourns.com/pdfs/CDSOD323-TxxC.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Bidirectional TVS diode, 15 V stand-off, 16.7 V min breakdown, 350 W 8/20 us, SOD-323 (symmetric: pins 1 and 2)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(symbol "CDSOD323-T15C_0_1"
+			(rectangle
+				(start -2.54 2.54)
+				(end 2.54 -2.54)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "CDSOD323-T15C_1_1"
+			(pin passive line
+				(at 0 5.08 270)
+				(length 2.54)
+				(name "K1"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 2.54)
+				(name "K2"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27))))))
+		(embedded_fonts no))
 	(symbol "Jack_TRRS_54-00177"
 		(pin_names
 			(offset 0.508))
@@ -917,87 +998,6 @@
 						(font
 							(size 1.27 1.27))))
 				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27))))))
-		(embedded_fonts no))
-	(symbol "PESD24VL1BA"
-		(pin_names
-			(offset 0.508))
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "D"
-			(at -2.54 7.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Value" "PESD24VL1BA"
-			(at -2.54 -7.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD24VL1BA.pdf"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" "Bidirectional ESD protection diode, 24 V, SOD-323 (pins: cathode 1, cathode 2)"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(symbol "PESD24VL1BA_0_1"
-			(rectangle
-				(start -2.54 2.54)
-				(end 2.54 -2.54)
-				(stroke
-					(width 0.254)
-					(type default))
-				(fill
-					(type background))))
-		(symbol "PESD24VL1BA_1_1"
-			(pin passive line
-				(at 0 5.08 270)
-				(length 2.54)
-				(name "K1"
-					(effects
-						(font
-							(size 1.27 1.27))))
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)))))
-			(pin passive line
-				(at 0 -5.08 90)
-				(length 2.54)
-				(name "K2"
-					(effects
-						(font
-							(size 1.27 1.27))))
-				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27))))))
@@ -1818,7 +1818,7 @@
 						(font
 							(size 1.27 1.27))))))
 		(embedded_fonts no))
-	(symbol "TLV803EA29DBZR"
+	(symbol "TLV803EA29RDBZR"
 		(pin_names
 			(offset 0.508))
 		(exclude_from_sim no)
@@ -1834,7 +1834,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "TLV803EA29DBZR"
+		(property "Value" "TLV803EA29RDBZR"
 			(at -12.7 -7.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1858,7 +1858,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Description" "Supervisor, 2.93 V, open-drain active-low reset, 200 ms delay, SOT-23 (standard pinout)"
+		(property "Description" "Supervisor, 2.93 V, open-drain active-low reset, 200 ms delay, SOT-23 (R pinout: 1 RESET, 2 GND, 3 VDD)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1866,7 +1866,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(symbol "TLV803EA29DBZR_0_1"
+		(symbol "TLV803EA29RDBZR_0_1"
 			(rectangle
 				(start -12.7 2.54)
 				(end 12.7 -2.54)
@@ -1875,7 +1875,7 @@
 					(type default))
 				(fill
 					(type background))))
-		(symbol "TLV803EA29DBZR_1_1"
+		(symbol "TLV803EA29RDBZR_1_1"
 			(pin power_in line
 				(at -15.24 0 0)
 				(length 2.54)
@@ -1894,7 +1894,7 @@
 					(effects
 						(font
 							(size 1.27 1.27))))
-				(number "2"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)))))
@@ -1905,7 +1905,7 @@
 					(effects
 						(font
 							(size 1.27 1.27))))
-				(number "1"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27))))))
