@@ -765,6 +765,95 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no))
+		(symbol "obri_audio:CDSOD323-T15C"
+			(pin_names
+				(offset 0.508))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at -7.62 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Value" "CDSOD323-T15C"
+				(at -7.62 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Footprint" "Diode_SMD:D_SOD-323"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" "https://www.bourns.com/pdfs/CDSOD323-TxxC.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "Bidirectional TVS/ESD diode, 15 V stand-off, VBR >= 16.7 V, VC 24 V at 1 A, 3 pF, SOD-323"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "ESD TVS bidirectional"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "CDSOD323-T15C_0_1"
+				(rectangle
+					(start -7.62 2.54)
+					(end 7.62 -2.54)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type background))))
+			(symbol "CDSOD323-T15C_1_1"
+				(pin passive line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "K1"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "K2"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
 		(symbol "obri_audio:Jack_TRRS_54-00177"
 			(pin_names
 				(offset 0.508))
@@ -1012,95 +1101,6 @@
 					(at 0 -7.62 90)
 					(length 2.54)
 					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27))))))
-			(embedded_fonts no))
-		(symbol "obri_audio:PESD24VL1BA"
-			(pin_names
-				(offset 0.508))
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at -7.62 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(justify left)))
-			(property "Value" "PESD24VL1BA"
-				(at -7.62 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(justify left)))
-			(property "Footprint" "Diode_SMD:D_SOD-323"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD24VL1BA.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "Description" "Bidirectional ESD protection diode, 24 V stand-off, SOD-323 (pin map owned by serial_ptt)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "ki_keywords" "ESD TVS bidirectional"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(symbol "PESD24VL1BA_0_1"
-				(rectangle
-					(start -7.62 2.54)
-					(end 7.62 -2.54)
-					(stroke
-						(width 0.254)
-						(type default))
-					(fill
-						(type background))))
-			(symbol "PESD24VL1BA_1_1"
-				(pin passive line
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "K1"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)))))
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "K2"
 						(effects
 							(font
 								(size 1.27 1.27))))
@@ -3316,6 +3316,170 @@
 		(uuid "2e786f35-062a-587e-bae7-f99b58668b75"))
 	(wire
 		(pts
+			(xy 88.9 77.47)
+			(xy 88.9 74.93))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "12897579-e80e-5d0c-8e91-e3f3def391d6"))
+	(label "AUD_AVDD_3V0"
+		(at 88.9 74.93 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "e32c2912-a8a1-5eff-962d-6f015824cbae"))
+	(wire
+		(pts
+			(xy 88.9 85.09)
+			(xy 88.9 87.63))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1fbd7919-db8b-56d8-aa7e-0d6671facae2"))
+	(symbol
+		(lib_id "power:GND")
+		(at 88.9 87.63 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "43b35546-61fa-50bc-9bb9-2a21f9120e91")
+		(property "Reference" "#PWRaudio016"
+			(at 91.44 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 91.44 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 88.9 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 88.9 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 88.9 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "d749b77e-cb5e-5bfb-bf1b-230dbce5015c"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
+					(reference "#PWRaudio016")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 107.95 77.47)
+			(xy 107.95 74.93))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "29d10974-7a03-55a3-a99b-2929e427e435"))
+	(label "AUD_AVDD_3V0"
+		(at 107.95 74.93 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "11a5edc7-f418-53ca-89ca-4ba779867a86"))
+	(wire
+		(pts
+			(xy 107.95 85.09)
+			(xy 107.95 87.63))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "ffba8463-dd2c-57a8-b0fb-da00c3ebe8f6"))
+	(symbol
+		(lib_id "power:GND")
+		(at 107.95 87.63 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "ebbe264c-0005-5954-b655-59eda4771ba1")
+		(property "Reference" "#PWRaudio017"
+			(at 110.49 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 110.49 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 107.95 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 107.95 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 107.95 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "68ca4b1d-7fe3-5652-b2a1-69d6d9c2dafd"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
+					(reference "#PWRaudio017")
+					(unit 1)))))
+	(wire
+		(pts
 			(xy 127 77.47)
 			(xy 127 74.93))
 		(stroke
@@ -3328,7 +3492,7 @@
 			(font
 				(size 1.27 1.27))
 			(justify left bottom))
-		(uuid "e32c2912-a8a1-5eff-962d-6f015824cbae"))
+		(uuid "d693ed6e-39a0-59b7-9e56-329113389cde"))
 	(wire
 		(pts
 			(xy 127 85.09)
@@ -3347,8 +3511,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "43b35546-61fa-50bc-9bb9-2a21f9120e91")
-		(property "Reference" "#PWRaudio016"
+		(uuid "69279b8f-83c5-5259-898d-c484539c54d1")
+		(property "Reference" "#PWRaudio018"
 			(at 129.54 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3390,175 +3554,93 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "d749b77e-cb5e-5bfb-bf1b-230dbce5015c"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
-					(reference "#PWRaudio016")
-					(unit 1)))))
-	(wire
-		(pts
-			(xy 139.7 77.47)
-			(xy 139.7 74.93))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "b205913f-d30c-5f38-b091-aac0f3696bb4"))
-	(label "AUD_AVDD_3V0"
-		(at 139.7 74.93 90.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "11a5edc7-f418-53ca-89ca-4ba779867a86"))
-	(wire
-		(pts
-			(xy 139.7 85.09)
-			(xy 139.7 87.63))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "15430792-cc4a-52bd-a4f4-8e2c5813804d"))
-	(symbol
-		(lib_id "power:GND")
-		(at 139.7 87.63 0.0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "ebbe264c-0005-5954-b655-59eda4771ba1")
-		(property "Reference" "#PWRaudio017"
-			(at 142.24 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)
-				(hide yes)))
-		(property "Value" "GND"
-			(at 142.24 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" ""
-			(at 139.7 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" ""
-			(at 139.7 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 139.7 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "68ca4b1d-7fe3-5652-b2a1-69d6d9c2dafd"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
-					(reference "#PWRaudio017")
-					(unit 1)))))
-	(wire
-		(pts
-			(xy 152.4 77.47)
-			(xy 152.4 74.93))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "6bdc115b-2d93-58b7-bb87-3fbdef75192b"))
-	(label "AUD_AVDD_3V0"
-		(at 152.4 74.93 90.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "d693ed6e-39a0-59b7-9e56-329113389cde"))
-	(wire
-		(pts
-			(xy 152.4 85.09)
-			(xy 152.4 87.63))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "7e2bb57b-c383-5a99-9dd7-65189abbb0a2"))
-	(symbol
-		(lib_id "power:GND")
-		(at 152.4 87.63 0.0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "69279b8f-83c5-5259-898d-c484539c54d1")
-		(property "Reference" "#PWRaudio018"
-			(at 154.94 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)
-				(hide yes)))
-		(property "Value" "GND"
-			(at 154.94 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" ""
-			(at 152.4 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" ""
-			(at 152.4 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 152.4 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
 			(uuid "cc196436-662c-5dfe-8f84-4101763744e1"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
 					(reference "#PWRaudio018")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 146.05 77.47)
+			(xy 146.05 74.93))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "57108bcf-22e1-5a80-82d2-2e87a8bc8c9e"))
+	(label "AUD_AVDD_3V0"
+		(at 146.05 74.93 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "73010abe-fee1-5d98-8f59-e4b10f4e57fa"))
+	(wire
+		(pts
+			(xy 146.05 85.09)
+			(xy 146.05 87.63))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "2879b7ec-1ed2-5b7e-a710-1fa12cfb6059"))
+	(symbol
+		(lib_id "power:GND")
+		(at 146.05 87.63 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "41561566-98a8-5fd7-8373-2587e585618c")
+		(property "Reference" "#PWRaudio019"
+			(at 148.59 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 148.59 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 146.05 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 146.05 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 146.05 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "eb590d10-51b4-5438-a949-dff028baccab"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
+					(reference "#PWRaudio019")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3568,13 +3650,13 @@
 			(width 0)
 			(type default))
 		(uuid "72e59b8b-f9a2-5fa2-bf47-4a8c08573f76"))
-	(label "AUD_AVDD_3V0"
+	(label "CODEC_DVDD_1V8"
 		(at 165.1 74.93 90.0)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify left bottom))
-		(uuid "73010abe-fee1-5d98-8f59-e4b10f4e57fa"))
+		(uuid "2fdbeb5e-7d83-54e5-aed4-36b277acf906"))
 	(wire
 		(pts
 			(xy 165.1 85.09)
@@ -3593,8 +3675,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "41561566-98a8-5fd7-8373-2587e585618c")
-		(property "Reference" "#PWRaudio019"
+		(uuid "e674d06f-a627-5cf8-bea2-ec6f12f73259")
+		(property "Reference" "#PWRaudio020"
 			(at 167.64 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3636,88 +3718,6 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "eb590d10-51b4-5438-a949-dff028baccab"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
-					(reference "#PWRaudio019")
-					(unit 1)))))
-	(wire
-		(pts
-			(xy 177.8 77.47)
-			(xy 177.8 74.93))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "22478c22-bed6-5b06-b261-f8bced81bcf7"))
-	(label "CODEC_DVDD_1V8"
-		(at 177.8 74.93 90.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "2fdbeb5e-7d83-54e5-aed4-36b277acf906"))
-	(wire
-		(pts
-			(xy 177.8 85.09)
-			(xy 177.8 87.63))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "b48469f4-073d-5f32-b942-2b7b9ac05e57"))
-	(symbol
-		(lib_id "power:GND")
-		(at 177.8 87.63 0.0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "e674d06f-a627-5cf8-bea2-ec6f12f73259")
-		(property "Reference" "#PWRaudio020"
-			(at 180.34 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)
-				(hide yes)))
-		(property "Value" "GND"
-			(at 180.34 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" ""
-			(at 177.8 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" ""
-			(at 177.8 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 177.8 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
 			(uuid "03e11709-7477-5a0f-b33d-b76e062654f5"))
 		(instances
 			(project "interface"
@@ -3726,15 +3726,15 @@
 					(unit 1)))))
 	(wire
 		(pts
-			(xy 190.5 77.47)
-			(xy 190.5 74.93))
+			(xy 184.15 77.47)
+			(xy 184.15 74.93))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "fcaa6af3-9530-5001-88a8-406b5795d440"))
+		(uuid "dbdac106-15bd-54e3-89fa-2cba780d89b2"))
 	(symbol
 		(lib_id "power:+3V3")
-		(at 190.5 74.93 0.0)
+		(at 184.15 74.93 0.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3744,7 +3744,7 @@
 		(dnp no)
 		(uuid "d444ced5-b6d8-5111-9147-eaa5b792da0a")
 		(property "Reference" "#PWRaudio021"
-			(at 193.04 73.66 0)
+			(at 186.69 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3753,7 +3753,7 @@
 				(justify left)
 				(hide yes)))
 		(property "Value" "+3V3"
-			(at 193.04 76.2 0)
+			(at 186.69 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3761,7 +3761,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" ""
-			(at 190.5 74.93 0)
+			(at 184.15 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3769,7 +3769,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 190.5 74.93 0)
+			(at 184.15 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3777,7 +3777,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 190.5 74.93 0)
+			(at 184.15 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3793,15 +3793,15 @@
 					(unit 1)))))
 	(wire
 		(pts
-			(xy 190.5 85.09)
-			(xy 190.5 87.63))
+			(xy 184.15 85.09)
+			(xy 184.15 87.63))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "8e309ada-d65f-5cca-aba6-8ad0e80dad6d"))
+		(uuid "c3147789-e536-5740-be71-7d62c0b55816"))
 	(symbol
 		(lib_id "power:GND")
-		(at 190.5 87.63 0.0)
+		(at 184.15 87.63 0.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3811,7 +3811,7 @@
 		(dnp no)
 		(uuid "97549932-b4f1-5fd9-920c-d57f072e0b84")
 		(property "Reference" "#PWRaudio022"
-			(at 193.04 86.36 0)
+			(at 186.69 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3820,7 +3820,7 @@
 				(justify left)
 				(hide yes)))
 		(property "Value" "GND"
-			(at 193.04 88.9 0)
+			(at 186.69 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3828,7 +3828,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" ""
-			(at 190.5 87.63 0)
+			(at 184.15 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3836,7 +3836,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 190.5 87.63 0)
+			(at 184.15 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3844,7 +3844,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 190.5 87.63 0)
+			(at 184.15 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3994,12 +3994,12 @@
 					(unit 1)))))
 	(text "Decoupling at the pins: C205 AVDD(25); C206+C207 DRVDD(18);\nC208 DRVDD(24); C209 DVDD(32) (+C204 at U203); C210+C211 IOVDD(7)"
 		(exclude_from_sim no)
-		(at 127 50.8 0)
+		(at 88.9 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify left top))
-		(uuid "88c8a814-cf11-5178-9e70-55c1c890f3fb"))
+		(uuid "a633d870-b61f-5b1c-9d97-803498406a62"))
 	(wire
 		(pts
 			(xy 124.46 194.31)
@@ -4338,7 +4338,7 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
 					(reference "#PWRaudio026")
 					(unit 1)))))
-	(text "CODEC DIGITAL (ADR-0002 Clocking; nets.md)\nCodec = I2S master (BCLK, WCLK out), ESP32-S3 = slave.\nI2C address 0x18 (001 1000), fixed in the codec.\nMCLK = CLK_MCLK 2.304 MHz (33R at the source, core_clock) via JP201\n  (0R link, the only MCLK source; no 16 MHz fallback: no free GPIO).\n  PLL P=3 R=8 J=16 D=0 -> 98.304 MHz -> fs = 48 kHz.\nR202-R204 33R: source termination of the codec outputs BCLK, WCLK,\n  DOUT, for emissions (verify). RESET: R209 100k pull-down keeps the\n  codec in reset with the MCU; C212 1n to DVSS (SLAS510G 10.3.1)."
+	(text "CODEC DIGITAL (ADR-0002 Clocking; nets.md)\nCodec = I2S master (BCLK, WCLK out), ESP32-S3 = slave.\nI2C address 0x18 (001 1000), fixed in the codec.\nMCLK = CLK_MCLK 2.304 MHz (33R at the source, core_clock) via JP201\n  (0R link, the only MCLK source; no 16 MHz fallback: no free GPIO;\n  own BOM line and note, review A4-11).\n  PLL P=3 R=8 J=16 D=0 -> 98.304 MHz -> fs = 48 kHz.\nR202-R204 33R: source termination of the codec outputs BCLK, WCLK,\n  DOUT, for emissions (verify). RESET: R209 100k pull-down keeps the\n  codec in reset with the MCU; C212 1n to DVSS (SLAS510G 10.3.1)."
 		(exclude_from_sim no)
 		(at 20.32 198.12 0)
 		(effects
@@ -4378,14 +4378,14 @@
 		(uuid "3d89db7d-1ca2-51cc-ad09-279dce07d36d"))
 	(wire
 		(pts
-			(xy 247.65 41.91)
-			(xy 247.65 39.37))
+			(xy 251.46 41.91)
+			(xy 251.46 39.37))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "2907da9f-d16a-52a6-8633-e0403c97710e"))
+		(uuid "d7efda75-9527-5620-b24d-37ac97026c67"))
 	(label "AUD_TX_AC"
-		(at 247.65 39.37 90.0)
+		(at 251.46 39.37 90.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4393,14 +4393,14 @@
 		(uuid "1848f41e-4459-5b39-a4f4-146926b89789"))
 	(wire
 		(pts
-			(xy 247.65 49.53)
-			(xy 247.65 52.07))
+			(xy 251.46 49.53)
+			(xy 251.46 52.07))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "416bc7be-7abf-5d68-a43d-9d30bccfc29e"))
+		(uuid "8935b8b0-2402-58d9-bae9-4e3c2f6645ee"))
 	(label "AUD_TX_PAD"
-		(at 247.65 52.07 270.0)
+		(at 251.46 52.07 270.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4408,14 +4408,14 @@
 		(uuid "67b94bb5-781f-5d48-98a8-fd498154f12e"))
 	(wire
 		(pts
-			(xy 261.62 41.91)
-			(xy 261.62 39.37))
+			(xy 269.24 41.91)
+			(xy 269.24 39.37))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "7451ac62-d1b3-5ac3-b885-2533aac5bf55"))
+		(uuid "51005795-a3a2-5a60-bbbb-fe1cfe907721"))
 	(label "AUD_TX_PAD"
-		(at 261.62 39.37 90.0)
+		(at 269.24 39.37 90.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4423,15 +4423,15 @@
 		(uuid "a72f2a0b-d711-59e3-b20d-765535808d15"))
 	(wire
 		(pts
-			(xy 261.62 49.53)
-			(xy 261.62 52.07))
+			(xy 269.24 49.53)
+			(xy 269.24 52.07))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "5539cbd1-70ca-501d-bc84-07b6b37031d5"))
+		(uuid "d7136936-107a-58d8-b471-9496a1cb0eb5"))
 	(symbol
 		(lib_id "power:GND")
-		(at 261.62 52.07 0.0)
+		(at 269.24 52.07 0.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4441,7 +4441,7 @@
 		(dnp no)
 		(uuid "9d4dc148-a3cc-5b1b-ba6c-35b9739a7261")
 		(property "Reference" "#PWRaudio027"
-			(at 264.16 50.8 0)
+			(at 271.78 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4450,7 +4450,7 @@
 				(justify left)
 				(hide yes)))
 		(property "Value" "GND"
-			(at 264.16 53.34 0)
+			(at 271.78 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4458,7 +4458,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" ""
-			(at 261.62 52.07 0)
+			(at 269.24 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4466,7 +4466,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 261.62 52.07 0)
+			(at 269.24 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4474,7 +4474,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 261.62 52.07 0)
+			(at 269.24 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4490,14 +4490,14 @@
 					(unit 1)))))
 	(wire
 		(pts
-			(xy 275.59 41.91)
-			(xy 275.59 39.37))
+			(xy 287.02 41.91)
+			(xy 287.02 39.37))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "3c6627d2-c1d1-588c-8657-2d2bd62da014"))
+		(uuid "22c04d1e-6d58-5e3c-a83c-9aefbd8371d2"))
 	(label "AUD_TX_PAD"
-		(at 275.59 39.37 90.0)
+		(at 287.02 39.37 90.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4505,14 +4505,14 @@
 		(uuid "ad27115a-03eb-57cd-969c-23de8a31c41d"))
 	(wire
 		(pts
-			(xy 275.59 49.53)
-			(xy 275.59 52.07))
+			(xy 287.02 49.53)
+			(xy 287.02 52.07))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "defb25c5-9594-5af4-8dab-0b21fa85eaea"))
+		(uuid "e470d152-5a7b-5d8a-bf1b-baf80aaf14cd"))
 	(label "AUD_TX_J"
-		(at 275.59 52.07 270.0)
+		(at 287.02 52.07 270.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4520,14 +4520,14 @@
 		(uuid "de21dc0a-86f9-549b-836a-c662cb6aa896"))
 	(wire
 		(pts
-			(xy 289.56 41.91)
-			(xy 289.56 39.37))
+			(xy 304.8 41.91)
+			(xy 304.8 39.37))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "0054e531-cf50-5dfa-a280-25ec2df17dee"))
+		(uuid "acd95147-aca7-5f03-963e-cba61e9c3145"))
 	(label "AUD_TX_J"
-		(at 289.56 39.37 90.0)
+		(at 304.8 39.37 90.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4535,15 +4535,15 @@
 		(uuid "f7f63256-b1d9-5e9b-bd38-01465a44b6a8"))
 	(wire
 		(pts
-			(xy 289.56 49.53)
-			(xy 289.56 52.07))
+			(xy 304.8 49.53)
+			(xy 304.8 52.07))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "a9b42c44-9380-5431-8e52-afd44da9ad99"))
+		(uuid "883858be-f6cb-5a1d-ac49-6bcfa5f7493a"))
 	(symbol
 		(lib_id "power:GND")
-		(at 289.56 52.07 0.0)
+		(at 304.8 52.07 0.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4553,7 +4553,7 @@
 		(dnp no)
 		(uuid "a5d03273-a071-5bbd-ba71-25ef16c9507d")
 		(property "Reference" "#PWRaudio028"
-			(at 292.1 50.8 0)
+			(at 307.34 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4562,7 +4562,7 @@
 				(justify left)
 				(hide yes)))
 		(property "Value" "GND"
-			(at 292.1 53.34 0)
+			(at 307.34 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4570,7 +4570,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" ""
-			(at 289.56 52.07 0)
+			(at 304.8 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4578,7 +4578,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 289.56 52.07 0)
+			(at 304.8 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4586,7 +4586,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 289.56 52.07 0)
+			(at 304.8 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4602,14 +4602,14 @@
 					(unit 1)))))
 	(wire
 		(pts
-			(xy 303.53 35.56)
-			(xy 303.53 33.02))
+			(xy 322.58 35.56)
+			(xy 322.58 33.02))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "1544cdea-8320-59f4-a1a3-fefc7884d3e8"))
+		(uuid "c0b83cf4-7096-5f9f-ba1d-594f3b57d0a1"))
 	(label "AUD_TX_J"
-		(at 303.53 33.02 90)
+		(at 322.58 33.02 90)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4617,15 +4617,15 @@
 		(uuid "bb05d93e-35d4-5e1d-8188-01a1bfe3f5c9"))
 	(wire
 		(pts
-			(xy 303.53 55.88)
-			(xy 303.53 58.42))
+			(xy 322.58 55.88)
+			(xy 322.58 58.42))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "696f4cb7-2840-5f0b-9549-5a3fc277a6a2"))
+		(uuid "dde2dabf-5b88-5c03-8cc1-8b7f10ba4be4"))
 	(symbol
 		(lib_id "power:GND")
-		(at 303.53 58.42 0)
+		(at 322.58 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4635,7 +4635,7 @@
 		(dnp no)
 		(uuid "2e0e4de9-9123-5d29-8e69-d2a2bc7b0cc7")
 		(property "Reference" "#PWRaudio029"
-			(at 306.07 57.15 0)
+			(at 325.12 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4644,7 +4644,7 @@
 				(justify left)
 				(hide yes)))
 		(property "Value" "GND"
-			(at 306.07 59.69 0)
+			(at 325.12 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4652,7 +4652,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" ""
-			(at 303.53 58.42 0)
+			(at 322.58 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4660,7 +4660,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 303.53 58.42 0)
+			(at 322.58 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4668,7 +4668,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 303.53 58.42 0)
+			(at 322.58 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4682,14 +4682,109 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
 					(reference "#PWRaudio029")
 					(unit 1)))))
-	(text "TX (ADR-0012 D8): HPLOUT single-ended (left DAC). HPLCOM powered down\nand left open (no-connect: driver off, nothing to terminate);\nshort-circuit protection on (SLAS510G 10.3.10).\nFull scale 0.707 Vrms = 2.0 Vpp at 0 dB; 1.85 Vpp into 600R after R205.\nC213 10u X7R 25 V: 1/(2pi x 10u x 647R) = 25 Hz into 600R; 1.6 Hz into 10k.\nR206 DNP 470R: mic-level pad. Fit R206 and make R205 4.7k (anti-surge\n  0603): 470/(4700+470) = -20.8 dB. C214 1n C0G + D201 at the jack."
+	(wire
+		(pts
+			(xy 198.12 22.86)
+			(xy 195.58 22.86))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "63780caf-4ad9-539a-880c-9dfc3875bce5"))
+	(symbol
+		(lib_id "power:GND")
+		(at 195.58 22.86 270.0)
+		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
-		(at 223.52 68.58 0)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "712562f2-5d8e-5e04-9561-c1e2d0e6a334")
+		(property "Reference" "#PWRaudio030"
+			(at 195.58 20.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Value" "GND"
+			(at 195.58 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 195.58 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 195.58 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 195.58 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "55beef52-9da2-53c7-80ba-90fb5caaa423"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
+					(reference "#PWRaudio030")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 213.36 22.86)
+			(xy 220.98 22.86))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3890ae85-2770-5ffb-ba88-7b2470267c07"))
+	(label "AUD_AVDD_3V0"
+		(at 220.98 22.86 0.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "8b534548-bb0d-59bf-b984-a829e1b3e3bf"))
+	(wire
+		(pts
+			(xy 205.74 27.94)
+			(xy 205.74 30.48))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "75e517c4-c2ae-571e-86a4-1f23bb88baec"))
+	(label "AUD_TX_HPL"
+		(at 205.74 30.48 270.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "79d8e4ba-79f0-5fba-9070-4c7a99cf6ac5"))
+	(text "TX (ADR-0012 D8): HPLOUT single-ended (left DAC). HPLCOM powered down\nand left open (no-connect: driver off, nothing to terminate);\nshort-circuit protection on (SLAS510G 10.3.10). Output CM 1.35 V.\nSwapped-cable protection (review A4-01, amends ADR-0012 D8: maintainer\n  to confirm): R205 330R anti-surge 0603 (was 47R) and D206 BAT54S on\n  AUD_TX_HPL to AVDD/GND. RS-232 +-15 V on ring 1: <= 45 mA peak into\n  D206, not the codec pins. Open point: with the LDO off, that current\n  back-feeds AUD_AVDD_3V0 (bench: swapped SERIAL cable, codec off).\nFull scale 2.0 Vpp at 0 dB: 1.29 Vpp into 600R, 1.94 Vpp into 10k\n  (largest documented need 1.0 Vpp, FT-817 9600 bps: -6 dB DAC).\nC213 10u X7R 25 V: 1/(2pi x 10u x 930R) = 17 Hz into 600R; 1.5 Hz into 10k.\nR206 DNP 470R: mic-level pad. Fit R206 and make R205 4.7k (anti-surge\n  0603): 470/(4700+470) = -20.8 dB. C214 1n C0G + D201 at the jack."
+		(exclude_from_sim no)
+		(at 101.6 12.7 0)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify left top))
-		(uuid "114ef5eb-9dfd-52cf-b9b9-032bdd578f4f"))
+		(uuid "d63c23a4-d4f1-5d1f-b858-4221393cf9fa"))
 	(wire
 		(pts
 			(xy 363.22 99.06)
@@ -4723,8 +4818,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "712562f2-5d8e-5e04-9561-c1e2d0e6a334")
-		(property "Reference" "#PWRaudio030"
+		(uuid "94b8f34b-6db7-57d0-b754-9c47b2135ca8")
+		(property "Reference" "#PWRaudio031"
 			(at 365.76 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4766,27 +4861,12 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "55beef52-9da2-53c7-80ba-90fb5caaa423"))
+			(uuid "ad13c472-a8c7-5160-a238-775179a882f7"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
-					(reference "#PWRaudio030")
+					(reference "#PWRaudio031")
 					(unit 1)))))
-	(wire
-		(pts
-			(xy 347.98 113.03)
-			(xy 347.98 115.57))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "e051a5b9-540f-5812-8d64-c868dc057793"))
-	(label "AUD_RX_J"
-		(at 347.98 115.57 270.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "fbc43504-3891-5279-b29a-ae928d6fa75a"))
 	(wire
 		(pts
 			(xy 347.98 105.41)
@@ -4802,6 +4882,21 @@
 				(size 1.27 1.27))
 			(justify left bottom))
 		(uuid "52e38caa-1a4b-59ad-b89f-ab9367019581"))
+	(wire
+		(pts
+			(xy 347.98 113.03)
+			(xy 347.98 115.57))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "e051a5b9-540f-5812-8d64-c868dc057793"))
+	(label "AUD_RX_J"
+		(at 347.98 115.57 270.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "fbc43504-3891-5279-b29a-ae928d6fa75a"))
 	(wire
 		(pts
 			(xy 332.74 105.41)
@@ -4825,65 +4920,13 @@
 			(width 0)
 			(type default))
 		(uuid "38cc0036-49ed-5b6d-94ae-0ba02f0b567e"))
-	(symbol
-		(lib_id "power:GND")
-		(at 332.74 115.57 0.0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "94b8f34b-6db7-57d0-b754-9c47b2135ca8")
-		(property "Reference" "#PWRaudio031"
-			(at 335.28 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)
-				(hide yes)))
-		(property "Value" "GND"
-			(at 335.28 116.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" ""
-			(at 332.74 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" ""
-			(at 332.74 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 332.74 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "ad13c472-a8c7-5160-a238-775179a882f7"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
-					(reference "#PWRaudio031")
-					(unit 1)))))
+	(label "AUD_RX_SLV"
+		(at 332.74 115.57 270.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "d23ed40c-8b99-52fd-8f29-3b7ae3d8b525"))
 	(wire
 		(pts
 			(xy 317.5 105.41)
@@ -4916,14 +4959,14 @@
 		(uuid "5ecad611-c45c-5542-97e2-45378f293702"))
 	(wire
 		(pts
-			(xy 302.26 105.41)
-			(xy 302.26 102.87))
+			(xy 297.18 105.41)
+			(xy 297.18 102.87))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "13d3f295-9935-59ee-920e-23fbf1103f20"))
+		(uuid "e871c19c-3bc4-5d24-9daa-3624cb08c936"))
 	(label "AUD_RX_P_AC"
-		(at 302.26 102.87 90.0)
+		(at 297.18 102.87 90.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4931,14 +4974,14 @@
 		(uuid "9de88100-2162-5e30-9f1f-d9fb0ebdbe34"))
 	(wire
 		(pts
-			(xy 302.26 113.03)
-			(xy 302.26 115.57))
+			(xy 297.18 113.03)
+			(xy 297.18 115.57))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "8920c5d0-e78e-57d2-88c7-4b20c3ee2483"))
+		(uuid "2151261e-7643-5770-bd10-740e03614241"))
 	(label "AUD_RX_ATT"
-		(at 302.26 115.57 270.0)
+		(at 297.18 115.57 270.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4946,15 +4989,15 @@
 		(uuid "af3b8673-6f06-5ac2-aac6-d316f862b850"))
 	(wire
 		(pts
-			(xy 276.86 121.92)
-			(xy 274.32 121.92))
+			(xy 276.86 129.54)
+			(xy 274.32 129.54))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "f857d8a8-f627-5332-a59c-85b4ae591f1f"))
+		(uuid "d08ea536-67ad-54e3-8d36-cd82b8787928"))
 	(symbol
 		(lib_id "power:GND")
-		(at 274.32 121.92 270.0)
+		(at 274.32 129.54 270.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4964,7 +5007,7 @@
 		(dnp no)
 		(uuid "18cd586a-d9d5-58e4-91f8-8f0b8d3bcbdc")
 		(property "Reference" "#PWRaudio032"
-			(at 274.32 119.38 0)
+			(at 274.32 127 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4972,14 +5015,14 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Value" "GND"
-			(at 274.32 124.46 0)
+			(at 274.32 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))))
 		(property "Footprint" ""
-			(at 274.32 121.92 0)
+			(at 274.32 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4987,7 +5030,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 274.32 121.92 0)
+			(at 274.32 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4995,7 +5038,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 274.32 121.92 0)
+			(at 274.32 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5011,14 +5054,14 @@
 					(unit 1)))))
 	(wire
 		(pts
-			(xy 292.1 121.92)
-			(xy 294.64 121.92))
+			(xy 292.1 129.54)
+			(xy 299.72 129.54))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "a94a75ec-c32c-5ac4-baa6-d5cefc17bdf5"))
+		(uuid "eb825bcf-c2c1-5f85-bd71-120575fdaf70"))
 	(label "AUD_AVDD_3V0"
-		(at 294.64 121.92 0.0)
+		(at 299.72 129.54 0.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -5026,14 +5069,14 @@
 		(uuid "a718f5f4-360d-58a3-84ef-8d82af8fc9ee"))
 	(wire
 		(pts
-			(xy 284.48 127)
-			(xy 284.48 129.54))
+			(xy 284.48 134.62)
+			(xy 284.48 137.16))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "c309248e-74e0-5de8-a73e-f0a3342795b8"))
+		(uuid "f6b5affb-6a2c-5e96-87f2-86ac22721d22"))
 	(label "AUD_RX_P_AC"
-		(at 284.48 129.54 270.0)
+		(at 284.48 137.16 270.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -5071,14 +5114,14 @@
 		(uuid "83f75a64-6154-565f-944b-42853de331cc"))
 	(wire
 		(pts
-			(xy 251.46 105.41)
-			(xy 251.46 102.87))
+			(xy 248.92 105.41)
+			(xy 248.92 102.87))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "1c31a561-908f-53e2-aa2c-d10fdccb8377"))
+		(uuid "7f6645ee-8048-5e60-994f-a46b4f319d88"))
 	(label "AUD_LINE1LP"
-		(at 251.46 102.87 90.0)
+		(at 248.92 102.87 90.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -5086,15 +5129,15 @@
 		(uuid "994d6768-1afb-55ec-8d68-95eaa05cd84b"))
 	(wire
 		(pts
-			(xy 251.46 113.03)
-			(xy 251.46 115.57))
+			(xy 248.92 113.03)
+			(xy 248.92 115.57))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "a1a7172f-c8e8-5ff2-a4f6-14c93174b3bb"))
+		(uuid "fe2ef2bb-9687-541f-89a6-b02bb4b7c6bb"))
 	(symbol
 		(lib_id "power:GND")
-		(at 251.46 115.57 0.0)
+		(at 248.92 115.57 0.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5104,7 +5147,7 @@
 		(dnp no)
 		(uuid "d8acd53d-0262-5ab6-8df1-cbd46a7e212d")
 		(property "Reference" "#PWRaudio033"
-			(at 254 114.3 0)
+			(at 251.46 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5113,7 +5156,7 @@
 				(justify left)
 				(hide yes)))
 		(property "Value" "GND"
-			(at 254 116.84 0)
+			(at 251.46 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5121,7 +5164,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" ""
-			(at 251.46 115.57 0)
+			(at 248.92 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5129,7 +5172,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 251.46 115.57 0)
+			(at 248.92 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5137,7 +5180,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 251.46 115.57 0)
+			(at 248.92 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5439,14 +5482,44 @@
 	(wire
 		(pts
 			(xy 368.3 180.34)
-			(xy 370.84 180.34))
+			(xy 375.92 180.34))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "aebdf3b6-ac45-570d-a47c-31e3ddb722bd"))
+		(uuid "9cbdffea-af6a-589b-9b17-40c3562bbe69"))
+	(label "AUD_JACK_SLV"
+		(at 375.92 180.34 0.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "aa1c55c3-6e71-5f51-bec6-966ec84b0d19"))
+	(wire
+		(pts
+			(xy 370.84 198.12)
+			(xy 378.46 198.12))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "9b2ebb70-a556-5481-b430-2638eb95cd39"))
+	(label "AUD_JACK_SLV"
+		(at 378.46 198.12 0.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "bd3597d1-974a-5332-9909-e6ebfe92dd02"))
+	(wire
+		(pts
+			(xy 365.76 198.12)
+			(xy 363.22 198.12))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "97aaffb1-39c5-5b09-a633-7e3eb3daef86"))
 	(symbol
 		(lib_id "power:GND")
-		(at 370.84 180.34 90.0)
+		(at 363.22 198.12 270.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5456,7 +5529,7 @@
 		(dnp no)
 		(uuid "6c8889db-91e1-57ef-bca3-23748818a5f7")
 		(property "Reference" "#PWRaudio036"
-			(at 370.84 177.8 0)
+			(at 363.22 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5464,14 +5537,14 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Value" "GND"
-			(at 370.84 182.88 0)
+			(at 363.22 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))))
 		(property "Footprint" ""
-			(at 370.84 180.34 0)
+			(at 363.22 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5479,7 +5552,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 370.84 180.34 0)
+			(at 363.22 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5487,7 +5560,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 370.84 180.34 0)
+			(at 363.22 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5501,6 +5574,36 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
 					(reference "#PWRaudio036")
 					(unit 1)))))
+	(wire
+		(pts
+			(xy 332.74 176.53)
+			(xy 332.74 173.99))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "7f600052-68ad-5ad3-a72f-3c1ac76cc9b4"))
+	(label "AUD_RX_SLV_R"
+		(at 332.74 173.99 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "ebae2412-cf4b-53fd-b100-0ed21bed741e"))
+	(wire
+		(pts
+			(xy 332.74 184.15)
+			(xy 332.74 186.69))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "123c6958-e8ef-5a15-a405-ba7910735118"))
+	(label "AUD_RX_SLV"
+		(at 332.74 186.69 270.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "3ecdd9a8-1772-580f-a519-df8a41915d0d"))
 	(wire
 		(pts
 			(xy 317.5 176.53)
@@ -5524,7 +5627,7 @@
 			(width 0)
 			(type default))
 		(uuid "4dc80f02-b1ae-51bd-8b68-27d5feb4a191"))
-	(label "AUD_RX_SLV"
+	(label "AUD_RX_SLV_R"
 		(at 317.5 186.69 270.0)
 		(effects
 			(font
@@ -5533,14 +5636,14 @@
 		(uuid "80e97d2f-f10e-5af1-8ba1-d352c503daed"))
 	(wire
 		(pts
-			(xy 302.26 176.53)
-			(xy 302.26 173.99))
+			(xy 297.18 176.53)
+			(xy 297.18 173.99))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "6be3acfd-5c94-5f49-a7b0-3b1033b8b712"))
+		(uuid "781e0975-5c95-5291-9a8b-bb8b18bc6798"))
 	(label "AUD_RX_M_AC"
-		(at 302.26 173.99 90.0)
+		(at 297.18 173.99 90.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -5548,14 +5651,14 @@
 		(uuid "99cc33af-a782-53e0-a8f3-a61499a92de2"))
 	(wire
 		(pts
-			(xy 302.26 184.15)
-			(xy 302.26 186.69))
+			(xy 297.18 184.15)
+			(xy 297.18 186.69))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "36420378-b599-5037-b5c6-479145364647"))
+		(uuid "ce0a627e-d17e-5bc1-9721-8f39a788cc1e"))
 	(label "AUD_RX_SNS"
-		(at 302.26 186.69 270.0)
+		(at 297.18 186.69 270.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -5563,15 +5666,15 @@
 		(uuid "d8bba363-4ed6-56c2-9585-842822fd0858"))
 	(wire
 		(pts
-			(xy 276.86 193.04)
-			(xy 274.32 193.04))
+			(xy 276.86 200.66)
+			(xy 274.32 200.66))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "dcee5038-1134-560f-a31d-024fe04b63d5"))
+		(uuid "6be1edcf-a799-5f1c-a2bd-564f4f34701f"))
 	(symbol
 		(lib_id "power:GND")
-		(at 274.32 193.04 270.0)
+		(at 274.32 200.66 270.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5581,7 +5684,7 @@
 		(dnp no)
 		(uuid "64121f97-bb23-56c6-8a9e-1fc94f468193")
 		(property "Reference" "#PWRaudio037"
-			(at 274.32 190.5 0)
+			(at 274.32 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5589,14 +5692,14 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Value" "GND"
-			(at 274.32 195.58 0)
+			(at 274.32 203.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))))
 		(property "Footprint" ""
-			(at 274.32 193.04 0)
+			(at 274.32 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5604,7 +5707,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 274.32 193.04 0)
+			(at 274.32 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5612,7 +5715,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 274.32 193.04 0)
+			(at 274.32 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5628,14 +5731,14 @@
 					(unit 1)))))
 	(wire
 		(pts
-			(xy 292.1 193.04)
-			(xy 294.64 193.04))
+			(xy 292.1 200.66)
+			(xy 299.72 200.66))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "55644717-6ff8-53ba-86c9-b7310e0413d2"))
+		(uuid "e57a591f-fbd8-5245-bb78-579dbe4f8f2a"))
 	(label "AUD_AVDD_3V0"
-		(at 294.64 193.04 0.0)
+		(at 299.72 200.66 0.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -5643,14 +5746,14 @@
 		(uuid "a2a631e7-efee-503c-97fc-1d01a20c8b9a"))
 	(wire
 		(pts
-			(xy 284.48 198.12)
-			(xy 284.48 200.66))
+			(xy 284.48 205.74)
+			(xy 284.48 208.28))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "21040e25-4947-5d58-b92a-8596ee85f450"))
+		(uuid "45a31e20-b157-55fb-b4ec-09aa17fd2e06"))
 	(label "AUD_RX_M_AC"
-		(at 284.48 200.66 270.0)
+		(at 284.48 208.28 270.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -5688,14 +5791,14 @@
 		(uuid "5cb46bc5-766a-5c40-9864-4cc07e5305b1"))
 	(wire
 		(pts
-			(xy 251.46 176.53)
-			(xy 251.46 173.99))
+			(xy 248.92 176.53)
+			(xy 248.92 173.99))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "f328bccc-b6e0-5990-9df9-e45c5cf0e74b"))
+		(uuid "123bb826-080f-5935-a126-0af51fe17690"))
 	(label "AUD_LINE1LM"
-		(at 251.46 173.99 90.0)
+		(at 248.92 173.99 90.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -5703,15 +5806,15 @@
 		(uuid "7bfb612d-4f6c-5492-8a89-d49835819381"))
 	(wire
 		(pts
-			(xy 251.46 184.15)
-			(xy 251.46 186.69))
+			(xy 248.92 184.15)
+			(xy 248.92 186.69))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "aaaadfb1-3367-574a-a5c5-1aa2040a834b"))
+		(uuid "21c651df-dfa0-5849-91c7-32948564171c"))
 	(symbol
 		(lib_id "power:GND")
-		(at 251.46 186.69 0.0)
+		(at 248.92 186.69 0.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5721,7 +5824,7 @@
 		(dnp no)
 		(uuid "ee0ca734-b7d5-534b-8ff5-67e72f10e4ac")
 		(property "Reference" "#PWRaudio038"
-			(at 254 185.42 0)
+			(at 251.46 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5730,7 +5833,7 @@
 				(justify left)
 				(hide yes)))
 		(property "Value" "GND"
-			(at 254 187.96 0)
+			(at 251.46 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5738,7 +5841,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" ""
-			(at 251.46 186.69 0)
+			(at 248.92 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5746,7 +5849,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 251.46 186.69 0)
+			(at 248.92 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5754,7 +5857,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 251.46 186.69 0)
+			(at 248.92 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5768,14 +5871,14 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
 					(reference "#PWRaudio038")
 					(unit 1)))))
-	(text "RX (ADR-0012 D9): single-ended at the jack, ground-sensed differential\nat LINE1L. Signal: tip, D202, FB202, C215, R207 4k7, C216 220n C0G, R208,\nLINE1LP (C217). Sense: sleeve pin (JP203), R213 4k7, C218, R214, LINE1LM\n(C219). Legs matched: 1 % R, 5 % C0G. D203/D204 clamp to AVDD and GND on\nthe codec side of the 220n: 1.3 mA rms at 6.8 Vrms, 3.2 mA at +-15 V\n(48 mW in R207, 0603). Attenuator U204 closes R210 560R to the sleeve:\non -19.7..-19.5 dB, Zin 5.2k; off (power-on) -1.8..-0.5 dB, Zin >= 24k;\nsense rejection ~15 dB while on (accepted). LED: (3.3-1.14 V)/330R =\n6.5 mA; 3.9 mA at VOH 2.64 V/VF 1.35 V (> 3.0 mA max operate); R212 off.\nCorners: 220n x (4.8k+20k) = 29 Hz; 100R/1n = 1.6 MHz (below 160 m);\nFB + 1n for VHF. C215 inside FB202 as drawn in D9 (verify order)."
+	(text "RX (ADR-0012 D9): single-ended at the jack, ground-sensed differential\nat LINE1L. Signal: tip, D202, FB202, C215, R207 4k7, C216 220n C0G, R208,\nLINE1LP (C217). Sense: J901 sleeve (AUD_JACK_SLV) via JP203, R215, R213\n4k7, C218, R214, LINE1LM (C219). J901 sleeve reaches GND only through net\ntie JP204 at the jack (review A4-04). C215 returns to the sense point\nAUD_RX_SLV, D202 to the plane (review A4-03). Legs matched: 1 % R, 5 % C0G.\nD203/D204 clamp to AVDD and GND on the codec side of the 220n: 1.3 mA rms\nat 7.1 Vrms, 3.2 mA at +-15 V (48 mW in R207, 0603). R208/R214 1k (was\n100R, review A4-05): overshoot past AVDD+0.3 V now flows in the BAT54S,\nnot the codec; gain -0.3 dB both legs; 1k/1n = 159 kHz; noise 4 nV/rtHz.\nR215 0R fitted (review A4-02, compensation option): set it to the radio's\n  source impedance to balance the legs (D9 rejection depends on Rs).\nAttenuator U204 closes R210 560R to the sleeve: on -20.1 dB, Zin 5.2k;\noff (power-on) -2.2..-0.8 dB, Zin >= 25k; sense rejection ~15 dB\nwhile on (accepted). LED: (3.3-1.14 V)/330R = 6.5 mA; 3.9 mA at VOH 2.64 V\n/VF 1.35 V (> 3.0 mA max operate); R212 off. Corners: 220n x (5.7k+20k) =\n28 Hz; FB + 1n for VHF."
 		(exclude_from_sim no)
-		(at 223.52 215.9 0)
+		(at 147.32 226.06 0)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify left top))
-		(uuid "dd84b688-fc39-5355-8916-4ead4888cbeb"))
+		(uuid "59aa7297-2f8f-5f99-898e-9f68d5a0fdb4"))
 	(wire
 		(pts
 			(xy 370.84 127)
@@ -5829,9 +5932,84 @@
 			(width 0)
 			(type default))
 		(uuid "f5fb81bb-d810-5b74-9056-557c9b3a8d0d"))
+	(label "AUD_JACK_SLV"
+		(at 368.3 139.7 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "9ddb6f17-063f-5aa1-967a-3c40b96fdbfb"))
+	(no_connect
+		(at 370.84 129.54)
+		(uuid "0e4f1fee-5ead-521b-bac8-507f0cfd5110"))
+	(no_connect
+		(at 370.84 134.62)
+		(uuid "1dd50346-51d0-5a7c-9043-b568a5d17f7c"))
+	(wire
+		(pts
+			(xy 231.14 140.97)
+			(xy 231.14 138.43))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "d986536e-e618-5b6f-81c7-97e515520a20"))
+	(global_label "PTT_OUT_A"
+		(shape bidirectional)
+		(at 231.14 138.43 90.0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "7abd2217-63a5-5778-af5e-d75fb46190c3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes))))
+	(wire
+		(pts
+			(xy 231.14 148.59)
+			(xy 231.14 151.13))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "666b657f-24a0-53ce-a4b7-cacf0b4869d0"))
+	(label "PTT_J_RING2"
+		(at 231.14 151.13 270.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "be8b714e-1e7f-5275-936c-a3be1c560c9c"))
+	(wire
+		(pts
+			(xy 246.38 140.97)
+			(xy 246.38 138.43))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "97e9a6da-b830-5142-bf62-9cee2c3a639c"))
+	(label "PTT_J_RING2"
+		(at 246.38 138.43 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "76c367e6-577d-5aaa-b93d-3bfd226a98e8"))
+	(wire
+		(pts
+			(xy 246.38 148.59)
+			(xy 246.38 151.13))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "0d3eaaf2-aa13-507f-9b4a-adb4782dbcb6"))
 	(symbol
 		(lib_id "power:GND")
-		(at 368.3 139.7 270)
+		(at 246.38 151.13 0.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5841,22 +6019,24 @@
 		(dnp no)
 		(uuid "0fbe6539-5729-5de4-b78d-a931c85a1a64")
 		(property "Reference" "#PWRaudio039"
-			(at 368.3 137.16 0)
+			(at 248.92 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
+				(justify left)
 				(hide yes)))
 		(property "Value" "GND"
-			(at 368.3 142.24 0)
+			(at 248.92 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27))))
+					(size 1.27 1.27))
+				(justify left)))
 		(property "Footprint" ""
-			(at 368.3 139.7 0)
+			(at 246.38 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5864,7 +6044,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 368.3 139.7 0)
+			(at 246.38 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5872,7 +6052,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 368.3 139.7 0)
+			(at 246.38 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5886,77 +6066,32 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
 					(reference "#PWRaudio039")
 					(unit 1)))))
-	(no_connect
-		(at 370.84 129.54)
-		(uuid "0e4f1fee-5ead-521b-bac8-507f0cfd5110"))
-	(no_connect
-		(at 370.84 134.62)
-		(uuid "1dd50346-51d0-5a7c-9043-b568a5d17f7c"))
 	(wire
 		(pts
-			(xy 233.68 156.21)
-			(xy 233.68 158.75))
+			(xy 261.62 134.62)
+			(xy 261.62 132.08))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "f8cbab94-90bb-5990-82e7-6dd30f0184f6"))
+		(uuid "d9a6e4fa-6c32-5204-97f7-30d56384de62"))
 	(label "PTT_J_RING2"
-		(at 233.68 158.75 270.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "be8b714e-1e7f-5275-936c-a3be1c560c9c"))
-	(wire
-		(pts
-			(xy 233.68 148.59)
-			(xy 233.68 146.05))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "5a862da3-a6b3-5ba3-9903-747444d8a297"))
-	(global_label "PTT_OUT_A"
-		(shape bidirectional)
-		(at 233.68 146.05 90.0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left))
-		(uuid "7abd2217-63a5-5778-af5e-d75fb46190c3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 233.68 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)
-				(hide yes))))
-	(wire
-		(pts
-			(xy 248.92 148.59)
-			(xy 248.92 146.05))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "7977820c-3f66-54cf-9841-17a1756bf9e5"))
-	(label "PTT_J_RING2"
-		(at 248.92 146.05 90.0)
+		(at 261.62 132.08 90)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify left bottom))
-		(uuid "76c367e6-577d-5aaa-b93d-3bfd226a98e8"))
+		(uuid "61997e93-41a3-514d-9cf5-fb3c953e4d81"))
 	(wire
 		(pts
-			(xy 248.92 156.21)
-			(xy 248.92 158.75))
+			(xy 261.62 154.94)
+			(xy 261.62 157.48))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "2717621a-862d-5a8e-a781-9c1ed59df09c"))
+		(uuid "9a9d48bc-2ecb-5859-8110-44346ddb44a9"))
 	(symbol
 		(lib_id "power:GND")
-		(at 248.92 158.75 0.0)
+		(at 261.62 157.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5966,7 +6101,7 @@
 		(dnp no)
 		(uuid "0224adcb-6b1b-5a97-a31f-92735f7ae87b")
 		(property "Reference" "#PWRaudio040"
-			(at 251.46 157.48 0)
+			(at 264.16 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5975,7 +6110,7 @@
 				(justify left)
 				(hide yes)))
 		(property "Value" "GND"
-			(at 251.46 160.02 0)
+			(at 264.16 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5983,7 +6118,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" ""
-			(at 248.92 158.75 0)
+			(at 261.62 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5991,7 +6126,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 248.92 158.75 0)
+			(at 261.62 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5999,7 +6134,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 248.92 158.75 0)
+			(at 261.62 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6013,97 +6148,23 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
 					(reference "#PWRaudio040")
 					(unit 1)))))
-	(wire
-		(pts
-			(xy 264.16 142.24)
-			(xy 264.16 139.7))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "a7157beb-cfbd-5471-98be-8cded4bea8a9"))
-	(label "PTT_J_RING2"
-		(at 264.16 139.7 90)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "61997e93-41a3-514d-9cf5-fb3c953e4d81"))
-	(wire
-		(pts
-			(xy 264.16 162.56)
-			(xy 264.16 165.1))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "14e97fb3-ac63-50d3-aef4-932e947f411d"))
-	(symbol
-		(lib_id "power:GND")
-		(at 264.16 165.1 0)
-		(unit 1)
-		(body_style 1)
+	(text "AUDIO JACK J901 (radio-connectors.md; ADR-0012 D6)\nPin 4 tip = RX in; pin 3 ring 1 = TX out; pin 2 ring 2 =\nPTT closure to sleeve; pin 1 sleeve = AUD_JACK_SLV, tied to\nGND by JP204 at the jack (review A4-04). Pins 5/6 tip and\nring-1 switches, unused. Ring 2: FB203, C220 1n C0G and\nD205 here; PTT_OUT_A goes to the AQY212EHAX output on\nserial_ptt (its other output pin to GND = sleeve).\nESD D201/D202/D205: CDSOD323-T15C (alt SD15C-01FTG), bidir.\n15 V stand-off, VBR >= 16.7 V, VC 24 V at 1 A, 31.8 V typ at\n10 A: below the PhotoMOS 60 V (PTT-11). Signals stay inside\n15 V: TX 2 Vpp, RX 10.1 Vpk at full scale (attenuator on),\nPTT pull-ups from 13.8 V rails. A pull-up above 16.7 V only\nclamps through the radio's resistor (still reads RX).\nSingle-source footprint: J901 and J902 (Same Sky alt needs\nits own land pattern)."
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "0d27b73f-cb96-5cfe-b31f-75caaae57f3d")
-		(property "Reference" "#PWRaudio041"
-			(at 266.7 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)
-				(hide yes)))
-		(property "Value" "GND"
-			(at 266.7 166.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" ""
-			(at 264.16 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" ""
-			(at 264.16 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 264.16 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "aff8568d-67c3-54af-abc0-61a60b94e177"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
-					(reference "#PWRaudio041")
-					(unit 1)))))
-	(text "AUDIO JACK J901 (radio-connectors.md; ADR-0012 D6)\nPin 4 tip = RX in; pin 3 ring 1 = TX out; pin 2 ring 2 =\nPTT closure to sleeve; pin 1 sleeve = GND. Pins 5/6 tip and\nring-1 switches, unused. Roles read from the 54-00177\nplugged schematic (verify). Ring 2: FB203, C220 1n C0G and\nD205 here; PTT_OUT_A goes to the AQY212EHAX output on\nserial_ptt (its other output pin to GND = sleeve)."
-		(exclude_from_sim no)
-		(at 320.04 27.94 0)
+		(at 340.36 17.78 0)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify left top))
-		(uuid "aed9179d-fd7a-523c-a65e-5638a7662408"))
-	(text "LEVELS (ADR-0012 D8/D9; codec full scale 0.707 Vrms; RX target about -12 dBFS)\nTX (DAC volume): FT-817 DATA 9600 1.0 Vpp/10k -6 dB; IC-7300 ACC11 100 mVrms -17 dB;\n  FT-817 1200 40 mVpp -34 dB; TS-590SG ANI 10 mVrms -37 dB.\nRX: FT-817 DATA OUT 300 mVpp -> 61 mVrms, PGA +9; IC-7300 ACC12 200 mVrms -> 136 mVrms,\n  PGA 0..+2; TS-590SG ANO 0.5 Vpp -> 102 mVrms, PGA +5; speaker 3 Vrms -> 0.31 Vrms\n  with the attenuator, PGA 0. Full scale at the jack 0.87 Vrms (off), 6.8 Vrms (on)."
+		(uuid "750361c0-ac6c-51d1-8d5d-1733824f4c16"))
+	(text "FIRMWARE AND DOCUMENTATION ITEMS (review A4-07, A4-08, A4-14, A4-16, A4-17)\nA4-07: pull I2S BCLK/WCLK/DIN (GPIO15/16/18) down in firmware while the codec is off (BOARD.md).\nA4-08: output CM 1.35 V (AVDD can be 2.94 V); TX max 2.0 Vpp, record the REQ-AUD-010 deviation.\nA4-14: user docs: speaker input only from ground-referenced (not bridged) amplifiers.\nA4-16: use the HPLOUT driver ramp and power-up delay; codec init only with PTT off.\nA4-17: bench item 7: RX THD at 85 C, both legs (BAT54S leakage)."
+		(exclude_from_sim no)
+		(at 20.32 254 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left top))
+		(uuid "6f5469cd-a9cf-5285-8292-59b26643b816"))
+	(text "LEVELS (ADR-0012 D8/D9; codec full scale 0.707 Vrms; RX target about -12 dBFS)\nTX (DAC volume): FT-817 DATA 9600 1.0 Vpp/10k -6 dB; IC-7300 ACC11 100 mVrms -17 dB;\n  FT-817 1200 40 mVpp -34 dB; TS-590SG ANI 10 mVrms -37 dB.\nRX: FT-817 DATA OUT 300 mVpp -> 61 mVrms, PGA +9; IC-7300 ACC12 200 mVrms -> 136 mVrms,\n  PGA 0..+2; TS-590SG ANO 0.5 Vpp -> 102 mVrms, PGA +5; speaker 3 Vrms -> 0.30 Vrms\n  with the attenuator, PGA 0. Full scale at the jack 0.91 Vrms (off), 7.1 Vrms (on)\n  with R208/R214 1k (review A4-05). TX after R205 330R (review A4-01): -6 dB still meets 1.0 Vpp/10k."
 		(exclude_from_sim no)
 		(at 20.32 231.14 0)
 		(effects
@@ -6244,7 +6305,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1u"
+		(property "Value" "1u 16V X7R"
 			(at 27.94 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6428,7 +6489,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1u"
+		(property "Value" "1u 16V X7R"
 			(at 73.66 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6634,7 +6695,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1u"
+		(property "Value" "1u 16V X7R"
 			(at 43.18 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6726,7 +6787,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1u"
+		(property "Value" "1u 16V X7R"
 			(at 68.58 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6874,7 +6935,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "TLV320AIC3104IRHBRQ1"
+		(property "Alt-MPN" "TLV320AIC3104IRHBT"
 			(at 175.26 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6971,7 +7032,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 127 81.28 0)
+		(at 88.9 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6981,15 +7042,15 @@
 		(dnp no)
 		(uuid "777da237-5f1a-55ab-86c4-906fa7e956d3")
 		(property "Reference" "C205"
-			(at 129.54 80.01 0)
+			(at 91.44 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "100n"
-			(at 129.54 82.55 0)
+		(property "Value" "100n 16V X7R"
+			(at 91.44 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6997,15 +7058,15 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 127 81.28 0)
+			(at 88.9 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KO5NNN.do"
-			(at 127 81.28 0)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D"
+			(at 88.9 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7013,47 +7074,39 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 127 81.28 0)
+			(at 88.9 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
-			(at 127 81.28 0)
+		(property "Manufacturer" "Murata"
+			(at 88.9 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KO5NNNC"
-			(at 127 81.28 0)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 88.9 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
-			(at 127 81.28 0)
+		(property "Alt-Manufacturer" "YAGEO"
+			(at 88.9 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71C104KA88D"
-			(at 127 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C1525"
-			(at 127 81.28 0)
+		(property "Alt-MPN" "CC0402KRX7R7BB104"
+			(at 88.9 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7071,7 +7124,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 139.7 81.28 0)
+		(at 107.95 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7081,15 +7134,15 @@
 		(dnp no)
 		(uuid "af15cb0f-11d1-5fe8-a8d2-1d0cc760e57e")
 		(property "Reference" "C206"
-			(at 142.24 80.01 0)
+			(at 110.49 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "100n"
-			(at 142.24 82.55 0)
+		(property "Value" "100n 16V X7R"
+			(at 110.49 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7097,15 +7150,15 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 139.7 81.28 0)
+			(at 107.95 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KO5NNN.do"
-			(at 139.7 81.28 0)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D"
+			(at 107.95 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7113,47 +7166,39 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 139.7 81.28 0)
+			(at 107.95 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
-			(at 139.7 81.28 0)
+		(property "Manufacturer" "Murata"
+			(at 107.95 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KO5NNNC"
-			(at 139.7 81.28 0)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 107.95 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
-			(at 139.7 81.28 0)
+		(property "Alt-Manufacturer" "YAGEO"
+			(at 107.95 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71C104KA88D"
-			(at 139.7 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C1525"
-			(at 139.7 81.28 0)
+		(property "Alt-MPN" "CC0402KRX7R7BB104"
+			(at 107.95 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7171,7 +7216,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 152.4 81.28 0)
+		(at 127 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7181,15 +7226,15 @@
 		(dnp no)
 		(uuid "ff73ecb5-e0e7-5163-8a3b-202448edf15e")
 		(property "Reference" "C207"
-			(at 154.94 80.01 0)
+			(at 129.54 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1u"
-			(at 154.94 82.55 0)
+		(property "Value" "1u 16V X7R"
+			(at 129.54 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7197,7 +7242,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 152.4 81.28 0)
+			(at 127 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7205,7 +7250,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_automotive_general_en.pdf"
-			(at 152.4 81.28 0)
+			(at 127 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7213,7 +7258,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 152.4 81.28 0)
+			(at 127 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7221,7 +7266,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "TDK"
-			(at 152.4 81.28 0)
+			(at 127 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7229,7 +7274,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "CGA3E1X7R1C105K080AC"
-			(at 152.4 81.28 0)
+			(at 127 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7237,7 +7282,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-Manufacturer" "Samsung"
-			(at 152.4 81.28 0)
+			(at 127 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7245,7 +7290,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-MPN" "CL10B105KO8NNNC"
-			(at 152.4 81.28 0)
+			(at 127 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7263,7 +7308,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 165.1 81.28 0)
+		(at 146.05 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7273,15 +7318,15 @@
 		(dnp no)
 		(uuid "73f4f63b-8a58-5381-8e58-bb075b0089bf")
 		(property "Reference" "C208"
-			(at 167.64 80.01 0)
+			(at 148.59 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "100n"
-			(at 167.64 82.55 0)
+		(property "Value" "100n 16V X7R"
+			(at 148.59 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7289,15 +7334,15 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 165.1 81.28 0)
+			(at 146.05 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KO5NNN.do"
-			(at 165.1 81.28 0)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D"
+			(at 146.05 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7305,47 +7350,39 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 165.1 81.28 0)
+			(at 146.05 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
-			(at 165.1 81.28 0)
+		(property "Manufacturer" "Murata"
+			(at 146.05 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KO5NNNC"
-			(at 165.1 81.28 0)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 146.05 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
-			(at 165.1 81.28 0)
+		(property "Alt-Manufacturer" "YAGEO"
+			(at 146.05 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71C104KA88D"
-			(at 165.1 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C1525"
-			(at 165.1 81.28 0)
+		(property "Alt-MPN" "CC0402KRX7R7BB104"
+			(at 146.05 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7363,7 +7400,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 177.8 81.28 0)
+		(at 165.1 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7373,15 +7410,15 @@
 		(dnp no)
 		(uuid "29d0c15b-bc47-5337-b599-cc18c3a690b3")
 		(property "Reference" "C209"
-			(at 180.34 80.01 0)
+			(at 167.64 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "100n"
-			(at 180.34 82.55 0)
+		(property "Value" "100n 16V X7R"
+			(at 167.64 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7389,15 +7426,15 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 177.8 81.28 0)
+			(at 165.1 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KO5NNN.do"
-			(at 177.8 81.28 0)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D"
+			(at 165.1 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7405,47 +7442,39 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 177.8 81.28 0)
+			(at 165.1 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
-			(at 177.8 81.28 0)
+		(property "Manufacturer" "Murata"
+			(at 165.1 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KO5NNNC"
-			(at 177.8 81.28 0)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 165.1 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
-			(at 177.8 81.28 0)
+		(property "Alt-Manufacturer" "YAGEO"
+			(at 165.1 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71C104KA88D"
-			(at 177.8 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C1525"
-			(at 177.8 81.28 0)
+		(property "Alt-MPN" "CC0402KRX7R7BB104"
+			(at 165.1 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7463,7 +7492,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 190.5 81.28 0)
+		(at 184.15 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7473,15 +7502,15 @@
 		(dnp no)
 		(uuid "ea98efee-68b8-5044-b7af-0b771e429852")
 		(property "Reference" "C210"
-			(at 193.04 80.01 0)
+			(at 186.69 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "100n"
-			(at 193.04 82.55 0)
+		(property "Value" "100n 16V X7R"
+			(at 186.69 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7489,15 +7518,15 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 190.5 81.28 0)
+			(at 184.15 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KO5NNN.do"
-			(at 190.5 81.28 0)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D"
+			(at 184.15 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7505,47 +7534,39 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 190.5 81.28 0)
+			(at 184.15 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
-			(at 190.5 81.28 0)
+		(property "Manufacturer" "Murata"
+			(at 184.15 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KO5NNNC"
-			(at 190.5 81.28 0)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 184.15 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
-			(at 190.5 81.28 0)
+		(property "Alt-Manufacturer" "YAGEO"
+			(at 184.15 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71C104KA88D"
-			(at 190.5 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C1525"
-			(at 190.5 81.28 0)
+		(property "Alt-MPN" "CC0402KRX7R7BB104"
+			(at 184.15 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7580,7 +7601,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1u"
+		(property "Value" "1u 16V X7R"
 			(at 205.74 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7672,7 +7693,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "0R"
+		(property "Value" "0R MCLK link"
 			(at 127 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7737,6 +7758,14 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Pinmap" "Link_0R_0402"
+			(at 124.46 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Variant-Note" "Fitted on R and M: the only MCLK source (CLK_MCLK to codec MCLK)"
 			(at 124.46 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8140,7 +8169,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1n C0G"
+		(property "Value" "1n 50V C0G"
 			(at 203.2 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8232,7 +8261,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "10u X7R"
+		(property "Value" "10u 25V X7R"
 			(at 236.22 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8307,7 +8336,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
-		(at 247.65 45.72 0)
+		(at 251.46 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8317,15 +8346,15 @@
 		(dnp no)
 		(uuid "7f806ac2-7ff9-5a27-87aa-a5bd47554e44")
 		(property "Reference" "R205"
-			(at 250.19 44.45 0)
+			(at 254 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "47R 1%"
-			(at 250.19 46.99 0)
+		(property "Value" "330R 1%"
+			(at 254 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8333,7 +8362,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 247.65 45.72 0)
+			(at 251.46 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8341,7 +8370,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
-			(at 247.65 45.72 0)
+			(at 251.46 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8349,7 +8378,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 247.65 45.72 0)
+			(at 251.46 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8357,31 +8386,31 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "Panasonic"
-			(at 247.65 45.72 0)
+			(at 251.46 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "ERJ-PA3F47R0V"
-			(at 247.65 45.72 0)
+		(property "MPN" "ERJ-PA3F3300V"
+			(at 251.46 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "YAGEO"
-			(at 247.65 45.72 0)
+		(property "Alt-Manufacturer" "Vishay Dale"
+			(at 251.46 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "SR0603FR-7W47RL"
-			(at 247.65 45.72 0)
+		(property "Alt-MPN" "CRCW0603330RFKEAHP"
+			(at 251.46 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8399,7 +8428,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
-		(at 261.62 45.72 0)
+		(at 269.24 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8409,7 +8438,7 @@
 		(dnp yes)
 		(uuid "512b1540-4bb1-5318-b445-20f8d8cece55")
 		(property "Reference" "R206"
-			(at 264.16 44.45 0)
+			(at 271.78 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8417,7 +8446,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Value" "470R 1%"
-			(at 264.16 46.99 0)
+			(at 271.78 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8425,7 +8454,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 261.62 45.72 0)
+			(at 269.24 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8433,7 +8462,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL"
-			(at 261.62 45.72 0)
+			(at 269.24 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8441,7 +8470,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 261.62 45.72 0)
+			(at 269.24 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8449,7 +8478,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "YAGEO"
-			(at 261.62 45.72 0)
+			(at 269.24 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8457,7 +8486,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "RC0402FR-07470RL"
-			(at 261.62 45.72 0)
+			(at 269.24 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8465,7 +8494,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-Manufacturer" "Panasonic"
-			(at 261.62 45.72 0)
+			(at 269.24 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8473,7 +8502,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-MPN" "ERJ-2RKF4700X"
-			(at 261.62 45.72 0)
+			(at 269.24 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8491,7 +8520,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:FerriteBead")
-		(at 275.59 45.72 0)
+		(at 287.02 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8501,7 +8530,7 @@
 		(dnp no)
 		(uuid "74fcf8c1-5654-58bd-817e-970228df513d")
 		(property "Reference" "FB201"
-			(at 278.13 44.45 0)
+			(at 289.56 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8509,7 +8538,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Value" "600R@100M"
-			(at 278.13 46.99 0)
+			(at 289.56 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8517,7 +8546,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
-			(at 275.59 45.72 0)
+			(at 287.02 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8525,7 +8554,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=BLM18KG601SN1D"
-			(at 275.59 45.72 0)
+			(at 287.02 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8533,7 +8562,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 275.59 45.72 0)
+			(at 287.02 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8541,7 +8570,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "Murata"
-			(at 275.59 45.72 0)
+			(at 287.02 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8549,23 +8578,23 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "BLM18KG601SN1D"
-			(at 275.59 45.72 0)
+			(at 287.02 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Sunlord"
-			(at 275.59 45.72 0)
+		(property "Alt-Manufacturer" "Taiyo Yuden"
+			(at 287.02 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GZ1608D601TF"
-			(at 275.59 45.72 0)
+		(property "Alt-MPN" "FBMH1608HM601-T"
+			(at 287.02 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8583,7 +8612,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 289.56 45.72 0)
+		(at 304.8 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8593,15 +8622,15 @@
 		(dnp no)
 		(uuid "b3752c56-319f-50ff-b3b2-8ff67653b91f")
 		(property "Reference" "C214"
-			(at 292.1 44.45 0)
+			(at 307.34 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1n C0G"
-			(at 292.1 46.99 0)
+		(property "Value" "1n 50V C0G"
+			(at 307.34 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8609,7 +8638,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 289.56 45.72 0)
+			(at 304.8 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8617,7 +8646,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1555C1H102JA01D"
-			(at 289.56 45.72 0)
+			(at 304.8 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8625,7 +8654,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 289.56 45.72 0)
+			(at 304.8 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8633,7 +8662,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "Murata"
-			(at 289.56 45.72 0)
+			(at 304.8 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8641,7 +8670,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "GRM1555C1H102JA01D"
-			(at 289.56 45.72 0)
+			(at 304.8 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8649,7 +8678,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-Manufacturer" "Samsung"
-			(at 289.56 45.72 0)
+			(at 304.8 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8657,7 +8686,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-MPN" "CL05C102JB5NNNC"
-			(at 289.56 45.72 0)
+			(at 304.8 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8674,8 +8703,8 @@
 					(reference "C214")
 					(unit 1)))))
 	(symbol
-		(lib_id "obri_audio:PESD24VL1BA")
-		(at 303.53 45.72 90)
+		(lib_id "obri_audio:CDSOD323-T15C")
+		(at 322.58 45.72 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8685,15 +8714,15 @@
 		(dnp no)
 		(uuid "0f3ea654-d1f3-5a57-9fcf-08ba7ee5dfa2")
 		(property "Reference" "D201"
-			(at 299.72 53.34 0)
+			(at 318.77 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "PESD24VL1BA"
-			(at 307.34 53.34 0)
+		(property "Value" "CDSOD323-T15C"
+			(at 326.39 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8701,71 +8730,63 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 303.53 45.72 0)
+			(at 322.58 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD24VL1BA.pdf"
-			(at 303.53 45.72 0)
+		(property "Datasheet" "https://www.bourns.com/pdfs/CDSOD323-TxxC.pdf"
+			(at 322.58 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Description" "Bidirectional ESD protection diode, 24 V stand-off, SOD-323 (pin map owned by serial_ptt)"
-			(at 303.53 45.72 0)
+		(property "Description" "Bidirectional TVS/ESD diode, 15 V stand-off, VBR >= 16.7 V, VC 24 V at 1 A, 3 pF, SOD-323"
+			(at 322.58 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Nexperia"
-			(at 303.53 45.72 0)
+		(property "Manufacturer" "Bourns"
+			(at 322.58 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "PESD24VL1BA,115"
-			(at 303.53 45.72 0)
+		(property "MPN" "CDSOD323-T15C"
+			(at 322.58 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Bourns"
-			(at 303.53 45.72 0)
+		(property "Alt-Manufacturer" "Littelfuse"
+			(at 322.58 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CDSOD323-T24C-DSL"
-			(at 303.53 45.72 0)
+		(property "Alt-MPN" "SD15C-01FTG"
+			(at 322.58 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "LCSC" "C69324"
-			(at 303.53 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Pinmap" "PESD24VL1BA"
-			(at 303.53 45.72 0)
+		(property "Pinmap" "CDSOD323-T15C"
+			(at 322.58 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8782,7 +8803,109 @@
 					(reference "D201")
 					(unit 1)))))
 	(symbol
-		(lib_id "obri_audio:PESD24VL1BA")
+		(lib_id "Device:D_Schottky_Dual_Series_AKC")
+		(at 205.74 22.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f3fa4b9d-f493-5049-b2ea-2c9cd9e2bf6e")
+		(property "Reference" "D206"
+			(at 208.28 21.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "BAT54S"
+			(at 208.28 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 205.74 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+			(at 205.74 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 205.74 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Diodes Incorporated"
+			(at 205.74 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "BAT54S-7-F"
+			(at 205.74 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "onsemi"
+			(at 205.74 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "BAT54SLT1G"
+			(at 205.74 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Pinmap" "BAT54S"
+			(at 205.74 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "483887c9-87ee-5547-8ebd-c211b4377f36"))
+		(pin "2"
+			(uuid "2540a9a1-14f7-5e97-b2fe-c97f8df69ca8"))
+		(pin "3"
+			(uuid "e2d8f87a-2398-5a2f-8a6f-3c05cc2707de"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
+					(reference "D206")
+					(unit 1)))))
+	(symbol
+		(lib_id "obri_audio:CDSOD323-T15C")
 		(at 363.22 109.22 90)
 		(unit 1)
 		(body_style 1)
@@ -8800,7 +8923,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "PESD24VL1BA"
+		(property "Value" "CDSOD323-T15C"
 			(at 367.03 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8816,7 +8939,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD24VL1BA.pdf"
+		(property "Datasheet" "https://www.bourns.com/pdfs/CDSOD323-TxxC.pdf"
 			(at 363.22 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8824,7 +8947,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Description" "Bidirectional ESD protection diode, 24 V stand-off, SOD-323 (pin map owned by serial_ptt)"
+		(property "Description" "Bidirectional TVS/ESD diode, 15 V stand-off, VBR >= 16.7 V, VC 24 V at 1 A, 3 pF, SOD-323"
 			(at 363.22 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8832,7 +8955,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Bourns"
 			(at 363.22 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8840,7 +8963,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "PESD24VL1BA,115"
+		(property "MPN" "CDSOD323-T15C"
 			(at 363.22 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8848,7 +8971,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Bourns"
+		(property "Alt-Manufacturer" "Littelfuse"
 			(at 363.22 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8856,7 +8979,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CDSOD323-T24C-DSL"
+		(property "Alt-MPN" "SD15C-01FTG"
 			(at 363.22 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8864,15 +8987,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "LCSC" "C69324"
-			(at 363.22 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Pinmap" "PESD24VL1BA"
+		(property "Pinmap" "CDSOD323-T15C"
 			(at 363.22 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8956,7 +9071,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Sunlord"
+		(property "Alt-Manufacturer" "Taiyo Yuden"
 			(at 347.98 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8964,7 +9079,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GZ1608D601TF"
+		(property "Alt-MPN" "FBMH1608HM601-T"
 			(at 347.98 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9000,7 +9115,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1n C0G"
+		(property "Value" "1n 50V C0G"
 			(at 335.28 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9140,7 +9255,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "YAGEO"
+		(property "Alt-Manufacturer" "Vishay Dale"
 			(at 317.5 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9148,7 +9263,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "SR0603FR-7W4K7L"
+		(property "Alt-MPN" "CRCW06034K70FKEAHP"
 			(at 317.5 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9167,7 +9282,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 302.26 109.22 0)
+		(at 297.18 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9177,15 +9292,15 @@
 		(dnp no)
 		(uuid "9c19210b-ae7f-51bf-b7cf-574c9bdc55b7")
 		(property "Reference" "C216"
-			(at 304.8 107.95 0)
+			(at 299.72 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "220n C0G"
-			(at 304.8 110.49 0)
+		(property "Value" "220n 50V C0G"
+			(at 299.72 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9193,7 +9308,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 302.26 109.22 0)
+			(at 297.18 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9201,7 +9316,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM31C5C1H224JE02-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 302.26 109.22 0)
+			(at 297.18 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9209,7 +9324,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 302.26 109.22 0)
+			(at 297.18 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9217,7 +9332,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "Murata"
-			(at 302.26 109.22 0)
+			(at 297.18 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9225,23 +9340,23 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "GRM31C5C1H224JE02L"
-			(at 302.26 109.22 0)
+			(at 297.18 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "TDK"
-			(at 302.26 109.22 0)
+		(property "Alt-Manufacturer" "Murata"
+			(at 297.18 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "C3216C0G1H224J160AA (verify)"
-			(at 302.26 109.22 0)
+		(property "Alt-MPN" "GRM31C5C1H224GE02L"
+			(at 297.18 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9259,7 +9374,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:D_Schottky_Dual_Series_AKC")
-		(at 284.48 121.92 0)
+		(at 284.48 129.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9269,7 +9384,7 @@
 		(dnp no)
 		(uuid "d72f74a4-72d0-51bf-8f9e-f94c17b97ffa")
 		(property "Reference" "D203"
-			(at 287.02 120.65 0)
+			(at 287.02 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9277,7 +9392,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Value" "BAT54S"
-			(at 287.02 123.19 0)
+			(at 287.02 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9285,7 +9400,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 284.48 121.92 0)
+			(at 284.48 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9293,7 +9408,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
-			(at 284.48 121.92 0)
+			(at 284.48 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9301,15 +9416,15 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 284.48 121.92 0)
+			(at 284.48 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Diodes Inc."
-			(at 284.48 121.92 0)
+		(property "Manufacturer" "Diodes Incorporated"
+			(at 284.48 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9317,23 +9432,23 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "BAT54S-7-F"
-			(at 284.48 121.92 0)
+			(at 284.48 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Nexperia"
-			(at 284.48 121.92 0)
+		(property "Alt-Manufacturer" "onsemi"
+			(at 284.48 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "BAT54S,215"
-			(at 284.48 121.92 0)
+		(property "Alt-MPN" "BAT54SLT1G"
+			(at 284.48 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9341,7 +9456,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Pinmap" "BAT54S"
-			(at 284.48 121.92 0)
+			(at 284.48 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9378,7 +9493,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "100R 1%"
+		(property "Value" "1k 1%"
 			(at 269.24 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9418,7 +9533,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "RC0402FR-071KL"
 			(at 266.7 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9434,7 +9549,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-2RKF1000X"
+		(property "Alt-MPN" "ERJ-2RKF1001X"
 			(at 266.7 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9453,7 +9568,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 251.46 109.22 0)
+		(at 248.92 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9463,15 +9578,15 @@
 		(dnp no)
 		(uuid "4d4b3944-87db-5332-acc6-4d8e317d779e")
 		(property "Reference" "C217"
-			(at 254 107.95 0)
+			(at 251.46 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1n C0G"
-			(at 254 110.49 0)
+		(property "Value" "1n 50V C0G"
+			(at 251.46 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9479,7 +9594,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 251.46 109.22 0)
+			(at 248.92 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9487,7 +9602,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1555C1H102JA01D"
-			(at 251.46 109.22 0)
+			(at 248.92 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9495,7 +9610,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 251.46 109.22 0)
+			(at 248.92 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9503,7 +9618,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "Murata"
-			(at 251.46 109.22 0)
+			(at 248.92 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9511,7 +9626,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "GRM1555C1H102JA01D"
-			(at 251.46 109.22 0)
+			(at 248.92 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9519,7 +9634,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-Manufacturer" "Samsung"
-			(at 251.46 109.22 0)
+			(at 248.92 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9527,7 +9642,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-MPN" "CL05C102JB5NNNC"
-			(at 251.46 109.22 0)
+			(at 248.92 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9702,7 +9817,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Littelfuse"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 360.68 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9710,7 +9825,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CPC1017NTR (verify: other package)"
+		(property "Alt-MPN" "AQY212EHA"
 			(at 360.68 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10014,7 +10129,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Variant-Note" "Copper net tie: AUD_RX_SLV must start at J901 pin 1 (sleeve)"
+		(property "Variant-Note" "Copper net tie: sense tap at J901 pin 1 (AUD_JACK_SLV); review A4-04"
 			(at 365.76 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10030,6 +10145,214 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
 					(reference "JP203")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 368.3 198.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "531fc186-7f77-5b18-866c-455536786153")
+		(property "Reference" "JP204"
+			(at 370.84 196.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "NetTie"
+			(at 370.84 199.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+			(at 368.3 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 368.3 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 368.3 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "-"
+			(at 368.3 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "PCB net tie (no part)"
+			(at 368.3 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "-"
+			(at 368.3 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "-"
+			(at 368.3 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Pinmap" "NetTie-2_SMD_Pad0.5mm"
+			(at 368.3 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Variant-Note" "Copper net tie: J901 sleeve to the GND plane, at the jack; review A4-04"
+			(at 368.3 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "f06bdc4a-0df0-52f9-87e9-62038dda93fe"))
+		(pin "2"
+			(uuid "b23da90c-cf4a-5042-aeb7-c93cf04ee3f5"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
+					(reference "JP204")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:R")
+		(at 332.74 180.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "060ae5e6-6202-5132-b0e1-8917b8a80c93")
+		(property "Reference" "R215"
+			(at 335.28 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "0R Rs-match"
+			(at 335.28 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 332.74 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL"
+			(at 332.74 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 332.74 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "YAGEO"
+			(at 332.74 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "RC0402JR-070RL"
+			(at 332.74 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "Panasonic"
+			(at 332.74 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "ERJ-2GE0R00X"
+			(at 332.74 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Variant-Note" "Fitted 0R; optional: set to the radio's source impedance (review A4-02)"
+			(at 332.74 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "f0151c2e-bcb9-5b5e-a7e9-3cea7843aab3"))
+		(pin "2"
+			(uuid "e7958b2b-0644-5b51-b0f8-27d856231a7d"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
+					(reference "R215")
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
@@ -10098,7 +10421,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "YAGEO"
+		(property "Alt-Manufacturer" "Vishay Dale"
 			(at 317.5 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10106,7 +10429,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "SR0603FR-7W4K7L"
+		(property "Alt-MPN" "CRCW06034K70FKEAHP"
 			(at 317.5 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10125,7 +10448,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 302.26 180.34 0)
+		(at 297.18 180.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10135,15 +10458,15 @@
 		(dnp no)
 		(uuid "53575f5d-7ade-5312-884f-8a2617a5b89a")
 		(property "Reference" "C218"
-			(at 304.8 179.07 0)
+			(at 299.72 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "220n C0G"
-			(at 304.8 181.61 0)
+		(property "Value" "220n 50V C0G"
+			(at 299.72 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10151,7 +10474,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 302.26 180.34 0)
+			(at 297.18 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10159,7 +10482,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM31C5C1H224JE02-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 302.26 180.34 0)
+			(at 297.18 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10167,7 +10490,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 302.26 180.34 0)
+			(at 297.18 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10175,7 +10498,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "Murata"
-			(at 302.26 180.34 0)
+			(at 297.18 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10183,23 +10506,23 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "GRM31C5C1H224JE02L"
-			(at 302.26 180.34 0)
+			(at 297.18 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "TDK"
-			(at 302.26 180.34 0)
+		(property "Alt-Manufacturer" "Murata"
+			(at 297.18 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "C3216C0G1H224J160AA (verify)"
-			(at 302.26 180.34 0)
+		(property "Alt-MPN" "GRM31C5C1H224GE02L"
+			(at 297.18 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10217,7 +10540,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:D_Schottky_Dual_Series_AKC")
-		(at 284.48 193.04 0)
+		(at 284.48 200.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10227,7 +10550,7 @@
 		(dnp no)
 		(uuid "45420c2f-8c0b-5395-9886-a81f0601be40")
 		(property "Reference" "D204"
-			(at 287.02 191.77 0)
+			(at 287.02 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10235,7 +10558,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Value" "BAT54S"
-			(at 287.02 194.31 0)
+			(at 287.02 201.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10243,7 +10566,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 284.48 193.04 0)
+			(at 284.48 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10251,7 +10574,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
-			(at 284.48 193.04 0)
+			(at 284.48 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10259,15 +10582,15 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 284.48 193.04 0)
+			(at 284.48 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Diodes Inc."
-			(at 284.48 193.04 0)
+		(property "Manufacturer" "Diodes Incorporated"
+			(at 284.48 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10275,23 +10598,23 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "BAT54S-7-F"
-			(at 284.48 193.04 0)
+			(at 284.48 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Nexperia"
-			(at 284.48 193.04 0)
+		(property "Alt-Manufacturer" "onsemi"
+			(at 284.48 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "BAT54S,215"
-			(at 284.48 193.04 0)
+		(property "Alt-MPN" "BAT54SLT1G"
+			(at 284.48 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10299,7 +10622,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Pinmap" "BAT54S"
-			(at 284.48 193.04 0)
+			(at 284.48 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10336,7 +10659,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "100R 1%"
+		(property "Value" "1k 1%"
 			(at 269.24 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10376,7 +10699,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "RC0402FR-071KL"
 			(at 266.7 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10392,7 +10715,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-2RKF1000X"
+		(property "Alt-MPN" "ERJ-2RKF1001X"
 			(at 266.7 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10411,7 +10734,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 251.46 180.34 0)
+		(at 248.92 180.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10421,15 +10744,15 @@
 		(dnp no)
 		(uuid "6223ca2b-f5c1-52b1-9e45-923f228b3cee")
 		(property "Reference" "C219"
-			(at 254 179.07 0)
+			(at 251.46 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1n C0G"
-			(at 254 181.61 0)
+		(property "Value" "1n 50V C0G"
+			(at 251.46 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10437,7 +10760,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 251.46 180.34 0)
+			(at 248.92 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10445,7 +10768,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1555C1H102JA01D"
-			(at 251.46 180.34 0)
+			(at 248.92 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10453,7 +10776,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 251.46 180.34 0)
+			(at 248.92 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10461,7 +10784,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "Murata"
-			(at 251.46 180.34 0)
+			(at 248.92 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10469,7 +10792,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "GRM1555C1H102JA01D"
-			(at 251.46 180.34 0)
+			(at 248.92 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10477,7 +10800,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-Manufacturer" "Samsung"
-			(at 251.46 180.34 0)
+			(at 248.92 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10485,7 +10808,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-MPN" "CL05C102JB5NNNC"
-			(at 251.46 180.34 0)
+			(at 248.92 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10576,7 +10899,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "SJ-43516-SMT-TR (verify: -20 C, other land pattern)"
+		(property "Alt-MPN" "SJ-43516-SMT-TR (not drop-in: other land, -20 C)"
 			(at 386.08 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10611,7 +10934,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:FerriteBead")
-		(at 233.68 152.4 0)
+		(at 231.14 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10621,7 +10944,7 @@
 		(dnp no)
 		(uuid "4232f374-f138-5c90-bcd3-2a443d2bb5f1")
 		(property "Reference" "FB203"
-			(at 236.22 151.13 0)
+			(at 233.68 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10629,7 +10952,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Value" "600R@100M"
-			(at 236.22 153.67 0)
+			(at 233.68 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10637,7 +10960,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
-			(at 233.68 152.4 0)
+			(at 231.14 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10645,7 +10968,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=BLM18KG601SN1D"
-			(at 233.68 152.4 0)
+			(at 231.14 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10653,7 +10976,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 233.68 152.4 0)
+			(at 231.14 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10661,7 +10984,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "Murata"
-			(at 233.68 152.4 0)
+			(at 231.14 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10669,23 +10992,23 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "BLM18KG601SN1D"
-			(at 233.68 152.4 0)
+			(at 231.14 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Sunlord"
-			(at 233.68 152.4 0)
+		(property "Alt-Manufacturer" "Taiyo Yuden"
+			(at 231.14 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GZ1608D601TF"
-			(at 233.68 152.4 0)
+		(property "Alt-MPN" "FBMH1608HM601-T"
+			(at 231.14 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10703,7 +11026,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
-		(at 248.92 152.4 0)
+		(at 246.38 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10713,15 +11036,15 @@
 		(dnp no)
 		(uuid "9bc8a65d-dd7d-5f17-9a4d-81521c6d6109")
 		(property "Reference" "C220"
-			(at 251.46 151.13 0)
+			(at 248.92 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1n C0G"
-			(at 251.46 153.67 0)
+		(property "Value" "1n 50V C0G"
+			(at 248.92 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10729,7 +11052,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 248.92 152.4 0)
+			(at 246.38 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10737,7 +11060,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1555C1H102JA01D"
-			(at 248.92 152.4 0)
+			(at 246.38 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10745,7 +11068,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 248.92 152.4 0)
+			(at 246.38 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10753,7 +11076,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "Murata"
-			(at 248.92 152.4 0)
+			(at 246.38 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10761,7 +11084,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "GRM1555C1H102JA01D"
-			(at 248.92 152.4 0)
+			(at 246.38 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10769,7 +11092,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-Manufacturer" "Samsung"
-			(at 248.92 152.4 0)
+			(at 246.38 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10777,7 +11100,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-MPN" "CL05C102JB5NNNC"
-			(at 248.92 152.4 0)
+			(at 246.38 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10794,8 +11117,8 @@
 					(reference "C220")
 					(unit 1)))))
 	(symbol
-		(lib_id "obri_audio:PESD24VL1BA")
-		(at 264.16 152.4 90)
+		(lib_id "obri_audio:CDSOD323-T15C")
+		(at 261.62 144.78 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10805,15 +11128,15 @@
 		(dnp no)
 		(uuid "c548e934-c5b2-5b68-b670-64383d77f2fe")
 		(property "Reference" "D205"
-			(at 260.35 160.02 0)
+			(at 257.81 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "PESD24VL1BA"
-			(at 267.97 160.02 0)
+		(property "Value" "CDSOD323-T15C"
+			(at 265.43 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10821,71 +11144,63 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 264.16 152.4 0)
+			(at 261.62 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD24VL1BA.pdf"
-			(at 264.16 152.4 0)
+		(property "Datasheet" "https://www.bourns.com/pdfs/CDSOD323-TxxC.pdf"
+			(at 261.62 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Description" "Bidirectional ESD protection diode, 24 V stand-off, SOD-323 (pin map owned by serial_ptt)"
-			(at 264.16 152.4 0)
+		(property "Description" "Bidirectional TVS/ESD diode, 15 V stand-off, VBR >= 16.7 V, VC 24 V at 1 A, 3 pF, SOD-323"
+			(at 261.62 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Nexperia"
-			(at 264.16 152.4 0)
+		(property "Manufacturer" "Bourns"
+			(at 261.62 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "PESD24VL1BA,115"
-			(at 264.16 152.4 0)
+		(property "MPN" "CDSOD323-T15C"
+			(at 261.62 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Bourns"
-			(at 264.16 152.4 0)
+		(property "Alt-Manufacturer" "Littelfuse"
+			(at 261.62 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CDSOD323-T24C-DSL"
-			(at 264.16 152.4 0)
+		(property "Alt-MPN" "SD15C-01FTG"
+			(at 261.62 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "LCSC" "C69324"
-			(at 264.16 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Pinmap" "PESD24VL1BA"
-			(at 264.16 152.4 0)
+		(property "Pinmap" "CDSOD323-T15C"
+			(at 261.62 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
