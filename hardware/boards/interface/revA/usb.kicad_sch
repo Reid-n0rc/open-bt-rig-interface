@@ -339,7 +339,7 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no))
-		(symbol "obri_usb:614004134726"
+		(symbol "obri_usb:61400416021"
 			(pin_names
 				(offset 0.508))
 			(exclude_from_sim no)
@@ -355,7 +355,7 @@
 					(font
 						(size 1.27 1.27))
 					(justify left)))
-			(property "Value" "614004134726"
+			(property "Value" "61400416021"
 				(at -10.16 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -363,7 +363,7 @@
 					(font
 						(size 1.27 1.27))
 					(justify left)))
-			(property "Footprint" "Connector_USB:USB_A_Wuerth_614004134726_Horizontal"
+			(property "Footprint" "Connector_USB:USB_A_Molex_67643_Horizontal"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -371,7 +371,7 @@
 					(font
 						(size 1.27 1.27))
 					(hide yes)))
-			(property "Datasheet" "https://www.we-online.com/catalog/datasheet/614004134726.pdf"
+			(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61400416021.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -379,7 +379,7 @@
 					(font
 						(size 1.27 1.27))
 					(hide yes)))
-			(property "Description" "USB-A receptacle, USB 2.0, THT right angle, -40..105 C"
+			(property "Description" "USB-A receptacle, USB 2.0, THT right angle, horizontal (flat) board-edge, shielded, -40..105 C"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -387,7 +387,7 @@
 					(font
 						(size 1.27 1.27))
 					(hide yes)))
-			(symbol "614004134726_0_1"
+			(symbol "61400416021_0_1"
 				(rectangle
 					(start -10.16 10.16)
 					(end 10.16 -7.62)
@@ -396,7 +396,7 @@
 						(type default))
 					(fill
 						(type background))))
-			(symbol "614004134726_1_1"
+			(symbol "61400416021_1_1"
 				(pin passive line
 					(at -12.7 7.62 0)
 					(length 2.54)
@@ -5132,7 +5132,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "c6fd8160-65b2-5151-a1d7-318ce73d336d"))
-	(text "HUB CONFIGURATION AND CRYSTAL\nConfigured over SMBus (JP403/JP404 fitted): CFG_SEL = SMBCLK is high at RESET_N release through the\n  module's I2C pull-ups, so firmware loads the registers: bus-powered, MAXPB 500 mA, ports 1 and 2 non-\n  removable (ADR-0011 R3). Strap mode can only report self-powered (DS Table 4-1). (verify: firmware\n  register load and USB_ATTACH; I2C idle at RESET_N release; SMBus at 100 kHz.)\nFallback, not fitted: remove JP403/JP404, fit R423/R424 (strap mode, self-powered descriptors).\nY401 24 MHz, CL 18 pF: C409/C410 = 2 x CL - Cs = 27 pF C0G (verify on the bench; hub needs +-350 ppm)."
+	(text "HUB CONFIGURATION AND CRYSTAL\nConfigured over SMBus (JP403/JP404 fitted): CFG_SEL = SMBCLK is high at RESET_N release through the\n  module's I2C pull-ups, so firmware loads the registers: self- or bus-powered by power source (review\n  U3-01), MAXPB 500 mA, ports 1 and 2 non-removable (ADR-0011 R3; review U3-02 open). Strap mode can\n  only report self-powered (DS Table 4-1). Load order: firmware notes (review U3-06). (verify: I2C idle\n  at RESET_N release.)\nFallback, not fitted: remove JP403/JP404, fit R423/R424 (strap mode, self-powered descriptors).\nY401 24 MHz, CL 18 pF: C409/C410 = 2 x CL - Cs = 27 pF C0G (verify on the bench; hub needs +-350 ppm)."
 		(exclude_from_sim no)
 		(at 284.48 214.63 0)
 		(effects
@@ -8531,7 +8531,7 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
 					(reference "#PWRusb061")
 					(unit 1)))))
-	(text "5. RADIO USB-A PORT, SWITCHED VBUS  -  ADR-0012 D1/D7, ADR-0011 U2\nVIN_RADIO5V (M: join node ahead of the pi filter; R: VSYS through a 0R on power_in_R) -> TPS7B8250-Q1 (5 V\n  LDO, EN = RADIO_5V_EN, 100 k pull-down = off) -> 5V_RADIO -> TPS2553DBVR-1 (EN = RADIO_VBUS_EN, 10 k pull-\n  down = off; latch-off; R_ILIM 210 k 1 %: 110 / 130 / 150 mA) -> ferrite -> radio VBUS with 4.7 uF and an ESD\n  diode.\nInput capacitors 100 V class (38.5 V cut-off on M, pcb-fabrication 6.3): 2 x 2.2 uF + 100 nF; TI suggests\n  10-22 uF as good practice only (not for stability).\nRadio VBUS ESD: TPD1E10B06 (VRWM 5.5 V, VBR >= 6 V, 100 nA; 8.5 V at 1 A struck on pin 2, 14 V at 5 A). No >=\n  5.5 V stand-off part clamps under the TPS2553 OUT 7 V abs max at amps; the 600 R ferrite and 4.7 uF sit\n  between them: 8 kV / 150 pF = 1.2 uC gives 0.26 V on 4.7 uF (bench: IEC 61000-4-2 on the radio port with OUT\n  monitored, verify).\nFAULT open drain -> RADIO_VBUS_FAULT_N, 10 k to 3.3 V. LDO thermal pad (pin 7) to GND copper: up to 0.9 W at\n  85 C (ADR-0011 U2); DNC (pin 5) open.\nD+/D-: TPD2E2U06 at the connector. Shell and GND = device ground (ADR-0012 D6)."
+	(text "5. RADIO USB-A PORT, SWITCHED VBUS  -  ADR-0012 D1/D7, ADR-0011 U2\nVIN_RADIO5V (M: join node ahead of the pi filter; R: VSYS through a 0R on power_in_R) -> TPS7B8250-Q1 (5 V\n  LDO, EN = RADIO_5V_EN, 100 k pull-down = off) -> 5V_RADIO -> TPS2553DBVR-1 (EN = RADIO_VBUS_EN, 10 k pull-\n  down = off; latch-off; R_ILIM 210 k 1 %: 110 / 130 / 150 mA) -> 100 nF at OUT (C419, switch side of the\n  ferrite; review U3-04) -> ferrite -> radio VBUS with 4.7 uF and an ESD diode.\nInput capacitors 100 V class (38.5 V cut-off on M, pcb-fabrication 6.3): 2 x 2.2 uF + 100 nF; TI suggests\n  10-22 uF as good practice only (not for stability).\nRadio VBUS ESD: TPD1E10B06 (VRWM 5.5 V, VBR >= 6 V, 100 nA; 8.5 V at 1 A struck on pin 2, 14 V at 5 A). No >=\n  5.5 V stand-off part clamps under the TPS2553 OUT 7 V abs max at amps; the 600 R ferrite and 4.7 uF sit\n  between them, and C419 holds OUT when the switch is off (review U3-04/U3-05): 8 kV / 150 pF = 1.2 uC gives\n  0.26 V on 4.7 uF (bench: IEC 61000-4-2 on the radio port with OUT monitored, verify).\nFAULT open drain -> RADIO_VBUS_FAULT_N, 10 k to 3.3 V. LDO thermal pad (pin 7) to GND copper: up to 0.9 W at\n  85 C (ADR-0011 U2); DNC (pin 5) open.\nD+/D-: TPD2E2U06 at the connector. Shell and GND = device ground (ADR-0012 D6).\nJ904: Wurth 61400416021, horizontal (flat) board-edge USB-A; 614004134726 was the up-right (flag) type (review\n  BOM flag)."
 		(exclude_from_sim no)
 		(at 20.32 165.1 0)
 		(effects
@@ -10228,12 +10228,12 @@
 				(hide yes))))
 	(text "Not fitted (DNP) on both variants: JP401, JP402 (BC 1.2 detector bypass), R423 + R424 (hub strap-mode fallback)\nThe ADR-0003 radio-VBUS test feeds and the ADuM4160 are removed (ADR-0012 D1, D7)."
 		(exclude_from_sim no)
-		(at 142.24 236.22 0)
+		(at 142.24 256.54 0)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify left top))
-		(uuid "d017cdfc-90ac-5a50-8da1-8454200fc3dc"))
+		(uuid "e99aaf13-e13b-5d2a-b026-220111bcfda4"))
 	(wire
 		(pts
 			(xy 113.03 135.89)
@@ -10494,6 +10494,104 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
 					(reference "#PWRusb081")
 					(unit 1)))))
+	(wire
+		(pts
+			(xy 137.16 242.57)
+			(xy 137.16 240.03))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "fa2f69ad-adac-59ee-ac4b-68600bf0738f"))
+	(label "RADIO_VBUS_SW"
+		(at 137.16 240.03 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "b6d572b1-97a7-5fe9-a79f-f47f4c55006f"))
+	(wire
+		(pts
+			(xy 137.16 250.19)
+			(xy 137.16 252.73))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "bc0f02b6-b1b6-51f7-b5c4-3fb1934b9a3f"))
+	(symbol
+		(lib_id "power:GND")
+		(at 137.16 252.73 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "26777bcb-0fd4-5937-98fd-75c828f32cdf")
+		(property "Reference" "#PWRusb082"
+			(at 139.7 251.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 139.7 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 137.16 252.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 137.16 252.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 137.16 252.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "50497692-48ae-5e39-9bcc-87e96c8a4e57"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
+					(reference "#PWRusb082")
+					(unit 1)))))
+	(text "FIRMWARE NOTES (pass-1 review; no circuit change)\nU3-01: firmware sets the hub's SELF_BUS_PWR (CFG1 bit 7) to self-powered on vehicle, radio DC or charger power, bus-powered only on USB-host\n  power; reload the hub (HUB_RESET_N cycle) on a source change. Bench: per-radio bMaxPower (#115).\nU3-06: SMBus load order: release HUB_RESET_N, retry on NACK, write the full register table (SMBus defaults are 00h, VID/PID included), keep\n  CFG2.DYNAMIC = 0 (pin 17 stays SUSP_IND), set STCD.USB_ATTACH = 1 last; I2C <= 100 kHz while the hub is out of reset.\nU3-09: VBUS_DET (R416/R417) and CHG_DET (R412/R413) can be live while 3.3 V < 3.0 V (start-up, variant M crank reset); the dividers limit\n  the clamp current to about 50 uA. Accepted.\nU3-11: radio VBUS off: RADIO_VBUS_EN low, then RADIO_5V_EN low; on: the reverse (else the U406 reverse-voltage comparator latches FAULT). A\n  VBUS-sensing radio re-enumerates after host suspend: document it for users."
+		(exclude_from_sim no)
+		(at 142.24 262.89 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left top))
+		(uuid "ed3fd02d-3746-50b0-b477-4d8a6cf5afbd"))
+	(text "LAYOUT AND OPEN ITEMS (pass-1 review)\nU3-07: C405 (1 uF) at U402 pin 9, C404 at pin 1, C406 at pin\n  18, C408 at pin 10 (CRFILT), C407 at pin 23 (PLLFILT).\nU3-08: D401 thermal pad (pin 9) floats: no net, no vias, no\n  zone connection.\nU3-04/05: C419 at U406 pin 6; D404 and C413 at J904 pin 1 with\n  direct GND vias.\nU3-02 OPEN (maintainer): port 1 (J904, external) is declared\n  non-removable (ADR-0011 R3); the review proposes port 1\n  removable, port 2 (ESP32-S3) non-removable."
+		(exclude_from_sim no)
+		(at 340.36 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left top))
+		(uuid "75d34a1a-daf4-5971-9924-e461d8ace5d8"))
 	(text "USB routing block (issue #69). ADR-0003 D6 topology as amended by ADR-0012 D3/D5/D7 (no ADuM4160, switches and hub default to disconnected), ADR-0008 USB topology, ADR-0011 U1/U2/R3/M4.\nNet class CRIT_USB = USB*_DP*/USB*_DN*: 90 ohm differential. Hub crystal nets CLK_HUB_*. No galvanic isolation (ADR-0012 D6)."
 		(exclude_from_sim no)
 		(at 15.24 15.24 0)
@@ -11861,7 +11959,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "BQ24392RSER (commercial, same footprint)"
+		(property "Alt-MPN" "BQ24392RSER (commercial, same footprint; 0 stock 2026-12-21, due 2027-01)"
 			(at 190.5 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11969,7 +12067,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Panasonic"
+		(property "Alt-Manufacturer" "Vishay"
 			(at 157.48 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11977,7 +12075,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-2RKF2R20X"
+		(property "Alt-MPN" "CRCW04022R20FKED"
 			(at 157.48 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12029,7 +12127,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GCM188R71E105KA64D"
 			(at 167.64 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12053,7 +12151,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "GCM188R71E105KA64D"
 			(at 167.64 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12061,7 +12159,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "TDK"
 			(at 167.64 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12069,7 +12167,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL10B105KA8NNNC"
+		(property "Alt-MPN" "CGA3E1X7R1E105K080AC"
 			(at 167.64 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12121,7 +12219,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GCM155R71H104KE02J"
 			(at 177.8 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12145,7 +12243,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "GCM155R71H104KE02J"
 			(at 177.8 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12161,7 +12259,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL05B104KB54PNC"
+		(property "Alt-MPN" "CL05B104KB5NNNC"
 			(at 177.8 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12337,7 +12435,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Panasonic"
+		(property "Alt-Manufacturer" "Vishay"
 			(at 198.12 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12345,7 +12443,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-2RKF2R20X"
+		(property "Alt-MPN" "CRCW04022R20FKED"
 			(at 198.12 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12429,7 +12527,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Panasonic"
+		(property "Alt-Manufacturer" "Vishay"
 			(at 208.28 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12437,7 +12535,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-2RKF2R20X"
+		(property "Alt-MPN" "CRCW04022R20FKED"
 			(at 208.28 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13105,7 +13203,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "WCH"
+		(property "Alt-Manufacturer" "Microchip Technology"
 			(at 276.86 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13113,7 +13211,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CH334F (different footprint and configuration; verify)"
+		(property "Alt-MPN" "USB2422-I/MJ (tray packaging of the same part; no pin-compatible second source)"
 			(at 276.86 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13251,7 +13349,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "TDK"
 			(at 251.46 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13259,7 +13357,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL05B104KO5NNNC"
+		(property "Alt-MPN" "C1005X7R1C104K050BC"
 			(at 251.46 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13311,7 +13409,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GCM188R71C105KA64D"
 			(at 259.08 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13335,7 +13433,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "GRM188R71C105KA12D"
+		(property "MPN" "GCM188R71C105KA64D"
 			(at 259.08 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13343,7 +13441,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "TDK"
 			(at 259.08 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13351,7 +13449,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL10B105KO8NNNC"
+		(property "Alt-MPN" "CGA3E1X7R1C105K080AC"
 			(at 259.08 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13435,7 +13533,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "TDK"
 			(at 266.7 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13443,7 +13541,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL05B104KO5NNNC"
+		(property "Alt-MPN" "C1005X7R1C104K050BC"
 			(at 266.7 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14171,7 +14269,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "TDK"
 			(at 309.88 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14179,7 +14277,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL05B104KO5NNNC"
+		(property "Alt-MPN" "C1005X7R1C104K050BC"
 			(at 309.88 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14231,7 +14329,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GCM188R71C105KA64D"
 			(at 318.77 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14255,7 +14353,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "GRM188R71C105KA12D"
+		(property "MPN" "GCM188R71C105KA64D"
 			(at 318.77 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14263,7 +14361,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "TDK"
 			(at 318.77 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14271,7 +14369,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL10B105KO8NNNC"
+		(property "Alt-MPN" "CGA3E1X7R1C105K080AC"
 			(at 318.77 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15659,7 +15757,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "TDK"
 			(at 378.46 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15667,7 +15765,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL05B104KO5NNNC"
+		(property "Alt-MPN" "C1005X7R1C104K050BC"
 			(at 378.46 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15751,7 +15849,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "TDK"
 			(at 388.62 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15759,7 +15857,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL05B104KO5NNNC"
+		(property "Alt-MPN" "C1005X7R1C104K050BC"
 			(at 388.62 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16069,7 +16167,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "MH1608-601Y (verify)"
+		(property "Alt-MPN" "MH1608-601Y (power line, 1 A, 200 mR)"
 			(at 162.56 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16385,7 +16483,7 @@
 					(reference "D405")
 					(unit 1)))))
 	(symbol
-		(lib_id "obri_usb:614004134726")
+		(lib_id "obri_usb:61400416021")
 		(at 266.7 215.9 0)
 		(unit 1)
 		(body_style 1)
@@ -16403,7 +16501,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "614004134726"
+		(property "Value" "61400416021"
 			(at 256.54 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16411,7 +16509,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Connector_USB:USB_A_Wuerth_614004134726_Horizontal"
+		(property "Footprint" "Connector_USB:USB_A_Molex_67643_Horizontal"
 			(at 266.7 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16419,7 +16517,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.we-online.com/catalog/datasheet/614004134726.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61400416021.pdf"
 			(at 266.7 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16427,7 +16525,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Description" "USB-A receptacle, USB 2.0, THT right angle, -40..105 C"
+		(property "Description" "USB-A receptacle, USB 2.0, THT right angle, horizontal (flat) board-edge, shielded, -40..105 C"
 			(at 266.7 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16443,7 +16541,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "614004134726"
+		(property "MPN" "61400416021"
 			(at 266.7 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16451,7 +16549,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "TE Connectivity"
+		(property "Alt-Manufacturer" "Molex"
 			(at 266.7 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16459,7 +16557,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "292303-7 (different footprint; verify temperature)"
+		(property "Alt-MPN" "0676433910 (same land, -40..85 C)"
 			(at 266.7 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16467,7 +16565,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Pinmap" "614004134726"
+		(property "Pinmap" "61400416021"
 			(at 266.7 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16525,7 +16623,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6N3X7R2A225K230AB"
 			(at 22.86 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16541,7 +16639,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "TDK"
 			(at 22.86 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16549,7 +16647,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "GRM32ER72A225KA35L"
+		(property "MPN" "CGA6N3X7R2A225K230AB"
 			(at 22.86 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16557,7 +16655,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "TDK"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 22.86 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16565,7 +16663,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CGA6N3X7R2A225K230AB"
+		(property "Alt-MPN" "C1210C225K1RACAUTO"
 			(at 22.86 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16617,7 +16715,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6N3X7R2A225K230AB"
 			(at 35.56 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16633,7 +16731,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "TDK"
 			(at 35.56 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16641,7 +16739,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "GRM32ER72A225KA35L"
+		(property "MPN" "CGA6N3X7R2A225K230AB"
 			(at 35.56 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16649,7 +16747,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "TDK"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 35.56 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16657,7 +16755,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CGA6N3X7R2A225K230AB"
+		(property "Alt-MPN" "C1210C225K1RACAUTO"
 			(at 35.56 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16709,7 +16807,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA4J2X7R2A104K125AA"
 			(at 48.26 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16725,7 +16823,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "TDK"
 			(at 48.26 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16733,7 +16831,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "GRM21BR72A104KAC4L"
+		(property "MPN" "CGA4J2X7R2A104K125AA"
 			(at 48.26 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16741,7 +16839,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "Murata"
 			(at 48.26 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16749,7 +16847,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL21B104KCFNNNE"
+		(property "Alt-MPN" "GCM21BR72A104KA37L"
 			(at 48.26 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17017,7 +17115,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Samsung"
+		(property "Alt-Manufacturer" "TDK"
 			(at 86.36 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17025,7 +17123,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CL05B104KO5NNNC"
+		(property "Alt-MPN" "C1005X7R1C104K050BC"
 			(at 86.36 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17685,5 +17783,97 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
 					(reference "R436")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:C")
+		(at 137.16 246.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5684fef1-7b8e-5ebc-9d45-ba8fcc6cb032")
+		(property "Reference" "C419"
+			(at 139.7 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "100n 16V"
+			(at 139.7 247.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 137.16 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+			(at 137.16 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 137.16 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Murata"
+			(at 137.16 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 137.16 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "TDK"
+			(at 137.16 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "C1005X7R1C104K050BC"
+			(at 137.16 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "464e3f0e-802b-5849-8b71-1cce3e0fbf9c"))
+		(pin "2"
+			(uuid "d2a8d5e0-a8d2-5e31-9ef3-d634e008ab92"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
+					(reference "C419")
 					(unit 1)))))
 	(embedded_fonts no))

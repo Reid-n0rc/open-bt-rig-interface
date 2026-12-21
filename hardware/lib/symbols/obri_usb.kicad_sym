@@ -2,7 +2,7 @@
 	(version 20251024)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "614004134726"
+	(symbol "61400416021"
 		(pin_names
 			(offset 0.508))
 		(exclude_from_sim no)
@@ -18,7 +18,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "614004134726"
+		(property "Value" "61400416021"
 			(at -10.16 -8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26,7 +26,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Connector_USB:USB_A_Wuerth_614004134726_Horizontal"
+		(property "Footprint" "Connector_USB:USB_A_Molex_67643_Horizontal"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34,7 +34,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.we-online.com/catalog/datasheet/614004134726.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61400416021.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42,7 +42,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Description" "USB-A receptacle, USB 2.0, THT right angle, -40..105 C"
+		(property "Description" "USB-A receptacle, USB 2.0, THT right angle, horizontal (flat) board-edge, shielded, -40..105 C"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50,7 +50,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(symbol "614004134726_0_1"
+		(symbol "61400416021_0_1"
 			(rectangle
 				(start -10.16 10.16)
 				(end 10.16 -7.62)
@@ -59,7 +59,7 @@
 					(type default))
 				(fill
 					(type background))))
-		(symbol "614004134726_1_1"
+		(symbol "61400416021_1_1"
 			(pin passive line
 				(at -12.7 7.62 0)
 				(length 2.54)
