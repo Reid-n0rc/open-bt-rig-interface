@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm
+# Datasheet-Ref: microchip-usb2422-ds
+# Datasheet-Rev: DS00001726B
+# Datasheet-Page: 6-9
+# Entered-by: Claude Code (Claude Opus 5.5), usb specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 3
+# Used by: U402 on the usb sheet (expected_net from the first); '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+1,VDD33,power_in,+3V3
+2,USBDM_DN1,bidirectional,USBHUB_P1_DN
+3,USBDP_DN1,bidirectional,USBHUB_P1_DP
+4,USBDM_DN2,bidirectional,USBHUB_P2_DN
+5,USBDP_DN2,bidirectional,USBHUB_P2_DP
+6,NC,passive,
+7,PRTPWR1/BC_EN1,bidirectional,
+8,OCS1_N,input,HUB_OCS1_N
+9,VDD33,power_in,+3V3
+10,CRFILT,passive,HUB_CRFILT
+11,PRTPWR2,output,
+12,OCS2_N,input,HUB_OCS2_N
+13,SMBDATA/NON_REM1,bidirectional,HUB_SMBDATA
+14,SMBCLK/CFG_SEL,bidirectional,HUB_SMBCLK
+15,RESET_N,input,HUB_RESET_N
+16,VBUS_DET,input,HUB_VBUS_DET
+17,SUSP_IND,bidirectional,HUB_SUSP
+18,VDD33,power_in,+3V3
+19,USBDM_UP,bidirectional,USBHUB_UP_DN
+20,USBDP_UP,bidirectional,USBHUB_UP_DP
+21,XTALOUT,output,CLK_HUB_XO
+22,XTALIN/CLKIN,input,CLK_HUB_XI
+23,PLLFILT,passive,HUB_PLLFILT
+24,RBIAS,passive,HUB_RBIAS
+25,VSS,power_in,GND

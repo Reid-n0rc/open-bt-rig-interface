@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Connector_USB:USB_A_Wuerth_614004134726_Horizontal
+# Datasheet-Ref: wurth-614004134726-ds
+# Datasheet-Rev: 003.000 (2022-04-28)
+# Datasheet-Page: 1 (dimensions, recommended PCB layout)
+# Entered-by: Claude Code (Claude Opus 5.5), usb specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+# Used by: J904 on the usb sheet (expected_net from the first); '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+1,VBUS,passive,USBRAD_VBUS
+2,D-,passive,USBRAD_DN
+3,D+,passive,USBRAD_DP
+4,GND,passive,GND
+SH,SHIELD,passive,GND
