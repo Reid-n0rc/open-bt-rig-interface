@@ -6,7 +6,6 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 159 | [CI: KiCad checks can't resolve stock libraries, and run DRC on pre-layout boards](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/159) | 2026-12-21T21:02:09Z | hardware, ci, status:claimed |
 | 72 | [Hardware: variant M power input schematic (automotive chain, LM74800-Q1, filter, TPS3710)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/72) | 2026-09-25T14:23:59Z | hardware, power, status:claimed |
 | 71 | [Hardware: variant R power input schematic (fuse, TPS2121 mux, USB-C VBUS)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/71) | 2026-09-25T14:23:58Z | hardware, power, status:claimed |
 | 70 | [Hardware: shared 3.3 V core and 2.304 MHz clock schematic (LMR43620MC3RPERQ1, 18.432 MHz ÷ 8)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/70) | 2026-09-25T14:23:56Z | hardware, power, status:claimed |
