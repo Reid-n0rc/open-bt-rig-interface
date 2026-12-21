@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_SO:TSSOP-16_4.4x5mm_P0.65mm
+# Datasheet-Ref: ti-trs3221e-ds
+# Datasheet-Rev: SLLS792C (December 2024)
+# Datasheet-Page: 3 (Table 4-1, DB/PW)
+# Entered-by: Claude Code (Claude Opus 5.5), serial_ptt specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+
+pad,pin_name,electrical_type,expected_net
+1,~{EN},input,SER_RS232_RXEN_N
+2,C1+,passive,SER_C1P
+3,V+,power_out,SER_VPOS
+4,C1-,passive,SER_C1N
+5,C2+,passive,SER_C2P
+6,C2-,passive,SER_C2N
+7,V-,power_out,SER_VNEG
+8,RIN,input,SER_B1
+9,ROUT,tri_state,SER_RS232_ROUT
+10,~{INVALID},output,SER_RS232_INVALID_N
+11,DIN,input,UART_TXD
+12,FORCEON,input,SER_RS232_ON
+13,DOUT,output,SER_RS232_DOUT
+14,GND,power_in,GND
+15,VCC,power_in,SER_VDD_232
+16,~{FORCEOFF},input,SER_RS232_ON

@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm
+# Datasheet-Ref: adi-max14778-ds
+# Datasheet-Rev: 19-5929 Rev. 3 (7/20)
+# Datasheet-Page: 10 (Pin Description; EP connected to VN)
+# Entered-by: Claude Code (Claude Opus 5.5), serial_ptt specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+
+pad,pin_name,electrical_type,expected_net
+1,BCOM,passive,SER_BCOM
+2,VP,power_out,SER_VP
+3,GND,power_in,GND
+4,VN,power_out,SER_VN
+5,ACOM,passive,SER_ACOM
+6,A0,passive,SER_A0
+7,A1,passive,SER_A1
+8,A2,passive,SER_A2
+9,A3,passive,
+10,ENA,input,SER_MUXA_EN
+11,SA0,input,SER_MUX_S0
+12,SA1,input,SER_MUXA_S1
+13,VDD,power_in,SER_VDD_MUX
+14,SB1,input,GND
+15,SB0,input,SER_MUX_S0
+16,ENB,input,SER_MUXB_EN
+17,B3,passive,
+18,B2,passive,
+19,B1,passive,SER_B1
+20,B0,passive,SER_B0
+21,EP,passive,SER_VN

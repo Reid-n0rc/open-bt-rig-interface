@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_TO_SOT_SMD:SOT-23
+# Datasheet-Ref: ti-tlv803e-ds
+# Datasheet-Rev: SLVSES2J (May 2021)
+# Datasheet-Page: 4-5 (Figure 6-1, Table 6-1, DBZ standard pinout)
+# Entered-by: Claude Code (Claude Opus 5.5), serial_ptt specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+
+pad,pin_name,electrical_type,expected_net
+1,GND,power_in,GND
+2,~{RESET},open_collector,NRESET
+3,VDD,power_in,+3V3

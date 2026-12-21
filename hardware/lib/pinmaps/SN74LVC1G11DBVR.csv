@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_TO_SOT_SMD:SOT-23-6
+# Datasheet-Ref: ti-sn74lvc1g11-ds
+# Datasheet-Rev: SCES487J (November 2026)
+# Datasheet-Page: 3 (Table 4-1, DBV)
+# Entered-by: Claude Code (Claude Opus 5.5), serial_ptt specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 3
+
+pad,pin_name,electrical_type,expected_net
+1,A,input,SER_RXL_BUF
+2,GND,power_in,GND
+3,B,input,SER_RS232_ROUT
+4,Y,output,UART_RXD
+5,VCC,power_in,+3V3
+6,C,input,SER_CIV_RX
