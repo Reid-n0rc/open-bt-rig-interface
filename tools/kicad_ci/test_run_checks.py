@@ -134,6 +134,13 @@ class RunChecksTests(unittest.TestCase):
         md = rc.summary_markdown(PROJECT, results)
         self.assertIn("…and 5 more", md)
 
+    def test_summary_names_skipped_drc(self):
+        results = [{"check": "erc", "target": "x.kicad_sch", "returncode": 0, "report": "r.json",
+                    "violations": [], "errors": 0, "warnings": 0, "status": "pass"}]
+        md = rc.summary_markdown({**PROJECT, "drc": False, "drc_skipped": "pre-layout board"}, results)
+        self.assertIn("DRC not run: pre-layout board.", md)
+        self.assertNotIn("DRC not run", rc.summary_markdown(PROJECT, results))
+
     def test_unknown_check_rejected(self):
         with self.assertRaises(ValueError):
             rc.build_command("kicad-cli", "lvs", "x", "r.json", "")

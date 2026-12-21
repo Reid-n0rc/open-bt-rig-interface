@@ -18,7 +18,8 @@ def make_tree(root: Path, files: list[str]) -> None:
     for f in files:
         p = root / f
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text("")
+        # A board file holds one footprint (layout started) unless a test writes its own.
+        p.write_text('(kicad_pcb\n  (footprint "Resistor_SMD:R_0402_1005Metric")\n)\n' if p.suffix == ".kicad_pcb" else "")
 
 
 BOARD = "hardware/boards/R/revA"
@@ -69,6 +70,38 @@ class SelectTests(unittest.TestCase):
         self.assertEqual(len(plan), 1)
         self.assertEqual((plan[0]["erc"], plan[0]["drc"]), (False, True))
         self.assertEqual(plan[0]["pcb"], f"{iface}/interface.kicad_pcb")
+
+    def test_pre_layout_board_skips_drc(self):
+        make_tree(self.root, FULL_PROJECT)
+        (self.root / BOARD / "board.kicad_pcb").write_text('(kicad_pcb\n  (version 20260206)\n  (generator "pcbnew")\n)\n')
+        # A library change asks for both checks: ERC runs, DRC is skipped with the reason.
+        entry = self.plan(["hardware/lib/pinmaps/X.csv"])[0]
+        self.assertEqual((entry["erc"], entry["drc"]), (True, False))
+        self.assertIn("pre-layout", entry["drc_skipped"])
+        # A board-only change before layout has nothing to run.
+        self.assertEqual(self.plan([f"{BOARD}/board.kicad_pcb"]), [])
+
+    def test_board_with_footprints_keeps_drc(self):
+        make_tree(self.root, FULL_PROJECT)
+        entry = self.plan(["hardware/lib/pinmaps/X.csv"])[0]
+        self.assertEqual((entry["erc"], entry["drc"]), (True, True))
+        self.assertNotIn("drc_skipped", entry)
+
+    def test_has_footprints(self):
+        pcb = self.root / "b.kicad_pcb"
+        pcb.write_text('(kicad_pcb (net 0 "") (footprint "obri:ESP32-S3-MINI-1" (layer "F.Cu")))')
+        self.assertTrue(sp.has_footprints(pcb))
+        pcb.write_text('(kicad_pcb (setup (pad_to_mask_clearance 0)))')
+        self.assertFalse(sp.has_footprints(pcb))
+        self.assertFalse(sp.has_footprints(self.root / "missing.kicad_pcb"))
+
+    def test_routed_copper_without_footprints_keeps_drc(self):
+        make_tree(self.root, FULL_PROJECT)
+        pcb = self.root / BOARD / "board.kicad_pcb"
+        pcb.write_text('(kicad_pcb (segment (start 1 1) (end 2 2) (width 0.2) (layer "F.Cu")))')
+        entry = self.plan(["hardware/lib/pinmaps/X.csv"])[0]
+        self.assertEqual((entry["erc"], entry["drc"]), (True, True))
+        self.assertNotIn("drc_skipped", entry)
 
     def test_project_wide_files_run_both(self):
         make_tree(self.root, FULL_PROJECT + [f"{BOARD}/board.kicad_dru", f"{BOARD}/fp-lib-table"])

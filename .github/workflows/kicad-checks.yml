@@ -104,6 +104,21 @@ jobs:
       - name: Ensure python3
         run: command -v python3 >/dev/null || (apt-get update && apt-get install -y --no-install-recommends python3)
 
+      # The image's kicad-cli starts with no global library tables, so stock symbols and
+      # footprints (Device:R, Resistor_SMD:...) would fail to resolve (#159). Install the
+      # default tables the image ships, as KiCad does on a first GUI start.
+      - name: Install KiCad's default library tables
+        run: |
+          major="$(kicad-cli version | cut -d. -f1)"
+          cfg="${HOME}/.config/kicad/${major}.0"
+          mkdir -p "$cfg"
+          for t in sym-lib-table fp-lib-table; do
+            src="$(find /usr/share/kicad -maxdepth 3 -type f -name "$t" | head -n 1)"
+            if [ -z "$src" ]; then echo "::error::the KiCad image has no default $t"; exit 1; fi
+            cp "$src" "$cfg/$t"
+            echo "$t: $src -> $cfg/$t ($(grep -c '(lib ' "$cfg/$t") libraries)"
+          done
+
       - name: Run ERC/DRC
         env:
           PROJECT_JSON: ${{ toJSON(matrix.project) }}
