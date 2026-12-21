@@ -10,6 +10,11 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Hardware (#75): design review pass 1 (schematic freeze) of revision A, in
+  `docs/reviews/revA-design-review.md`: 66 findings from four independent
+  area reviews. 26 are fixed in the schematics, 13 go to firmware (#161),
+  13 are bench, layout or documentation notes, 13 wait for maintainer
+  decisions, and one is a follow-up (#162).
 - Hardware (#66-#72): block schematics for revision A: module, audio,
   SERIAL/PTT, USB, core and clock, and the variant R and M power inputs
   (350 parts), per ADR-0002/0003/0004/0006/0008/0011/0012/0013. Every part
