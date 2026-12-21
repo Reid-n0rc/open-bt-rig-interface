@@ -8,12 +8,17 @@
  *
  *  - GATT service and characteristics with the SPEC §13.1 UUIDs. RX and TX
  *    need an encrypted link with a bonded host; Info is readable by anyone.
- *  - Pairing: LE Secure Connections Only, "Just Works", bonding only while
- *    the pairing window is open (SPEC §13.5, §15.1). LE Legacy pairing is
- *    refused at the SMP layer. With the window closed, an unbonded central
- *    can connect and read Info briefly (until the idle watchdog disconnects
- *    it so it cannot squat on the single connection slot), cannot write RX
- *    or subscribe to TX, and cannot persist or evict bonds.
+ *  - Pairing: LE Secure Connections, "Just Works", bonding only while the
+ *    pairing window is open (SPEC §13.5, §15.1). LE Legacy pairing is
+ *    refused at the SMP layer: it is compiled out (CONFIG_BT_NIMBLE_SM_LEGACY
+ *    off), so a pairing request without the SC bit fails. NimBLE's "SC Only"
+ *    mode isn't used: it also demands an authenticated (MITM) link for every
+ *    protected attribute, which "Just Works" never gives (#127). A link
+ *    encrypted with a key shorter than 16 bytes is dropped. With the window
+ *    closed, an unbonded central can connect and read Info briefly (until
+ *    the idle watchdog disconnects it so it cannot squat on the single
+ *    connection slot), cannot write RX or subscribe to TX, and cannot
+ *    persist or evict bonds.
  *  - TX power: capped at BLE_TX_POWER_CAP_DBM (ble_power.h).
  *  - L2CAP CoC (SPEC §13.3) comes later; Info reports it absent.
  */
@@ -44,8 +49,20 @@ _Static_assert(BLE_DBM_TO_LEVEL(BLE_TX_POWER_CAP_DBM) == ESP_PWR_LVL_P6,
                "BLE TX power cap must be ESP_PWR_LVL_P6 (+6 dBm)");
 _Static_assert(CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_EFF <= ESP_PWR_LVL_P6,
                "sdkconfig: the default BLE TX power level is above the cap");
-_Static_assert(CONFIG_BT_NIMBLE_SM_SC_ONLY == 1,
-               "sdkconfig: LE Secure Connections Only must be enabled (SPEC §15.1)");
+/* LE Secure Connections on, LE Legacy pairing compiled out (SPEC §15.1).
+ * NimBLE's SC Only mode must stay off: with "Just Works" it rejects every
+ * protected attribute with Insufficient Authentication (#127). */
+#if !defined(CONFIG_BT_NIMBLE_SM_SC)
+#error "sdkconfig: CONFIG_BT_NIMBLE_SM_SC must be enabled (SPEC §15.1)"
+#endif
+#if defined(CONFIG_BT_NIMBLE_SM_LEGACY)
+#error "sdkconfig: CONFIG_BT_NIMBLE_SM_LEGACY must be disabled: LE Legacy pairing is refused (SPEC §15.1)"
+#endif
+_Static_assert(CONFIG_BT_NIMBLE_SM_SC_ONLY == 0,
+               "sdkconfig: SC Only mode needs MITM, which Just Works pairing never gives (#127)");
+
+/* Encryption key size a bonded link must use (LE Secure Connections: 16). */
+#define BLE_REQUIRED_KEY_SIZE 16u
 
 /* Declared by the NimBLE store config component (see bleprph). */
 void ble_store_config_init(void);
@@ -82,6 +99,10 @@ static portMUX_TYPE s_lock = portMUX_INITIALIZER_UNLOCKED;
 static uint8_t s_info[PROTO_INFO_LEN];
 static bool s_pairing_open;
 static uint32_t s_pair_epoch;
+/* Set when the pairing window changes; cleared by the host task when it
+ * applies the change. ble_publish() posts s_pair_state_ev again on every
+ * call while it is set, because a full host queue drops the event (#127). */
+static _Atomic bool s_pair_sync_pending = false;
 
 /* Host-task-only pairing/store state (serialized on NimBLE's default eventq). */
 static ble_store_write_fn *s_store_write_orig;
@@ -136,7 +157,13 @@ void ble_publish(const uint8_t info[PROTO_INFO_LEN], bool pairing_open)
     }
     taskEXIT_CRITICAL(&s_lock);
 
-    if (changed && atomic_load(&s_host_ready)) {
+    if (changed) {
+        atomic_store(&s_pair_sync_pending, true);
+    }
+    /* A put of an event that is already queued does nothing, and one that
+     * finds the queue full is dropped with the event left unqueued, so retry
+     * until on_pair_state_changed() runs and clears the flag. */
+    if (atomic_load(&s_pair_sync_pending) && atomic_load(&s_host_ready)) {
         ble_npl_eventq_put(nimble_port_get_dflt_eventq(), &s_pair_state_ev);
     }
 }
@@ -225,6 +252,9 @@ static void on_unbonded_timeout(struct ble_npl_event *ev)
 static void on_pair_state_changed(struct ble_npl_event *ev)
 {
     (void)ev;
+    /* Clear before reading the state: a change after this read sets the flag
+     * again, so ble_publish() posts another sync. */
+    atomic_store(&s_pair_sync_pending, false);
     bool open;
     uint32_t epoch;
     pairing_state(&open, &epoch);
@@ -460,10 +490,13 @@ static int gap_event(struct ble_gap_event *event, void *arg)
 
         if (event->enc_change.status == 0 &&
             ble_gap_conn_find(event->enc_change.conn_handle, &desc) == 0) {
-            if (!desc.sec_state.encrypted || !desc.sec_state.bonded || write_failed) {
-                /* Encrypted without a bond, or bond persistence was refused /
-                 * failed. Clean up any partial write before disconnecting. */
-                if (write_failed && persisted) {
+            bool weak_key = desc.sec_state.key_size < BLE_REQUIRED_KEY_SIZE;
+            if (!desc.sec_state.encrypted || !desc.sec_state.bonded || weak_key ||
+                write_failed) {
+                /* Encrypted without a bond, with a short key, or bond
+                 * persistence was refused / failed. Clean up a bond this
+                 * pairing wrote before disconnecting. */
+                if (persisted && (write_failed || weak_key)) {
                     (void)ble_store_util_delete_peer(&desc.peer_id_addr);
                 }
                 ESP_LOGW(TAG, "unbonded or unpersisted host: disconnecting");
@@ -625,7 +658,7 @@ esp_err_t ble_start(const char *device_name)
     ble_hs_cfg.store_status_cb = store_status_cb; /* full: evict oldest only during pairing */
     ble_hs_cfg.sm_io_cap = BLE_SM_IO_CAP_NO_IO;   /* "Just Works" */
     ble_hs_cfg.sm_sc = 1;                         /* LE Secure Connections */
-    ble_hs_cfg.sm_sc_only = 1;                    /* refuse LE Legacy pairing (SPEC §15.1) */
+    ble_hs_cfg.sm_sc_only = 0; /* Legacy is compiled out instead: SC Only needs MITM (#127) */
     ble_hs_cfg.sm_mitm = 0;
     {
         bool allow = bonding_allowed();
