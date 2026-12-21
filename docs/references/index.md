@@ -281,6 +281,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-28; SHA-256 `6f6c2df70f76eb06…`
 - Cited in: [`docs/decisions/ADR-0010-enclosure-cad.md`](../../docs/decisions/ADR-0010-enclosure-cad.md)
 
+### bourns-cdsod323-txxc-ds
+
+**CDSOD323-TxxC TVS diode array series datasheet (REV. 04/23)** (Bourns, datasheet)
+
+- Local copy: [cache/bourns-cdsod323-txxc-ds.pdf](cache/bourns-cdsod323-txxc-ds.pdf)
+- Original: <https://www.bourns.com/pdfs/CDSOD323-TxxC.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/CDSOD323-T15C.csv`](../../hardware/lib/pinmaps/CDSOD323-T15C.csv)
+
 ### bourns-lm-np-ds
 
 **Bourns LM-NP/LP 1000 series line matching transformers datasheet** (Bourns, datasheet)
@@ -307,6 +316,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://www.bourns.com/docs/product-datasheets/smlp5001.pdf>
 - Retrieved: 2026-09-24; SHA-256 `ea7435c6eaa58358…`
 - Cited in: [`docs/research/audio-codec.md`](../../docs/research/audio-codec.md), [`docs/decisions/ADR-0002-audio-codec.md`](../../docs/decisions/ADR-0002-audio-codec.md)
+
+### bourns-srp3212a-ds
+
+**SRP3212A series shielded power inductors datasheet (REV. 10/26)** (Bourns, datasheet)
+
+- Local copy: [cache/bourns-srp3212a-ds.pdf](cache/bourns-srp3212a-ds.pdf)
+- Original: <https://www.bourns.com/docs/product-datasheets/srp3212a.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/footprints/obri.pretty/L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm.kicad_mod`](../../hardware/lib/footprints/obri.pretty/L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm.kicad_mod)
 
 ### bsi-red-cyber-guide
 
@@ -568,6 +586,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-D/section-97.303>
 - Retrieved: 2026-09-24; SHA-256 `d0b68c097dd03646…`
 - Cited in: [`docs/research/power-automotive.md`](../../docs/research/power-automotive.md)
+
+### ecs-3225smv-ds
+
+**ECS-3225SMV SMD MultiVolt crystal oscillator datasheet (Rev. 2019)** (ECS Inc., datasheet)
+
+- Local copy: [cache/ecs-3225smv-ds.pdf](cache/ecs-3225smv-ds.pdf)
+- Original: <https://ecsxtal.com/store/pdf/ECS-3225SMV.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/boards/interface/revA/core_clock.kicad_sch`](../../hardware/boards/interface/revA/core_clock.kicad_sch)
 
 ### ecs-ecx32-ds
 
@@ -1612,6 +1639,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-12-21; SHA-256 `…`
 - Cited in: [`hardware/lib/pinmaps/APT1608SURCK.csv`](../../hardware/lib/pinmaps/APT1608SURCK.csv)
 
+### kyocera-kc3225z-ds
+
+**KC3225Z series crystal oscillator specification TKY1D-H2-19558-00 (preliminary)** (KYOCERA AVX, datasheet)
+
+- Local copy: [cache/kyocera-kc3225z-ds.pdf](cache/kyocera-kc3225z-ds.pdf)
+- Original: <https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/204/KC3225Z_Series_Spec_Prelim.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/boards/interface/revA/core_clock.kicad_sch`](../../hardware/boards/interface/revA/core_clock.kicad_sch), [`hardware/lib/pinmaps/KC3225Z18.4320C1KX00.csv`](../../hardware/lib/pinmaps/KC3225Z18.4320C1KX00.csv)
+
 ### lcsc-esp32s3-mini1-n4r2
 
 **LCSC C3013941: ESP32-S3-MINI-1-N4R2 (price, stock)** (LCSC Electronics, web)
@@ -1905,6 +1941,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://learn.microsoft.com/en-us/uwp/api/windows.devices.serialcommunication.serialdevice>
 - Retrieved: 2026-09-24; SHA-256 `f44dfc3b63e2a998…`
 - Cited in: [`docs/research/host-compatibility.md`](../../docs/research/host-compatibility.md)
+
+### murata-dfe322520fd-ds
+
+**DFE322520FD series (DFE3225RFD) automotive power inductor reference specification J(E)TE243A-9104F-01** (Murata Manufacturing, datasheet)
+
+- Local copy: [cache/murata-dfe322520fd-ds.pdf](cache/murata-dfe322520fd-ds.pdf)
+- Original: <https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-9104_PDF_INDUCTOR>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/boards/interface/revA/core_clock.kicad_sch`](../../hardware/boards/interface/revA/core_clock.kicad_sch), [`hardware/boards/interface/revA/power_in_M.kicad_sch`](../../hardware/boards/interface/revA/power_in_M.kicad_sch), [`hardware/lib/footprints/obri.pretty/L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm.kicad_mod`](../../hardware/lib/footprints/obri.pretty/L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm.kicad_mod), [`hardware/lib/pinmaps/DFE322520FD-2R2M.csv`](../../hardware/lib/pinmaps/DFE322520FD-2R2M.csv)
 
 ### murata-dlw5btm-ds
 
@@ -2630,7 +2675,7 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Local copy: [cache/ti-tlv803e-ds.pdf](cache/ti-tlv803e-ds.pdf)
 - Original: <https://www.ti.com/lit/ds/symlink/tlv803e.pdf>
 - Retrieved: 2026-12-21; SHA-256 `…`
-- Cited in: [`hardware/lib/pinmaps/TLV803EA29DBZR.csv`](../../hardware/lib/pinmaps/TLV803EA29DBZR.csv)
+- Cited in: [`hardware/lib/pinmaps/TLV803EA29RDBZR.csv`](../../hardware/lib/pinmaps/TLV803EA29RDBZR.csv)
 
 ### ti-tmux6219-ds
 
@@ -2935,14 +2980,14 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `a77b416edfb9d19f…`
 - Cited in: [`docs/research/host-compatibility.md`](../../docs/research/host-compatibility.md)
 
-### wurth-614004134726-ds
+### wurth-61400416021-ds
 
-**WR-COM USB 2.0 type A horizontal receptacle 614004134726 datasheet** (Würth Elektronik, datasheet)
+**WR-COM USB 2.0 type A horizontal receptacle 61400416021 datasheet (rev. 002.000, 2022-09-22)** (Würth Elektronik, datasheet)
 
-- Local copy: [cache/wurth-614004134726-ds.pdf](cache/wurth-614004134726-ds.pdf)
-- Original: <https://www.we-online.com/catalog/datasheet/614004134726.pdf>
+- Local copy: [cache/wurth-61400416021-ds.pdf](cache/wurth-61400416021-ds.pdf)
+- Original: <https://www.we-online.com/components/products/datasheet/61400416021.pdf>
 - Retrieved: 2026-12-21; SHA-256 `…`
-- Cited in: [`hardware/lib/pinmaps/614004134726.csv`](../../hardware/lib/pinmaps/614004134726.csv)
+- Cited in: [`hardware/lib/pinmaps/61400416021.csv`](../../hardware/lib/pinmaps/61400416021.csv)
 
 ### xiegu-x6100-um
 

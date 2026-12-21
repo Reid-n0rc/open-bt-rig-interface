@@ -4126,18 +4126,6 @@
       "retrieved": "2026-12-21"
     },
     {
-      "id": "wurth-614004134726-ds",
-      "title": "WR-COM USB 2.0 type A horizontal receptacle 614004134726 datasheet",
-      "publisher": "Würth Elektronik",
-      "url": "https://www.we-online.com/catalog/datasheet/614004134726.pdf",
-      "used_in": [
-        "hardware/lib/pinmaps/614004134726.csv"
-      ],
-      "kind": "datasheet",
-      "file": "wurth-614004134726-ds.pdf",
-      "retrieved": "2026-12-21"
-    },
-    {
       "id": "kingbright-apt1608surck-ds",
       "title": "APT1608SURCK SMD chip LED datasheet",
       "publisher": "Kingbright",
@@ -4345,18 +4333,6 @@
       "retrieved": "2026-12-21"
     },
     {
-      "id": "ti-tlv803e-ds",
-      "title": "TLV803E voltage supervisor datasheet (SLVSES2)",
-      "publisher": "Texas Instruments",
-      "url": "https://www.ti.com/lit/ds/symlink/tlv803e.pdf",
-      "used_in": [
-        "hardware/lib/pinmaps/TLV803EA29DBZR.csv"
-      ],
-      "kind": "datasheet",
-      "file": "ti-tlv803e-ds.pdf",
-      "retrieved": "2026-12-21"
-    },
-    {
       "id": "ti-tpd1e10b06-ds",
       "title": "TPD1E10B06 single-channel ESD protection datasheet (SLLSEB1)",
       "publisher": "Texas Instruments",
@@ -4466,6 +4442,94 @@
       ],
       "kind": "datasheet",
       "file": "infineon-bss139-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "wurth-61400416021-ds",
+      "title": "WR-COM USB 2.0 type A horizontal receptacle 61400416021 datasheet (rev. 002.000, 2022-09-22)",
+      "publisher": "Würth Elektronik",
+      "url": "https://www.we-online.com/components/products/datasheet/61400416021.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/61400416021.csv"
+      ],
+      "kind": "datasheet",
+      "file": "wurth-61400416021-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "bourns-cdsod323-txxc-ds",
+      "title": "CDSOD323-TxxC TVS diode array series datasheet (REV. 04/23)",
+      "publisher": "Bourns",
+      "url": "https://www.bourns.com/pdfs/CDSOD323-TxxC.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/CDSOD323-T15C.csv"
+      ],
+      "kind": "datasheet",
+      "file": "bourns-cdsod323-txxc-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "murata-dfe322520fd-ds",
+      "title": "DFE322520FD series (DFE3225RFD) automotive power inductor reference specification J(E)TE243A-9104F-01",
+      "publisher": "Murata Manufacturing",
+      "url": "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-9104_PDF_INDUCTOR",
+      "used_in": [
+        "hardware/boards/interface/revA/core_clock.kicad_sch",
+        "hardware/boards/interface/revA/power_in_M.kicad_sch",
+        "hardware/lib/footprints/obri.pretty/L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm.kicad_mod",
+        "hardware/lib/pinmaps/DFE322520FD-2R2M.csv"
+      ],
+      "kind": "datasheet",
+      "file": "murata-dfe322520fd-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "bourns-srp3212a-ds",
+      "title": "SRP3212A series shielded power inductors datasheet (REV. 10/26)",
+      "publisher": "Bourns",
+      "url": "https://www.bourns.com/docs/product-datasheets/srp3212a.pdf",
+      "used_in": [
+        "hardware/lib/footprints/obri.pretty/L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm.kicad_mod"
+      ],
+      "kind": "datasheet",
+      "file": "bourns-srp3212a-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "kyocera-kc3225z-ds",
+      "title": "KC3225Z series crystal oscillator specification TKY1D-H2-19558-00 (preliminary)",
+      "publisher": "KYOCERA AVX",
+      "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/204/KC3225Z_Series_Spec_Prelim.pdf",
+      "used_in": [
+        "hardware/boards/interface/revA/core_clock.kicad_sch",
+        "hardware/lib/pinmaps/KC3225Z18.4320C1KX00.csv"
+      ],
+      "kind": "datasheet",
+      "file": "kyocera-kc3225z-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ecs-3225smv-ds",
+      "title": "ECS-3225SMV SMD MultiVolt crystal oscillator datasheet (Rev. 2019)",
+      "publisher": "ECS Inc.",
+      "url": "https://ecsxtal.com/store/pdf/ECS-3225SMV.pdf",
+      "used_in": [
+        "hardware/boards/interface/revA/core_clock.kicad_sch"
+      ],
+      "kind": "datasheet",
+      "file": "ecs-3225smv-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ti-tlv803e-ds",
+      "title": "TLV803E voltage supervisor datasheet (SLVSES2)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv803e.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/TLV803EA29RDBZR.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ti-tlv803e-ds.pdf",
       "retrieved": "2026-12-21"
     }
   ]
