@@ -4655,7 +4655,7 @@
 				(size 1.27 1.27))
 			(justify right bottom))
 		(uuid "bbde3a4b-2ad5-54c3-b3ba-32ddd91ac6ca"))
-	(text "EN / reset (ADR-0012 D2, fcc.md 1.4):\nR101 10k pull-up on NRESET; TLV803EA29 (serial_ptt) pulls NRESET low\n(open drain, 2.93 V, 130-270 ms); BAT54 from PTT_EN, UART0 header EN.\nR102 1k + C103 1u = EN RC at CHIP_PU (guideline 10k/1u: tau 11 ms rising).\nR102 limits the C103 discharge into the supervisor to 2.9 mA\n(TLV803E: 5 mA recommended, 20 mA abs max); EN falls below\n0.25 VDD in 1.4 ms, far inside the >=130 ms reset pulse (tRST 50 us).\nKeep the EN trace short. Strap GPIO0: R103 10k pull-up, no capacitor,\nto the UART0 header only (fcc.md 1.6). GPIO45 NC (internal pull-down,\nVDD_SPI 3.3 V). GPIO46 to the header only (internal pull-down)."
+	(text "EN / reset (ADR-0012 D2, fcc.md 1.4):\nR101 10k pull-up on NRESET; TLV803EA29 (serial_ptt) pulls NRESET low\n(open drain, 2.93 V, 130-270 ms); BAT54 from PTT_EN, UART0 header EN.\nR102 3k3 + C103 1u = EN RC at CHIP_PU: rising tau (R101 + R102) 13.3 ms,\nEN reaches VIH (0.75 VDD) in 18 ms; + 3 ms strap hold = 21 ms < esptool's\n50 ms; GPIO0 is held by R103 throughout. R102 limits the C103 discharge into\nthe supervisor to 1.0 mA (total sink <= 1.5 mA, inside the TLV803E VOL test\ncurrent, so PTT_EN stays <= 0.54 V) (review PTT-05); EN falls below\n0.25 VDD in 4.6 ms, far inside the >=130 ms reset pulse (tRST 50 us).\nKeep the EN trace short. Strap GPIO0: R103 10k pull-up, no capacitor,\nto the UART0 header only (fcc.md 1.6). GPIO45 NC (internal pull-down,\nVDD_SPI 3.3 V). GPIO46 to the header only (internal pull-down)."
 		(exclude_from_sim no)
 		(at 63.5 63.5 0)
 		(effects
@@ -4766,22 +4766,13 @@
 			(width 0)
 			(type default))
 		(uuid "2ce46b17-45e0-5c21-b1a5-1001b81adcda"))
-	(global_label "NRESET"
-		(shape bidirectional)
+	(label "J907_EN"
 		(at 55.88 110.49 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify left))
-		(uuid "91ee5c7b-bfa8-56bc-9db3-19acf1d8eef2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 55.88 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)
-				(hide yes))))
+			(justify left bottom))
+		(uuid "91ee5c7b-bfa8-56bc-9db3-19acf1d8eef2"))
 	(wire
 		(pts
 			(xy 53.34 113.03)
@@ -4842,7 +4833,46 @@
 				(size 1.27 1.27))
 			(justify right bottom))
 		(uuid "3074dfa4-ed38-5b6e-8dd3-c83e1a89d5b2"))
-	(text "UART0 download / RF-test header (fcc.md 1.3, 1.5; REQ-FW-008).\nJ907: 1x06 2.54 mm THT, not fitted (DNP): solder a header or use\na pogo adapter. 2.54 mm so a standard USB-UART lead fits.\nNo 3V3 pin: the board powers itself; an adapter 3V3 can't back-feed.\nPin 4 = NRESET (pulling it low also forces PTT_EN low).\nDownload: hold IO0 low, pulse EN. IO46 stays low (internal pull-down).\nR104 499R in U0TXD at the module (hw guidelines 1.3.7)."
+	(wire
+		(pts
+			(xy 101.6 106.68)
+			(xy 101.6 104.14))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "d490ab2d-3ba2-5a1e-a4ea-1af493635b51"))
+	(label "J907_EN"
+		(at 101.6 104.14 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "b2e97f5f-a63f-5784-9e13-7be53acf975c"))
+	(wire
+		(pts
+			(xy 101.6 114.3)
+			(xy 101.6 116.84))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1f1044c7-5d80-5e42-9f4a-0914aca6b5c5"))
+	(global_label "NRESET"
+		(shape bidirectional)
+		(at 101.6 116.84 270.0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "44840094-3f7b-5f32-a2d2-7f8d78c2a07f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
+	(text "UART0 download / RF-test header (fcc.md 1.3, 1.5; REQ-FW-008).\nJ907: 1x06 2.54 mm THT, not fitted (DNP): solder a header or use\na pogo adapter. Pin order is NOT the FTDI TTL-232R order (its VCC would\nland on U0RXD): use an ESP-Prog-style adapter (open-collector EN/IO0\nauto-reset) with jumper leads wired by pin name (review A4-06).\nNo 3V3 pin: the board powers itself; an adapter 3V3 can't back-feed.\nPin 4 -> R112 1k -> NRESET: a push-pull RTS can't override the\nsupervisor (<= 3.3 mA extra sink); an open-collector pull still takes\nNRESET to ~0.4 V (< 0.25 VDD) and forces PTT_EN low (review A4-06).\nDownload: hold IO0 low, pulse EN. IO46 stays low (internal pull-down).\nR104 499R in U0TXD at the module (hw guidelines 1.3.7)."
 		(exclude_from_sim no)
 		(at 22.86 127 0)
 		(effects
@@ -6304,7 +6334,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "22u 25V X5R 0805"
+		(property "Value" "22u 16V X5R 0805"
 			(at 27.94 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6320,7 +6350,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MOQNNNE.do"
 			(at 25.4 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6344,7 +6374,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL21A226MAQNNNE"
+		(property "MPN" "CL21A226MOQNNNE"
 			(at 25.4 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6360,15 +6390,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM21BR61E226ME44L"
-			(at 25.4 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C45783"
+		(property "Alt-MPN" "GRM219R61C226ME15L"
 			(at 25.4 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6420,7 +6442,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB54PNC.do"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB5NNNC.do"
 			(at 43.18 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6444,7 +6466,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "CL05B104KB5NNNC"
 			(at 43.18 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6460,15 +6482,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71H104KE14D"
-			(at 43.18 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C307331"
+		(property "Alt-MPN" "GCM155R71H104KE02J"
 			(at 43.18 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6604,7 +6618,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "1k 1% 0402"
+		(property "Value" "3k3 1% 0402"
 			(at 88.9 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6644,7 +6658,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "RC0402FR-071KL"
+		(property "MPN" "RC0402FR-073K3L"
 			(at 86.36 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6660,15 +6674,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WGF1001TCE"
-			(at 86.36 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C11702"
+		(property "Alt-MPN" "0402WGF3301TCE"
 			(at 86.36 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7084,6 +7090,106 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/34f1916f-054b-52f4-a384-f3487773f1d7"
 					(reference "R104")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:R")
+		(at 101.6 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "005372c7-3442-5281-8bee-5f305ae82cc8")
+		(property "Reference" "R112"
+			(at 104.14 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "1k 1% 0402"
+			(at 104.14 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 101.6 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/products/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 101.6 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 101.6 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Yageo"
+			(at 101.6 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "RC0402FR-071KL"
+			(at 101.6 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "Vishay"
+			(at 101.6 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "CRCW04021K00FKED"
+			(at 101.6 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "LCSC" "C11702"
+			(at 101.6 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "b6d615c2-dccf-5cd3-8d19-dd0889763ab7"))
+		(pin "2"
+			(uuid "3074c08b-d4b5-50e0-847b-6c2388bae373"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/34f1916f-054b-52f4-a384-f3487773f1d7"
+					(reference "R112")
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
@@ -7672,7 +7778,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB54PNC.do"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB5NNNC.do"
 			(at 167.64 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7696,7 +7802,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "CL05B104KB5NNNC"
 			(at 167.64 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7712,15 +7818,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71H104KE14D"
-			(at 167.64 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C307331"
+		(property "Alt-MPN" "GCM155R71H104KE02J"
 			(at 167.64 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7772,7 +7870,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB54PNC.do"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB5NNNC.do"
 			(at 187.96 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7796,7 +7894,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "CL05B104KB5NNNC"
 			(at 187.96 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7812,15 +7910,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71H104KE14D"
-			(at 187.96 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C307331"
+		(property "Alt-MPN" "GCM155R71H104KE02J"
 			(at 187.96 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7872,7 +7962,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB54PNC.do"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB5NNNC.do"
 			(at 208.28 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7896,7 +7986,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "CL05B104KB5NNNC"
 			(at 208.28 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7912,15 +8002,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71H104KE14D"
-			(at 208.28 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C307331"
+		(property "Alt-MPN" "GCM155R71H104KE02J"
 			(at 208.28 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8172,7 +8254,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB54PNC.do"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB5NNNC.do"
 			(at 254 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8196,7 +8278,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "CL05B104KB5NNNC"
 			(at 254 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8212,15 +8294,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71H104KE14D"
-			(at 254 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C307331"
+		(property "Alt-MPN" "GCM155R71H104KE02J"
 			(at 254 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)

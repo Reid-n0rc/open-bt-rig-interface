@@ -4,13 +4,13 @@
 # Datasheet-Ref: samtec-tsw-ds
 # Datasheet-Rev: (generic 1x06 header)
 # Datasheet-Page: 1
-# Entered-by: Claude Code (Claude Opus 5.5), module specialist
-# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+# Entered-by: Claude Code (Claude Opus 5.5), module fixer
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
 
 pad,pin_name,electrical_type,expected_net
 1,GND,passive,GND
 2,U0TXD,passive,U0TXD_HDR
 3,U0RXD,passive,U0RXD
-4,EN,passive,NRESET
+4,EN,passive,J907_EN
 5,IO0,passive,GPIO0_BOOT
 6,IO46,passive,GPIO46_STRAP
