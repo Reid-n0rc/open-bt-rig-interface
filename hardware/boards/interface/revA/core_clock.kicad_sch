@@ -599,117 +599,6 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no))
-		(symbol "obri_core_clock:OT322518.432MJBA4SL"
-			(pin_names
-				(offset 0.508))
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "Y"
-				(at -7.62 10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(justify left)))
-			(property "Value" "OT322518.432MJBA4SL"
-				(at -7.62 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(justify left)))
-			(property "Footprint" "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b336a5b52993e15e0134a8f3d7decec7.pdf?productCode=C2831385"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "Description" "18.432 MHz CMOS crystal oscillator, +-20 ppm, 3.3 V, tri-state OE (high/open = on), 3.2x2.5 mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "ki_keywords" "oscillator XO 18.432MHz"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(symbol "OT322518.432MJBA4SL_0_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default))
-					(fill
-						(type background))))
-			(symbol "OT322518.432MJBA4SL_1_1"
-				(pin input line
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "OE"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)))))
-				(pin output line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)))))
-				(pin power_in line
-					(at 0 7.62 270)
-					(length 2.54)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)))))
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27))))))
-			(embedded_fonts no))
 		(symbol "obri_core_clock:SN74LVC1G08DBV"
 			(pin_names
 				(offset 0.508))
@@ -950,6 +839,117 @@
 							(font
 								(size 1.27 1.27))))
 					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
+		(symbol "obri_core_clock:XO_3225_OE"
+			(pin_names
+				(offset 0.508))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Y"
+				(at -7.62 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Value" "XO_3225_OE"
+				(at -7.62 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Footprint" "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/204/KC3225Z_Series_Spec_Prelim.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "CMOS crystal oscillator 3.2x2.5 mm, 1 OE (high/open = on), 2 GND, 3 OUT, 4 VDD"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "oscillator XO 18.432MHz"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "XO_3225_OE_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type background))))
+			(symbol "XO_3225_OE_1_1"
+				(pin input line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "OE"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin output line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27))))))
@@ -1291,6 +1291,88 @@
 		(uuid "719ad988-70ae-5f02-ba66-e3fdd9329eec"))
 	(wire
 		(pts
+			(xy 104.14 116.84)
+			(xy 104.14 114.3))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "b6134809-87f8-5a37-8493-25245364754a"))
+	(label "CLK_SYNC"
+		(at 104.14 114.3 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "21e977c7-e281-5eee-8368-9fabb6b746e3"))
+	(wire
+		(pts
+			(xy 104.14 124.46)
+			(xy 104.14 127))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1238acde-1a26-5d32-8d1b-92661bd0510c"))
+	(symbol
+		(lib_id "power:GND")
+		(at 104.14 127 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "80a0acc1-4cac-5437-a906-0fd60de3b72c")
+		(property "Reference" "#PWRcore_clock001"
+			(at 106.68 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 106.68 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 104.14 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 104.14 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 104.14 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "5f297374-460e-5491-afc2-8c0e199feba3"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
+					(reference "#PWRcore_clock001")
+					(unit 1)))))
+	(wire
+		(pts
 			(xy 64.77 90.17)
 			(xy 62.23 90.17))
 		(stroke
@@ -1307,8 +1389,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "80a0acc1-4cac-5437-a906-0fd60de3b72c")
-		(property "Reference" "#PWRcore_clock001"
+		(uuid "ef45bf76-61cc-5ba3-8d2c-e79bc9cfe25e")
+		(property "Reference" "#PWRcore_clock002"
 			(at 62.23 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1348,11 +1430,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "5f297374-460e-5491-afc2-8c0e199feba3"))
+			(uuid "e44aa787-c815-5110-bb9a-dec1219d9d45"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock001")
+					(reference "#PWRcore_clock002")
 					(unit 1)))))
 	(wire
 		(pts
@@ -1402,8 +1484,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ef45bf76-61cc-5ba3-8d2c-e79bc9cfe25e")
-		(property "Reference" "#PWRcore_clock002"
+		(uuid "96cb6400-47d8-5c6f-88cd-8e872e80f5aa")
+		(property "Reference" "#PWRcore_clock003"
 			(at 97.79 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1443,11 +1525,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "e44aa787-c815-5110-bb9a-dec1219d9d45"))
+			(uuid "f6be6126-6be5-5604-b3b3-fd8d851434a2"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock002")
+					(reference "#PWRcore_clock003")
 					(unit 1)))))
 	(wire
 		(pts
@@ -1509,8 +1591,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "96cb6400-47d8-5c6f-88cd-8e872e80f5aa")
-		(property "Reference" "#PWRcore_clock003"
+		(uuid "39e6cd4c-6c31-57ab-af81-cf71a5699e43")
+		(property "Reference" "#PWRcore_clock004"
 			(at 27.94 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1552,11 +1634,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "f6be6126-6be5-5604-b3b3-fd8d851434a2"))
+			(uuid "8bd4e1c3-8a22-5001-a4d1-e29869780d64"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock003")
+					(reference "#PWRcore_clock004")
 					(unit 1)))))
 	(wire
 		(pts
@@ -1600,8 +1682,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "39e6cd4c-6c31-57ab-af81-cf71a5699e43")
-		(property "Reference" "#PWRcore_clock004"
+		(uuid "601b0169-2d72-577f-9bda-09e91c457444")
+		(property "Reference" "#PWRcore_clock005"
 			(at 48.26 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1643,11 +1725,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "8bd4e1c3-8a22-5001-a4d1-e29869780d64"))
+			(uuid "2f223caa-2d69-5efc-8681-d1de0d9fe2b9"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock004")
+					(reference "#PWRcore_clock005")
 					(unit 1)))))
 	(wire
 		(pts
@@ -1691,8 +1773,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "601b0169-2d72-577f-9bda-09e91c457444")
-		(property "Reference" "#PWRcore_clock005"
+		(uuid "cdbac712-ae55-53c8-b9ee-8f81a0fb0fdf")
+		(property "Reference" "#PWRcore_clock006"
 			(at 68.58 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1734,11 +1816,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "2f223caa-2d69-5efc-8681-d1de0d9fe2b9"))
+			(uuid "1983a9c8-7f9d-5ec2-ba93-b59ff3b90b67"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock005")
+					(reference "#PWRcore_clock006")
 					(unit 1)))))
 	(wire
 		(pts
@@ -1782,8 +1864,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "cdbac712-ae55-53c8-b9ee-8f81a0fb0fdf")
-		(property "Reference" "#PWRcore_clock006"
+		(uuid "8e130bb8-bd34-5316-b439-312ca1f58c6b")
+		(property "Reference" "#PWRcore_clock007"
 			(at 88.9 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1825,11 +1907,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "1983a9c8-7f9d-5ec2-ba93-b59ff3b90b67"))
+			(uuid "97c35031-f37c-52ae-8499-bc6fc1c26ab9"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock006")
+					(reference "#PWRcore_clock007")
 					(unit 1)))))
 	(wire
 		(pts
@@ -1894,8 +1976,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8e130bb8-bd34-5316-b439-312ca1f58c6b")
-		(property "Reference" "#PWRcore_clock007"
+		(uuid "bdb557af-8199-5a2e-872b-9112735cb2a7")
+		(property "Reference" "#PWRcore_clock008"
 			(at 119.38 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1937,11 +2019,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "97c35031-f37c-52ae-8499-bc6fc1c26ab9"))
+			(uuid "b11530d0-7008-5962-b7d6-5ba947546640"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock007")
+					(reference "#PWRcore_clock008")
 					(unit 1)))))
 	(wire
 		(pts
@@ -1976,8 +2058,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "bdb557af-8199-5a2e-872b-9112735cb2a7")
-		(property "Reference" "#PWRcore_clock008"
+		(uuid "cb44e7b5-021a-5636-b1cf-07a993e89ae2")
+		(property "Reference" "#PWRcore_clock009"
 			(at 142.24 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2019,11 +2101,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "b11530d0-7008-5962-b7d6-5ba947546640"))
+			(uuid "83b2d310-5d2f-5988-8fa2-53d72ac0236c"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock008")
+					(reference "#PWRcore_clock009")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2043,8 +2125,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "cb44e7b5-021a-5636-b1cf-07a993e89ae2")
-		(property "Reference" "#PWRcore_clock009"
+		(uuid "5f84e5ff-718f-52c9-b974-f56b044b0c33")
+		(property "Reference" "#PWRcore_clock010"
 			(at 137.16 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2086,11 +2168,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "83b2d310-5d2f-5988-8fa2-53d72ac0236c"))
+			(uuid "b9c07d79-df08-5f78-bdbc-276822901abe"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock009")
+					(reference "#PWRcore_clock010")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2110,8 +2192,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5f84e5ff-718f-52c9-b974-f56b044b0c33")
-		(property "Reference" "#PWRcore_clock010"
+		(uuid "5aad1d48-971e-5621-81c4-a2f53685bfec")
+		(property "Reference" "#PWRcore_clock011"
 			(at 137.16 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2153,11 +2235,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "b9c07d79-df08-5f78-bdbc-276822901abe"))
+			(uuid "583f3359-5469-56a0-961a-3fa01cdd93d1"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock010")
+					(reference "#PWRcore_clock011")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2177,8 +2259,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5aad1d48-971e-5621-81c4-a2f53685bfec")
-		(property "Reference" "#PWRcore_clock011"
+		(uuid "a37b739b-9599-5e39-b1f4-e929c49fa42a")
+		(property "Reference" "#PWRcore_clock012"
 			(at 154.94 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2220,11 +2302,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "583f3359-5469-56a0-961a-3fa01cdd93d1"))
+			(uuid "80b8a725-d797-5c44-88af-a9c04fc89fcb"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock011")
+					(reference "#PWRcore_clock012")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2244,8 +2326,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a37b739b-9599-5e39-b1f4-e929c49fa42a")
-		(property "Reference" "#PWRcore_clock012"
+		(uuid "7070396f-f536-5aa7-aab2-abd76478c055")
+		(property "Reference" "#PWRcore_clock013"
 			(at 154.94 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2287,11 +2369,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "80b8a725-d797-5c44-88af-a9c04fc89fcb"))
+			(uuid "b4d3d535-2132-5659-af19-49efff5006bf"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock012")
+					(reference "#PWRcore_clock013")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2311,8 +2393,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7070396f-f536-5aa7-aab2-abd76478c055")
-		(property "Reference" "#PWRcore_clock013"
+		(uuid "2e4bd801-f071-506d-b01d-e1e9390844d5")
+		(property "Reference" "#PWRcore_clock014"
 			(at 172.72 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2354,11 +2436,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "b4d3d535-2132-5659-af19-49efff5006bf"))
+			(uuid "d50252b1-6d80-5007-bc6b-50505d519d12"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock013")
+					(reference "#PWRcore_clock014")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2378,8 +2460,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "2e4bd801-f071-506d-b01d-e1e9390844d5")
-		(property "Reference" "#PWRcore_clock014"
+		(uuid "89079e1c-3357-5b0f-a00d-b91be07a3d10")
+		(property "Reference" "#PWRcore_clock015"
 			(at 172.72 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2421,11 +2503,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "d50252b1-6d80-5007-bc6b-50505d519d12"))
+			(uuid "da2a4509-66a8-5436-b1ad-f1732924d747"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock014")
+					(reference "#PWRcore_clock015")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2445,8 +2527,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "89079e1c-3357-5b0f-a00d-b91be07a3d10")
-		(property "Reference" "#PWRcore_clock015"
+		(uuid "b8e4e830-e2b0-533c-8535-f73efddb35ff")
+		(property "Reference" "#PWRcore_clock016"
 			(at 160.02 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2488,11 +2570,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "da2a4509-66a8-5436-b1ad-f1732924d747"))
+			(uuid "37b9c162-44f4-5430-9730-4c944d58b117"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock015")
+					(reference "#PWRcore_clock016")
 					(unit 1)))))
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -2504,8 +2586,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "869fc247-900a-5331-8a97-0d305b86a33c")
-		(property "Reference" "#FLGcore_clock016"
+		(uuid "81076453-a932-535a-ae01-37799310b855")
+		(property "Reference" "#FLGcore_clock017"
 			(at 170.18 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2547,11 +2629,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "8b18d9b7-7c38-5311-a11e-9b7d7c33de9e"))
+			(uuid "cbb807a4-41c8-54fc-a109-249abe205546"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#FLGcore_clock016")
+					(reference "#FLGcore_clock017")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2571,8 +2653,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "51de5300-b595-5160-82fb-6ec761a0eef5")
-		(property "Reference" "#PWRcore_clock017"
+		(uuid "043290f8-6dcb-56f6-ad26-28d88da438ae")
+		(property "Reference" "#PWRcore_clock018"
 			(at 170.18 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2614,11 +2696,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "a2e434c2-b4eb-5df1-8b3b-1e1d6f6ab4cf"))
+			(uuid "ed045466-23fe-5f9d-973b-73e59996e5d6"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock017")
+					(reference "#PWRcore_clock018")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2638,8 +2720,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "043290f8-6dcb-56f6-ad26-28d88da438ae")
-		(property "Reference" "#PWRcore_clock018"
+		(uuid "bd81d9db-36d3-586c-95c9-861eea88db90")
+		(property "Reference" "#PWRcore_clock019"
 			(at 172.72 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2681,11 +2763,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "ed045466-23fe-5f9d-973b-73e59996e5d6"))
+			(uuid "067fd674-44ce-5cd7-a500-31e062f6283c"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock018")
+					(reference "#PWRcore_clock019")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2729,8 +2811,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "bd81d9db-36d3-586c-95c9-861eea88db90")
-		(property "Reference" "#PWRcore_clock019"
+		(uuid "7fe35d6e-0d2c-55cd-b095-744c57830c5a")
+		(property "Reference" "#PWRcore_clock020"
 			(at 190.5 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2772,11 +2854,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "067fd674-44ce-5cd7-a500-31e062f6283c"))
+			(uuid "d73408bb-43b5-58cb-a82d-bcac10a53c78"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock019")
+					(reference "#PWRcore_clock020")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2796,8 +2878,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7fe35d6e-0d2c-55cd-b095-744c57830c5a")
-		(property "Reference" "#PWRcore_clock020"
+		(uuid "dcba31a3-add7-57c6-ac7e-5efba2b8805d")
+		(property "Reference" "#PWRcore_clock021"
 			(at 190.5 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2839,11 +2921,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "d73408bb-43b5-58cb-a82d-bcac10a53c78"))
+			(uuid "5b769155-7d62-5a88-a6ae-acb8c786422d"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock020")
+					(reference "#PWRcore_clock021")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2878,8 +2960,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "dcba31a3-add7-57c6-ac7e-5efba2b8805d")
-		(property "Reference" "#PWRcore_clock021"
+		(uuid "a16889a1-5819-5fc2-aaec-dd5d2d488aac")
+		(property "Reference" "#PWRcore_clock022"
 			(at 193.04 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2921,11 +3003,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "5b769155-7d62-5a88-a6ae-acb8c786422d"))
+			(uuid "dccd3202-6839-5908-8130-b682fb0e6ff4"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock021")
+					(reference "#PWRcore_clock022")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2945,8 +3027,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a16889a1-5819-5fc2-aaec-dd5d2d488aac")
-		(property "Reference" "#PWRcore_clock022"
+		(uuid "5d71c4a0-8de9-56b8-858d-1cefa8a1b3e9")
+		(property "Reference" "#PWRcore_clock023"
 			(at 193.04 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2988,11 +3070,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "dccd3202-6839-5908-8130-b682fb0e6ff4"))
+			(uuid "a1bc74d4-46ff-5145-9905-1678dd507c4c"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock022")
+					(reference "#PWRcore_clock023")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3012,8 +3094,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5d71c4a0-8de9-56b8-858d-1cefa8a1b3e9")
-		(property "Reference" "#PWRcore_clock023"
+		(uuid "c2ce51ad-2381-515a-ad26-6cd05fea714c")
+		(property "Reference" "#PWRcore_clock024"
 			(at 177.8 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3055,11 +3137,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "a1bc74d4-46ff-5145-9905-1678dd507c4c"))
+			(uuid "8f4dc03f-cd26-5eb7-9eaa-9aac29848022"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock023")
+					(reference "#PWRcore_clock024")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3118,8 +3200,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c2ce51ad-2381-515a-ad26-6cd05fea714c")
-		(property "Reference" "#PWRcore_clock024"
+		(uuid "c26c71ba-5a59-550c-b37b-3f6e4e7be6ea")
+		(property "Reference" "#PWRcore_clock025"
 			(at 213.36 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3161,11 +3243,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "8f4dc03f-cd26-5eb7-9eaa-9aac29848022"))
+			(uuid "804fc803-5171-56dd-a713-6ccc41728b9f"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock024")
+					(reference "#PWRcore_clock025")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3230,8 +3312,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c26c71ba-5a59-550c-b37b-3f6e4e7be6ea")
-		(property "Reference" "#PWRcore_clock025"
+		(uuid "2aff13c9-9be9-551c-a601-49eed53ab4ed")
+		(property "Reference" "#PWRcore_clock026"
 			(at 238.76 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3273,11 +3355,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "804fc803-5171-56dd-a713-6ccc41728b9f"))
+			(uuid "a88df92e-d033-5f8e-b69a-383aaf3d8e54"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock025")
+					(reference "#PWRcore_clock026")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3297,8 +3379,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "2aff13c9-9be9-551c-a601-49eed53ab4ed")
-		(property "Reference" "#PWRcore_clock026"
+		(uuid "5c1ae8b8-1d59-516f-af50-c1197e3d5a19")
+		(property "Reference" "#PWRcore_clock027"
 			(at 238.76 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3340,11 +3422,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "a88df92e-d033-5f8e-b69a-383aaf3d8e54"))
+			(uuid "e375d1ca-c142-51de-8a9d-0e4b4c53eb30"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock026")
+					(reference "#PWRcore_clock027")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3364,8 +3446,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5c1ae8b8-1d59-516f-af50-c1197e3d5a19")
-		(property "Reference" "#PWRcore_clock027"
+		(uuid "3409c56b-471a-554b-a8c0-42c13fdf8da2")
+		(property "Reference" "#PWRcore_clock028"
 			(at 241.3 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3407,11 +3489,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "e375d1ca-c142-51de-8a9d-0e4b4c53eb30"))
+			(uuid "2becea25-a435-5cc6-a427-32458ee2bbf6"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock027")
+					(reference "#PWRcore_clock028")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3431,8 +3513,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3409c56b-471a-554b-a8c0-42c13fdf8da2")
-		(property "Reference" "#PWRcore_clock028"
+		(uuid "9eb3f776-2ea4-566a-945c-aee1a26f86f8")
+		(property "Reference" "#PWRcore_clock029"
 			(at 241.3 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3474,11 +3556,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "2becea25-a435-5cc6-a427-32458ee2bbf6"))
+			(uuid "855a506c-ba2b-55cb-8a3f-b22c0eeaffd0"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock028")
+					(reference "#PWRcore_clock029")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3543,8 +3625,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9eb3f776-2ea4-566a-945c-aee1a26f86f8")
-		(property "Reference" "#PWRcore_clock029"
+		(uuid "c12f9f9c-2fff-5660-a8e4-ccff83e4a057")
+		(property "Reference" "#PWRcore_clock030"
 			(at 273.05 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3586,11 +3668,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "855a506c-ba2b-55cb-8a3f-b22c0eeaffd0"))
+			(uuid "02e601e8-a5fd-5882-93ed-f7ddcbc078c9"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock029")
+					(reference "#PWRcore_clock030")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3610,8 +3692,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c12f9f9c-2fff-5660-a8e4-ccff83e4a057")
-		(property "Reference" "#PWRcore_clock030"
+		(uuid "6c10d890-3419-539c-958b-9373605d32b4")
+		(property "Reference" "#PWRcore_clock031"
 			(at 273.05 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3653,11 +3735,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "02e601e8-a5fd-5882-93ed-f7ddcbc078c9"))
+			(uuid "ac4507b5-83e8-592a-bb1e-e18dffdf3dca"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock030")
+					(reference "#PWRcore_clock031")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3677,8 +3759,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "6c10d890-3419-539c-958b-9373605d32b4")
-		(property "Reference" "#PWRcore_clock031"
+		(uuid "3e6324f8-4647-54c8-ad5e-7b9bac28d03c")
+		(property "Reference" "#PWRcore_clock032"
 			(at 275.59 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3720,11 +3802,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "ac4507b5-83e8-592a-bb1e-e18dffdf3dca"))
+			(uuid "fb7dcd66-a0b1-5a4e-ae6b-e3d6de8ba421"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock031")
+					(reference "#PWRcore_clock032")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3744,8 +3826,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3e6324f8-4647-54c8-ad5e-7b9bac28d03c")
-		(property "Reference" "#PWRcore_clock032"
+		(uuid "256c7cf9-4e32-5018-915d-67e0a1f3c426")
+		(property "Reference" "#PWRcore_clock033"
 			(at 275.59 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3787,11 +3869,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "fb7dcd66-a0b1-5a4e-ae6b-e3d6de8ba421"))
+			(uuid "4e118e65-eed6-5b8b-b077-c1e88d9de557"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock032")
+					(reference "#PWRcore_clock033")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3856,8 +3938,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "256c7cf9-4e32-5018-915d-67e0a1f3c426")
-		(property "Reference" "#PWRcore_clock033"
+		(uuid "0f400b62-060e-57bc-bbdc-53609b2606fe")
+		(property "Reference" "#PWRcore_clock034"
 			(at 307.34 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3899,11 +3981,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "4e118e65-eed6-5b8b-b077-c1e88d9de557"))
+			(uuid "ea43c438-986c-5e9e-89fc-566b822ba9a6"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock033")
+					(reference "#PWRcore_clock034")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3923,8 +4005,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0f400b62-060e-57bc-bbdc-53609b2606fe")
-		(property "Reference" "#PWRcore_clock034"
+		(uuid "c84e7bb0-a1d3-5373-8a46-687317528617")
+		(property "Reference" "#PWRcore_clock035"
 			(at 307.34 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3966,11 +4048,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "ea43c438-986c-5e9e-89fc-566b822ba9a6"))
+			(uuid "e17924e0-985a-58ce-8002-f9db84913ba9"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock034")
+					(reference "#PWRcore_clock035")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3990,8 +4072,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c84e7bb0-a1d3-5373-8a46-687317528617")
-		(property "Reference" "#PWRcore_clock035"
+		(uuid "78777913-41d8-5cf0-a4a6-de2cbb365529")
+		(property "Reference" "#PWRcore_clock036"
 			(at 309.88 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4033,11 +4115,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "e17924e0-985a-58ce-8002-f9db84913ba9"))
+			(uuid "f88ea5b5-73f5-5018-9711-27958fd17830"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock035")
+					(reference "#PWRcore_clock036")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4057,8 +4139,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "78777913-41d8-5cf0-a4a6-de2cbb365529")
-		(property "Reference" "#PWRcore_clock036"
+		(uuid "83fa8f15-121e-54ec-ba67-b5421e7bb979")
+		(property "Reference" "#PWRcore_clock037"
 			(at 309.88 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4100,11 +4182,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "f88ea5b5-73f5-5018-9711-27958fd17830"))
+			(uuid "43dbbddf-4358-54ed-996f-e9d356715d3d"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock036")
+					(reference "#PWRcore_clock037")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4178,8 +4260,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "83fa8f15-121e-54ec-ba67-b5421e7bb979")
-		(property "Reference" "#PWRcore_clock037"
+		(uuid "cde4d3ee-5ca1-53fa-84e8-31489fe38d81")
+		(property "Reference" "#PWRcore_clock038"
 			(at 344.17 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4221,11 +4303,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "43dbbddf-4358-54ed-996f-e9d356715d3d"))
+			(uuid "70f0f4b5-efca-56ac-b15d-a5d418474fc0"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock037")
+					(reference "#PWRcore_clock038")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4245,8 +4327,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "cde4d3ee-5ca1-53fa-84e8-31489fe38d81")
-		(property "Reference" "#PWRcore_clock038"
+		(uuid "7f01ab24-9758-5319-bc50-8e31c39b75e6")
+		(property "Reference" "#PWRcore_clock039"
 			(at 344.17 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4288,11 +4370,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "70f0f4b5-efca-56ac-b15d-a5d418474fc0"))
+			(uuid "1c4da84a-c9a1-5a12-baa1-889fbf99ae05"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock038")
+					(reference "#PWRcore_clock039")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4312,8 +4394,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7f01ab24-9758-5319-bc50-8e31c39b75e6")
-		(property "Reference" "#PWRcore_clock039"
+		(uuid "eda3235d-3901-5b95-937d-f17651684581")
+		(property "Reference" "#PWRcore_clock040"
 			(at 346.71 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4355,11 +4437,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "1c4da84a-c9a1-5a12-baa1-889fbf99ae05"))
+			(uuid "b24ae68e-5f30-5f03-9c5a-0ed1a01d5586"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock039")
+					(reference "#PWRcore_clock040")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4379,8 +4461,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "eda3235d-3901-5b95-937d-f17651684581")
-		(property "Reference" "#PWRcore_clock040"
+		(uuid "2af04f04-6b21-54e7-a8a0-9c5dca199d95")
+		(property "Reference" "#PWRcore_clock041"
 			(at 346.71 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4422,11 +4504,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "b24ae68e-5f30-5f03-9c5a-0ed1a01d5586"))
+			(uuid "b0999148-9c6a-5c15-a85b-ca2bf359511a"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock040")
+					(reference "#PWRcore_clock041")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4446,8 +4528,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "2af04f04-6b21-54e7-a8a0-9c5dca199d95")
-		(property "Reference" "#PWRcore_clock041"
+		(uuid "ff0d947e-ae74-52d6-b23f-073ab3768f25")
+		(property "Reference" "#PWRcore_clock042"
 			(at 328.93 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4489,11 +4571,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "b0999148-9c6a-5c15-a85b-ca2bf359511a"))
+			(uuid "a9ad56e6-ab32-5f82-9a45-62678535498c"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
-					(reference "#PWRcore_clock041")
+					(reference "#PWRcore_clock042")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4590,20 +4672,193 @@
 				(hide yes))))
 	(wire
 		(pts
-			(xy 373.38 118.11)
-			(xy 373.38 120.65))
+			(xy 365.76 114.3)
+			(xy 365.76 111.76))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "32a01a75-3d4c-5d46-adfa-646c3dd21192"))
+		(uuid "f020f265-0a19-5d33-a2b5-8aacecc60ef3"))
 	(label "CLK_SYNC"
-		(at 373.38 120.65 270.0)
+		(at 365.76 111.76 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "021cbe66-db30-54d3-bd10-ec746843c605"))
+	(wire
+		(pts
+			(xy 365.76 121.92)
+			(xy 365.76 124.46))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "6c02ed2b-0ebe-5e0b-9b39-eb1688c5c699"))
+	(symbol
+		(lib_id "power:GND")
+		(at 365.76 124.46 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "15a86b29-9449-50e1-937c-508f89641fcf")
+		(property "Reference" "#PWRcore_clock043"
+			(at 368.3 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 368.3 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 365.76 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 365.76 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 365.76 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "0364c96b-42ee-501c-b6a8-be06d2b14593"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
+					(reference "#PWRcore_clock043")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 393.7 114.3)
+			(xy 393.7 111.76))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "5eeca7bf-bfb4-5f24-8d71-5d6905bf684f"))
+	(global_label "CLK_MCLK"
+		(shape bidirectional)
+		(at 393.7 111.76 90.0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "eda0f455-77bd-5377-8212-421e0ac8206c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 393.7 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes))))
+	(wire
+		(pts
+			(xy 393.7 121.92)
+			(xy 393.7 124.46))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "66ee0a46-f0c7-584c-8683-c264cf518fd2"))
+	(symbol
+		(lib_id "power:GND")
+		(at 393.7 124.46 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "36cfae69-9631-52e6-8863-3d15c90c30d8")
+		(property "Reference" "#PWRcore_clock044"
+			(at 396.24 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 396.24 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 393.7 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 393.7 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 393.7 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "f198023e-1bbb-541f-94bb-665f3010e8f2"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
+					(reference "#PWRcore_clock044")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 381 118.11)
+			(xy 381 120.65))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "9daf36dc-f37b-5fb0-a271-a1da5afb64d2"))
+	(label "CLK_SYNC"
+		(at 381 120.65 270.0)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify right bottom))
 		(uuid "975ed03f-3038-5c71-95b7-f15b80095bf7"))
-	(text "3.3 V CORE (ADR-0004 D3, ADR-0005 D5, ADR-0011 R2): one LMR43620MC3RPERQ1 for both variants\nVSYS -> +3V3, fixed 3.3 V (VOUT/FB tied to the output, RFBT = 0, no divider), no 5 V rail.\nSynchronized at 2.304 MHz (FPWM): 3.27-3.33 V for VIN 4.2-19.1 V. Above 19.1 V it folds back\n(about 1.7-1.95 MHz at 26 V jump start, 1.3-1.45 MHz at 35 V test B). Before CLK_SYNC is valid it\nfree-runs at 2.2 MHz (2.1-2.3 MHz) for a few ms. Load 0.57 A worst case.\nEN/UVLO tied to VSYS (datasheet: may connect directly to VIN; 42 V abs max); start-up VIN >= 3.6 V.\nPGOOD unused (datasheet: may be left open).\nL501 2.2 uH 2520 metal composite (ADR-0011 R2): TDK TFM252012ALMA2R2MTAA, alt Murata DFE252012PD-2R2M=P2.\nRipple at 2.304 MHz: 0.22 A (5 V in) .. 0.53 A (17.5 V in).\nCIN: 3 x 2.2 uF 100 V X7R 1210 (>= 4.7 uF effective, datasheet 8.2.2.5) + 100 nF 100 V 0603 at the pins.\n100 V rating per pcb-fabrication 6.3 (variant M rail to 40 V) (verify vs ADR-0011 M2's 50 V damper).\nCOUT: 2 x 22 uF 10 V X7R 1206 (datasheet Table 8-2) + 100 nF. CBOOT 100 nF, CVCC 1 uF."
+	(text "3.3 V CORE (ADR-0004 D3, ADR-0005 D5, ADR-0011 R2): one LMR43620MC3RPERQ1 for both variants\nVSYS -> +3V3, fixed 3.3 V (VOUT/FB tied to the output, RFBT = 0, no divider), no 5 V rail.\nSynchronized at 2.304 MHz (FPWM): 3.27-3.33 V for VIN 4.2-19.1 V. Above 19.1 V it folds back\n(about 1.7-1.95 MHz at 26 V jump start, 1.3-1.45 MHz at 35 V test B). Before CLK_SYNC is valid it\nfree-runs at 2.2 MHz (2.1-2.3 MHz) for a few ms. Load 0.57 A worst case.\nEN/UVLO tied to VSYS (datasheet: may connect directly to VIN; 42 V abs max); start-up VIN >= 3.6 V.\nPGOOD unused (datasheet: may be left open).\nL501 2.2 uH 3225 (review P2-06/P2-07): Murata DFE322520FD-2R2M=P2, Isat 5.0 A (30 % L drop) >= IPEAKMAX 3.9 A\n(datasheet 8.2.2.3: do not saturate); alt Bourns SRP3212A-2R2M (4.8 A typ). Same part and land as L702.\nRipple at 2.304 MHz: 0.22 A (5 V in) .. 0.53 A (17.5 V in).\nCIN: 3 x 2.2 uF 100 V X7R 1210 (>= 4.7 uF effective, datasheet 8.2.2.5) + 100 nF 100 V 0603 at the pins.\n100 V rating per pcb-fabrication 6.3 (variant M rail to 40 V); the 50 V damper C709 is the recorded hybrid exception.\nReview P2-11 (open): at 36-40 V the X7R CIN may hold < 4.7 uF (DC bias about -40 %, check the TDK curve);\n  if so fit a fourth 2.2 uF 100 V. Between 36 and 40 V the buck runs above its 36 V operating limit (42 V abs max).\nU501 stock (2026-12-21): LMR43620MC3RPERQ1 0 at Digi-Key (full 3000 reel only) and Mouser (due 2027-06);\n  alt LMR43620MSC3RPERQ1 also 0. Part kept; order early.\nCOUT: 2 x 22 uF 10 V X7R 1206 (datasheet Table 8-2) + 100 nF. CBOOT 100 nF, CVCC 1 uF."
 		(exclude_from_sim no)
 		(at 25.4 132.08 0)
 		(effects
@@ -4619,7 +4874,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "d40d182b-a003-5c96-af43-74dd9ff8b8ad"))
-	(text "CLOCK (ADR-0004 D4, ADR-0002, ADR-0012: isolated-supply branch removed)\nY501 18.432 MHz +-20 ppm, 0.7 ps jitter -> U502..U504 SN74LVC1G80 ripple divider (D = ~Q,\neach stage /2) -> CLK_2M304 = 2.304 MHz, 50 % duty. Star from U504 pin 4 with 33 ohm series\nresistors at the driver: R505 -> CLK_MCLK (codec MCLK, PLL to 48 kHz), U505 -> R504 -> CLK_SYNC (buck).\nEvery buck harmonic from 160 m to 10 m is >= 88 kHz outside the US bands.\nLAYOUT: CLK_18M432 (Y501 pin 3 -> U502 pin 2) under 5 mm; R501 at U502. R504/R505 at U504/U505.\nDecoupling 100 nF at every VCC pin (YXC note 1: 10-100 nF required).\nUpgrade: a direct 2.304 MHz MEMS oscillator (+-20 ppm, low jitter) replaces Y501+U502..U504 if <= ~$0.86."
+	(text "CLOCK (ADR-0004 D4, ADR-0002, ADR-0012: isolated-supply branch removed)\nY501 18.432 MHz KYOCERA KC3225Z +-20 ppm all-inclusive (alt ECS-3225SMV +-10 ppm, 1 ps), both 3.2x2.5 mm,\npin 1 OE, open = on; YXC part dropped (stocked by neither distributor) -> U502..U504 SN74LVC1G80 ripple divider (D = ~Q,\neach stage /2) -> CLK_2M304 = 2.304 MHz, 50 % duty. Star from U504 pin 4 with 33 ohm series\nresistors at the driver: R505 -> CLK_MCLK (codec MCLK, PLL to 48 kHz), U505 -> R504 -> CLK_SYNC (buck).\nEvery buck harmonic from 160 m to 10 m is >= 88 kHz outside the US bands.\nLAYOUT: CLK_18M432 (Y501 pin 3 -> U502 pin 2) under 5 mm; R501 at U502. R504/R505 at U504/U505.\nDecoupling 100 nF at every VCC pin (KC3225Z: >= 10 nF at the part).\nLand: Abracon ASE 2.1 x 1.65 pitch; KC3225Z asks 2.2 x 1.75, ECS 2.2 x 1.6 (within 0.05 mm per pad).\nC515 (CLK_SYNC) / C516 (CLK_MCLK) 0402 DNP (review U3-15): 22-47 pF C0G shunts after R504/R505 to slow\nthe 1-2 ns edges if the bench finds VHF/UHF comb lines; both inputs need only 2.304 MHz.\nUpgrade: a direct 2.304 MHz MEMS oscillator (+-20 ppm, low jitter) replaces Y501+U502..U504 if <= ~$0.86."
 		(exclude_from_sim no)
 		(at 190.5 132.08 0)
 		(effects
@@ -4627,7 +4882,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "0ea8ffbd-519c-563d-b095-ce2824b4d1a0"))
-	(text "SUSPEND / PFM (ADR-0011 R3): MODE/SYNC held low > 12.5 us selects auto (PFM) mode;\na running clock (0.2-2.5 MHz) selects SYNC (FPWM). VMODE_L 1.0 V, VMODE_H 1.6 V.\nWhen the oscillator stops, the flip-flops keep their last state, so ~Q of U504 may stay HIGH\n(= forced FPWM, about 10x the suspend budget). U505 (AND) therefore gates the buck branch:\n  BUCK_MODE high: CLK_SYNC = 2.304 MHz (FPWM, synchronized).  BUCK_MODE low: CLK_SYNC = low (PFM).\nDefaults with the MCU in reset (GPIOs high-Z): R503 pulls BUCK_MODE high and Y501 OE floats\nhigh (YXC: high or floating = enabled), so the buck locks to 2.304 MHz within ms of power-up.\nSuspend sequence (firmware): BUCK_MODE low, then OSC_EN low (Y501 output tri-states;\nR501 holds CLK_18M432 low so U502 does not float). Wake: OSC_EN high, wait >= 3 ms\n(Y501 start-up), then BUCK_MODE high. Suspend cost: R503 33 uA while BUCK_MODE is low (verify\nagainst the 0.1 mA margin of R3); Y501 disabled current not specified (verify).\nR502 (DNP): external OSC_EN pull-up if the bench shows the internal one is too weak."
+	(text "SUSPEND / PFM (ADR-0011 R3): MODE/SYNC held low > 12.5 us selects auto (PFM) mode;\na running clock (0.2-2.5 MHz) selects SYNC (FPWM). VMODE_L 1.0 V, VMODE_H 1.6 V.\nWhen the oscillator stops, the flip-flops keep their last state, so ~Q of U504 may stay HIGH\n(= forced FPWM, about 10x the suspend budget). U505 (AND) therefore gates the buck branch:\n  BUCK_MODE high: CLK_SYNC = 2.304 MHz (FPWM, synchronized).  BUCK_MODE low: CLK_SYNC = low (PFM).\nDefaults with the MCU in reset (GPIOs high-Z): R503 pulls BUCK_MODE high and Y501 OE floats\n(KC3225Z / ECS-3225SMV: open = enabled), so the buck locks to 2.304 MHz within ms of power-up.\nR506 100 k holds MODE/SYNC low (auto mode) until U505 is powered: the datasheet says do not float\n  the pin (review P2-05). 33 uA only while CLK_SYNC is high. Place R506 at U501 pin 1.\nSuspend sequence (firmware): BUCK_MODE low, then OSC_EN low (Y501 output tri-states;\nR501 holds CLK_18M432 low so U502 does not float). Wake: OSC_EN high, wait >= 10 ms\n(Y501 enable: KC3225Z 5 ms, ECS 10 ms max), then BUCK_MODE high. Suspend cost: R503 33 uA while BUCK_MODE is low (verify\nagainst the 0.1 mA margin of R3); Y501 disabled current not specified (verify).\nR502 (DNP): external OSC_EN pull-up if the bench shows the internal one is too weak.\nFIRMWARE (review U3-03): U315 (TCA9534) keeps OSC_EN low through an MCU reset; make 'U315 P2 = output\n  high' the first I2C write at boot, and gpio_hold_en BUCK_MODE (IO47) and HUB_RESET_N in light sleep.\nFIRMWARE (review U3-16): BUCK_MODE low only in suspend (light load); free-run 2.1-2.3 MHz and\n  fold-back (M above 19.1 V) put lines in the HF bands."
 		(exclude_from_sim no)
 		(at 190.5 180.34 0)
 		(effects
@@ -4748,6 +5003,98 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
 					(reference "U501")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:R")
+		(at 104.14 120.65 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f5b082c7-1214-59a3-826c-0fed4ecd9465")
+		(property "Reference" "R506"
+			(at 106.68 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "100k 1%"
+			(at 106.68 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 104.14 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 104.14 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 104.14 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "YAGEO"
+			(at 104.14 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "RC0402FR-07100KL"
+			(at 104.14 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "Panasonic"
+			(at 104.14 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "ERJ-2RKF1003X"
+			(at 104.14 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "96c72318-8ba5-552f-b79f-656b5ebd74a5"))
+		(pin "2"
+			(uuid "436eb5cb-d294-5aec-baca-8736bdcf9f06"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
+					(reference "R506")
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
@@ -5320,7 +5667,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "2.2u 20% 2.6A"
+		(property "Value" "2.2u 20% Isat 5A"
 			(at 142.24 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5328,7 +5675,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Inductor_SMD:L_Wuerth_PMCI-252012"
+		(property "Footprint" "obri:L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm"
 			(at 139.7 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5336,7 +5683,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/567da1e0fa38100994993507716283be.pdf?productCode=C404804"
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-9104_PDF_INDUCTOR"
 			(at 139.7 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5352,7 +5699,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "TDK"
+		(property "Manufacturer" "Murata"
 			(at 139.7 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5360,7 +5707,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "TFM252012ALMA2R2MTAA"
+		(property "MPN" "DFE322520FD-2R2M=P2"
 			(at 139.7 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5368,7 +5715,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "Bourns"
 			(at 139.7 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5376,7 +5723,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "DFE252012PD-2R2M=P2"
+		(property "Alt-MPN" "SRP3212A-2R2M"
 			(at 139.7 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5384,7 +5731,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "LCSC" "C404804"
+		(property "Pinmap" "DFE322520FD-2R2M"
 			(at 139.7 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5874,7 +6221,7 @@
 					(reference "TP503")
 					(unit 1)))))
 	(symbol
-		(lib_id "obri_core_clock:OT322518.432MJBA4SL")
+		(lib_id "obri_core_clock:XO_3225_OE")
 		(at 187.96 80.01 0)
 		(unit 1)
 		(body_style 1)
@@ -5908,7 +6255,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b336a5b52993e15e0134a8f3d7decec7.pdf?productCode=C2831385"
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/204/KC3225Z_Series_Spec_Prelim.pdf"
 			(at 187.96 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5916,7 +6263,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Description" "18.432 MHz CMOS crystal oscillator, +-20 ppm, 3.3 V, tri-state OE (high/open = on), 3.2x2.5 mm"
+		(property "Description" "CMOS crystal oscillator 3.2x2.5 mm, 1 OE (high/open = on), 2 GND, 3 OUT, 4 VDD"
 			(at 187.96 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5924,7 +6271,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "YXC"
+		(property "Manufacturer" "KYOCERA AVX"
 			(at 187.96 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5932,7 +6279,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "OT322518.432MJBA4SL"
+		(property "MPN" "KC3225Z18.4320C1KX00"
 			(at 187.96 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5940,7 +6287,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "SiTime"
+		(property "Alt-Manufacturer" "ECS"
 			(at 187.96 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5948,7 +6295,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "SiT8008BI-31-33E-18.432000 (verify)"
+		(property "Alt-MPN" "ECS-3225SMV-184.32-FN-TR"
 			(at 187.96 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5956,15 +6303,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "LCSC" "C2831385"
-			(at 187.96 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Pinmap" "OT322518.432MJBA4SL"
+		(property "Pinmap" "KC3225Z18.4320C1KX00"
 			(at 187.96 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7330,8 +7669,192 @@
 					(reference "R505")
 					(unit 1)))))
 	(symbol
+		(lib_id "Device:C")
+		(at 365.76 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "014e7cf8-e8cf-544b-8245-eb8dde42462e")
+		(property "Reference" "C515"
+			(at 368.3 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "33p DNP"
+			(at 368.3 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 365.76 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+			(at 365.76 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 365.76 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Murata"
+			(at 365.76 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "GCM1555C1H330JA16D"
+			(at 365.76 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "TDK"
+			(at 365.76 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "CGA2B2C0G1H330J050BA"
+			(at 365.76 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "eb54c88c-10ec-5047-80de-8ea497e45336"))
+		(pin "2"
+			(uuid "e3661ae6-1d54-5d93-a6ce-1b4e13737ddf"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
+					(reference "C515")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:C")
+		(at 393.7 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "ffb71e77-ea5f-529d-ae44-25201b5f2ef3")
+		(property "Reference" "C516"
+			(at 396.24 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "33p DNP"
+			(at 396.24 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 393.7 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+			(at 393.7 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 393.7 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Murata"
+			(at 393.7 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "GCM1555C1H330JA16D"
+			(at 393.7 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "TDK"
+			(at 393.7 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "CGA2B2C0G1H330J050BA"
+			(at 393.7 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "2ac3f340-ac4c-520e-bd18-de03462b39b9"))
+		(pin "2"
+			(uuid "d9de81c5-c1ff-5c4c-973f-d5dad6ccc938"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
+					(reference "C516")
+					(unit 1)))))
+	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 373.38 118.11 0)
+		(at 381 118.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7341,7 +7864,7 @@
 		(dnp no)
 		(uuid "035a734c-7d2b-5e8b-8309-4bc7b43715c8")
 		(property "Reference" "TP502"
-			(at 375.92 116.84 0)
+			(at 383.54 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7349,7 +7872,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Value" "CLK_SYNC"
-			(at 375.92 119.38 0)
+			(at 383.54 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7357,7 +7880,7 @@
 					(size 1.27 1.27))
 				(justify left)))
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 373.38 118.11 0)
+			(at 381 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7365,7 +7888,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 373.38 118.11 0)
+			(at 381 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7373,7 +7896,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 373.38 118.11 0)
+			(at 381 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7381,7 +7904,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "n/a"
-			(at 373.38 118.11 0)
+			(at 381 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7389,7 +7912,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "MPN" "Test pad (copper only)"
-			(at 373.38 118.11 0)
+			(at 381 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7397,7 +7920,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-Manufacturer" "n/a"
-			(at 373.38 118.11 0)
+			(at 381 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7405,7 +7928,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-MPN" "Test pad (copper only)"
-			(at 373.38 118.11 0)
+			(at 381 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7413,7 +7936,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Pinmap" "TestPoint_core_clock"
-			(at 373.38 118.11 0)
+			(at 381 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
