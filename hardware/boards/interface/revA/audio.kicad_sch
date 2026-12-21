@@ -1,0 +1,30 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f70f72ca-7f2d-5d98-90ed-a8eccf66e3d4")
+	(paper "A4")
+	(title_block
+		(title "open-bt-rig-interface")
+		(date "2026-12-21")
+		(rev "A")
+		(company "Reid Crowe, N0RC")
+		(comment 1 "Variant ${VARIANT} (${VARIANT_DESC})")
+		(comment 2 "License: CC BY-NC-SA 4.0")
+		(comment 3 "https://github.com/Reid-n0rc/open-bt-rig-interface")
+		(comment 4 "Sheet: audio")
+	)
+	(lib_symbols)
+	(text "audio: Codec, single-ended audio to the AUDIO jack (ADR-0012), analog rails.\nReference designators 200-299. Symbols: obri_audio.kicad_sym.\nSchematic capture: #67."
+		(exclude_from_sim no)
+		(at 20 20 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "261dbe94-c769-5de7-aaf7-a5dbc4bd880a")
+	)
+	(embedded_fonts no)
+)

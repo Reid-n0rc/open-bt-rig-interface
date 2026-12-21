@@ -1,0 +1,30 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "1befa81a-ad8f-5102-9aa1-3facaf357e0a")
+	(paper "A4")
+	(title_block
+		(title "open-bt-rig-interface")
+		(date "2026-12-21")
+		(rev "A")
+		(company "Reid Crowe, N0RC")
+		(comment 1 "Variant ${VARIANT} (${VARIANT_DESC})")
+		(comment 2 "License: CC BY-NC-SA 4.0")
+		(comment 3 "https://github.com/Reid-n0rc/open-bt-rig-interface")
+		(comment 4 "Sheet: core_clock")
+	)
+	(lib_symbols)
+	(text "core_clock: 3.3 V buck, 18.432 MHz / 2.304 MHz clock.\nReference designators 500-599. Symbols: obri_core_clock.kicad_sym.\nSchematic capture: #70."
+		(exclude_from_sim no)
+		(at 20 20 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "57c30019-d8f6-5815-8b9f-a4fd789c0e10")
+	)
+	(embedded_fonts no)
+)

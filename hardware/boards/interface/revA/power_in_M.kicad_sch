@@ -1,0 +1,30 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "7bed5368-b51b-5e3e-9469-110f94d0bd5d")
+	(paper "A4")
+	(title_block
+		(title "open-bt-rig-interface")
+		(date "2026-12-21")
+		(rev "A")
+		(company "Reid Crowe, N0RC")
+		(comment 1 "Variant ${VARIANT} (${VARIANT_DESC})")
+		(comment 2 "License: CC BY-NC-SA 4.0")
+		(comment 3 "https://github.com/Reid-n0rc/open-bt-rig-interface")
+		(comment 4 "Sheet: power_in_M")
+	)
+	(lib_symbols)
+	(text "power_in_M: Variant M automotive input chain (ADR-0011); DNP on R.\nReference designators 700-799. Symbols: obri_power_in_M.kicad_sym.\nSchematic capture: #72."
+		(exclude_from_sim no)
+		(at 20 20 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ec7327b7-6584-5ebf-b213-1a7ca9922e2f")
+	)
+	(embedded_fonts no)
+)
