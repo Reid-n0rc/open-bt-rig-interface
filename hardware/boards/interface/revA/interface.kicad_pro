@@ -420,6 +420,14 @@
       },
       {
         "netclass": "CRIT_HV",
+        "pattern": "M_PROT"
+      },
+      {
+        "netclass": "CRIT_HV",
+        "pattern": "*/M_PROT"
+      },
+      {
+        "netclass": "CRIT_HV",
         "pattern": "*/HV_*"
       },
       {

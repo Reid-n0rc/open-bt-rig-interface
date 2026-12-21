@@ -448,98 +448,6 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no))
-		(symbol "obri_power_in_R:Molex_43650-0300"
-			(pin_names
-				(offset 0.508))
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at -5.08 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(justify left)))
-			(property "Value" "Molex_43650-0300"
-				(at -5.08 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(justify left)))
-			(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "Datasheet" "https://www.molex.com/pdm_docs/sd/436500300_sd.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "Description" "DC input, Micro-Fit 3.0 1x3 locking header, right angle"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(symbol "Molex_43650-0300_0_1"
-				(rectangle
-					(start -5.08 5.08)
-					(end 5.08 -5.08)
-					(stroke
-						(width 0.254)
-						(type default))
-					(fill
-						(type background))))
-			(symbol "Molex_43650-0300_1_1"
-				(pin passive line
-					(at 7.62 2.54 180)
-					(length 2.54)
-					(name "DC+"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)))))
-				(pin passive line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)))))
-				(pin passive line
-					(at 7.62 -2.54 180)
-					(length 2.54)
-					(name "SENSE"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27))))))
-			(embedded_fonts no))
 		(symbol "obri_power_in_R:TPS2121RUXR"
 			(pin_names
 				(offset 0.508))
@@ -1239,30 +1147,39 @@
 			(embedded_fonts no)))
 	(wire
 		(pts
-			(xy 38.1 77.47)
-			(xy 40.64 77.47))
+			(xy 22.86 76.2)
+			(xy 22.86 73.66))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "eff22fbd-67f6-599e-906a-73a5a099bb5e"))
-	(label "R_DC_RAW"
-		(at 40.64 77.47 0)
+		(uuid "8b862df7-cbcd-531f-a55f-abb361a4714e"))
+	(global_label "GND_IN"
+		(shape bidirectional)
+		(at 22.86 73.66 90.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "b601a00a-591e-53fa-bf3a-637e1bcd6e4b"))
+			(justify left))
+		(uuid "25cf838a-7c55-5a37-818a-6df7dbec406b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 22.86 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes))))
 	(wire
 		(pts
-			(xy 38.1 80.01)
-			(xy 40.64 80.01))
+			(xy 22.86 83.82)
+			(xy 22.86 86.36))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "e179e757-68a0-55f3-87b7-528c64ac82bf"))
+		(uuid "3d261276-3649-56dd-9431-5c88d0436de2"))
 	(symbol
 		(lib_id "power:GND")
-		(at 40.64 80.01 90)
+		(at 22.86 86.36 0.0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1272,22 +1189,24 @@
 		(dnp no)
 		(uuid "2975dace-de08-55b9-a15f-798e4c7ab428")
 		(property "Reference" "#PWRpower_in_R001"
-			(at 40.64 77.47 0)
+			(at 25.4 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
+				(justify left)
 				(hide yes)))
 		(property "Value" "GND"
-			(at 40.64 82.55 0)
+			(at 25.4 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27))))
+					(size 1.27 1.27))
+				(justify left)))
 		(property "Footprint" ""
-			(at 40.64 80.01 0)
+			(at 22.86 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1295,7 +1214,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" ""
-			(at 40.64 80.01 0)
+			(at 22.86 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1303,7 +1222,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 40.64 80.01 0)
+			(at 22.86 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1317,9 +1236,97 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
 					(reference "#PWRpower_in_R001")
 					(unit 1)))))
-	(no_connect
-		(at 38.1 82.55)
-		(uuid "45b343b4-0684-5751-9aef-f7c1ce568026"))
+	(wire
+		(pts
+			(xy 33.02 76.2)
+			(xy 33.02 73.66))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "5367514f-21b7-52ac-8a3d-1deaad8c038c"))
+	(global_label "IGN_SENSE"
+		(shape bidirectional)
+		(at 33.02 73.66 90.0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "9aeb54dc-7f74-5500-967c-f2378229fe5c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 33.02 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes))))
+	(wire
+		(pts
+			(xy 33.02 83.82)
+			(xy 33.02 86.36))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "cb0849d3-bf68-599e-9066-b0f5c0874998"))
+	(symbol
+		(lib_id "power:GND")
+		(at 33.02 86.36 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "5be9ff9b-2c82-5013-85cb-1488a6abbaf8")
+		(property "Reference" "#PWRpower_in_R002"
+			(at 35.56 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 35.56 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 33.02 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 33.02 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 33.02 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "cc8e0b26-1fb4-5749-93d3-8284c07eed8c"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
+					(reference "#PWRpower_in_R002")
+					(unit 1)))))
 	(wire
 		(pts
 			(xy 52.07 76.2)
@@ -1328,13 +1335,22 @@
 			(width 0)
 			(type default))
 		(uuid "29487e36-b159-5821-9720-f0fab52d340e"))
-	(label "R_DC_RAW"
+	(global_label "HV_VIN_RAW"
+		(shape bidirectional)
 		(at 52.07 73.66 90.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "3033c0c1-5a3c-586a-b004-c71385a7010e"))
+			(justify left))
+		(uuid "3033c0c1-5a3c-586a-b004-c71385a7010e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 52.07 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 52.07 83.82)
@@ -1383,8 +1399,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5be9ff9b-2c82-5013-85cb-1488a6abbaf8")
-		(property "Reference" "#PWRpower_in_R002"
+		(uuid "ebe6f68a-1087-52fb-a4f7-c698644201e8")
+		(property "Reference" "#PWRpower_in_R003"
 			(at 69.85 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1426,11 +1442,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "cc8e0b26-1fb4-5749-93d3-8284c07eed8c"))
+			(uuid "e2461b29-35d4-5c21-983a-4aebe8b77294"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R002")
+					(reference "#PWRpower_in_R003")
 					(unit 1)))))
 	(wire
 		(pts
@@ -1465,8 +1481,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ebe6f68a-1087-52fb-a4f7-c698644201e8")
-		(property "Reference" "#PWRpower_in_R003"
+		(uuid "864118e7-5bcf-5ae0-af0e-a581c701e33c")
+		(property "Reference" "#PWRpower_in_R004"
 			(at 86.36 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1508,11 +1524,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "e2461b29-35d4-5c21-983a-4aebe8b77294"))
+			(uuid "cd5a7b5e-4569-573a-8dba-3260e3aebff1"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R003")
+					(reference "#PWRpower_in_R004")
 					(unit 1)))))
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -1524,8 +1540,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "19dd865a-3180-5c01-94ff-47a29ae4837d")
-		(property "Reference" "#FLGpower_in_R004"
+		(uuid "03941039-b0b6-5770-9323-4f6b0e06b24d")
+		(property "Reference" "#FLGpower_in_R005"
 			(at 62.23 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1567,11 +1583,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "c94c9cb0-7158-573f-93c2-77807c7af18c"))
+			(uuid "6fb7219c-67fb-5e79-9771-ac478ce48da4"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#FLGpower_in_R004")
+					(reference "#FLGpower_in_R005")
 					(unit 1)))))
 	(wire
 		(pts
@@ -1587,7 +1603,7 @@
 			(font
 				(size 1.27 1.27))
 			(justify right bottom))
-		(uuid "64346e2e-73f6-5a66-a5fb-d7261406644c"))
+		(uuid "42559ea9-53b3-5edc-b9a6-753dee7b5e79"))
 	(wire
 		(pts
 			(xy 132.08 69.85)
@@ -1714,8 +1730,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f1eb264f-3e59-5c77-a79a-311d47c6fcc6")
-		(property "Reference" "#PWRpower_in_R005"
+		(uuid "e0d20daa-fe17-56b5-9773-ee46155ac124")
+		(property "Reference" "#PWRpower_in_R006"
 			(at 129.54 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1755,11 +1771,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "e72845e5-88b2-59a0-be1b-9c2c19a5375b"))
+			(uuid "8079788b-93fa-5b4b-968e-6427a5836080"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R005")
+					(reference "#PWRpower_in_R006")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2061,8 +2077,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e0d20daa-fe17-56b5-9773-ee46155ac124")
-		(property "Reference" "#PWRpower_in_R006"
+		(uuid "b7a8d7c7-cc26-5a6f-a568-d8c76b8456a2")
+		(property "Reference" "#PWRpower_in_R007"
 			(at 187.96 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2104,11 +2120,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "8079788b-93fa-5b4b-968e-6427a5836080"))
+			(uuid "0d7a810e-3ea7-55a7-afde-dba21f179d6c"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R006")
+					(reference "#PWRpower_in_R007")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2182,8 +2198,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b7a8d7c7-cc26-5a6f-a568-d8c76b8456a2")
-		(property "Reference" "#PWRpower_in_R007"
+		(uuid "9a9cc6fe-b1bc-5d8d-a40d-501fc05c7cbd")
+		(property "Reference" "#PWRpower_in_R008"
 			(at 270.51 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2223,11 +2239,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "0d7a810e-3ea7-55a7-afde-dba21f179d6c"))
+			(uuid "d35d172c-967b-5285-95e7-5d00d68924d2"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R007")
+					(reference "#PWRpower_in_R008")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2277,8 +2293,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9a9cc6fe-b1bc-5d8d-a40d-501fc05c7cbd")
-		(property "Reference" "#PWRpower_in_R008"
+		(uuid "3f927e2d-beaa-503d-9c2e-aba809230d0f")
+		(property "Reference" "#PWRpower_in_R009"
 			(at 270.51 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2318,11 +2334,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "d35d172c-967b-5285-95e7-5d00d68924d2"))
+			(uuid "0c119936-2154-52e9-9cdc-ac598d34effd"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R008")
+					(reference "#PWRpower_in_R009")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2471,8 +2487,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3f927e2d-beaa-503d-9c2e-aba809230d0f")
-		(property "Reference" "#PWRpower_in_R009"
+		(uuid "e10577db-5afb-5fee-b3cf-c7582b2bb1ad")
+		(property "Reference" "#PWRpower_in_R010"
 			(at 231.14 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2514,11 +2530,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "0c119936-2154-52e9-9cdc-ac598d34effd"))
+			(uuid "4dd9777c-09d2-567f-83f9-71c643ea7368"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R009")
+					(reference "#PWRpower_in_R010")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2583,8 +2599,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e10577db-5afb-5fee-b3cf-c7582b2bb1ad")
-		(property "Reference" "#PWRpower_in_R010"
+		(uuid "3341a341-99f5-5483-9424-56f8061e91a6")
+		(property "Reference" "#PWRpower_in_R011"
 			(at 256.54 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2626,11 +2642,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "4dd9777c-09d2-567f-83f9-71c643ea7368"))
+			(uuid "e25461f8-1e1c-5332-9faa-3304d7aae818"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R010")
+					(reference "#PWRpower_in_R011")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2704,8 +2720,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3341a341-99f5-5483-9424-56f8061e91a6")
-		(property "Reference" "#PWRpower_in_R011"
+		(uuid "13bafaf5-ae94-53ad-9e88-075fb215fc5d")
+		(property "Reference" "#PWRpower_in_R012"
 			(at 281.94 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2747,11 +2763,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "e25461f8-1e1c-5332-9faa-3304d7aae818"))
+			(uuid "037cc966-1754-5fa4-b555-200df041b6dc"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R011")
+					(reference "#PWRpower_in_R012")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2795,8 +2811,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "13bafaf5-ae94-53ad-9e88-075fb215fc5d")
-		(property "Reference" "#PWRpower_in_R012"
+		(uuid "907e2e92-2825-56ce-834d-8b3a4f1d59f4")
+		(property "Reference" "#PWRpower_in_R013"
 			(at 295.91 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2838,11 +2854,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "037cc966-1754-5fa4-b555-200df041b6dc"))
+			(uuid "b4786b52-a6a4-5461-a739-e0b8f205c981"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R012")
+					(reference "#PWRpower_in_R013")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2877,8 +2893,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "907e2e92-2825-56ce-834d-8b3a4f1d59f4")
-		(property "Reference" "#PWRpower_in_R013"
+		(uuid "34c57491-4673-5a43-a175-610deedbee7a")
+		(property "Reference" "#PWRpower_in_R014"
 			(at 312.42 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2920,11 +2936,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "b4786b52-a6a4-5461-a739-e0b8f205c981"))
+			(uuid "6dcc6e3d-518e-5d7f-9517-efe2f232c699"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R013")
+					(reference "#PWRpower_in_R014")
 					(unit 1)))))
 	(wire
 		(pts
@@ -2959,8 +2975,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "34c57491-4673-5a43-a175-610deedbee7a")
-		(property "Reference" "#PWRpower_in_R014"
+		(uuid "5730d6af-4b8c-5108-bb6e-7ced00aeaf22")
+		(property "Reference" "#PWRpower_in_R015"
 			(at 325.12 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3002,11 +3018,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "6dcc6e3d-518e-5d7f-9517-efe2f232c699"))
+			(uuid "a0603cf4-e4d4-5195-8616-14b57c0c5164"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R014")
+					(reference "#PWRpower_in_R015")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3041,8 +3057,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5730d6af-4b8c-5108-bb6e-7ced00aeaf22")
-		(property "Reference" "#PWRpower_in_R015"
+		(uuid "1da70200-b00d-5568-816f-13efff794f68")
+		(property "Reference" "#PWRpower_in_R016"
 			(at 339.09 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3084,11 +3100,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "a0603cf4-e4d4-5195-8616-14b57c0c5164"))
+			(uuid "86a90984-acb6-570c-a75f-adccde478d6f"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "#PWRpower_in_R015")
+					(reference "#PWRpower_in_R016")
 					(unit 1)))))
 	(wire
 		(pts
@@ -3177,7 +3193,7 @@
 					(size 1.27 1.27))
 				(justify right)
 				(hide yes))))
-	(text "power_in_R  (variant R only; the whole sheet is DNP on M)  Issue #71\nRadio accessory DC -> F601 0.75 A -> D601 SMBJ18CA -> U601 TPS26600 eFuse -> U602 TPS2121 mux -> JP601 -> VSYS.\nUSB-C VBUS_C (from the usb sheet, after its ferrite and TVS) is the mux's second input. Power flows in only (ADR-0005 D1)."
+	(text "power_in_R  (variant R only; the whole sheet is DNP on M)  Issue #71\nRadio accessory DC -> J905 (root sheet, both variants) -> F601 0.75 A -> D601 SMBJ18CA -> U601 TPS26600 eFuse\n-> U602 TPS2121 mux -> JP601 -> VSYS.\nUSB-C VBUS_C (from the usb sheet, after its ferrite and TVS) is the mux's second input. Power flows in only (ADR-0005 D1)."
 		(exclude_from_sim no)
 		(at 20 22 0)
 		(effects
@@ -3185,7 +3201,7 @@
 				(size 1.8 1.8))
 			(justify left top))
 		(uuid "e43e5ed8-96d7-56fb-8b3e-da416a17a3d1"))
-	(text "INPUT (ADR-0011 R1, maintainer decision 5, deviation 3)\nF601 Littelfuse 0466.750NRHF: 0.75 A, 63 V, 50 A IR, 0.111 ohm, 0.0276 A2s.\n  Backstop if U601 or D601 fails short. Carries <= 0.445 A (59 %).\nD601 SMBJ18CA bidirectional: VRWM 18 V, VBR 20.0-22.1 V, Vc 29.2 V @ 20.5 A.\n  Bidirectional so a reversed lead is not loaded (eFuse blocks -60 V).\n  A supply held above 20 V opens F601 (eFuse already off at 18.2 V).\nC601 1 uF 50 V: hot plug 0.0004 A2s in F601 (1.5 %).\nJ905 pin 3 (SENSE) unused on R."
+	(text "INPUT (ADR-0011 R1, maintainer decision 5, deviation 3)\nF601 Littelfuse 0466.750NRHF: 0.75 A, 63 V, 50 A IR, 0.111 ohm, 0.0276 A2s.\n  Backstop if U601 or D601 fails short. Carries <= 0.445 A (59 %).\nD601 SMBJ18CA bidirectional: VRWM 18 V, VBR 20.0-22.1 V, Vc 29.2 V @ 20.5 A.\n  Bidirectional so a reversed lead is not loaded (eFuse blocks -60 V).\n  A supply held above 20 V opens F601 (eFuse already off at 18.2 V).\nC601 1 uF 50 V: hot plug 0.0004 A2s in F601 (1.5 %).\nJ905 (root sheet, fitted on R and M; review P2-03): pin 1 HV_VIN_RAW -> F601 (F701 on M),\n  pin 2 GND_IN -> JP603 0 ohm 1206 -> GND, pin 3 HV_IGN_RAW (unused on R).\n  JP603 sits at J905 pin 2. With the link the R chain sees the same ground as before:\n  U601 GND (17) on GND, RTN/MODE/PowerPAD on the RTN_R island. A reversed lead puts IN at\n  -V against GND through the link and the eFuse blocks it (-60 V), D601 is bidirectional:\n  reverse-polarity behaviour unchanged. JP603 carries at most the F601 current (0.75 A) of\n  this chain; RC1206 jumper rating 2 A.\nR612 100 k: IGN_SENSE pull-down on R (R710 is DNP here), so GPIO5 reads low, not floating\n  (review P2-12).\nOpen (review P2-04, maintainer decision): with the radio cables connected, a reversed lead\n  drives the radio's +13.8 V onto board GND via JP603 and back through the cable grounds."
 		(exclude_from_sim no)
 		(at 20 160 0)
 		(effects
@@ -3201,7 +3217,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "8b7e581f-5275-52a3-9747-637ffec895ab"))
-	(text "MUX U602 TPS2121 (ADR-0005 D2, D4; ADR-0011 R1: unchanged)\nIN1 = radio DC (via eFuse), IN2 = USB-C VBUS_C. CP2 = GND: PR1-vs-VREF priority mode.\nPriority to IN1 above 1.06 V x (R605+R606)/R606 = 1.06 x 85k/10k = 9.0 V\n  (VREF 1.01-1.10 V -> 8.6-9.35 V; falling 8.8 V). Switch-over 100 us (CP2 low).\nOV1 = 1.06 x 164k/10k = 17.4 V (16.6-18.0 V); second cut-off behind U601's 17.5 V.\nOV2 = 1.06 x 275.9k/49.9k = 5.86 V (5.58-6.08 V): above vSafe5V 5.5 V.\n  VBUS divider draws 18 uA (counts in the 2.5 mA suspend budget, ADR-0011 R3).\nILM: R611 100k -> 65.2/100^0.861 = 1.24 A typ; does not limit the radio path (U601 does).\nSS: C605 100 nF -> about 780 V/s at 5 V: < 25 mA into 30 uF of VSYS load.\nST (open drain, needs 6-20 kOhm pull-up: on the serial_ptt sheet): high = IN1 radio DC or Hi-Z, low = IN2\n  USB.\nNo back-feed: reverse-current blocking on both inputs; U601 blocks the radio pin too."
+	(text "MUX U602 TPS2121 (ADR-0005 D2, D4; ADR-0011 R1: unchanged)\nIN1 = radio DC (via eFuse), IN2 = USB-C VBUS_C. CP2 = GND: PR1-vs-VREF priority mode.\nPriority to IN1 above 1.06 V x (R605+R606)/R606 = 1.06 x 85k/10k = 9.0 V\n  (VREF 1.01-1.10 V -> 8.6-9.35 V; falling 8.8 V). Switch-over 100 us (CP2 low).\n  Below the PR1 threshold the TPS2121 is in VCOMP mode: the higher of IN1/IN2 supplies OUT\n  (SLVSEA3F 9.3.8), not a fixed USB priority. Benign: USB wins only while radio DC < VBUS (review P2-13).\nOV1 = 1.06 x 164k/10k = 17.4 V (16.6-18.0 V); second cut-off behind U601's 17.5 V.\nOV2 = 1.06 x (R609+R610)/R610 = 1.06 x 298.9k/49.9k = 6.35 V (6.05-6.59 V), 0.55 V above\n  vSafe5V 5.5 V so a VBUS overshoot does not trip IN2; matches variant M's 6.56 V (review P2-08).\n  VBUS divider draws 17 uA (counts in the 2.5 mA suspend budget, ADR-0011 R3).\nILM: R611 100k -> 65.2/100^0.861 = 1.24 A typ; does not limit the radio path (U601 does).\nSS: C605 100 nF -> about 780 V/s at 5 V: < 25 mA into 30 uF of VSYS load.\nST (open drain, needs 6-20 kOhm pull-up: on the serial_ptt sheet): high = IN1 radio DC or Hi-Z, low = IN2\n  USB.\nNo back-feed: reverse-current blocking on both inputs; U601 blocks the radio pin too."
 		(exclude_from_sim no)
 		(at 260 160 0)
 		(effects
@@ -3218,8 +3234,8 @@
 			(justify left top))
 		(uuid "50f2bdb2-dd02-5dcd-bf7f-9672bc1b62a9"))
 	(symbol
-		(lib_id "obri_power_in_R:Molex_43650-0300")
-		(at 30.48 80.01 0)
+		(lib_id "Device:R")
+		(at 22.86 80.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3227,89 +3243,81 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ccd2b29a-8e51-5126-a837-e14e78b054ff")
-		(property "Reference" "J905"
-			(at 25.4 73.66 0)
+		(uuid "739f9b30-d8f2-5fdd-aa43-a10ea6e40244")
+		(property "Reference" "JP603"
+			(at 25.4 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "Micro-Fit 3.0 1x3 R/A"
-			(at 25.4 86.36 0)
+		(property "Value" "0R"
+			(at 25.4 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal"
-			(at 30.48 80.01 0)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 22.86 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.molex.com/pdm_docs/sd/436500300_sd.pdf"
-			(at 30.48 80.01 0)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 22.86 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Description" "DC input, Micro-Fit 3.0 1x3 locking header, right angle"
-			(at 30.48 80.01 0)
+		(property "Description" ""
+			(at 22.86 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Molex"
-			(at 30.48 80.01 0)
+		(property "Manufacturer" "YAGEO"
+			(at 22.86 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "43650-0300"
-			(at 30.48 80.01 0)
+		(property "MPN" "RC1206JR-070RL"
+			(at 22.86 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Wurth Elektronik"
-			(at 30.48 80.01 0)
+		(property "Alt-Manufacturer" "Stackpole"
+			(at 22.86 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "66200311022 (WR-MPC3, verify land)"
-			(at 30.48 80.01 0)
+		(property "Alt-MPN" "RMCF1206ZT0R00"
+			(at 22.86 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Pinmap" "Molex_43650-0300"
-			(at 30.48 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Variant-Note" "Radio DC input. Same part and pinout as J906 on power_in_M (ADR-0006 D5)"
-			(at 30.48 80.01 0)
+		(property "Pinmap" "Link_0R_1206"
+			(at 22.86 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3317,15 +3325,105 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "657e87e0-4c28-58fc-a7cd-fadcfcfc1c36"))
+			(uuid "1cced4b3-ce91-5feb-83da-4bf4d91ac406"))
 		(pin "2"
-			(uuid "d4a2f304-fb94-57c3-9671-085137eb701b"))
-		(pin "3"
-			(uuid "e5e6dd44-e3d4-5914-afb6-b9c5a1afa2d3"))
+			(uuid "cb872000-c7c4-50f3-8506-4cdce42503eb"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
-					(reference "J905")
+					(reference "JP603")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:R")
+		(at 33.02 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3c21cba1-57ce-5b1a-9d81-62847666bb78")
+		(property "Reference" "R612"
+			(at 35.56 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "100k 1%"
+			(at 35.56 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 33.02 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 33.02 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 33.02 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "YAGEO"
+			(at 33.02 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "RC0402FR-07100KL"
+			(at 33.02 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "Panasonic"
+			(at 33.02 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "ERJ-2RKF1003X"
+			(at 33.02 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "aa5f912a-664f-5618-a77e-3bdc7505edf0"))
+		(pin "2"
+			(uuid "9aa2339f-8664-5caa-8fc6-230ed16eaf26"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/2d786f05-4ee8-54f8-abc9-d67cfa068496"
+					(reference "R612")
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:Fuse")
@@ -3560,7 +3658,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/basic-search.do"
+		(property "Datasheet" "https://www.murata.com/en-us/products/capacitor/ceramiccapacitor"
 			(at 83.82 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3576,7 +3674,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 83.82 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3584,7 +3682,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL21B105KBFNNNE"
+		(property "MPN" "GCM21BR71H105KA03L"
 			(at 83.82 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3592,7 +3690,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 83.82 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3600,15 +3698,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM21BR71H105KA12L"
-			(at 83.82 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C28323"
+		(property "Alt-MPN" "C0805C105K5RACAUTO"
 			(at 83.82 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3838,7 +3928,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Stackpole"
 			(at 105.41 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3846,7 +3936,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0603WAF (value 324k, 1 %)"
+		(property "Alt-MPN" "RMCF0603FT324K"
 			(at 105.41 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3930,7 +4020,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 119.38 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3938,7 +4028,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0603WAF (value 52.3k, 1 %)"
+		(property "Alt-MPN" "ERJ-3EKF5232V"
 			(at 119.38 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4022,7 +4112,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 134.62 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4030,7 +4120,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0603WAF (value 27.4k, 1 %)"
+		(property "Alt-MPN" "ERJ-3EKF2742V"
 			(at 134.62 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4114,7 +4204,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 154.94 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4122,7 +4212,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0603WAF (value 30.1k, 1 %)"
+		(property "Alt-MPN" "ERJ-3EKF3012V"
 			(at 154.94 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4510,7 +4600,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 214.63 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4518,7 +4608,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 75k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF7502X"
 			(at 214.63 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4602,7 +4692,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Stackpole"
 			(at 228.6 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4610,7 +4700,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 10k, 1 %)"
+		(property "Alt-MPN" "RMCF0402FT10K0"
 			(at 228.6 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4694,7 +4784,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 241.3 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4702,7 +4792,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 154k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF1543X"
 			(at 241.3 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4786,7 +4876,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Stackpole"
 			(at 254 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4794,7 +4884,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 10k, 1 %)"
+		(property "Alt-MPN" "RMCF0402FT10K0"
 			(at 254 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4830,7 +4920,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "226k 1%"
+		(property "Value" "249k 1%"
 			(at 269.24 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4870,7 +4960,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "RC0402FR-07226KL"
+		(property "MPN" "RC0402FR-07249KL"
 			(at 266.7 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4878,7 +4968,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 266.7 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4886,7 +4976,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 226k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF2493X"
 			(at 266.7 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4938,7 +5028,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf"
 			(at 279.4 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4954,7 +5044,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Panasonic"
 			(at 279.4 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4962,7 +5052,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "RC0402FR-0749K9L"
+		(property "MPN" "ERJ-2RKF4992X"
 			(at 279.4 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4970,7 +5060,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "YAGEO"
 			(at 279.4 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4978,7 +5068,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 49.9k, 1 %)"
+		(property "Alt-MPN" "RC0402FR-0749K9L"
 			(at 279.4 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5030,7 +5120,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/basic-search.do"
+		(property "Datasheet" "https://www.murata.com/en-us/products/capacitor/ceramiccapacitor"
 			(at 293.37 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5046,7 +5136,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 293.37 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5054,7 +5144,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL21B105KBFNNNE"
+		(property "MPN" "GCM21BR71H105KA03L"
 			(at 293.37 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5062,7 +5152,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 293.37 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5070,15 +5160,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM21BR71H105KA12L"
-			(at 293.37 129.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C28323"
+		(property "Alt-MPN" "C0805C105K5RACAUTO"
 			(at 293.37 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5162,7 +5244,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 309.88 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5170,7 +5252,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 100k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF1003X"
 			(at 309.88 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5222,7 +5304,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/basic-search.do"
+		(property "Datasheet" "https://www.murata.com/en-us/products/capacitor/ceramiccapacitor"
 			(at 322.58 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5238,7 +5320,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 322.58 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5246,7 +5328,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "GCM155R71H104KE02J"
 			(at 322.58 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5254,7 +5336,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "Samsung"
 			(at 322.58 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5262,15 +5344,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71H104KE14D"
-			(at 322.58 129.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C307331"
+		(property "Alt-MPN" "CL05B104KB5NNNC"
 			(at 322.58 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5322,7 +5396,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/basic-search.do"
+		(property "Datasheet" "https://www.murata.com/en-us/products/capacitor/ceramiccapacitor"
 			(at 336.55 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5338,7 +5412,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 336.55 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5346,7 +5420,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL21B105KBFNNNE"
+		(property "MPN" "GCM21BR71H105KA03L"
 			(at 336.55 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5354,7 +5428,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 336.55 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5362,15 +5436,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM21BR71H105KA12L"
-			(at 336.55 129.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C28323"
+		(property "Alt-MPN" "C0805C105K5RACAUTO"
 			(at 336.55 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5454,7 +5520,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Stackpole"
 			(at 359.41 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5462,7 +5528,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "1206W4J0000T5E"
+		(property "Alt-MPN" "RMCF1206ZT0R00"
 			(at 359.41 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5554,7 +5620,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Stackpole"
 			(at 379.73 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5562,7 +5628,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "1206W4J0000T5E"
+		(property "Alt-MPN" "RMCF1206ZT0R00"
 			(at 379.73 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)

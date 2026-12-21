@@ -2048,98 +2048,6 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no))
-		(symbol "obri_power_in_M:Molex_43650-0300"
-			(pin_names
-				(offset 0.508))
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at -5.08 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(justify left)))
-			(property "Value" "Molex_43650-0300"
-				(at -5.08 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(justify left)))
-			(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "Datasheet" "https://www.molex.com/pdm_docs/sd/436500300_sd.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(property "Description" "DC input, Micro-Fit 3.0 1x3 locking header, right angle"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27))
-					(hide yes)))
-			(symbol "Molex_43650-0300_0_1"
-				(rectangle
-					(start -5.08 5.08)
-					(end 5.08 -5.08)
-					(stroke
-						(width 0.254)
-						(type default))
-					(fill
-						(type background))))
-			(symbol "Molex_43650-0300_1_1"
-				(pin passive line
-					(at 7.62 2.54 180)
-					(length 2.54)
-					(name "DC+"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)))))
-				(pin passive line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)))))
-				(pin passive line
-					(at 7.62 -2.54 180)
-					(length 2.54)
-					(name "SENSE"
-						(effects
-							(font
-								(size 1.27 1.27))))
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27))))))
-			(embedded_fonts no))
 		(symbol "obri_power_in_M:TPS26600RHFR"
 			(pin_names
 				(offset 0.508))
@@ -2646,51 +2554,6 @@
 					(fill
 						(type none))))
 			(embedded_fonts no)))
-	(wire
-		(pts
-			(xy 38.1 67.31)
-			(xy 40.64 67.31))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "b1c49ac5-e755-5a26-8ff1-b5f52dff9d9d"))
-	(label "HV_VIN_RAW"
-		(at 40.64 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "0685ffd4-0f4c-5b25-9110-8a15a62ac8ce"))
-	(wire
-		(pts
-			(xy 38.1 69.85)
-			(xy 40.64 69.85))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "2f22c9cc-e660-5b3f-a90c-590a28146e85"))
-	(label "GND_IN"
-		(at 40.64 69.85 0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "e9cc61a3-888b-54d9-94a1-ecce63e61718"))
-	(wire
-		(pts
-			(xy 38.1 72.39)
-			(xy 40.64 72.39))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "b0340815-9e51-5d07-b6fc-e9a99a027a3d"))
-	(label "HV_IGN_RAW"
-		(at 40.64 72.39 0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "9f360056-485a-5aa6-831a-a09fe31106f9"))
 	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 39.37 87.63 0)
@@ -2758,13 +2621,22 @@
 			(width 0)
 			(type default))
 		(uuid "d2041887-8ca6-5295-ab93-0857539e5eff"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape input)
 		(at 39.37 90.17 270)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "c5493e8d-54dc-5350-bc99-9cb2f1f26f68"))
+			(justify right))
+		(uuid "2109dc22-cbd0-5a43-8f7b-5a7e2acc9b79")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 39.37 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 54.61 66.04)
@@ -2773,13 +2645,22 @@
 			(width 0)
 			(type default))
 		(uuid "d64f4f5a-a4aa-59ff-b0ed-32f9e83dd14e"))
-	(label "HV_VIN_RAW"
+	(global_label "HV_VIN_RAW"
+		(shape bidirectional)
 		(at 54.61 63.5 90.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "18167b23-3543-5737-82b8-c0590d1394a9"))
+			(justify left))
+		(uuid "18167b23-3543-5737-82b8-c0590d1394a9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 54.61 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 54.61 73.66)
@@ -2818,13 +2699,22 @@
 			(width 0)
 			(type default))
 		(uuid "4730d300-4b93-5ca7-b387-1e7e0bec0099"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 69.85 76.2 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "bff0762f-c638-5c72-8ebf-93492d693d39"))
+			(justify right))
+		(uuid "bff0762f-c638-5c72-8ebf-93492d693d39")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 69.85 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 86.36 55.88)
@@ -2878,13 +2768,22 @@
 			(width 0)
 			(type default))
 		(uuid "518a87f2-3b65-5675-8ca2-81da8e1e7789"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 86.36 86.36 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "a9c9d510-0a2f-5336-908d-1ba2b0c044a8"))
+			(justify right))
+		(uuid "a9c9d510-0a2f-5336-908d-1ba2b0c044a8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 86.36 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 114.3 64.77)
@@ -3178,13 +3077,22 @@
 			(width 0)
 			(type default))
 		(uuid "ed612d31-134f-5a91-8f86-1143e0f6fc4d"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 195.58 76.2 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "b527dde3-32e5-5274-91b0-c5ace31779ff"))
+			(justify right))
+		(uuid "b527dde3-32e5-5274-91b0-c5ace31779ff")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 195.58 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 209.55 66.04)
@@ -3208,13 +3116,22 @@
 			(width 0)
 			(type default))
 		(uuid "d550ec4d-0094-5c62-ad38-1a5479171518"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 209.55 76.2 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "4098e100-5ab2-59d2-ae87-a43e400439c9"))
+			(justify right))
+		(uuid "4098e100-5ab2-59d2-ae87-a43e400439c9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.55 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 222.25 62.23)
@@ -3277,13 +3194,22 @@
 			(width 0)
 			(type default))
 		(uuid "0ae3e690-700b-5e87-a81b-cae996324c15"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 237.49 72.39 180.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "4a8e6e23-403e-522d-901c-d35912fe05b8"))
+			(justify right))
+		(uuid "4a8e6e23-403e-522d-901c-d35912fe05b8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 237.49 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 250.19 72.39)
@@ -3893,13 +3819,22 @@
 			(width 0)
 			(type default))
 		(uuid "838764bc-f032-57e7-8ee1-33a9a4464a5a"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 171.45 167.64 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "f23ebd9c-1e13-59c3-9aee-241a2b0b5c49"))
+			(justify right))
+		(uuid "f23ebd9c-1e13-59c3-9aee-241a2b0b5c49")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 171.45 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(no_connect
 		(at 173.99 170.18)
 		(uuid "a9ab400f-0e44-5360-a6d1-afc66881d90f"))
@@ -4031,13 +3966,22 @@
 			(width 0)
 			(type default))
 		(uuid "4e80f7f5-5b66-54b7-b882-607b5fbb87e8"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 177.8 205.74 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "b79cfe6d-fba3-58a1-87db-074934c50263"))
+			(justify right))
+		(uuid "b79cfe6d-fba3-58a1-87db-074934c50263")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 177.8 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 190.5 195.58)
@@ -4061,13 +4005,22 @@
 			(width 0)
 			(type default))
 		(uuid "c49592e6-03e6-5106-b0dd-dd67bf078061"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 190.5 205.74 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "4cad9057-ead7-5873-8d18-1b8dd87a44a1"))
+			(justify right))
+		(uuid "4cad9057-ead7-5873-8d18-1b8dd87a44a1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 204.47 195.58)
@@ -4091,13 +4044,22 @@
 			(width 0)
 			(type default))
 		(uuid "577a06d3-633c-5b8b-a90d-3e049b45be44"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 204.47 205.74 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "72ac95aa-bbae-53fe-ba8b-9686eecee7cf"))
+			(justify right))
+		(uuid "72ac95aa-bbae-53fe-ba8b-9686eecee7cf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.47 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 217.17 195.58)
@@ -4151,13 +4113,22 @@
 			(width 0)
 			(type default))
 		(uuid "e98d3da8-d625-53c5-8c66-0dc7aa222f21"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 229.87 205.74 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "07fb99bf-c40b-5204-97e5-5624ee761a04"))
+			(justify right))
+		(uuid "07fb99bf-c40b-5204-97e5-5624ee761a04")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 229.87 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 242.57 195.58)
@@ -4331,13 +4302,22 @@
 			(width 0)
 			(type default))
 		(uuid "cf69aad2-40f3-5f3e-bf57-f82c7a1e1b0b"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 110.49 166.37 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "49e96c0b-19ee-54d0-9b7c-aeed552c04d8"))
+			(justify right))
+		(uuid "49e96c0b-19ee-54d0-9b7c-aeed552c04d8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 110.49 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 72.39 144.78)
@@ -4435,13 +4415,22 @@
 			(width 0)
 			(type default))
 		(uuid "14f991cd-6f47-5015-b4cf-60d86dbad0a8"))
-	(label "HV_IGN_RAW"
+	(global_label "HV_IGN_RAW"
+		(shape bidirectional)
 		(at 30.48 198.12 90.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "490063ea-1fb8-5d2c-a394-503ef00cdd09"))
+			(justify left))
+		(uuid "490063ea-1fb8-5d2c-a394-503ef00cdd09")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 30.48 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 30.48 208.28)
@@ -4767,13 +4756,22 @@
 			(width 0)
 			(type default))
 		(uuid "57142813-0234-5ba4-86b6-14c6cf28da8e"))
-	(label "GND_IN"
+	(global_label "GND_IN"
+		(shape bidirectional)
 		(at 129.54 210.82 270.0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "0cfe1ae4-32d7-568b-85ae-45d96403caa1"))
+			(justify right))
+		(uuid "0cfe1ae4-32d7-568b-85ae-45d96403caa1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 129.54 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)
+				(hide yes))))
 	(wire
 		(pts
 			(xy 144.78 200.66)
@@ -5768,7 +5766,7 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a831da6d-bc93-527a-8f6e-9e49ca688b82"
 					(reference "#PWRpower_in_M018")
 					(unit 1)))))
-	(text "power_in_M  (variant M only; the whole sheet is DNP on R)  Issue #72\nVehicle 12 V: J906 -> F701 -> C701 + D701/D702 -> Q701/Q702 (U701 LM74800-Q1, common source) -> C706 absorber + D705\n-> L701 CMC -> VIN_RADIO5V join node (+ USB-C via U702; feeds the usb sheet TPS7B8250, ADR-0011 U2) -> pi filter C707/L702/C708 + damper R705/C709 -> JP701 -> VSYS."
+	(text "power_in_M  (variant M only; the whole sheet is DNP on R)  Issue #72\nVehicle 12 V: J905 (root sheet, both variants) -> F701 -> C701 + D701/D702 -> Q701/Q702 (U701 LM74800-Q1, common source) -> C706 absorber + D705\n-> L701 CMC -> VIN_RADIO5V join node (+ USB-C via U702; feeds the usb sheet TPS7B8250, ADR-0011 U2) -> pi filter C707/L702/C708 + damper R705/C709 -> JP701 -> VSYS."
 		(exclude_from_sim no)
 		(at 20 22 0)
 		(effects
@@ -5776,7 +5774,7 @@
 				(size 1.8 1.8))
 			(justify left top))
 		(uuid "aee71172-5097-5a59-9d59-da3811c2f9f4"))
-	(text "INPUT (ADR-0011 M3, Decision 1)\nF701 0452002.MRL: 2 A slow, 125 V AC/DC, 50 A IR, 8.2 A2s.\n  Pulse 1: 0.035-0.038 A2s (0.5 %), pulse 2a 0.011-0.014 A2s.\nC701 100 nF 250 V soft termination AEC-Q200 (ADR-0004).\nD701 TPSMB91A + D702 SMBJ26CA anti-series:\n  +VBR >= 107.6 V at -40 C (test A 101 V: no conduction)\n  -clamp 40.7 / 43.5 V (25 C / hot): C-A 56.7 / 59.5 V < 70 V."
+	(text "INPUT (ADR-0011 M3, Decision 1)\nF701 0452002.MRL: 2 A slow, 125 V AC/DC, 50 A IR, 8.2 A2s.\n  Pulse 1: 0.035-0.038 A2s (0.5 %), pulse 2a 0.011-0.014 A2s.\nC701 100 nF 250 V soft termination AEC-Q200 (ADR-0004).\nD701 TPSMB91A + D702 SMBJ26CA anti-series:\n  +VBR >= 107.6 V at -40 C (test A 101 V: no conduction)\n  -clamp 40.7 / 43.5 V (25 C / hot): C-A 56.7 / 59.5 V < 70 V.\nJ905 is on the root sheet (review P2-03): HV_VIN_RAW, GND_IN and\n  HV_IGN_RAW are global nets\n  shared with power_in_R (its JP603 joins GND_IN to GND on R only).\nOpen (review P2-04, maintainer decision): a reversed lead with the radio\n  cables connected\n  puts GND_IN at +12 V and drives current through L701 3-4, board GND\n    and the cable grounds\n  to the radio chassis; F701 is not in that path. For ADR-0011 M3 Risks."
 		(exclude_from_sim no)
 		(at 20 95 0)
 		(effects
@@ -5784,7 +5782,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "ce7c9dd6-5c24-5b66-8560-67c1adae2d81"))
-	(text "CONTROLLER (ADR-0011 M2, ADR-0004 D1)\nQ701 (HGATE, input side) / Q702 (DGATE, ideal diode): DMTH15H017SPSWQ\n  150 V, 19 mOhm, 250 A pulsed. Pulse 2a peak 54 A, V_DS max 125.5 V (84 %).\nOV cut-off: U701 SW -> R701 100k -> OV -> R702 3.3k. Sensed on VS (VSNS = VS),\n  V_OV = 1.231 x 103.3k / 3.3k = 38.5 V at VS (1.195-1.267 V -> 37.4-39.7 V),\n  about +0.3 V at the connector (D703). SW opens the divider when EN is low (0\n    uA off).\nC702 CAP 100 nF >= 10 x (2 x 2.34 nF) = 47 nF. C703 VS 1 uF 100 V. C704 A-GND 1\n  uF (>= 0.1 uF).\nC705 10 nF HGATE inrush: 55 uA / 10 nF = 5.5 V/ms, about 0.5 A into the\n  absorber.\nU701 thermal pad: floating (datasheet: do not connect to GND)."
+	(text "CONTROLLER (ADR-0011 M2, ADR-0004 D1)\nQ701 (HGATE, input side) / Q702 (DGATE, ideal diode): DMTH15H017SPSWQ\n  150 V, 19 mOhm, 250 A pulsed. Pulse 2a peak 54 A, V_DS max 125.5 V (84 %).\nOV cut-off: U701 SW -> R701 100k -> OV -> R702 3.3k. Sensed on VS (VSNS = VS),\n  V_OV = 1.231 x 103.3k / 3.3k = 38.5 V at VS (1.195-1.267 V -> 37.4-39.7 V),\n  about +0.3 V at the connector (D703). SW opens the divider when EN is low (0\n    uA off).\nC702 CAP 100 nF >= 10 x (2 x 2.34 nF) = 47 nF. C703 VS 1 uF 100 V. C704 A-GND 1\n  uF (>= 0.1 uF).\nC705 10 nF HGATE inrush: 55 uA / 10 nF = 5.5 V/ms, about 0.5 A into the\n  absorber.\nU701 thermal pad: floating (datasheet: do not connect to GND).\nReview P2-01 (for the maintainer, no circuit change): VS follows HV_VIN only as\n  fast as Q703\n  charges C703, so the OV comparator does not trip within a 50 us pulse 2a and\n    Q701 stays on.\n  The absorber takes the whole pulse: buck V_IN peak 21-30 V (37 uF/120 mOhm\n    corner 29.9 V),\n  still < 36 V. ADR-0011 M2's 5.4-7 us turn-off and bench test 2 need\n    correcting:\n  record HGATE and VS and expect HGATE to stay on."
 		(exclude_from_sim no)
 		(at 112 95 0)
 		(effects
@@ -5800,7 +5798,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "6b710866-59b1-51a8-8ca9-98e43584d742"))
-	(text "ABSORBER / FILTER (ADR-0011 M2, ADR-0004 D2)\nC706 100 uF 50 V hybrid (28 mOhm) at Q702 drain, ahead of the CMC: pulse 2a\n  buck V_IN <= 25.4 V.\nD705 SMBJ36A backstop: VBR 40.0-44.2 V (37.4 V at -40 C), 58.1 V at 10.3 A;\n  off at test B 35 V.\nL701 DLW5BTM142TQ2L: 1400 ohm at 100 MHz, 2 A, 100 V. Winding 4-3 is the\n  return:\n  GND_IN (connector, TVS, controller, absorber) joins board GND only through\n    it.\nPi: C707 2.2 uF / L702 2.2 uH / C708 2.2 uF: f0 = 78 kHz, about 59 dB at 2.304\n  MHz.\nDamper R705 0.68 ohm + C709 22 uF 50 V across the buck input (Z0 = 0.76 ohm).\nJP701 0 ohm output link to VSYS (ADR-0006 D5). PWR_FLAG on VSYS: the rail\n  leaves through passives."
+	(text "ABSORBER / FILTER (ADR-0011 M2, ADR-0004 D2)\nC706 100 uF 50 V hybrid (28 mOhm) at Q702 drain, ahead of the CMC: pulse 2a\n  buck V_IN <= 25.4 V\n  per ADR-0011 M2; <= 29.9 V without the OV turn-off (review P2-01).\nD705 SMBJ36A backstop: VBR 40.0-44.2 V (37.4 V at -40 C), 58.1 V at 10.3 A;\n  off at test B 35 V.\nL701 DLW5BTM142TQ2L: 1400 ohm at 100 MHz, 2 A, 100 V. Winding 4-3 is the\n  return:\n  GND_IN (connector, TVS, controller, absorber) joins board GND only through\n    it.\nPi: C707 2.2 uF / L702 2.2 uH / C708 2.2 uF, but the buck CIN (C501-C503, 6.6\n  uF) sits on the\n  same node: corner about 40-45 kHz, Z0 about 0.55 ohm (review P2-14; confirm\n    input impedance\n  on the bench). Damper R705 0.68 ohm + C709 22 uF 50 V: R/Z0 about 1.2, Cd/C\n    2.5-3: damped.\nL702 Murata DFE322520FD-2R2M=P2 (alt Bourns SRP3212A-2R2M), same part and\n  footprint as L501\n  (review P2-06/P2-07): Isat 5.0 A (30 % L drop), DCR 46 mOhm max.\nC709 50 V hybrid: accepted exception to pcb-fabrication 6.3 (review P2-10):\n  hybrid polymer, no\n  DC-bias loss, surge 57.5 V; rated >= 1.25 x the 40 V cut-off maximum. Record\n    in 6.3.\nJP701 0 ohm output link to VSYS (ADR-0006 D5). PWR_FLAG on VSYS: the rail\n  leaves through passives."
 		(exclude_from_sim no)
 		(at 210 95 0)
 		(effects
@@ -5808,7 +5806,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "7a7c9c0e-1512-532d-b288-09e216dc7f87"))
-	(text "EN: IGNITION OR HOLD ONLY (ADR-0011 M4; no VBUS, no TPS3710)\nIGN: R706 + R707 2 x 49.9 k 1206 anti-surge -> M_IGN_DIV, R708 33 k, D706 3.3\n  V clamp.\n  EN on at (1.231 V + 0.25 V) x 132.8k / 33k = 6.0 V of ignition (max 6.5 V).\n  12 V -> 2.98 V; 101 V -> 1 mA into D706, 48 mW per resistor; -150 V: D706\n    forward.\n  IGN_SENSE to the MCU through R710 10 k. D707 BAT54C ORs IGN and PWR_HOLD\n    into EN.\nR709 470 k EN pull-down, R711 100 k PWR_HOLD pull-down: off at reset. Off\n  drain <= 7 uA."
+	(text "EN: IGNITION OR HOLD ONLY (ADR-0011 M4; no VBUS, no TPS3710)\nIGN: R706 + R707 2 x 49.9 k 1206 anti-surge -> M_IGN_DIV, R708 33 k, D706 3.3\n  V clamp.\n  EN on at (1.231 V + 0.25 V) x 132.8k / 33k = 6.0 V of ignition (max 6.5 V).\n  12 V -> 2.98 V; 101 V -> 1 mA into D706, 48 mW per resistor; -150 V: D706\n    forward.\n  IGN_SENSE to the MCU through R710 10 k. D707 BAT54C ORs IGN and PWR_HOLD\n    into EN.\n  Grounds (review P2-12, documented): R708/D706 return to GND (the MCU's\n    reference), EN/R709\n  and U701 to GND_IN, so common-mode noise across L701 appears on EN/UVLO (6 V\n    threshold,\n  mV of noise). D706 conducts from about 11 V of ignition: IGN_SENSE is a\n    logic level, not\n  linear above that (up to about 3.6 V at 101 V, current-limited by R710).\n    Firmware reads it\n  as a logic input. On R, R612 (power_in_R) pulls IGN_SENSE low.\nR709 470 k EN pull-down, R711 100 k PWR_HOLD pull-down: off at reset. Off\n  drain <= 7 uA."
 		(exclude_from_sim no)
 		(at 112 222 0)
 		(effects
@@ -5816,7 +5814,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "091e7611-815a-5538-b37e-d35e3ff6afc9"))
-	(text "USB-C POWER STAGE U702 TPS26600 (ADR-0011 M4)\nIN = VBUS_C, OUT = VIN_RADIO5V (join node between the CMC and the pi filter).\nI_LIM = 12 / 21.5k = 0.56 A (0.50-0.61 A). MODE = RTN: current limit, auto-\n  retry.\nR713/R714/R715 = 392k/59k/100k (551 k, 9 uA at 5 V):\n  UV = 1.19 x 551k / 159k = 4.12 V rising (4.07-4.25), 3.81 V falling.\n  OV = 1.19 x 551k / 100k = 6.56 V (6.45-6.75 V).\nC711 dVdT 150 nF: 4.7 uA x 24.6 / 150 nF = 0.77 V/ms: 115 uF -> 89 mA at plug-\n  in.\nSHDN = USB_PWR_OFF (MCU open drain; internal pull-up: on when the MCU is off).\nFLT -> EFUSE_FLT_N. Reverse comparator blocks the vehicle rail (-10 mV, 1.5\n  us).\nRTN, MODE and the PowerPAD tie to GND here: VBUS cannot reverse, and the\n  pad then sinks into the ground plane (SLVSDG2G layout notes)."
+	(text "USB-C POWER STAGE U702 TPS26600 (ADR-0011 M4)\nIN = VBUS_C, OUT = VIN_RADIO5V (join node between the CMC and the pi filter).\nI_LIM = 12 / 21.5k = 0.56 A (0.50-0.61 A). MODE = RTN: current limit, auto-\n  retry.\nR713/R714/R715 = 392k/59k/100k (551 k, 9 uA at 5 V):\n  UV = 1.19 x 551k / 159k = 4.12 V rising (4.07-4.25), 3.81 V falling.\n  OV = 1.19 x 551k / 100k = 6.56 V (6.45-6.75 V).\nC711 dVdT 330 nF (review P2-02): 4.7 uA x 24.6 / 330 nF = 0.35 V/ms. Load on\n  VIN_RADIO5V/VSYS\n  137 uF (C706 100 + C707/C708 4.4 + C709 22 + C501-C503 6.6 + C414/C415 4.4):\n    48 mA typ.\n  Worst case 5.5 uA x 25.5 / 297 nF (-10 %) = 0.47 V/ms into 161 uF (+20 %\n    hybrids): 76 mA.\n  5 V in about 14 ms. The buck starts at VSYS 3.6 V, about 4 ms before the\n    ramp ends: firmware\n  keeps its staged load low until the ramp is done (bench test 7, ADR-0011 M4\n    < 100 mA).\nSHDN = USB_PWR_OFF (MCU open drain; internal pull-up: on when the MCU is off).\nFLT -> EFUSE_FLT_N. Reverse comparator blocks the vehicle rail (-10 mV, 1.5\n  us).\nRTN, MODE and the PowerPAD tie to GND here: VBUS cannot reverse, and the\n  pad then sinks into the ground plane (SLVSDG2G layout notes)."
 		(exclude_from_sim no)
 		(at 305 95 0)
 		(effects
@@ -5824,7 +5822,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "880e1a91-49f1-53b7-8dc4-742309a353d2"))
-	(text "HIGH-VOLTAGE NETS (HV_*, net class CRIT_HV, >= 0.8 mm; ADR-0011 #76 asks >=\n  0.5 mm ahead of Q1)\nAhead of Q701 (up to the 127 V TVS clamp): HV_VIN_RAW, HV_VIN, HV_TVS_MID,\n  HV_RG_MID, HV_VS_D.\nIgnition wire (no TVS on it): HV_IGN_RAW, HV_IGN_MID.\nBehind Q701 but above 50 V: HV_VS_G (51 V zener, up to 56 V hot), HV_VS (<=\n  60.5 V), HV_CAP (VS + 15 V),\n  HV_OVTOP (= VS), HV_HGATE and HV_DGATE (rail up to 40 V + 12-15 V of gate\n    drive).\nNot HV: M_SRC, M_PROT, VIN_RADIO5V (<= 40 V by the cut-off; M_PROT reaches 58\n  V only if the absorber\n  is missing and D705 clamps, a double fault) (verify with the maintainer)."
+	(text "HIGH-VOLTAGE NETS (HV_*, net class CRIT_HV, >= 0.8 mm; ADR-0011 #76 asks >=\n  0.5 mm ahead of Q1)\nAhead of Q701 (up to the 127 V TVS clamp): HV_VIN_RAW, HV_VIN, HV_TVS_MID,\n  HV_RG_MID, HV_VS_D.\nIgnition wire (no TVS on it): HV_IGN_RAW, HV_IGN_MID.\nBehind Q701 but above 50 V: HV_VS_G (51 V zener, up to 56 V hot), HV_VS (<=\n  60.5 V), HV_CAP (VS + 15 V),\n  HV_OVTOP (= VS), HV_HGATE and HV_DGATE (rail up to 40 V + 12-15 V of gate\n    drive).\nNot HV by name: M_SRC, M_PROT, VIN_RADIO5V (<= 40 V by the cut-off). M_PROT\n  reaches 58.1 V with an\n  aged or open absorber (D705 clamping), a single fault: review P2-09 puts\n    M_PROT (Q702 drain, C706,\n  D705, L701.1) in CRIT_HV; the lead sets that net class."
 		(exclude_from_sim no)
 		(at 205 222 0)
 		(effects
@@ -5832,124 +5830,14 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "2d4348a5-26ec-5cf2-a297-49d4ca299782"))
-	(text "(verify) FOR THE REVIEWER\n1. M_PROT and M_SRC are NOT in CRIT_HV. In normal operation\n  the OV cut-off holds them <= 40 V. M_PROT reaches 58 V\n  only in a double fault: absorber C706 missing or open AND\n  a load-dump pulse, so D705 SMBJ36A clamps (58.1 V at 10.3\n  A). M_SRC sees the same only in that case. If a single-\n  fault view is wanted, rename both HV_* (0.8 mm).\n2. C709 damper 22 uF is 50 V (ADR-0011 value, EEH-ZA1H220P).\n  pcb-fabrication section 6.3 asks 100 V for parts after the\n  automotive protection. VSYS is <= 40 V by the cut-off\n  (1.25x margin, not 2x). A 63 V or 100 V hybrid needs a\n  larger case."
+	(text "(verify) FOR THE REVIEWER\n1. M_PROT: review P2-09 (single fault: aged or open\n  absorber, D705 clamps at up to 58.1 V) puts it in CRIT_HV;\n  the lead assigns the net class. M_SRC stays as it is.\n2. C709 / C706 50 V hybrids: accepted (review P2-10) as a\n  hybrid/electrolytic exception to pcb-fabrication section\n  6.3: rated >= 1.25 x the 40 V cut-off maximum, surge 57.5\n  V; 50 V is exceeded only with an aged absorber, when the\n  42 V buck fails first anyway."
 		(exclude_from_sim no)
 		(at 232 125 0)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify left top))
-		(uuid "81a31ff7-10ac-5a2a-8d16-a5905e80c2ec"))
-	(symbol
-		(lib_id "obri_power_in_M:Molex_43650-0300")
-		(at 30.48 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4b9626ab-096a-54c2-8986-8a329e2d9a15")
-		(property "Reference" "J906"
-			(at 25.4 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Value" "Micro-Fit 3.0 1x3 R/A"
-			(at 25.4 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal"
-			(at 30.48 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" "https://www.molex.com/pdm_docs/sd/436500300_sd.pdf"
-			(at 30.48 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" "DC input, Micro-Fit 3.0 1x3 locking header, right angle"
-			(at 30.48 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Manufacturer" "Molex"
-			(at 30.48 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "MPN" "43650-0300"
-			(at 30.48 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-Manufacturer" "Wurth Elektronik"
-			(at 30.48 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-MPN" "66200311022 (WR-MPC3, verify land)"
-			(at 30.48 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Pinmap" "Molex_43650-0300"
-			(at 30.48 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Variant-Note" "Vehicle 12 V input: 1 battery +, 2 ground, 3 ignition. Same part as J905 (ADR-0006 D5)"
-			(at 30.48 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "122c65ff-c678-59fe-8bd8-3823274872ee"))
-		(pin "2"
-			(uuid "680a7aff-211c-5a66-96d4-ebc3b4e867c9"))
-		(pin "3"
-			(uuid "e482d172-8419-551d-afc2-79689c12b3e3"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a831da6d-bc93-527a-8f6e-9e49ca688b82"
-					(reference "J906")
-					(unit 1)))))
+		(uuid "be92c484-3f5e-545c-bf35-a2f30265c3e5"))
 	(symbol
 		(lib_id "Device:Fuse")
 		(at 54.61 69.85 0)
@@ -6117,7 +6005,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 69.85 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6125,7 +6013,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GCJ31BR72E104KXJ1L (verify)"
+		(property "Alt-MPN" "C1206X104KARACAUTO"
 			(at 69.85 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6313,7 +6201,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Vishay"
+		(property "Alt-Manufacturer" "Diodes Inc."
 			(at 86.36 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6321,7 +6209,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "SMBJ26CA-E3/52"
+		(property "Alt-MPN" "SMBJ26CAQ-13-F (AEC-Q101)"
 			(at 86.36 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7009,7 +6897,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a99e0252a05e00d2f66d6d299a8ef975.pdf?productCode=C153036"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b14bf2a960f4d5ca177fe04a5511bcf7.pdf?productCode=C342652"
 			(at 270.51 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7025,7 +6913,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "PSA"
+		(property "Manufacturer" "TDK"
 			(at 270.51 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7033,7 +6921,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "FS32X225K101EGG"
+		(property "MPN" "CGA6N3X7R2A225K230AB"
 			(at 270.51 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7041,7 +6929,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "TDK"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 270.51 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7049,15 +6937,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CGA6N3X7R2A225K230AB"
-			(at 270.51 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C153036"
+		(property "Alt-MPN" "C1210C225K1RACAUTO"
 			(at 270.51 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7093,7 +6973,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "2.2u 2.6A"
+		(property "Value" "2.2u Isat 5A"
 			(at 287.02 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7101,7 +6981,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Inductor_SMD:L_1008_2520Metric"
+		(property "Footprint" "obri:L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm"
 			(at 284.48 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7109,7 +6989,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/567da1e0fa38100994993507716283be.pdf?productCode=C404804"
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-9104_PDF_INDUCTOR"
 			(at 284.48 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7125,7 +7005,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "TDK"
+		(property "Manufacturer" "Murata"
 			(at 284.48 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7133,7 +7013,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "TFM252012ALMA2R2MTAA"
+		(property "MPN" "DFE322520FD-2R2M=P2"
 			(at 284.48 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7141,7 +7021,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "Bourns"
 			(at 284.48 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7149,7 +7029,15 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "DFE252012PD-2R2M=P2"
+		(property "Alt-MPN" "SRP3212A-2R2M"
+			(at 284.48 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Pinmap" "DFE322520FD-2R2M"
 			(at 284.48 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7201,7 +7089,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a99e0252a05e00d2f66d6d299a8ef975.pdf?productCode=C153036"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b14bf2a960f4d5ca177fe04a5511bcf7.pdf?productCode=C342652"
 			(at 299.72 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7217,7 +7105,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "PSA"
+		(property "Manufacturer" "TDK"
 			(at 299.72 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7225,7 +7113,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "FS32X225K101EGG"
+		(property "MPN" "CGA6N3X7R2A225K230AB"
 			(at 299.72 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7233,7 +7121,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "TDK"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 299.72 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7241,15 +7129,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CGA6N3X7R2A225K230AB"
-			(at 299.72 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C153036"
+		(property "Alt-MPN" "C1210C225K1RACAUTO"
 			(at 299.72 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7301,7 +7181,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/508/1/PYU_RL_GROUP_521_ROHS_L.pdf"
 			(at 317.5 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7325,7 +7205,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "RC1206FR-070R68L"
+		(property "MPN" "RL1206FR-7W0R68L"
 			(at 317.5 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7333,7 +7213,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 317.5 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7341,7 +7221,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "1206WAF (value 0.68, 1 %)"
+		(property "Alt-MPN" "ERJ-8RQFR68V"
 			(at 317.5 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7525,7 +7405,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Stackpole"
 			(at 340.36 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7533,7 +7413,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "1206W4J0000T5E"
+		(property "Alt-MPN" "RMCF1206ZT0R00"
 			(at 340.36 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7747,7 +7627,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 165.1 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7755,7 +7635,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM21BR71H104KA01L"
+		(property "Alt-MPN" "C0805C104K5RACTU"
 			(at 165.1 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8031,7 +7911,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "KEMET"
 			(at 204.47 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8039,7 +7919,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM21BR72A103KA01L"
+		(property "Alt-MPN" "C0805C103K1RACTU"
 			(at 204.47 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8123,7 +8003,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 217.17 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8131,7 +8011,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0805WAF (value 100k, 1 %)"
+		(property "Alt-MPN" "ERJ-6ENF1003V"
 			(at 217.17 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8215,7 +8095,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 229.87 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8223,7 +8103,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0603WAF (value 3.3k, 1 %)"
+		(property "Alt-MPN" "ERJ-3EKF3301V"
 			(at 229.87 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8953,7 +8833,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/20043/crcwhpe3.pdf"
 			(at 30.48 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8969,7 +8849,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Vishay"
 			(at 30.48 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8977,7 +8857,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "ERJ-P08F4992V"
+		(property "MPN" "CRCW120649K9FKEAHP"
 			(at 30.48 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8985,7 +8865,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Vishay"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 30.48 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8993,7 +8873,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CRCW120649K9FKEAHP"
+		(property "Alt-MPN" "ERJ-P08F4992V"
 			(at 30.48 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9045,7 +8925,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/20043/crcwhpe3.pdf"
 			(at 44.45 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9061,7 +8941,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Vishay"
 			(at 44.45 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9069,7 +8949,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "ERJ-P08F4992V"
+		(property "MPN" "CRCW120649K9FKEAHP"
 			(at 44.45 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9077,7 +8957,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Vishay"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 44.45 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9085,7 +8965,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "CRCW120649K9FKEAHP"
+		(property "Alt-MPN" "ERJ-P08F4992V"
 			(at 44.45 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9169,7 +9049,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 59.69 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9177,7 +9057,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0603WAF (value 33k, 1 %)"
+		(property "Alt-MPN" "ERJ-3EKF3302V"
 			(at 59.69 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9359,7 +9239,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Stackpole"
 			(at 90.17 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9367,7 +9247,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 10k, 1 %)"
+		(property "Alt-MPN" "RMCF0402FT10K0"
 			(at 90.17 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9451,7 +9331,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Nexperia"
+		(property "Alt-Manufacturer" "onsemi"
 			(at 110.49 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9459,7 +9339,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "BAT54C,215"
+		(property "Alt-MPN" "BAT54CLT1G"
 			(at 110.49 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9553,7 +9433,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 129.54 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9561,7 +9441,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 470k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF4703X"
 			(at 129.54 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9645,7 +9525,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 144.78 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9653,7 +9533,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 100k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF1003X"
 			(at 144.78 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9851,7 +9731,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/basic-search.do"
+		(property "Datasheet" "https://www.murata.com/en-us/products/capacitor/ceramiccapacitor"
 			(at 260.35 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9867,7 +9747,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 260.35 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9875,7 +9755,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL05B104KB54PNC"
+		(property "MPN" "GCM155R71H104KE02J"
 			(at 260.35 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9883,7 +9763,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "Samsung"
 			(at 260.35 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9891,15 +9771,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM155R71H104KE14D"
-			(at 260.35 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "LCSC" "C307331"
+		(property "Alt-MPN" "CL05B104KB5NNNC"
 			(at 260.35 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9983,7 +9855,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 273.05 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9991,7 +9863,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 392k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF3923X"
 			(at 273.05 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10075,7 +9947,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 285.75 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10083,7 +9955,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 59k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF5902X"
 			(at 285.75 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10167,7 +10039,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 298.45 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10175,7 +10047,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 100k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF1003X"
 			(at 298.45 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10259,7 +10131,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "UNI-ROYAL"
+		(property "Alt-Manufacturer" "Panasonic"
 			(at 369.57 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10267,7 +10139,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "0402WAF (value 21.5k, 1 %)"
+		(property "Alt-MPN" "ERJ-2RKF2152X"
 			(at 369.57 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10303,7 +10175,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "150n 50V"
+		(property "Value" "330n 50V"
 			(at 387.35 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10319,7 +10191,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/basic-search.do"
+		(property "Datasheet" "https://datasheets.kyocera-avx.com/KGM_X7R.pdf"
 			(at 384.81 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10335,7 +10207,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "KYOCERA AVX"
 			(at 384.81 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10343,7 +10215,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "CL10B154KB8NNNC"
+		(property "MPN" "KGM15BR71H334KT"
 			(at 384.81 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10351,7 +10223,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Murata"
+		(property "Alt-Manufacturer" "Walsin"
 			(at 384.81 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10359,7 +10231,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "GRM188R71H154KA01D"
+		(property "Alt-MPN" "0603B334K500CT"
 			(at 384.81 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
