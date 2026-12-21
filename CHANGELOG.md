@@ -10,6 +10,12 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Hardware (#66-#72): block schematics for revision A: module, audio,
+  SERIAL/PTT, USB, core and clock, and the variant R and M power inputs
+  (350 parts), per ADR-0002/0003/0004/0006/0008/0011/0012/0013. Every part
+  other than two-pad passives has a pin map, checked against its datasheet
+  by a second agent; five project footprints in `obri.pretty`; the
+  inter-sheet net contract in `hardware/boards/interface/revA/nets.md`.
 - Hardware (#21): KiCad 10 project skeleton for revision A in
   `hardware/boards/interface/revA/`, per ADR-0006 and ADR-0013: root schematic
   with the module, audio, SERIAL/PTT, USB, core/clock and the two power-input
