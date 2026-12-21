@@ -113,7 +113,10 @@ jobs:
           cfg="${HOME}/.config/kicad/${major}.0"
           mkdir -p "$cfg"
           for t in sym-lib-table fp-lib-table; do
-            src="$(find /usr/share/kicad -maxdepth 3 -type f -name "$t" | head -n 1)"
+            src=""
+            for d in /usr/share/kicad/template /usr/share/kicad; do
+              if [ -f "$d/$t" ]; then src="$d/$t"; break; fi
+            done
             if [ -z "$src" ]; then echo "::error::the KiCad image has no default $t"; exit 1; fi
             cp "$src" "$cfg/$t"
             echo "$t: $src -> $cfg/$t ($(grep -c '(lib ' "$cfg/$t") libraries)"
