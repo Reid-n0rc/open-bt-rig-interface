@@ -6,6 +6,8 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 72 | [Hardware: variant M power input schematic (automotive chain, LM74800-Q1, filter, TPS3710)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/72) | 2026-09-25T14:23:59Z | hardware, power, status:claimed |
+| 71 | [Hardware: variant R power input schematic (fuse, TPS2121 mux, USB-C VBUS)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/71) | 2026-09-25T14:23:58Z | hardware, power, status:claimed |
 | 70 | [Hardware: shared 3.3 V core and 2.304 MHz clock schematic (LMR43620MC3RPERQ1, 18.432 MHz ÷ 8)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/70) | 2026-09-25T14:23:56Z | hardware, power, status:claimed |
 | 69 | [Hardware: USB routing schematic (USB2422 hub, TS3USB221A switches, USB-C sink, radio USB with VBUS blocked, optional ADuM4160)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/69) | 2026-09-25T14:23:55Z | hardware, status:claimed |
 | 68 | [Hardware: SERIAL jack and PTT schematic (MAX14778, TRS3221E, PhotoMOS PTT, supervisor, ring-2 3.3 V output)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/68) | 2026-09-25T14:23:53Z | hardware, status:claimed |
