@@ -6973,7 +6973,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "2.2u Isat 5A"
+		(property "Value" "2.2u 20% Isat>=3.9A"
 			(at 287.02 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8865,7 +8865,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Panasonic"
+		(property "Alt-Manufacturer" "Vishay"
 			(at 30.48 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8873,7 +8873,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-P08F4992V"
+		(property "Alt-MPN" "RCS120649K9FKEA"
 			(at 30.48 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8957,7 +8957,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Panasonic"
+		(property "Alt-Manufacturer" "Vishay"
 			(at 44.45 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8965,7 +8965,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-P08F4992V"
+		(property "Alt-MPN" "RCS120649K9FKEA"
 			(at 44.45 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9123,7 +9123,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "Vishay"
 			(at 74.93 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9131,7 +9131,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "MMSZ4684T1G"
+		(property "MPN" "MMSZ4684-E3-08"
 			(at 74.93 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9315,7 +9315,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "onsemi"
 			(at 110.49 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9323,7 +9323,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "BAT54C-7-F"
+		(property "MPN" "BAT54CLT1G"
 			(at 110.49 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9331,7 +9331,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "onsemi"
+		(property "Alt-Manufacturer" "Diodes Incorporated"
 			(at 110.49 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9339,7 +9339,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "BAT54CLT1G"
+		(property "Alt-MPN" "BAT54C-7-F"
 			(at 110.49 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)

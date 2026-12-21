@@ -5667,7 +5667,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "2.2u 20% Isat 5A"
+		(property "Value" "2.2u 20% Isat>=3.9A"
 			(at 142.24 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)

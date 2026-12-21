@@ -19755,7 +19755,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "SN74LVC1G17DBVR"
+		(property "Value" "SN74LVC1G17DBVT"
 			(at 327.66 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20431,7 +20431,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "SN74LVC1G17DBVR"
+		(property "Value" "SN74LVC1G17DBVT"
 			(at 368.3 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21405,7 +21405,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "SN74LVC1G17DBVR"
+		(property "Value" "SN74LVC1G17DBVT"
 			(at 327.66 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
