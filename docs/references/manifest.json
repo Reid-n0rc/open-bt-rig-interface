@@ -4088,6 +4088,385 @@
       ],
       "sha256": "c13cc49693a287e16436d8e316a77e858517f02d3d0d4d1729a2ff77db2d6565",
       "retrieved": "2026-09-25"
+    },
+    {
+      "id": "littelfuse-452-ds",
+      "title": "Nano2 452/454 series fuse datasheet",
+      "publisher": "Littelfuse",
+      "url": "https://www.littelfuse.com/assetdocs/littelfuse-fuse-452-454-datasheet?assetguid=3bd5a1d6-1a8f-4f9c-8e55-0e5d4b4bd8c0",
+      "used_in": [
+        "hardware/lib/pinmaps/0452002.MRL.csv"
+      ],
+      "kind": "datasheet",
+      "file": "littelfuse-452-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "diodes-1n5819hw-ds",
+      "title": "1N5819HW Schottky rectifier datasheet (DS30217)",
+      "publisher": "Diodes Incorporated",
+      "url": "https://www.diodes.com/assets/Datasheets/ds30217.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/1N5819HW-7-F.csv"
+      ],
+      "kind": "datasheet",
+      "file": "diodes-1n5819hw-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "tensility-54-00177-ds",
+      "title": "54-00177 3.5 mm 4-conductor SMT audio jack drawing",
+      "publisher": "Tensility International",
+      "url": "https://tensility.s3.amazonaws.com/uploads/pdffiles/54-00177.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/54-00177.csv"
+      ],
+      "kind": "datasheet",
+      "file": "tensility-54-00177-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "wurth-614004134726-ds",
+      "title": "WR-COM USB 2.0 type A horizontal receptacle 614004134726 datasheet",
+      "publisher": "Würth Elektronik",
+      "url": "https://www.we-online.com/catalog/datasheet/614004134726.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/614004134726.csv"
+      ],
+      "kind": "datasheet",
+      "file": "wurth-614004134726-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "kingbright-apt1608surck-ds",
+      "title": "APT1608SURCK SMD chip LED datasheet",
+      "publisher": "Kingbright",
+      "url": "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/APT1608SURCK.csv"
+      ],
+      "kind": "datasheet",
+      "file": "kingbright-apt1608surck-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "st-bat46-ds",
+      "title": "BAT46 small-signal Schottky diode datasheet",
+      "publisher": "STMicroelectronics",
+      "url": "https://www.st.com/resource/en/datasheet/bat46.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/BAT46ZFILM.csv"
+      ],
+      "kind": "datasheet",
+      "file": "st-bat46-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "diodes-bat54-ds",
+      "title": "BAT54/A/C/S Schottky barrier diodes datasheet (DS11005)",
+      "publisher": "Diodes Incorporated",
+      "url": "https://www.diodes.com/assets/Datasheets/ds11005.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/BAT54.csv",
+        "hardware/lib/pinmaps/BAT54C.csv",
+        "hardware/lib/pinmaps/BAT54S.csv"
+      ],
+      "kind": "datasheet",
+      "file": "diodes-bat54-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "onsemi-bc856bdw1-ds",
+      "title": "BC856BDW1T1G dual PNP transistor datasheet",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/pdf/datasheet/bc856bdw1t1-d.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/BC857BDW1T1G.csv"
+      ],
+      "kind": "datasheet",
+      "file": "onsemi-bc856bdw1-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "onsemi-bc856alt1-ds",
+      "title": "BC856ALT1 series PNP transistor datasheet",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/BC857BLT1G.csv"
+      ],
+      "kind": "datasheet",
+      "file": "onsemi-bc856alt1-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ti-bq24392-q1-ds",
+      "title": "BQ24392-Q1 USB charger detection datasheet (SLIS160)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/bq24392-q1.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/BQ24392QRSERQ1.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ti-bq24392-q1-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "onsemi-bss138lt1-ds",
+      "title": "BSS138LT1G N-channel MOSFET datasheet",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/pdf/datasheet/bss138lt1-d.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/BSS138LT1G.csv"
+      ],
+      "kind": "datasheet",
+      "file": "onsemi-bss138lt1-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ecs-ecx32-ds",
+      "title": "ECX-32 SMD crystal datasheet",
+      "publisher": "ECS Inc. International",
+      "url": "https://ecsxtal.com/store/pdf/ecx-32.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/ECS-240-18-33-JGN-TR.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ecs-ecx32-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "panasonic-eeh-za-ds",
+      "title": "EEH-ZA conductive polymer hybrid aluminum electrolytic capacitors",
+      "publisher": "Panasonic",
+      "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDD0000/ABA0000C1221.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/EEH-ZA1H101P.csv",
+        "hardware/lib/pinmaps/EEH-ZA1H220P.csv"
+      ],
+      "kind": "datasheet",
+      "file": "panasonic-eeh-za-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "liteon-ltst-c191kgkt-ds",
+      "title": "LTST-C191KGKT SMD LED datasheet",
+      "publisher": "Lite-On",
+      "url": "https://optoelectronics.liteon.com/upload/download/DS22-2000-228/LTST-C191KGKT.PDF",
+      "used_in": [
+        "hardware/lib/pinmaps/LTST-C191KGKT.csv"
+      ],
+      "kind": "datasheet",
+      "file": "liteon-ltst-c191kgkt-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "bourns-mfusmf-ds",
+      "title": "MF-USMF series PTC resettable fuses datasheet",
+      "publisher": "Bourns",
+      "url": "https://www.bourns.com/docs/Product-Datasheets/mfusmf.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/MF-USMF010-2.csv"
+      ],
+      "kind": "datasheet",
+      "file": "bourns-mfusmf-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "onsemi-mmsz46xx-ds",
+      "title": "MMSZ4678 series low-current zener diodes datasheet",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/MMSZ4684T1G.csv"
+      ],
+      "kind": "datasheet",
+      "file": "onsemi-mmsz46xx-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "onsemi-mmsz52xx-ds",
+      "title": "MMSZ5221B series zener diodes datasheet",
+      "publisher": "onsemi",
+      "url": "https://www.onsemi.com/pdf/datasheet/mmsz5221bt1-d.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/MMSZ5262BT1G.csv"
+      ],
+      "kind": "datasheet",
+      "file": "onsemi-mmsz52xx-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "molex-43650-sd",
+      "title": "Micro-Fit 3.0 right-angle header 43650-0300 sales drawing",
+      "publisher": "Molex",
+      "kind": "manual",
+      "url": "https://www.molex.com/pdm_docs/sd/436500300_sd.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/Molex_43650-0300.csv"
+      ],
+      "file": "molex-43650-sd.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ck-pts810-ds",
+      "title": "PTS810 series SMT tactile switch datasheet",
+      "publisher": "C&K (Littelfuse)",
+      "url": "https://ckswitches.com/media/1476/pts810.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/PTS810.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ck-pts810-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ti-sn74lvc1g17-ds",
+      "title": "SN74LVC1G17 single Schmitt-trigger buffer datasheet (SCES351)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/SN74LVC1G17DBVR.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ti-sn74lvc1g17-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ti-sn74lvc1g32-ds",
+      "title": "SN74LVC1G32 single 2-input OR gate datasheet (SCES219)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/SN74LVC1G32DBVR.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ti-sn74lvc1g32-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ti-tlv803e-ds",
+      "title": "TLV803E voltage supervisor datasheet (SLVSES2)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv803e.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/TLV803EA29DBZR.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ti-tlv803e-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ti-tpd1e10b06-ds",
+      "title": "TPD1E10B06 single-channel ESD protection datasheet (SLLSEB1)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/TPD1E10B06DYAR.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ti-tpd1e10b06-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ti-tps22917-ds",
+      "title": "TPS22917 load switch datasheet (SLVSDW8)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/tps22917.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/TPS22917DBVR.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ti-tps22917-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ti-tps7b82-q1-ds",
+      "title": "TPS7B82-Q1 300 mA high-voltage LDO datasheet (SLVSDQ0)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/tps7b82-q1.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/TPS7B8250QDRVRQ1.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ti-tps7b82-q1-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "ti-tvs0701-ds",
+      "title": "TVS0701 7 V flat-clamp surge protection datasheet (SLVSEQ1)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/tvs0701.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/TVS0701DRBR.csv"
+      ],
+      "kind": "datasheet",
+      "file": "ti-tvs0701-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "samtec-tsw-ds",
+      "title": "TSW series through-hole terminal strip specification",
+      "publisher": "Samtec",
+      "kind": "manual",
+      "url": "https://suddendocs.samtec.com/productspecs/tsw-th.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/UART0_Header_1x06.csv"
+      ],
+      "file": "samtec-tsw-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "gct-usb4105-ds",
+      "title": "USB4105 USB Type-C receptacle drawing",
+      "publisher": "GCT",
+      "kind": "manual",
+      "url": "https://gct.co/files/drawings/usb4105.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/USB4105-GF-A.csv"
+      ],
+      "file": "gct-usb4105-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "yageo-rc-chip-ds",
+      "title": "RC_L series general-purpose thick-film chip resistors product specification (V.11)",
+      "publisher": "YAGEO",
+      "url": "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/Link_0R_0402.csv",
+        "hardware/lib/pinmaps/Link_0R_0603.csv",
+        "hardware/lib/pinmaps/Link_0R_1206.csv"
+      ],
+      "kind": "datasheet",
+      "file": "yageo-rc-chip-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "kicad-footprint-library",
+      "title": "KiCad footprint library (NetTie and TestPoint footprints)",
+      "publisher": "KiCad",
+      "kind": "web",
+      "url": "https://gitlab.com/kicad/libraries/kicad-footprints",
+      "file": "kicad-footprint-library.html",
+      "used_in": [
+        "hardware/lib/pinmaps/NetTie-2_SMD_Pad0.5mm.csv",
+        "hardware/lib/pinmaps/TestPoint_Pad_D1.5mm.csv",
+        "hardware/lib/pinmaps/TestPoint_core_clock.csv"
+      ],
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "infineon-bss139-ds",
+      "title": "BSS139 depletion-mode N-channel MOSFET datasheet",
+      "publisher": "Infineon Technologies",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bss139-datasheet-en.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/BSS139.csv"
+      ],
+      "kind": "datasheet",
+      "file": "infineon-bss139-ds.pdf",
+      "retrieved": "2026-12-21"
     }
   ]
 }

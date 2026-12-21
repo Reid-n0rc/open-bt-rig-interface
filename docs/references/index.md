@@ -290,6 +290,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `3ad23168c4218a64…`
 - Cited in: [`docs/decisions/ADR-0002-audio-codec.md`](../../docs/decisions/ADR-0002-audio-codec.md), [`docs/research/audio-codec.md`](../../docs/research/audio-codec.md), [`docs/research/core-devices.md`](../../docs/research/core-devices.md)
 
+### bourns-mfusmf-ds
+
+**MF-USMF series PTC resettable fuses datasheet** (Bourns, datasheet)
+
+- Local copy: [cache/bourns-mfusmf-ds.pdf](cache/bourns-mfusmf-ds.pdf)
+- Original: <https://www.bourns.com/docs/Product-Datasheets/mfusmf.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/MF-USMF010-2.csv`](../../hardware/lib/pinmaps/MF-USMF010-2.csv)
+
 ### bourns-sm-lp-5001-ds
 
 **SM-LP-5001 series surface-mount line matching transformers datasheet** (Bourns, datasheet)
@@ -348,6 +357,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Notes: EUR-Lex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62014CJ0106 . The URL is the Publications Office (CELLAR) copy of the same text, because EUR-Lex blocks scripted downloads.
 - Cited in: [`docs/compliance/eu.md`](../../docs/compliance/eu.md)
 
+### ck-pts810-ds
+
+**PTS810 series SMT tactile switch datasheet** (C&K (Littelfuse), datasheet)
+
+- Local copy: [cache/ck-pts810-ds.pdf](cache/ck-pts810-ds.pdf)
+- Original: <https://ckswitches.com/media/1476/pts810.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/PTS810.csv`](../../hardware/lib/pinmaps/PTS810.csv)
+
 ### cobs-paper
 
 **Consistent Overhead Byte Stuffing (IEEE/ACM Transactions on Networking, 1999)** (Stuart Cheshire, Mary Baker, standard)
@@ -395,6 +413,24 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `64aac219975a802f…`
 - Notes: Secondary source (interface maker). Facts only.
 - Cited in: [`docs/research/radio-interfaces.md`](../../docs/research/radio-interfaces.md)
+
+### diodes-1n5819hw-ds
+
+**1N5819HW Schottky rectifier datasheet (DS30217)** (Diodes Incorporated, datasheet)
+
+- Local copy: [cache/diodes-1n5819hw-ds.pdf](cache/diodes-1n5819hw-ds.pdf)
+- Original: <https://www.diodes.com/assets/Datasheets/ds30217.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/1N5819HW-7-F.csv`](../../hardware/lib/pinmaps/1N5819HW-7-F.csv)
+
+### diodes-bat54-ds
+
+**BAT54/A/C/S Schottky barrier diodes datasheet (DS11005)** (Diodes Incorporated, datasheet)
+
+- Local copy: [cache/diodes-bat54-ds.pdf](cache/diodes-bat54-ds.pdf)
+- Original: <https://www.diodes.com/assets/Datasheets/ds11005.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/BAT54.csv`](../../hardware/lib/pinmaps/BAT54.csv), [`hardware/lib/pinmaps/BAT54C.csv`](../../hardware/lib/pinmaps/BAT54C.csv), [`hardware/lib/pinmaps/BAT54S.csv`](../../hardware/lib/pinmaps/BAT54S.csv)
 
 ### diodes-dmth15h017spswq-ds
 
@@ -532,6 +568,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-D/section-97.303>
 - Retrieved: 2026-09-24; SHA-256 `d0b68c097dd03646…`
 - Cited in: [`docs/research/power-automotive.md`](../../docs/research/power-automotive.md)
+
+### ecs-ecx32-ds
+
+**ECX-32 SMD crystal datasheet** (ECS Inc. International, datasheet)
+
+- Local copy: [cache/ecs-ecx32-ds.pdf](cache/ecs-ecx32-ds.pdf)
+- Original: <https://ecsxtal.com/store/pdf/ecx-32.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/ECS-240-18-33-JGN-TR.csv`](../../hardware/lib/pinmaps/ECS-240-18-33-JGN-TR.csv)
 
 ### elecraft-k3-om
 
@@ -1336,6 +1381,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-28; SHA-256 `b185c4b00f01c738…`
 - Cited in: [`docs/decisions/ADR-0010-enclosure-cad.md`](../../docs/decisions/ADR-0010-enclosure-cad.md)
 
+### gct-usb4105-ds
+
+**USB4105 USB Type-C receptacle drawing** (GCT, manual)
+
+- Local copy: [cache/gct-usb4105-ds.pdf](cache/gct-usb4105-ds.pdf)
+- Original: <https://gct.co/files/drawings/usb4105.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/USB4105-GF-A.csv`](../../hardware/lib/pinmaps/USB4105-GF-A.csv)
+
 ### gpl-faq-output
 
 **GNU GPL FAQ: is the output of a GPL program covered by the GPL?** (Free Software Foundation, web)
@@ -1382,6 +1436,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `9beb3c4969ade0cd…`
 - Notes: Also on icomjapan.com/support/manual/2271/ behind a click-through agreement.
 - Cited in: [`docs/research/radio-interfaces.md`](../../docs/research/radio-interfaces.md)
+
+### infineon-bss139-ds
+
+**BSS139 depletion-mode N-channel MOSFET datasheet** (Infineon Technologies, datasheet)
+
+- Local copy: [cache/infineon-bss139-ds.pdf](cache/infineon-bss139-ds.pdf)
+- Original: <https://www.infineon.com/assets/row/public/documents/24/49/infineon-bss139-datasheet-en.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/BSS139.csv`](../../hardware/lib/pinmaps/BSS139.csv)
 
 ### infineon-btsdk-license
 
@@ -1504,6 +1567,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-25; SHA-256 `ba6110d3db8e5dd1…`
 - Cited in: [`docs/decisions/ADR-0006-variants-and-board-strategy.md`](../../docs/decisions/ADR-0006-variants-and-board-strategy.md)
 
+### kicad-footprint-library
+
+**KiCad footprint library (NetTie and TestPoint footprints)** (KiCad, web)
+
+- Local copy: [cache/kicad-footprint-library.html](cache/kicad-footprint-library.html)
+- Original: <https://gitlab.com/kicad/libraries/kicad-footprints>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/NetTie-2_SMD_Pad0.5mm.csv`](../../hardware/lib/pinmaps/NetTie-2_SMD_Pad0.5mm.csv), [`hardware/lib/pinmaps/TestPoint_Pad_D1.5mm.csv`](../../hardware/lib/pinmaps/TestPoint_Pad_D1.5mm.csv), [`hardware/lib/pinmaps/TestPoint_core_clock.csv`](../../hardware/lib/pinmaps/TestPoint_core_clock.csv)
+
 ### kicad10-cli-manual
 
 **KiCad 10.0 command-line interface reference (kicad-cli; --variant on schematic and PCB export commands)** (KiCad, web)
@@ -1530,6 +1602,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html>
 - Retrieved: 2026-09-25; SHA-256 `f8a930d326061390…`
 - Cited in: [`docs/decisions/ADR-0006-variants-and-board-strategy.md`](../../docs/decisions/ADR-0006-variants-and-board-strategy.md)
+
+### kingbright-apt1608surck-ds
+
+**APT1608SURCK SMD chip LED datasheet** (Kingbright, datasheet)
+
+- Local copy: [cache/kingbright-apt1608surck-ds.pdf](cache/kingbright-apt1608surck-ds.pdf)
+- Original: <https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/APT1608SURCK.csv`](../../hardware/lib/pinmaps/APT1608SURCK.csv)
 
 ### lcsc-esp32s3-mini1-n4r2
 
@@ -1605,6 +1686,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `9fc89a999b418872…`
 - Cited in: [`protocol/SPEC.md`](../../protocol/SPEC.md)
 
+### liteon-ltst-c191kgkt-ds
+
+**LTST-C191KGKT SMD LED datasheet** (Lite-On, datasheet)
+
+- Local copy: [cache/liteon-ltst-c191kgkt-ds.pdf](cache/liteon-ltst-c191kgkt-ds.pdf)
+- Original: <https://optoelectronics.liteon.com/upload/download/DS22-2000-228/LTST-C191KGKT.PDF>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/LTST-C191KGKT.csv`](../../hardware/lib/pinmaps/LTST-C191KGKT.csv)
+
 ### littelfuse-0466-ds
 
 **466 series very fast-acting 1206 fuse datasheet (0466002.NRHF)** (Littelfuse, datasheet)
@@ -1624,6 +1714,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `b5e9190f2e0830fc…`
 - Notes: Manufacturer copy hosted by LCSC (the manufacturer site blocks scripted downloads).
 - Cited in: [`docs/research/power-automotive.md`](../../docs/research/power-automotive.md)
+
+### littelfuse-452-ds
+
+**Nano2 452/454 series fuse datasheet** (Littelfuse, datasheet)
+
+- Local copy: [cache/littelfuse-452-ds.pdf](cache/littelfuse-452-ds.pdf)
+- Original: <https://www.littelfuse.com/assetdocs/littelfuse-fuse-452-454-datasheet?assetguid=3bd5a1d6-1a8f-4f9c-8e55-0e5d4b4bd8c0>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/0452002.MRL.csv`](../../hardware/lib/pinmaps/0452002.MRL.csv)
 
 ### littelfuse-cpc1017n-ds
 
@@ -1681,6 +1780,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://ww1.microchip.com/downloads/en/DeviceDoc/00001726B.pdf>
 - Retrieved: 2026-09-24; SHA-256 `4a9ad71cd6535368…`
 - Cited in: [`docs/decisions/ADR-0003-radio-interface-circuits.md`](../../docs/decisions/ADR-0003-radio-interface-circuits.md), [`docs/research/core-devices.md`](../../docs/research/core-devices.md), [`docs/research/power-radio-usbc.md`](../../docs/research/power-radio-usbc.md), [`docs/research/radio-interface-circuits.md`](../../docs/research/radio-interface-circuits.md)
+
+### molex-43650-sd
+
+**Micro-Fit 3.0 right-angle header 43650-0300 sales drawing** (Molex, manual)
+
+- Local copy: [cache/molex-43650-sd.pdf](cache/molex-43650-sd.pdf)
+- Original: <https://www.molex.com/pdm_docs/sd/436500300_sd.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/Molex_43650-0300.csv`](../../hardware/lib/pinmaps/Molex_43650-0300.csv)
 
 ### ms-audio-modes
 
@@ -1863,6 +1971,33 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-25; SHA-256 `25d2046127b3ffa7…`
 - Cited in: [`docs/research/radio-interface-circuits.md`](../../docs/research/radio-interface-circuits.md)
 
+### onsemi-bc856alt1-ds
+
+**BC856ALT1 series PNP transistor datasheet** (onsemi, datasheet)
+
+- Local copy: [cache/onsemi-bc856alt1-ds.pdf](cache/onsemi-bc856alt1-ds.pdf)
+- Original: <https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/BC857BLT1G.csv`](../../hardware/lib/pinmaps/BC857BLT1G.csv)
+
+### onsemi-bc856bdw1-ds
+
+**BC856BDW1T1G dual PNP transistor datasheet** (onsemi, datasheet)
+
+- Local copy: [cache/onsemi-bc856bdw1-ds.pdf](cache/onsemi-bc856bdw1-ds.pdf)
+- Original: <https://www.onsemi.com/pdf/datasheet/bc856bdw1t1-d.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/BC857BDW1T1G.csv`](../../hardware/lib/pinmaps/BC857BDW1T1G.csv)
+
+### onsemi-bss138lt1-ds
+
+**BSS138LT1G N-channel MOSFET datasheet** (onsemi, datasheet)
+
+- Local copy: [cache/onsemi-bss138lt1-ds.pdf](cache/onsemi-bss138lt1-ds.pdf)
+- Original: <https://www.onsemi.com/pdf/datasheet/bss138lt1-d.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/BSS138LT1G.csv`](../../hardware/lib/pinmaps/BSS138LT1G.csv)
+
 ### onsemi-fdn86246-ds
 
 **FDN86246 150 V N-channel MOSFET datasheet** (onsemi, datasheet)
@@ -1872,6 +2007,24 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-25; SHA-256 `accf947409c85e78…`
 - Notes: Manufacturer copy hosted by LCSC (the manufacturer site blocks scripted downloads).
 - Cited in: [`docs/research/power-automotive.md`](../../docs/research/power-automotive.md), [`docs/decisions/ADR-0004-power-automotive.md`](../../docs/decisions/ADR-0004-power-automotive.md)
+
+### onsemi-mmsz46xx-ds
+
+**MMSZ4678 series low-current zener diodes datasheet** (onsemi, datasheet)
+
+- Local copy: [cache/onsemi-mmsz46xx-ds.pdf](cache/onsemi-mmsz46xx-ds.pdf)
+- Original: <https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/MMSZ4684T1G.csv`](../../hardware/lib/pinmaps/MMSZ4684T1G.csv)
+
+### onsemi-mmsz52xx-ds
+
+**MMSZ5221B series zener diodes datasheet** (onsemi, datasheet)
+
+- Local copy: [cache/onsemi-mmsz52xx-ds.pdf](cache/onsemi-mmsz52xx-ds.pdf)
+- Original: <https://www.onsemi.com/pdf/datasheet/mmsz5221bt1-d.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/MMSZ5262BT1G.csv`](../../hardware/lib/pinmaps/MMSZ5262BT1G.csv)
 
 ### onsemi-tnd6424
 
@@ -1910,6 +2063,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://industry.panasonic.com/ac/cdn/e/control/relay/photomos/catalog/semi_eng_ge1a_aqy21_e.pdf>
 - Retrieved: 2026-09-25; SHA-256 `d329b97293228ccd…`
 - Cited in: [`docs/research/radio-interface-circuits.md`](../../docs/research/radio-interface-circuits.md), [`docs/decisions/ADR-0003-radio-interface-circuits.md`](../../docs/decisions/ADR-0003-radio-interface-circuits.md)
+
+### panasonic-eeh-za-ds
+
+**EEH-ZA conductive polymer hybrid aluminum electrolytic capacitors** (Panasonic, datasheet)
+
+- Local copy: [cache/panasonic-eeh-za-ds.pdf](cache/panasonic-eeh-za-ds.pdf)
+- Original: <https://industrial.panasonic.com/cdbs/www-data/pdf/RDD0000/ABA0000C1221.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/EEH-ZA1H101P.csv`](../../hardware/lib/pinmaps/EEH-ZA1H101P.csv), [`hardware/lib/pinmaps/EEH-ZA1H220P.csv`](../../hardware/lib/pinmaps/EEH-ZA1H220P.csv)
 
 ### panasonic-fk-ds
 
@@ -1987,6 +2149,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `70b71413a61c8777…`
 - Cited in: [`docs/decisions/ADR-0008-host-links-esp32-s3.md`](../../docs/decisions/ADR-0008-host-links-esp32-s3.md), [`docs/research/core-devices.md`](../../docs/research/core-devices.md)
 
+### samtec-tsw-ds
+
+**TSW series through-hole terminal strip specification** (Samtec, manual)
+
+- Local copy: [cache/samtec-tsw-ds.pdf](cache/samtec-tsw-ds.pdf)
+- Original: <https://suddendocs.samtec.com/productspecs/tsw-th.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/UART0_Header_1x06.csv`](../../hardware/lib/pinmaps/UART0_Header_1x06.csv)
+
 ### samwha-cs-ds
 
 **CS series MLCC datasheet (CS3216X7R226K160NRI, 22 µF 16 V X7R 1206)** (Samwha Capacitor, datasheet)
@@ -2044,6 +2215,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Notes: Manufacturer copy hosted by LCSC (the manufacturer site blocks scripted downloads).
 - Cited in: [`docs/research/power-automotive.md`](../../docs/research/power-automotive.md), [`docs/research/power-radio-usbc.md`](../../docs/research/power-radio-usbc.md)
 
+### st-bat46-ds
+
+**BAT46 small-signal Schottky diode datasheet** (STMicroelectronics, datasheet)
+
+- Local copy: [cache/st-bat46-ds.pdf](cache/st-bat46-ds.pdf)
+- Original: <https://www.st.com/resource/en/datasheet/bat46.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/BAT46ZFILM.csv`](../../hardware/lib/pinmaps/BAT46ZFILM.csv)
+
 ### tdk-acm70v-ds
 
 **ACM70V series automotive common-mode filter for power lines datasheet** (TDK, datasheet)
@@ -2073,6 +2253,24 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `759ed45e7c629ad4…`
 - Notes: Manufacturer copy hosted by LCSC (the manufacturer site blocks scripted downloads).
 - Cited in: [`docs/research/power-automotive.md`](../../docs/research/power-automotive.md)
+
+### tensility-54-00177-ds
+
+**54-00177 3.5 mm 4-conductor SMT audio jack drawing** (Tensility International, datasheet)
+
+- Local copy: [cache/tensility-54-00177-ds.pdf](cache/tensility-54-00177-ds.pdf)
+- Original: <https://tensility.s3.amazonaws.com/uploads/pdffiles/54-00177.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/54-00177.csv`](../../hardware/lib/pinmaps/54-00177.csv)
+
+### ti-bq24392-q1-ds
+
+**BQ24392-Q1 USB charger detection datasheet (SLIS160)** (Texas Instruments, datasheet)
+
+- Local copy: [cache/ti-bq24392-q1-ds.pdf](cache/ti-bq24392-q1-ds.pdf)
+- Original: <https://www.ti.com/lit/ds/symlink/bq24392-q1.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/BQ24392QRSERQ1.csv`](../../hardware/lib/pinmaps/BQ24392QRSERQ1.csv)
 
 ### ti-iso1540-ds
 
@@ -2290,6 +2488,24 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-25; SHA-256 `ffd953703273b438…`
 - Cited in: [`docs/research/radio-interface-circuits.md`](../../docs/research/radio-interface-circuits.md)
 
+### ti-sn74lvc1g17-ds
+
+**SN74LVC1G17 single Schmitt-trigger buffer datasheet (SCES351)** (Texas Instruments, datasheet)
+
+- Local copy: [cache/ti-sn74lvc1g17-ds.pdf](cache/ti-sn74lvc1g17-ds.pdf)
+- Original: <https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/SN74LVC1G17DBVR.csv`](../../hardware/lib/pinmaps/SN74LVC1G17DBVR.csv)
+
+### ti-sn74lvc1g32-ds
+
+**SN74LVC1G32 single 2-input OR gate datasheet (SCES219)** (Texas Instruments, datasheet)
+
+- Local copy: [cache/ti-sn74lvc1g32-ds.pdf](cache/ti-sn74lvc1g32-ds.pdf)
+- Original: <https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/SN74LVC1G32DBVR.csv`](../../hardware/lib/pinmaps/SN74LVC1G32DBVR.csv)
+
 ### ti-sn74lvc1g80-ds
 
 **SN74LVC1G80 single positive-edge-triggered D-type flip-flop datasheet** (Texas Instruments, datasheet)
@@ -2407,6 +2623,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `31b8b4e12b86f4e5…`
 - Cited in: [`docs/decisions/ADR-0002-audio-codec.md`](../../docs/decisions/ADR-0002-audio-codec.md), [`docs/research/audio-codec.md`](../../docs/research/audio-codec.md), [`docs/research/core-devices.md`](../../docs/research/core-devices.md)
 
+### ti-tlv803e-ds
+
+**TLV803E voltage supervisor datasheet (SLVSES2)** (Texas Instruments, datasheet)
+
+- Local copy: [cache/ti-tlv803e-ds.pdf](cache/ti-tlv803e-ds.pdf)
+- Original: <https://www.ti.com/lit/ds/symlink/tlv803e.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/TLV803EA29DBZR.csv`](../../hardware/lib/pinmaps/TLV803EA29DBZR.csv)
+
 ### ti-tmux6219-ds
 
 **TMUX6219 36 V SPDT analog switch datasheet** (Texas Instruments, datasheet)
@@ -2415,6 +2640,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://www.ti.com/lit/ds/symlink/tmux6219.pdf>
 - Retrieved: 2026-09-24; SHA-256 `216e5fe55ce423e3…`
 - Cited in: [`docs/research/core-devices.md`](../../docs/research/core-devices.md), [`docs/research/radio-interface-circuits.md`](../../docs/research/radio-interface-circuits.md)
+
+### ti-tpd1e10b06-ds
+
+**TPD1E10B06 single-channel ESD protection datasheet (SLLSEB1)** (Texas Instruments, datasheet)
+
+- Local copy: [cache/ti-tpd1e10b06-ds.pdf](cache/ti-tpd1e10b06-ds.pdf)
+- Original: <https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/TPD1E10B06DYAR.csv`](../../hardware/lib/pinmaps/TPD1E10B06DYAR.csv)
 
 ### ti-tpd2e2u06-ds
 
@@ -2451,6 +2685,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://www.ti.com/lit/ds/symlink/tps2121.pdf>
 - Retrieved: 2026-09-24; SHA-256 `b2f5950f596dc2c4…`
 - Cited in: [`docs/decisions/ADR-0005-power-radio-usbc.md`](../../docs/decisions/ADR-0005-power-radio-usbc.md), [`docs/research/core-devices.md`](../../docs/research/core-devices.md), [`docs/research/power-radio-usbc.md`](../../docs/research/power-radio-usbc.md)
+
+### ti-tps22917-ds
+
+**TPS22917 load switch datasheet (SLVSDW8)** (Texas Instruments, datasheet)
+
+- Local copy: [cache/ti-tps22917-ds.pdf](cache/ti-tps22917-ds.pdf)
+- Original: <https://www.ti.com/lit/ds/symlink/tps22917.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/TPS22917DBVR.csv`](../../hardware/lib/pinmaps/TPS22917DBVR.csv)
 
 ### ti-tps2553-ds
 
@@ -2524,6 +2767,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `663a9ff5bca60864…`
 - Cited in: [`docs/decisions/ADR-0002-audio-codec.md`](../../docs/decisions/ADR-0002-audio-codec.md), [`docs/research/audio-codec.md`](../../docs/research/audio-codec.md), [`docs/research/core-devices.md`](../../docs/research/core-devices.md), [`docs/research/power-radio-usbc.md`](../../docs/research/power-radio-usbc.md)
 
+### ti-tps7b82-q1-ds
+
+**TPS7B82-Q1 300 mA high-voltage LDO datasheet (SLVSDQ0)** (Texas Instruments, datasheet)
+
+- Local copy: [cache/ti-tps7b82-q1-ds.pdf](cache/ti-tps7b82-q1-ds.pdf)
+- Original: <https://www.ti.com/lit/ds/symlink/tps7b82-q1.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/TPS7B8250QDRVRQ1.csv`](../../hardware/lib/pinmaps/TPS7B8250QDRVRQ1.csv)
+
 ### ti-trs3221e-ds
 
 **TRS3221E 1-driver/1-receiver RS-232 transceiver datasheet** (Texas Instruments, datasheet)
@@ -2541,6 +2793,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf>
 - Retrieved: 2026-09-24; SHA-256 `cccebf8c10df6051…`
 - Cited in: [`docs/research/core-devices.md`](../../docs/research/core-devices.md), [`docs/research/radio-interface-circuits.md`](../../docs/research/radio-interface-circuits.md)
+
+### ti-tvs0701-ds
+
+**TVS0701 7 V flat-clamp surge protection datasheet (SLVSEQ1)** (Texas Instruments, datasheet)
+
+- Local copy: [cache/ti-tvs0701-ds.pdf](cache/ti-tvs0701-ds.pdf)
+- Original: <https://www.ti.com/lit/ds/symlink/tvs0701.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/TVS0701DRBR.csv`](../../hardware/lib/pinmaps/TVS0701DRBR.csv)
 
 ### tinyusb-audio-device-h
 
@@ -2674,6 +2935,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `a77b416edfb9d19f…`
 - Cited in: [`docs/research/host-compatibility.md`](../../docs/research/host-compatibility.md)
 
+### wurth-614004134726-ds
+
+**WR-COM USB 2.0 type A horizontal receptacle 614004134726 datasheet** (Würth Elektronik, datasheet)
+
+- Local copy: [cache/wurth-614004134726-ds.pdf](cache/wurth-614004134726-ds.pdf)
+- Original: <https://www.we-online.com/catalog/datasheet/614004134726.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/614004134726.csv`](../../hardware/lib/pinmaps/614004134726.csv)
+
 ### xiegu-x6100-um
 
 **X6100 User Manual (2021-11-23)** (Chongqing Xiegu Technology (hosted by Radioddity), manual)
@@ -2782,6 +3052,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `3b197a86eb57888f…`
 - Notes: Manufacturer copy hosted by LCSC (the manufacturer site blocks scripted downloads).
 - Cited in: [`docs/research/power-automotive.md`](../../docs/research/power-automotive.md)
+
+### yageo-rc-chip-ds
+
+**RC_L series general-purpose thick-film chip resistors product specification (V.11)** (YAGEO, datasheet)
+
+- Local copy: [cache/yageo-rc-chip-ds.pdf](cache/yageo-rc-chip-ds.pdf)
+- Original: <https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/Link_0R_0402.csv`](../../hardware/lib/pinmaps/Link_0R_0402.csv), [`hardware/lib/pinmaps/Link_0R_0603.csv`](../../hardware/lib/pinmaps/Link_0R_0603.csv), [`hardware/lib/pinmaps/Link_0R_1206.csv`](../../hardware/lib/pinmaps/Link_0R_1206.csv)
 
 ### yxc-yso110tr-ds
 
