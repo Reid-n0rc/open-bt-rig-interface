@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Connector_Molex:Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal
+# Datasheet-Ref: molex-43650-sd
+# Datasheet-Rev: not opened (verify)
+# Datasheet-Page: 1
+# Entered-by: Claude Code (Claude Opus 5.5), power_in_R / power_in_M specialist
+# Checked-by:
+
+pad,pin_name,electrical_type,expected_net
+1,DC+,passive,
+2,GND,passive,
+3,SENSE,passive,
