@@ -6,6 +6,11 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 70 | [Hardware: shared 3.3 V core and 2.304 MHz clock schematic (LMR43620MC3RPERQ1, 18.432 MHz ÷ 8)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/70) | 2026-09-25T14:23:56Z | hardware, power, status:claimed |
+| 69 | [Hardware: USB routing schematic (USB2422 hub, TS3USB221A switches, USB-C sink, radio USB with VBUS blocked, optional ADuM4160)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/69) | 2026-09-25T14:23:55Z | hardware, status:claimed |
+| 68 | [Hardware: SERIAL jack and PTT schematic (MAX14778, TRS3221E, PhotoMOS PTT, supervisor, ring-2 3.3 V output)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/68) | 2026-09-25T14:23:53Z | hardware, status:claimed |
+| 67 | [Hardware: audio schematic (TLV320AIC3104, SM-LP-5001E transformers fitted on M / 0 Ω bypass on R, LDOs)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/67) | 2026-09-25T14:23:52Z | hardware, status:claimed |
+| 66 | [Hardware: radio module schematic (ESP32-S3-MINI-1-N8, strapping, UART0 header, antenna keep-out)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/66) | 2026-09-25T14:23:50Z | hardware, status:claimed |
 
 ## Available Issues (agent-ready)
 
