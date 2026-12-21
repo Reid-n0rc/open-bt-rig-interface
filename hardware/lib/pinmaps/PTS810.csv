@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Button_Switch_SMD:SW_SPST_PTS810
+# Datasheet-Ref: ck-pts810-ds
+# Datasheet-Rev: (verify: not retrieved)
+# Datasheet-Page: (verify)
+# Entered-by: Claude Code (Claude Opus 5.5), module specialist
+# Checked-by:
+
+pad,pin_name,electrical_type,expected_net
+1,1,passive,PAIR_BTN_N
+2,2,passive,GND
