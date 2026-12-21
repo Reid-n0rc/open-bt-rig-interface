@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Fuse:Fuse_Littelfuse-NANO2-451_453
+# Datasheet-Ref: littelfuse-452-ds
+# Datasheet-Rev: not opened (verify)
+# Datasheet-Page: 1
+# Entered-by: Claude Code (Claude Opus 5.5), power_in_M specialist
+# Checked-by:
+
+pad,pin_name,electrical_type,expected_net
+1,~,passive,HV_VIN_RAW
+2,~,passive,HV_VIN
