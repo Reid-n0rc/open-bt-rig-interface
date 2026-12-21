@@ -10,6 +10,11 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Hardware (#74): revision A BOM notes (`hardware/boards/interface/revA/BOM-notes.md`):
+  - every fitted line of variants R and M, with dated Digi-Key and Mouser stock and price, lifecycle, RoHS, REACH SVHC, temperature range and alternate;
+  - single-source and lifecycle risks;
+  - cost at 10 and 100 boards: R $83.83 / $68.82 per board, M $96.52 / $79.09;
+  - the ADR-0002/0003/0004 sourcing follow-ups.
 - Hardware (#66-#72): block schematics for revision A: module, audio,
   SERIAL/PTT, USB, core and clock, and the variant R and M power inputs
   (350 parts), per ADR-0002/0003/0004/0006/0008/0011/0012/0013. Every part
