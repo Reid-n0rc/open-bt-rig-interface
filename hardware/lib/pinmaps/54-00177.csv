@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: obri:Jack_3.5mm_Tensility_54-00177_Horizontal
+# Datasheet-Ref: tensility-54-00177-ds
+# Datasheet-Rev: A, 2020-03-11
+# Datasheet-Page: 1 (plugged schematic, P.C.B layout)
+# Entered-by: Claude Code (Claude Opus 5.5), audio specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,SLEEVE,passive,GND
+2,RING2,passive,
+3,RING1,passive,
+4,TIP,passive,
+5,TIP_SW,passive,
+6,RING1_SW,passive,

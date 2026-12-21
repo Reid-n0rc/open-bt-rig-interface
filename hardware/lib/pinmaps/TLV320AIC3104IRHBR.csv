@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_DFN_QFN:Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm
+# Datasheet-Ref: ti-tlv320aic3104-ds
+# Datasheet-Rev: SLAS510G, February 2021
+# Datasheet-Page: 5-6 (Table 7-1, Figure 7-1)
+# Entered-by: Claude Code (Claude Opus 5.5), audio specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+
+pad,pin_name,electrical_type,expected_net
+1,MCLK,input,CODEC_MCLK
+2,BCLK,bidirectional,CODEC_BCLK
+3,WCLK,bidirectional,CODEC_WCLK
+4,DIN,input,I2S_DOUT
+5,DOUT,output,CODEC_DOUT
+6,DVSS,power_in,GND
+7,IOVDD,power_in,+3V3
+8,SCL,bidirectional,I2C_SCL
+9,SDA,bidirectional,I2C_SDA
+10,MIC1LP/LINE1LP,passive,AUD_LINE1LP
+11,MIC1LM/LINE1LM,passive,AUD_LINE1LM
+12,MIC1RP/LINE1RP,passive,
+13,MIC1RM/LINE1RM,passive,
+14,MIC2L/LINE2L/MICDET,passive,
+15,MICBIAS,passive,
+16,MIC2R/LINE2R,passive,
+17,AVSS1,power_in,GND
+18,DRVDD,power_in,AUD_AVDD_3V0
+19,HPLOUT,passive,AUD_TX_HPL
+20,HPLCOM,passive,
+21,DRVSS,power_in,GND
+22,HPRCOM,passive,
+23,HPROUT,passive,
+24,DRVDD,power_in,AUD_AVDD_3V0
+25,AVDD,power_in,AUD_AVDD_3V0
+26,AVSS2,power_in,GND
+27,LEFT_LOP,passive,
+28,LEFT_LOM,passive,
+29,RIGHT_LOP,passive,
+30,RIGHT_LOM,passive,
+31,RESET,input,CODEC_RESET_N
+32,DVDD,power_in,CODEC_DVDD_1V8
+33,EP,power_in,GND
