@@ -6,7 +6,6 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 21 | [Hardware: KiCad 10 project setup per variant (title block, ${REVISION} silkscreen, libs, jobset)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/21) | 2026-09-24T16:28:31Z | hardware, status:claimed |
 
 ## Available Issues (agent-ready)
 
