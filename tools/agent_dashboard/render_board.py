@@ -24,6 +24,10 @@ def _labels(item: dict[str, Any]) -> set[str]:
 
 
 def _timestamp(item: dict[str, Any], field: str) -> str:
+    if field == "updatedAt" and any(
+        changed.get("path") == "AGENT-BOARD.md" for changed in item.get("files", [])
+    ):
+        return item.get("createdAt") or item.get(field) or "—"
     return item.get(field) or item.get("updatedAt") or item.get("createdAt") or "—"
 
 
@@ -130,7 +134,7 @@ def render_board(
     output = ["# Agent Board", "", f"Live dashboard: {dashboard_url}", ""]
     output.append(_table("Active Claims", active_claims, owners=owners))
     output.append(_table("Available Issues (agent-ready)", ready))
-    output.append(_table("PRs Awaiting Review", review))
+    output.append(_table("PRs Awaiting Review", review, timestamp_heading="Updated / Opened"))
     output.append(
         _table(
             "Recently Merged",

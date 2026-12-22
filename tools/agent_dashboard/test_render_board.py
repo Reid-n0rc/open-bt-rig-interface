@@ -75,6 +75,18 @@ class RenderBoardTests(unittest.TestCase):
         board = render_board([], [automation], [], now=NOW)
         self.assertNotIn("Task 2", board)
 
+    def test_board_changing_pr_uses_stable_opened_time(self):
+        board_pr = item(
+            2,
+            ["status:needs-review"],
+            createdAt="2026-12-22T10:00:00Z",
+            updatedAt="2026-12-22T17:45:00Z",
+            files=[{"path": "AGENT-BOARD.md"}],
+        )
+        board = render_board([], [board_pr], [], now=NOW)
+        self.assertIn("2026-12-22T10:00:00Z", board)
+        self.assertNotIn("2026-12-22T17:45:00Z", board)
+
 
 if __name__ == "__main__":
     unittest.main()

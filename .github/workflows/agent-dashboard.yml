@@ -18,7 +18,7 @@ jobs:
       - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
         run: |
           gh issue list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,updatedAt,assignees > /tmp/issues.json
-          gh pr list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,updatedAt,closingIssuesReferences,author,headRefName > /tmp/open-prs.json
+          gh pr list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,updatedAt,closingIssuesReferences,author,headRefName,files > /tmp/open-prs.json
           gh pr list --repo "$GH_REPO" --state merged --limit 20 --json number,title,url,labels,createdAt,updatedAt,mergedAt > /tmp/merged-prs.json
           mkdir -p /tmp/agent-claims
           jq -r '.[] | select(any(.labels[]; .name == "status:claimed")) | .number' /tmp/issues.json | while read -r number; do
