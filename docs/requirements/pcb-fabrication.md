@@ -159,6 +159,12 @@ Notes:
   next standard rating (6.3, 10, 16, 25, 35, 50, 100 V), and at least the
   worst-case transient.
 - For AC-coupled nodes, the rating applies to the DC bias plus the peak signal.
+- **Exception for electrolytic and hybrid-polymer capacitors after the variant M
+  protection** ([ADR-0016](../decisions/ADR-0016-revA-review-pass1-decisions.md) D9):
+  they have no DC-bias loss, so they may be rated below 2× nominal if the rating
+  is at least 1.25 × the overvoltage cut-off maximum, and their surge rating is
+  at least the backstop clamp voltage at its test current (or the gap is named
+  on the schematic). C706 and C709 (50 V, 57.5 V surge) use this exception.
 - Large MLCCs (1206 and up) crack under board flex: keep them away from board
   edges, mounting holes and connectors, and orient them parallel to the
   nearest edge.

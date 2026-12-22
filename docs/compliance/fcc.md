@@ -129,9 +129,13 @@ Sampled at reset and held for at least 3 ms after EN goes high (datasheet §4):
 | GPIO3 | Floating | JTAG source, only if the related eFuses are burnt | Give it a defined level if used |
 
 *Project rule:* don't connect PTT, relay or mode-switch drive signals to
-strapping pins, or to pins with power-up glitches (hardware design guidelines,
-"Power-Up Glitches on Pins"). Their state during reset isn't under firmware
-control. On -N4R2, IO26 is taken by the PSRAM.
+strapping pins, or to pins whose power-up glitch goes toward the drive's
+active level: for an active-high drive, a high-level glitch (hardware design
+guidelines, "Power-Up Glitches on Pins"). Their state during reset isn't under
+firmware control. A low-level glitch on an active-high drive is in the safe
+direction: PTT_REQ on GPIO4 (60 µs low glitch) is allowed this way
+([ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md) D2,
+[ADR-0016](../decisions/ADR-0016-revA-review-pass1-decisions.md) D4). On -N4R2, IO26 is taken by the PSRAM.
 
 ## 2. Host label
 
