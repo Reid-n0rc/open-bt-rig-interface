@@ -6,7 +6,6 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
-| 167 | [ci(kicad): variant netlist check assumes variant M is isolated; ADR-0013 removed isolation](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/167) | 2026-12-22T02:02:51Z | bug, ci, status:claimed |
 | 72 | [Hardware: variant M power input schematic (automotive chain, LM74800-Q1, filter, TPS3710)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/72) | 2026-09-25T14:23:59Z | hardware, power, status:claimed |
 | 71 | [Hardware: variant R power input schematic (fuse, TPS2121 mux, USB-C VBUS)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/71) | 2026-09-25T14:23:58Z | hardware, power, status:claimed |
 | 70 | [Hardware: shared 3.3 V core and 2.304 MHz clock schematic (LMR43620MC3RPERQ1, 18.432 MHz ÷ 8)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/70) | 2026-09-25T14:23:56Z | hardware, power, status:claimed |
@@ -24,6 +23,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 168 | [ci(kicad): variant netlist check isolates no variant by default](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/168) | 2026-12-22T02:03:38Z | ci, status:needs-review |
 | 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-21T16:25:39Z | status:needs-review |
 | 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-18T20:47:50Z | status:needs-review |
 | 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-18T20:29:33Z | status:needs-review |
