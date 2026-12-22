@@ -24,6 +24,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated | Labels |
 |---:|---|---|---|
+| 170 | [ci: render current agent board state](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/170) | 2026-12-22T13:09:48Z | status:needs-review |
 | 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-21T16:25:39Z | status:needs-review |
 | 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-18T20:47:50Z | status:needs-review |
 | 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-18T20:29:33Z | status:needs-review |
