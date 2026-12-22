@@ -126,7 +126,7 @@ def render_board(
         key=lambda item: (_date(item.get("updatedAt")) or datetime.min.replace(tzinfo=timezone.utc), item["number"]),
     )
     recent = sorted(
-        merged_prs,
+        (pr for pr in merged_prs if pr.get("headRefName") != "automation/agent-board"),
         key=lambda item: _date(item.get("mergedAt")) or datetime.min.replace(tzinfo=timezone.utc),
         reverse=True,
     )[:20]
