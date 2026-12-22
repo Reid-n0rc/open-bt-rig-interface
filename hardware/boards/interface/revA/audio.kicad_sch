@@ -4777,7 +4777,7 @@
 				(size 1.27 1.27))
 			(justify right bottom))
 		(uuid "79d8e4ba-79f0-5fba-9070-4c7a99cf6ac5"))
-	(text "TX (ADR-0012 D8): HPLOUT single-ended (left DAC). HPLCOM powered down\nand left open (no-connect: driver off, nothing to terminate);\nshort-circuit protection on (SLAS510G 10.3.10). Output CM 1.35 V.\nSwapped-cable protection (review A4-01, amends ADR-0012 D8: maintainer\n  to confirm): R205 330R anti-surge 0603 (was 47R) and D206 BAT54S on\n  AUD_TX_HPL to AVDD/GND. RS-232 +-15 V on ring 1: <= 45 mA peak into\n  D206, not the codec pins. Open point: with the LDO off, that current\n  back-feeds AUD_AVDD_3V0 (bench: swapped SERIAL cable, codec off).\nFull scale 2.0 Vpp at 0 dB: 1.29 Vpp into 600R, 1.94 Vpp into 10k\n  (largest documented need 1.0 Vpp, FT-817 9600 bps: -6 dB DAC).\nC213 10u X7R 25 V: 1/(2pi x 10u x 930R) = 17 Hz into 600R; 1.5 Hz into 10k.\nR206 DNP 470R: mic-level pad. Fit R206 and make R205 4.7k (anti-surge\n  0603): 470/(4700+470) = -20.8 dB. C214 1n C0G + D201 at the jack."
+	(text "TX (ADR-0012 D8): HPLOUT single-ended (left DAC). HPLCOM powered down\nand left open (no-connect: driver off, nothing to terminate);\nshort-circuit protection on (SLAS510G 10.3.10). Output CM 1.35 V.\nSwapped-cable protection (review A4-01, maintainer decision 2026-12-21;\n  ADR-0016): R205 330R anti-surge 0603 (was 47R) and D206 BAT54S on\n  AUD_TX_HPL to AVDD/GND. RS-232 +-15 V on ring 1: <= 45 mA peak into\n  D206, not the codec pins. Open point: with the LDO off, that current\n  back-feeds AUD_AVDD_3V0 (bench: swapped SERIAL cable, codec off).\nFull scale 2.0 Vpp at 0 dB: 1.29 Vpp into 600R, 1.94 Vpp into 10k\n  (largest documented need 1.0 Vpp, FT-817 9600 bps: -6 dB DAC).\nC213 10u X7R 25 V: 1/(2pi x 10u x 930R) = 17 Hz into 600R; 1.5 Hz into 10k.\nR206 DNP 470R: mic-level pad. Fit R206 and make R205 4.7k (anti-surge\n  0603): 470/(4700+470) = -20.8 dB. C214 1n C0G + D201 at the jack."
 		(exclude_from_sim no)
 		(at 101.6 12.7 0)
 		(effects
@@ -5871,7 +5871,7 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/a1eb3332-853d-52c5-862e-837c5e6ff8ce"
 					(reference "#PWRaudio038")
 					(unit 1)))))
-	(text "RX (ADR-0012 D9): single-ended at the jack, ground-sensed differential\nat LINE1L. Signal: tip, D202, FB202, C215, R207 4k7, C216 220n C0G, R208,\nLINE1LP (C217). Sense: J901 sleeve (AUD_JACK_SLV) via JP203, R215, R213\n4k7, C218, R214, LINE1LM (C219). J901 sleeve reaches GND only through net\ntie JP204 at the jack (review A4-04). C215 returns to the sense point\nAUD_RX_SLV, D202 to the plane (review A4-03). Legs matched: 1 % R, 5 % C0G.\nD203/D204 clamp to AVDD and GND on the codec side of the 220n: 1.3 mA rms\nat 7.1 Vrms, 3.2 mA at +-15 V (48 mW in R207, 0603). R208/R214 1k (was\n100R, review A4-05): overshoot past AVDD+0.3 V now flows in the BAT54S,\nnot the codec; gain -0.3 dB both legs; 1k/1n = 159 kHz; noise 4 nV/rtHz.\nR215 0R fitted (review A4-02, compensation option): set it to the radio's\n  source impedance to balance the legs (D9 rejection depends on Rs).\nAttenuator U204 closes R210 560R to the sleeve: on -20.1 dB, Zin 5.2k;\noff (power-on) -2.2..-0.8 dB, Zin >= 25k; sense rejection ~15 dB\nwhile on (accepted). LED: (3.3-1.14 V)/330R = 6.5 mA; 3.9 mA at VOH 2.64 V\n/VF 1.35 V (> 3.0 mA max operate); R212 off. Corners: 220n x (5.7k+20k) =\n28 Hz; FB + 1n for VHF."
+	(text "RX (ADR-0012 D9): single-ended at the jack, ground-sensed differential\nat LINE1L. Signal: tip, D202, FB202, C215, R207 4k7, C216 220n C0G, R208,\nLINE1LP (C217). Sense: J901 sleeve (AUD_JACK_SLV) via JP203, R215, R213\n4k7, C218, R214, LINE1LM (C219). J901 sleeve reaches GND only through net\ntie JP204 at the jack (review A4-04). C215 returns to the sense point\nAUD_RX_SLV, D202 to the plane (review A4-03). Legs matched: 1 % R, 5 % C0G.\nD203/D204 clamp to AVDD and GND on the codec side of the 220n: 1.3 mA rms\nat 7.1 Vrms, 3.2 mA at +-15 V (48 mW in R207, 0603). R208/R214 1k (was\n100R, review A4-05): overshoot past AVDD+0.3 V now flows in the BAT54S,\nnot the codec; gain -0.3 dB both legs; 1k/1n = 159 kHz; noise 4 nV/rtHz.\nR215 0R fitted (review A4-02, maintainer decision 2026-12-21; ADR-0016):\n  set it to the radio's source impedance to balance the legs (D9\n  rejection depends on Rs).\nAttenuator U204 closes R210 560R to the sleeve: on -20.1 dB, Zin 5.2k;\noff (power-on) -2.2..-0.8 dB, Zin >= 25k; sense rejection ~15 dB\nwhile on (accepted). LED: (3.3-1.14 V)/330R = 6.5 mA; 3.9 mA at VOH 2.64 V\n/VF 1.35 V (> 3.0 mA max operate); R212 off. Corners: 220n x (5.7k+20k) =\n28 Hz; FB + 1n for VHF."
 		(exclude_from_sim no)
 		(at 147.32 226.06 0)
 		(effects
@@ -10337,7 +10337,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Variant-Note" "Fitted 0R; optional: set to the radio's source impedance (review A4-02)"
+		(property "Variant-Note" "Fitted 0R; optional: set to the radio's source impedance (review A4-02, maintainer decision 2026-12-21; ADR-0016)"
 			(at 332.74 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
