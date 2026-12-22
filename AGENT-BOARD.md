@@ -52,4 +52,3 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 121 | [docs(adr): ADR-0014 Rev A regulatory scope, proposed (#108)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/121) | 2026-12-18T17:21:29Z | — |
 | 123 | [fw: libFuzzer harness for protocol/config parsers; fix cfg_deserialize (#114 part 1)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/123) | 2026-12-18T17:04:41Z | — |
 | 120 | [ci(kicad): per-variant netlist check and DNP paste stripper (#112)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/120) | 2026-12-18T16:52:28Z | — |
-| 119 | [licensing: THIRD_PARTY_NOTICES generator, license texts, CC-BY-SA library convention (#113)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/119) | 2026-12-18T16:50:30Z | — |
