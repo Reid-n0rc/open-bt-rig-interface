@@ -17,26 +17,14 @@ jobs:
         with: {ref: dev}
       - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
         run: |
-          gh issue list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,assignees > /tmp/issues.json
-          gh pr list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,headRefOid > /tmp/prs.json
-      - env: {GH_REPO: '${{ github.repository }}', GH_TOKEN: '${{ github.token }}'}
-        run: |
-          python3 - <<'PY'
-          import json
-          issues=json.load(open('/tmp/issues.json')); prs=json.load(open('/tmp/prs.json'))
-          def names(x): return ', '.join(y['name'] for y in x['labels']) or '—'
-          def table(title, rows):
-              out=f'## {title}\n\n| # | Item | Updated | Labels |\n|---:|---|---|---|\n'
-              for x in rows: out+=f"| {x['number']} | [{x['title']}]({x['url']}) | {x.get('createdAt','—')} | {names(x)} |\n"
-              return out+'\n'
-          claims=[x for x in issues+prs if 'status:claimed' in [y['name'] for y in x['labels']]]
-          ready=[x for x in issues if 'agent-ready' in [y['name'] for y in x['labels']]]
-          review=[x for x in prs if 'status:needs-review' in [y['name'] for y in x['labels']]]
-          merged=json.loads(__import__('subprocess').check_output(['gh','pr','list','--repo',__import__('os').environ['GH_REPO'],'--state','merged','--limit','20','--json','number,title,url,labels,createdAt']))
-          with open('AGENT-BOARD.md','w') as f:
-              f.write('# Agent Board\n\nLive dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/\n\n')
-              f.write(table('Active Claims',claims)+table('Available Issues (agent-ready)',ready)+table('PRs Awaiting Review',review)+table('Recently Merged',merged))
-          PY
+          gh issue list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,updatedAt,assignees > /tmp/issues.json
+          gh pr list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,updatedAt,closingIssuesReferences,author,headRefName > /tmp/open-prs.json
+          gh pr list --repo "$GH_REPO" --state merged --limit 20 --json number,title,url,labels,createdAt,updatedAt,mergedAt > /tmp/merged-prs.json
+          mkdir -p /tmp/agent-claims
+          jq -r '.[] | select(any(.labels[]; .name == "status:claimed")) | .number' /tmp/issues.json | while read -r number; do
+            gh issue view "$number" --repo "$GH_REPO" --json comments > "/tmp/agent-claims/$number.json"
+          done
+          python3 tools/agent_dashboard/render_board.py /tmp/issues.json /tmp/open-prs.json /tmp/merged-prs.json /tmp/agent-claims AGENT-BOARD.md
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           cp AGENT-BOARD.md /tmp/AGENT-BOARD.md
