@@ -100,6 +100,29 @@ class RenderBoardTests(unittest.TestCase):
         self.assertNotIn("Task 9", recent)
         self.assertIn("Task 8", recent)
 
+    def test_generated_merge_does_not_reduce_recent_real_pr_count(self):
+        ordinary = [
+            item(
+                number,
+                [],
+                mergedAt=f"2026-12-{21 if number < 10 else 22}T{number:02}:00:00Z",
+                headRefName=f"docs/{number}",
+            )
+            for number in range(1, 21)
+        ]
+        generated = item(
+            99,
+            [],
+            mergedAt="2026-12-22T23:00:00Z",
+            headRefName="automation/agent-board",
+        )
+        board = render_board([], [], ordinary + [generated], now=NOW)
+        recent = board.split("## Recently Merged", 1)[1]
+        self.assertEqual(sum("[Task " in line for line in recent.splitlines()), 20)
+        self.assertIn("[Task 1]", recent)
+        self.assertIn("[Task 20]", recent)
+        self.assertNotIn("[Task 99]", recent)
+
 
 if __name__ == "__main__":
     unittest.main()
