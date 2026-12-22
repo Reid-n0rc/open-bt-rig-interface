@@ -5849,6 +5849,148 @@
 					(unit 1)))))
 	(wire
 		(pts
+			(xy 106.68 200.66)
+			(xy 106.68 198.12))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "e7a3704d-618e-5dd7-9bbb-97a8f5587a3c"))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 106.68 198.12 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6cd01593-8475-5a38-9af8-ff2da2731004")
+		(property "Reference" "#PWRmodule044"
+			(at 109.22 196.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 109.22 199.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 106.68 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 106.68 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 106.68 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "9163abb4-5bff-5732-a3eb-bee72dd0bac5"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/34f1916f-054b-52f4-a384-f3487773f1d7"
+					(reference "#PWRmodule044")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 106.68 208.28)
+			(xy 106.68 210.82))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "91aba8d9-1729-5e0e-acdc-1d884a669349"))
+	(symbol
+		(lib_id "power:GND")
+		(at 106.68 210.82 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "1bef6ad7-6835-5af6-8987-16d95879f706")
+		(property "Reference" "#PWRmodule045"
+			(at 109.22 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 109.22 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 106.68 210.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 106.68 210.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 106.68 210.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "7f6e0b5c-34b6-5062-bab1-80201af3f5cf"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/34f1916f-054b-52f4-a384-f3487773f1d7"
+					(reference "#PWRmodule045")
+					(unit 1)))))
+	(text "C110: USB return-path stitching cap (ADR-0017 rule 3).\nPlace within 3 mm of the USB_MCU via pair."
+		(exclude_from_sim no)
+		(at 86.36 220.98 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left top))
+		(uuid "ced7632f-5031-58f6-81bd-dba97c142ccc"))
+	(wire
+		(pts
 			(xy 234.95 233.68)
 			(xy 232.41 233.68))
 		(stroke
@@ -5865,8 +6007,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "6cd01593-8475-5a38-9af8-ff2da2731004")
-		(property "Reference" "#PWRmodule044"
+		(uuid "44fc2906-18c8-5927-8e32-664889fe85dc")
+		(property "Reference" "#PWRmodule046"
 			(at 232.41 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5906,11 +6048,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "9163abb4-5bff-5732-a3eb-bee72dd0bac5"))
+			(uuid "07d92e49-ae08-59f9-b919-17cb3b55a28d"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/34f1916f-054b-52f4-a384-f3487773f1d7"
-					(reference "#PWRmodule044")
+					(reference "#PWRmodule046")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5945,8 +6087,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "1bef6ad7-6835-5af6-8987-16d95879f706")
-		(property "Reference" "#PWRmodule045"
+		(uuid "a1982ab0-7198-573d-8721-7599c53090f6")
+		(property "Reference" "#PWRmodule047"
 			(at 292.1 196.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5988,11 +6130,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "7f6e0b5c-34b6-5062-bab1-80201af3f5cf"))
+			(uuid "92ba8441-a413-552b-8560-f0b418723eed"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/34f1916f-054b-52f4-a384-f3487773f1d7"
-					(reference "#PWRmodule045")
+					(reference "#PWRmodule047")
 					(unit 1)))))
 	(wire
 		(pts
@@ -8310,6 +8452,98 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/34f1916f-054b-52f4-a384-f3487773f1d7"
 					(reference "C109")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:C")
+		(at 106.68 204.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7289faed-42ee-54d4-995e-575aff0bff16")
+		(property "Reference" "C110"
+			(at 109.22 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "100n 50V X7R 0402"
+			(at 109.22 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 106.68 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KB5NNNC.do"
+			(at 106.68 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 106.68 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 106.68 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "CL05B104KB5NNNC"
+			(at 106.68 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "Murata"
+			(at 106.68 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "GCM155R71H104KE02J"
+			(at 106.68 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "70da25f6-8e09-5c4a-8c82-4bf23c77fd3c"))
+		(pin "2"
+			(uuid "7e55c65c-78a4-5ea1-b95f-c1f539e0a391"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/34f1916f-054b-52f4-a384-f3487773f1d7"
+					(reference "C110")
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")

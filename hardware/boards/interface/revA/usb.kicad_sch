@@ -10777,6 +10777,148 @@
 				(size 1.27 1.27))
 			(justify right bottom))
 		(uuid "63472035-bcb9-52f8-8542-25f11e03b39b"))
+	(wire
+		(pts
+			(xy 233.68 173.99)
+			(xy 233.68 171.45))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "57a35f29-4599-52a5-8cc6-26501fbfbf13"))
+	(symbol
+		(lib_id "power:+3V3")
+		(at 233.68 171.45 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "a96c09b1-1ab3-553f-819b-a60d69fb6c01")
+		(property "Reference" "#PWRusb083"
+			(at 236.22 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "+3V3"
+			(at 236.22 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 233.68 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 233.68 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 233.68 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "a85218a5-86f3-5961-830d-913cb3047e12"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
+					(reference "#PWRusb083")
+					(unit 1)))))
+	(wire
+		(pts
+			(xy 233.68 181.61)
+			(xy 233.68 184.15))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "0c283b53-a216-538a-9a22-66e19fe93117"))
+	(symbol
+		(lib_id "power:GND")
+		(at 233.68 184.15 0.0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "cb591687-d43c-5f00-9e16-963bbf63d86f")
+		(property "Reference" "#PWRusb084"
+			(at 236.22 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 236.22 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 233.68 184.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 233.68 184.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 233.68 184.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "42c56421-2e37-5d70-9b8c-48bd51998c88"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
+					(reference "#PWRusb084")
+					(unit 1)))))
+	(text "C420: return-path stitching cap (ADR-0017 rule 3).\nLayout: within 3 mm of the USB_MCU via pair near the hub."
+		(exclude_from_sim no)
+		(at 241.3 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left top))
+		(uuid "b7d52b85-cd46-5159-a971-79d26163a89d"))
 	(text "FIRMWARE NOTES (pass-1 review; no circuit change)\nU3-01: firmware sets the hub's SELF_BUS_PWR (CFG1 bit 7) to self-powered on vehicle, radio DC or charger power, bus-powered only on USB-host\n  power; reload the hub (HUB_RESET_N cycle) on a source change. Bench: per-radio bMaxPower (#115).\nU3-06: SMBus load order: release HUB_RESET_N, retry on NACK, write the full register table (SMBus defaults are 00h, VID/PID included), keep\n  CFG2.DYNAMIC = 0 (pin 17 stays SUSP_IND), set STCD.USB_ATTACH = 1 last; I2C <= 100 kHz while the hub is out of reset.\nU3-09: VBUS_DET (R416/R417) and CHG_DET (R412/R413) can be live while 3.3 V < 3.0 V (start-up, variant M crank reset); the dividers limit\n  the clamp current to about 50 uA. Accepted.\nU3-11: radio VBUS off: RADIO_VBUS_EN low, then RADIO_5V_EN low; on: the reverse (else the U406 reverse-voltage comparator latches FAULT). A\n  VBUS-sensing radio re-enumerates after host suspend: document it for users."
 		(exclude_from_sim no)
 		(at 142.24 262.89 0)
@@ -18280,5 +18422,97 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
 					(reference "R437")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:C")
+		(at 233.68 177.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6234243b-279e-59e1-80f4-a50507c936df")
+		(property "Reference" "C420"
+			(at 236.22 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "100n 16V"
+			(at 236.22 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 233.68 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor"
+			(at 233.68 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 233.68 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Murata"
+			(at 233.68 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 233.68 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "TDK"
+			(at 233.68 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "C1005X7R1C104K050BC"
+			(at 233.68 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "979beb7c-bcef-51c8-b69a-94b34b25c92b"))
+		(pin "2"
+			(uuid "22532b37-469c-5746-903d-a38a9ad9112c"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
+					(reference "C420")
 					(unit 1)))))
 	(embedded_fonts no))
