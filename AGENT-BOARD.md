@@ -6,13 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-| 66 | [Hardware: radio module schematic (ESP32-S3-MINI-1-N8, strapping, UART0 header, antenna keep-out)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/66) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:55Z | hardware, status:claimed |
-| 67 | [Hardware: audio schematic (TLV320AIC3104, SM-LP-5001E transformers fitted on M / 0 Ω bypass on R, LDOs)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/67) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:56Z | hardware, status:claimed |
-| 68 | [Hardware: SERIAL jack and PTT schematic (MAX14778, TRS3221E, PhotoMOS PTT, supervisor, ring-2 3.3 V output)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/68) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:57Z | hardware, status:claimed |
-| 69 | [Hardware: USB routing schematic (USB2422 hub, TS3USB221A switches, USB-C sink, radio USB with VBUS blocked, optional ADuM4160)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/69) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:58Z | hardware, status:claimed |
-| 70 | [Hardware: shared 3.3 V core and 2.304 MHz clock schematic (LMR43620MC3RPERQ1, 18.432 MHz ÷ 8)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/70) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:59Z | hardware, power, status:claimed |
-| 71 | [Hardware: variant R power input schematic (fuse, TPS2121 mux, USB-C VBUS)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/71) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:15:00Z | hardware, power, status:claimed |
-| 72 | [Hardware: variant M power input schematic (automotive chain, LM74800-Q1, filter, TPS3710)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/72) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:15:02Z | hardware, power, status:claimed |
+
 
 ## Available Issues (agent-ready)
 
