@@ -4531,6 +4531,70 @@
       "kind": "datasheet",
       "file": "ti-tlv803e-ds.pdf",
       "retrieved": "2026-12-21"
+    },
+    {
+      "id": "diodes-b0530ws-ds",
+      "title": "B0530WS surface-mount Schottky barrier rectifier datasheet (DS30249)",
+      "publisher": "Diodes Incorporated",
+      "url": "https://www.diodes.com/assets/Datasheets/B0530WS.pdf",
+      "used_in": [
+        "hardware/lib/pinmaps/B0530WS-7-F.csv"
+      ],
+      "kind": "datasheet",
+      "file": "diodes-b0530ws-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "masach-ms206-10-ds",
+      "title": "MS206-10* drawn-seamless EMI/RFI shield (MS206-10F frame, MS206-10C cover) drawing and footprint",
+      "publisher": "Masach Tech Ltd.",
+      "url": "https://www.masach.com/media/catalog/product/file/MS206-10.pdf",
+      "used_in": [
+        "hardware/boards/interface/revA/core_clock.kicad_sch",
+        "hardware/lib/footprints/obri.pretty/Shield_Frame_Masach_MS206-10F_Wurth_3670206_17.8x20.6mm.kicad_mod",
+        "hardware/lib/pinmaps/MS206-10F.csv"
+      ],
+      "kind": "datasheet",
+      "file": "masach-ms206-10-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "wurth-3670206-ds",
+      "title": "WE-SHC two-piece seamless shielding cabinet 3670206 (cover 3671206) datasheet, rev 002.000",
+      "publisher": "Würth Elektronik",
+      "url": "https://www.we-online.com/components/products/datasheet/3670206.pdf",
+      "used_in": [
+        "hardware/lib/footprints/obri.pretty/Shield_Frame_Masach_MS206-10F_Wurth_3670206_17.8x20.6mm.kicad_mod",
+        "hardware/lib/pinmaps/MS206-10F.csv"
+      ],
+      "kind": "datasheet",
+      "file": "wurth-3670206-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "wurth-744231091-ds",
+      "title": "WE-CNSW SMT common mode line filter 744231091 (0805) datasheet, rev 005.010",
+      "publisher": "Würth Elektronik",
+      "url": "https://www.we-online.com/components/products/datasheet/744231091.pdf",
+      "used_in": [
+        "hardware/boards/interface/revA/usb.kicad_sch",
+        "hardware/lib/pinmaps/744231091.csv"
+      ],
+      "kind": "datasheet",
+      "file": "wurth-744231091-ds.pdf",
+      "retrieved": "2026-12-21"
+    },
+    {
+      "id": "murata-dlw21sn-ds",
+      "title": "DLW21SN_SQ2 chip common mode choke coil reference specification JEFL243C-0003X-01",
+      "publisher": "Murata",
+      "url": "https://pim.murata.com/asset/pim4/commonModeChokeCoilCommonModeNoiseFilter/EFLC0003_PDF_COMMONMODECHOKECOILCOMMONMODENOISEFILTER",
+      "used_in": [
+        "hardware/lib/pinmaps/744231091.csv"
+      ],
+      "kind": "datasheet",
+      "file": "murata-dlw21sn-ds.pdf",
+      "retrieved": "2026-12-21"
     }
   ]
 }

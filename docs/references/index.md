@@ -441,6 +441,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-12-21; SHA-256 `…`
 - Cited in: [`hardware/lib/pinmaps/1N5819HW-7-F.csv`](../../hardware/lib/pinmaps/1N5819HW-7-F.csv)
 
+### diodes-b0530ws-ds
+
+**B0530WS surface-mount Schottky barrier rectifier datasheet (DS30249)** (Diodes Incorporated, datasheet)
+
+- Local copy: [cache/diodes-b0530ws-ds.pdf](cache/diodes-b0530ws-ds.pdf)
+- Original: <https://www.diodes.com/assets/Datasheets/B0530WS.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/B0530WS-7-F.csv`](../../hardware/lib/pinmaps/B0530WS-7-F.csv)
+
 ### diodes-bat54-ds
 
 **BAT54/A/C/S Schottky barrier diodes datasheet (DS11005)** (Diodes Incorporated, datasheet)
@@ -1789,6 +1798,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `8f13f4d9000d6a4e…`
 - Cited in: [`docs/research/power-automotive.md`](../../docs/research/power-automotive.md)
 
+### masach-ms206-10-ds
+
+**MS206-10* drawn-seamless EMI/RFI shield (MS206-10F frame, MS206-10C cover) drawing and footprint** (Masach Tech Ltd., datasheet)
+
+- Local copy: [cache/masach-ms206-10-ds.pdf](cache/masach-ms206-10-ds.pdf)
+- Original: <https://www.masach.com/media/catalog/product/file/MS206-10.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/boards/interface/revA/core_clock.kicad_sch`](../../hardware/boards/interface/revA/core_clock.kicad_sch), [`hardware/lib/footprints/obri.pretty/Shield_Frame_Masach_MS206-10F_Wurth_3670206_17.8x20.6mm.kicad_mod`](../../hardware/lib/footprints/obri.pretty/Shield_Frame_Masach_MS206-10F_Wurth_3670206_17.8x20.6mm.kicad_mod), [`hardware/lib/pinmaps/MS206-10F.csv`](../../hardware/lib/pinmaps/MS206-10F.csv)
+
 ### mchp-ds00006186
 
 **Automotive Cold Crank/Load Dump Standards: Basic Introduction (DS00006186A, Sept 2025; reproduces ISO 16750-2:2023 levels)** (Microchip Technology, app-note)
@@ -1950,6 +1968,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-9104_PDF_INDUCTOR>
 - Retrieved: 2026-12-21; SHA-256 `…`
 - Cited in: [`hardware/boards/interface/revA/core_clock.kicad_sch`](../../hardware/boards/interface/revA/core_clock.kicad_sch), [`hardware/boards/interface/revA/power_in_M.kicad_sch`](../../hardware/boards/interface/revA/power_in_M.kicad_sch), [`hardware/lib/footprints/obri.pretty/L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm.kicad_mod`](../../hardware/lib/footprints/obri.pretty/L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm.kicad_mod), [`hardware/lib/pinmaps/DFE322520FD-2R2M.csv`](../../hardware/lib/pinmaps/DFE322520FD-2R2M.csv)
+
+### murata-dlw21sn-ds
+
+**DLW21SN_SQ2 chip common mode choke coil reference specification JEFL243C-0003X-01** (Murata, datasheet)
+
+- Local copy: [cache/murata-dlw21sn-ds.pdf](cache/murata-dlw21sn-ds.pdf)
+- Original: <https://pim.murata.com/asset/pim4/commonModeChokeCoilCommonModeNoiseFilter/EFLC0003_PDF_COMMONMODECHOKECOILCOMMONMODENOISEFILTER>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/pinmaps/744231091.csv`](../../hardware/lib/pinmaps/744231091.csv)
 
 ### murata-dlw5btm-ds
 
@@ -2980,6 +3007,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Retrieved: 2026-09-24; SHA-256 `a77b416edfb9d19f…`
 - Cited in: [`docs/research/host-compatibility.md`](../../docs/research/host-compatibility.md)
 
+### wurth-3670206-ds
+
+**WE-SHC two-piece seamless shielding cabinet 3670206 (cover 3671206) datasheet, rev 002.000** (Würth Elektronik, datasheet)
+
+- Local copy: [cache/wurth-3670206-ds.pdf](cache/wurth-3670206-ds.pdf)
+- Original: <https://www.we-online.com/components/products/datasheet/3670206.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/lib/footprints/obri.pretty/Shield_Frame_Masach_MS206-10F_Wurth_3670206_17.8x20.6mm.kicad_mod`](../../hardware/lib/footprints/obri.pretty/Shield_Frame_Masach_MS206-10F_Wurth_3670206_17.8x20.6mm.kicad_mod), [`hardware/lib/pinmaps/MS206-10F.csv`](../../hardware/lib/pinmaps/MS206-10F.csv)
+
 ### wurth-61400416021-ds
 
 **WR-COM USB 2.0 type A horizontal receptacle 61400416021 datasheet (rev. 002.000, 2022-09-22)** (Würth Elektronik, datasheet)
@@ -2988,6 +3024,15 @@ Local copies are in `cache/` (gitignored). Run `python3 tools/refs/refs.py fetch
 - Original: <https://www.we-online.com/components/products/datasheet/61400416021.pdf>
 - Retrieved: 2026-12-21; SHA-256 `…`
 - Cited in: [`hardware/lib/pinmaps/61400416021.csv`](../../hardware/lib/pinmaps/61400416021.csv)
+
+### wurth-744231091-ds
+
+**WE-CNSW SMT common mode line filter 744231091 (0805) datasheet, rev 005.010** (Würth Elektronik, datasheet)
+
+- Local copy: [cache/wurth-744231091-ds.pdf](cache/wurth-744231091-ds.pdf)
+- Original: <https://www.we-online.com/components/products/datasheet/744231091.pdf>
+- Retrieved: 2026-12-21; SHA-256 `…`
+- Cited in: [`hardware/boards/interface/revA/usb.kicad_sch`](../../hardware/boards/interface/revA/usb.kicad_sch), [`hardware/lib/pinmaps/744231091.csv`](../../hardware/lib/pinmaps/744231091.csv)
 
 ### xiegu-x6100-um
 
