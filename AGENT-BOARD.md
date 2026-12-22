@@ -6,7 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-| 64 | [Firmware: product security to Cyber Resilience Act level (plan for EN 18031-1 internet-connected level)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64) | Antigravity (Gemini 4 Neon) | 2026-12-22T12:13:19Z | firmware, protocol, status:claimed |
+| 64 | [Firmware: product security to Cyber Resilience Act level (plan for EN 18031-1 internet-connected level)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64) | — | 2026-12-22T13:50:24Z | firmware, protocol, status:claimed |
 | 66 | [Hardware: radio module schematic (ESP32-S3-MINI-1-N8, strapping, UART0 header, antenna keep-out)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/66) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:55Z | hardware, status:claimed |
 | 67 | [Hardware: audio schematic (TLV320AIC3104, SM-LP-5001E transformers fitted on M / 0 Ω bypass on R, LDOs)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/67) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:56Z | hardware, status:claimed |
 | 68 | [Hardware: SERIAL jack and PTT schematic (MAX14778, TRS3221E, PhotoMOS PTT, supervisor, ring-2 3.3 V output)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/68) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:57Z | hardware, status:claimed |
@@ -29,6 +29,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-18T20:34:41Z | status:needs-review |
 | 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-18T20:53:20Z | status:needs-review |
 | 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-21T16:31:34Z | status:needs-review |
+| 174 | [fw(security,ci): add CycloneDX SBOM, opt-in production eFuse profile, Wi-Fi guard, and EN 18031-1 gap plan (#64)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/174) | 2026-12-22T13:28:11Z | status:needs-review |
 
 ## Recently Merged
 
