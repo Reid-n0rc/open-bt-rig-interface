@@ -14,6 +14,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 68 | [Hardware: SERIAL jack and PTT schematic (MAX14778, TRS3221E, PhotoMOS PTT, supervisor, ring-2 3.3 V output)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/68) | 2026-09-25T14:23:53Z | hardware, status:claimed |
 | 67 | [Hardware: audio schematic (TLV320AIC3104, SM-LP-5001E transformers fitted on M / 0 Ω bypass on R, LDOs)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/67) | 2026-09-25T14:23:52Z | hardware, status:claimed |
 | 66 | [Hardware: radio module schematic (ESP32-S3-MINI-1-N8, strapping, UART0 header, antenna keep-out)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/66) | 2026-09-25T14:23:50Z | hardware, status:claimed |
+| 64 | [Firmware: product security to Cyber Resilience Act level (plan for EN 18031-1 internet-connected level)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64) | 2026-09-25T14:06:50Z | firmware, protocol, status:claimed |
 
 ## Available Issues (agent-ready)
 
