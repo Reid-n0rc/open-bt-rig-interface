@@ -35,6 +35,14 @@ revised to match.
    vehicle supply); ADR-0011 (#124) budgets it.
 6. D-3 (SN6505B) and D-5 (transformer soldering) are moot.
 
+## Maintainer review of the revision (2026-12-22)
+
+- **Audio coupling (Decisions 8 and 9):** accepted as written. REQ-AUD-010
+  is lowered to **2.0 Vpp** (covers every documented radio; the largest
+  need is 1.0 Vpp).
+- **`5V_RADIO`:** on USB-C power it is 3.65–4.5 V, not 4.75 V (ADR-0011
+  review); the radio USB port is guaranteed on vehicle or radio DC power.
+
 ## New in this revision (for maintainer review)
 
 Design choices made here that the maintainer has not picked:
