@@ -636,11 +636,10 @@ class CopperLockAndLayerViaTests(BaseFixtureTestCase):
         self.assertTrue(any("AUD_IN" in e and "via" in e and "11" in e for e in lock_errs), lock_errs)
 
     def test_l1_only_classes_reject_non_f_cu_tracks_and_arcs(self):
-        # SW_BUCK (2), CLK_18M432 (3), USB_D+ (4), AUD_IN (6)
+        # SW_BUCK (2), CLK_18M432 (3), AUD_IN (6) are L1-only (F.Cu)
         for net_id, net_name, cls in (
             (2, "SW_BUCK", "CRIT_SW"),
             (3, "CLK_18M432", "CRIT_CLK"),
-            (4, "USB_D+", "CRIT_USB"),
             (6, "AUD_IN", "CRIT_AUDIO"),
         ):
             for kind, item in (
@@ -655,13 +654,215 @@ class CopperLockAndLayerViaTests(BaseFixtureTestCase):
                     self.assertIn(cls, lv_errs[0])
                     self.assertIn("F.Cu", lv_errs[0])
 
-    def test_crit_usb_via_is_forbidden_even_when_locked(self):
-        lock_errs, lv_errs = self.check_copper([via_sexpr((22, 23), net=4, locked="yes")])
+    def test_clk_mclk_layer_exception_adr0016_d11(self):
+        nets = DEFAULT_NETS + [
+            (10, "CLK_MCLK"),
+            (11, "/core_clock/CLK_MCLK"),
+            (12, "CLK_SYNC"),
+        ]
+        pro = {
+            "net_settings": {
+                "netclass_patterns": [
+                    {"pattern": "CLK_*", "netclass": "CRIT_CLK"},
+                    {"pattern": "*/CLK_*", "netclass": "CRIT_CLK"},
+                ],
+            }
+        }
+        # CLK_MCLK and hierarchical /core_clock/CLK_MCLK pass on F.Cu and In2.Cu
+        ok_copper = [
+            segment_sexpr((1, 1), (5, 1), net=10, layer="F.Cu", locked="yes"),
+            segment_sexpr((5, 1), (10, 1), net=10, layer="In2.Cu", locked="yes"),
+            arc_sexpr((10, 1), (11, 2), (12, 1), net=11, layer="In2.Cu", locked="yes"),
+            segment_sexpr((12, 1), (15, 1), net=11, layer="F.Cu", locked="yes"),
+        ]
+        tree = ccl.parse_sexpr(build_pcb(nets=nets, copper=ok_copper))
+        parsed_nets = ccl.parse_pcb_nets(tree)
+        crit = ccl.resolve_crit_net_classes(parsed_nets, pro)
+        lock_errs, lv_errs = ccl.check_copper_items(tree, parsed_nets, crit)
+        self.assertEqual(lock_errs, [])
+        self.assertEqual(lv_errs, [])
+
+        # CLK_MCLK fails on In1.Cu and B.Cu; CLK_SYNC still fails on In2.Cu
+        for net_id, net_name, bad_layer, expected_hint in (
+            (10, "CLK_MCLK", "In1.Cu", "F.Cu or In2.Cu"),
+            (10, "CLK_MCLK", "B.Cu", "F.Cu or In2.Cu"),
+            (11, "/core_clock/CLK_MCLK", "B.Cu", "F.Cu or In2.Cu"),
+            (12, "CLK_SYNC", "In2.Cu", "F.Cu"),
+        ):
+            with self.subTest(net=net_name, layer=bad_layer):
+                tree = ccl.parse_sexpr(
+                    build_pcb(
+                        nets=nets,
+                        copper=[segment_sexpr((1, 1), (5, 1), net=net_id, layer=bad_layer, locked="yes")],
+                    )
+                )
+                parsed_nets = ccl.parse_pcb_nets(tree)
+                crit = ccl.resolve_crit_net_classes(parsed_nets, pro)
+                lock_errs, lv_errs = ccl.check_copper_items(tree, parsed_nets, crit)
+                self.assertEqual(lock_errs, [])
+                self.assertEqual(len(lv_errs), 1, lv_errs)
+                self.assertIn(net_name, lv_errs[0])
+                self.assertIn(expected_hint, lv_errs[0])
+
+        # Class-scoped exception: CLK_MCLK in BOTH CRIT_CLK and CRIT_USB intersects
+        # {"F.Cu", "In2.Cu"} & {"F.Cu", "B.Cu"} = {"F.Cu"} only!
+        pro_dual = {
+            "net_settings": {
+                "netclass_assignments": {
+                    "CLK_MCLK": ["CRIT_CLK", "CRIT_USB"],
+                }
+            }
+        }
+        for layer, should_pass in (("F.Cu", True), ("In2.Cu", False), ("B.Cu", False)):
+            with self.subTest(dual_layer=layer):
+                tree = ccl.parse_sexpr(
+                    build_pcb(
+                        nets=nets,
+                        copper=[segment_sexpr((1, 1), (5, 1), net=10, layer=layer, locked="yes")],
+                    )
+                )
+                parsed_nets = ccl.parse_pcb_nets(tree)
+                crit = ccl.resolve_crit_net_classes(parsed_nets, pro_dual)
+                lock_errs, lv_errs = ccl.check_copper_items(tree, parsed_nets, crit)
+                self.assertEqual(lock_errs, [])
+                if should_pass:
+                    self.assertEqual(lv_errs, [])
+                else:
+                    self.assertEqual(len(lv_errs), 1, lv_errs)
+                    self.assertIn("must be on F.Cu", lv_errs[0])
+                    self.assertNotIn("In2.Cu", lv_errs[0].split("must be on", 1)[1])
+
+    def test_crit_usb_outer_layers_allowed_and_inner_layers_rejected_adr0017(self):
+        # F.Cu and B.Cu allowed for CRIT_USB segments and arcs
+        ok_items = [
+            segment_sexpr((1, 1), (5, 1), net=4, layer="F.Cu", locked="yes"),
+            segment_sexpr((5, 1), (10, 1), net=4, layer="B.Cu", locked="yes"),
+            arc_sexpr((1, 2), (3, 3), (5, 2), net=5, layer="F.Cu", locked="yes"),
+            arc_sexpr((5, 2), (7, 3), (10, 2), net=5, layer="B.Cu", locked="yes"),
+        ]
+        lock_errs, lv_errs = self.check_copper(ok_items)
+        self.assertEqual(lock_errs, [])
+        self.assertEqual(lv_errs, [])
+
+        # In1.Cu and In2.Cu rejected for CRIT_USB segments and arcs
+        for bad_layer in ("In1.Cu", "In2.Cu"):
+            for kind, item in (
+                ("segment", segment_sexpr((1, 1), (5, 1), net=4, layer=bad_layer, locked="yes")),
+                ("arc", arc_sexpr((1, 1), (3, 2), (5, 1), net=5, layer=bad_layer, locked="yes")),
+            ):
+                with self.subTest(layer=bad_layer, kind=kind):
+                    lock_errs, lv_errs = self.check_copper([item])
+                    self.assertEqual(lock_errs, [])
+                    self.assertEqual(len(lv_errs), 1, lv_errs)
+                    self.assertIn("CRIT_USB", lv_errs[0])
+                    self.assertIn("F.Cu or B.Cu", lv_errs[0])
+
+    def test_crit_usb_paired_vias_adr0017(self):
+        nets = DEFAULT_NETS + [
+            (10, "USB_MCU_DP"),
+            (11, "USB_MCU_DN"),
+            (12, "/usb/USB_HUB_DP"),
+            (13, "/usb/USB_HUB_DN"),
+            (14, "USB_SINGLE"),
+            (15, "USB_ORPHAN_DP"),
+        ]
+        pro = {
+            "net_settings": {
+                "netclass_patterns": [
+                    {"pattern": "USB_*", "netclass": "CRIT_USB"},
+                    {"pattern": "/usb/USB_*", "netclass": "CRIT_USB"},
+                ],
+            }
+        }
+
+        def run(items):
+            tree = ccl.parse_sexpr(build_pcb(nets=nets, copper=items))
+            parsed_nets = ccl.parse_pcb_nets(tree)
+            crit = ccl.resolve_crit_net_classes(parsed_nets, pro)
+            return ccl.check_copper_items(tree, parsed_nets, crit)
+
+        # 1) Matched locked _DP/_DN, hierarchical _DP/_DN, and +/- vias pass
+        lock_errs, lv_errs = run([
+            via_sexpr((10, 10), net=10, locked="yes"),
+            via_sexpr((10, 11), net=11, locked="yes"),
+            via_sexpr((20, 10), net=12, locked="yes"),
+            via_sexpr((20, 11), net=13, locked="yes"),
+            via_sexpr((30, 10), net=4, locked="yes"),
+            via_sexpr((30, 11), net=5, locked="yes"),
+        ])
+        self.assertEqual(lock_errs, [])
+        self.assertEqual(lv_errs, [])
+
+        # 2) Paired counts but one via unlocked fails on lock
+        lock_errs, lv_errs = run([
+            via_sexpr((10, 10), net=10, locked=None),
+            via_sexpr((10, 11), net=11, locked="yes"),
+        ])
+        self.assertEqual(len(lock_errs), 1, lock_errs)
+        self.assertIn("USB_MCU_DP", lock_errs[0])
+        self.assertEqual(lv_errs, [])
+
+        # 3) Unpaired 1 vs 0 fails (reported once)
+        lock_errs, lv_errs = run([via_sexpr((10, 10), net=10, locked="yes")])
         self.assertEqual(lock_errs, [])
         self.assertEqual(len(lv_errs), 1, lv_errs)
-        self.assertIn("USB_D+", lv_errs[0])
-        self.assertIn("CRIT_USB", lv_errs[0])
-        self.assertIn("via", lv_errs[0].lower())
+        self.assertIn("USB_MCU_DP", lv_errs[0])
+        self.assertIn("USB_MCU_DN", lv_errs[0])
+
+        # 4) Unpaired 2 vs 1 fails (reported ONCE, not duplicated for both sides)
+        lock_errs, lv_errs = run([
+            via_sexpr((10, 10), net=10, locked="yes"),
+            via_sexpr((12, 10), net=10, locked="yes"),
+            via_sexpr((10, 11), net=11, locked="yes"),
+        ])
+        self.assertEqual(lock_errs, [])
+        self.assertEqual(len(lv_errs), 1, lv_errs)
+        self.assertIn("USB_MCU_DP", lv_errs[0])
+        self.assertIn("USB_MCU_DN", lv_errs[0])
+
+        # 5) Non-pair CRIT_USB net name with a via fails
+        lock_errs, lv_errs = run([via_sexpr((15, 15), net=14, locked="yes")])
+        self.assertEqual(lock_errs, [])
+        self.assertEqual(len(lv_errs), 1, lv_errs)
+        self.assertIn("USB_SINGLE", lv_errs[0])
+        self.assertIn("partner", lv_errs[0].lower())
+
+        # 6) Partner net absent from board fails
+        lock_errs, lv_errs = run([via_sexpr((16, 16), net=15, locked="yes")])
+        self.assertEqual(lock_errs, [])
+        self.assertEqual(len(lv_errs), 1, lv_errs)
+        self.assertIn("USB_ORPHAN_DP", lv_errs[0])
+        self.assertIn("USB_ORPHAN_DN", lv_errs[0])
+
+    def test_usb_partner_net_p_n_suffix_and_negative_cases(self):
+        self.assertEqual(ccl._usb_partner_net("/module/USB_D_P"), "/module/USB_D_N")
+        self.assertEqual(ccl._usb_partner_net("/module/USB_D_N"), "/module/USB_D_P")
+        self.assertIsNone(ccl._usb_partner_net("USB_DN_TEST"))
+        self.assertIsNone(ccl._usb_partner_net("USB_DP_AUX"))
+
+        nets = DEFAULT_NETS + [
+            (20, "/module/USB_D_P"),
+            (21, "/module/USB_D_N"),
+        ]
+        pro = {
+            "net_settings": {
+                "netclass_patterns": [{"pattern": "/module/USB_D_*", "netclass": "CRIT_USB"}]
+            }
+        }
+        tree = ccl.parse_sexpr(
+            build_pcb(
+                nets=nets,
+                copper=[
+                    via_sexpr((10, 10), net=20, locked="yes"),
+                    via_sexpr((10, 11), net=21, locked="yes"),
+                ],
+            )
+        )
+        parsed_nets = ccl.parse_pcb_nets(tree)
+        crit = ccl.resolve_crit_net_classes(parsed_nets, pro)
+        lock_errs, lv_errs = ccl.check_copper_items(tree, parsed_nets, crit)
+        self.assertEqual(lock_errs, [])
+        self.assertEqual(lv_errs, [])
 
     def test_vias_allowed_on_sw_clk_audio_hv_ptt(self):
         lock_errs, lv_errs = self.check_copper([
@@ -1176,6 +1377,273 @@ class ManifestAndCliTests(BaseFixtureTestCase):
         code, out = self.run_cli()
         self.assertEqual(code, 1)
         self.assertIn("abc", out)
+
+    def test_vacuous_pass_guard_rejects_routed_non_crit_with_zero_crit_copper(self):
+        # Routed GPIO1 track + footprints on CRIT_* nets + 0 CRIT_* copper must FAIL
+        non_crit_only = [
+            segment_sexpr((50, 50), (55, 50), net=9, layer="B.Cu", locked=None),
+        ]
+        self.write_project(pcb_text=build_pcb(copper=non_crit_only))
+        code, out = self.run_cli()
+        self.assertEqual(code, 1)
+        self.assertIn("zero CRIT_* copper", out)
+
+        # --write must also refuse to write manifest on vacuous routing
+        code_w, out_w = self.run_cli("--write")
+        self.assertEqual(code_w, 1)
+        self.assertIn("zero CRIT_* copper", out_w)
+        self.assertFalse((self.root / LOCK_REL).exists())
+
+    def test_vacuous_pass_guard_empty_crit_nets_unrecognized_format_and_unmatched_patterns(self):
+        # (a) Unrecognized net format (pcb_nets == {}) with routed copper MUST fail
+        unrecognized_pcb = (
+            '(kicad_pcb (version 20260206)\n'
+            + stackup_sexpr()
+            + '\t(segment (start 1 1) (end 5 1) (width 0.25) (layer "F.Cu") (net_v99 "SW_BUCK"))\n'
+            + keepout_zone()
+            + ')\n'
+        )
+        self.write_project(pcb_text=unrecognized_pcb, pro_data={"net_settings": {}})
+        code, out = self.run_cli()
+        self.assertEqual(code, 1)
+        self.assertIn("0 parsed PCB nets", out)
+        code_w, _ = self.run_cli("--write")
+        self.assertEqual(code_w, 1)
+        self.assertFalse((self.root / LOCK_REL).exists())
+
+        # (b) .kicad_pro defines CRIT_* patterns/classes matching 0 PCB nets, with routed copper -> MUST fail
+        pro_unmatched = {
+            "net_settings": {
+                "classes": [{"name": "Default"}, {"name": "CRIT_USB"}],
+                "netclass_patterns": [{"pattern": "NO_SUCH_NET_*", "netclass": "CRIT_USB"}],
+            }
+        }
+        routed_pcb = build_pcb(
+            nets=[(0, ""), (1, "GND"), (9, "GPIO1")],
+            footprints=[
+                footprint_sexpr("U100", locked="yes", props={"LayoutLock": "yes"}),
+            ],
+            copper=[segment_sexpr((50, 50), (55, 50), net=9, layer="B.Cu", locked=None)],
+        )
+        self.write_project(pcb_text=routed_pcb, pro_data=pro_unmatched)
+        code, out = self.run_cli()
+        self.assertEqual(code, 1)
+        self.assertIn("0 PCB nets resolved to CRIT_*", out)
+        code_w, _ = self.run_cli("--write")
+        self.assertEqual(code_w, 1)
+        self.assertFalse((self.root / LOCK_REL).exists())
+
+    def test_drc_unrouted_enforced_on_routed_board_with_zero_crit_copper(self):
+        # Routed non-critical track + 0 CRIT_* copper + DRC reporting unrouted CRIT_*
+        # must FAIL on unrouted CRIT_* (NOT mark DRC as pre-layout!).
+        drc = {"unconnected_items": [{"items": [{"description": "Pad 1 [USB_D+] of U400"}]}]}
+        non_crit_only = [segment_sexpr((50, 50), (55, 50), net=9, layer="B.Cu", locked=None)]
+        self.write_project(pcb_text=build_pcb(copper=non_crit_only), drc_data=drc)
+        code, out = self.run_cli("--summary", str(self.summary))
+        self.assertEqual(code, 1)
+        self.assertIn("unrouted critical net 'USB_D+'", out)
+        self.assertNotIn("pre-layout", out.lower())
+
+    def test_kicad10_synthetic_ids_are_negative_and_do_not_collide_with_legacy_ids(self):
+        # Mixed board: KiCad 10 inline net "USB_MCU_DP" gets negative synthetic ID,
+        # so legacy `(net 1)` without a top-level `(net 1 ...)` does NOT resolve to "USB_MCU_DP",
+        # and `(net 0)` returns None (not "").
+        pcb = (
+            '(kicad_pcb (version 20260206)\n'
+            + stackup_sexpr()
+            + '\t(net 0 "")\n'
+            + '\t(segment (start 1 1) (end 5 1) (width 0.25) (layer "F.Cu") (net "USB_MCU_DP") (locked yes))\n'
+            + '\t(segment (start 1 2) (end 5 2) (width 0.25) (layer "F.Cu") (net 1))\n'
+            + '\t(segment (start 1 3) (end 5 3) (width 0.25) (layer "F.Cu") (net 0))\n'
+            + '\t(segment (start 1 4) (end 5 4) (width 0.25) (layer "F.Cu") (net -1))\n'
+            + keepout_zone()
+            + ')\n'
+        )
+        tree = ccl.parse_sexpr(pcb)
+        nets = ccl.parse_pcb_nets(tree)
+        synth_ids = [k for k, v in nets.items() if v == "USB_MCU_DP"]
+        self.assertEqual(len(synth_ids), 1)
+        self.assertLess(synth_ids[0], 0)
+        segs = ccl.children(tree, "segment")
+        self.assertEqual(ccl._resolve_node_net(segs[0], nets), "USB_MCU_DP")
+        self.assertIsNone(ccl._resolve_node_net(segs[1], nets))
+        self.assertIsNone(ccl._resolve_node_net(segs[2], nets))
+        self.assertIsNone(ccl._resolve_node_net(segs[3], nets))
+
+    def test_kicad10_empty_net_excluded_and_returns_none(self):
+        pcb = (
+            '(kicad_pcb (version 20260206)\n'
+            + stackup_sexpr()
+            + '\t(footprint "obri:P" (locked yes) (layer "F.Cu") (at 5 5 0)\n'
+            + '\t\t(property "Reference" "U1" (at 0 0) (layer "F.SilkS"))\n'
+            + '\t\t(pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net ""))\n'
+            + '\t)\n'
+            + '\t(segment (start 1 1) (end 5 1) (width 0.25) (layer "F.Cu") (net ""))\n'
+            + '\t(zone (net "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (name "KEEPOUT_ANTENNA") (locked yes) '
+            + '(keepout (tracks not_allowed) (vias not_allowed) (copperpour not_allowed)) '
+            + '(polygon (pts (xy 0 0) (xy 15 0) (xy 15 10) (xy 0 10))))\n'
+            + ')\n'
+        )
+        tree = ccl.parse_sexpr(pcb)
+        nets = ccl.parse_pcb_nets(tree)
+        self.assertEqual(nets, {})
+        seg = ccl.children(tree, "segment")[0]
+        self.assertIsNone(ccl._resolve_node_net(seg, nets))
+
+    def test_cross_format_manifest_hash_determinism(self):
+        # Identical geometry in KiCad <=9 `(net 2 "SW_BUCK")` vs KiCad 10 `(net "SW_BUCK")`
+        # must produce byte-for-byte identical critical-routing.lock.json!
+        pro = {
+            "net_settings": {
+                "netclass_assignments": {"SW_BUCK": ["CRIT_SW"]},
+            }
+        }
+        pcb_v9 = (
+            '(kicad_pcb (version 20240108)\n'
+            + stackup_sexpr()
+            + '\t(net 0 "")\n\t(net 2 "SW_BUCK")\n'
+            + '\t(footprint "obri:Reg" (locked yes) (layer "F.Cu") (at 10 20 90)\n'
+            + '\t\t(property "Reference" "U500" (at 0 0) (layer "F.SilkS"))\n'
+            + '\t\t(pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net 2 "SW_BUCK"))\n'
+            + '\t)\n'
+            + '\t(segment (start 10 20) (end 15 20) (width 0.3) (layer "F.Cu") (net 2) (locked yes))\n'
+            + '\t(via (at 15 20) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 2) (locked yes))\n'
+            + keepout_zone()
+            + ')\n'
+        )
+        pcb_v10 = (
+            '(kicad_pcb (version 20260206)\n'
+            + stackup_sexpr()
+            + '\t(footprint "obri:Reg" (locked yes) (layer "F.Cu") (at 10 20 90)\n'
+            + '\t\t(property "Reference" "U500" (at 0 0) (layer "F.SilkS"))\n'
+            + '\t\t(pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net "SW_BUCK"))\n'
+            + '\t)\n'
+            + '\t(segment (start 10 20) (end 15 20) (width 0.3) (layer "F.Cu") (net "SW_BUCK") (locked yes))\n'
+            + '\t(via (at 15 20) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net "SW_BUCK") (locked yes))\n'
+            + '\t(zone (net "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (name "KEEPOUT_ANTENNA") (locked yes) '
+            + '(keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints not_allowed)) '
+            + '(polygon (pts (xy 0 0) (xy 15 0) (xy 15 10) (xy 0 10))))\n'
+            + ')\n'
+        )
+        self.write_project(pcb_text=pcb_v9, pro_data=pro)
+        self.assertEqual(self.run_cli("--write")[0], 0)
+        manifest_v9 = (self.root / LOCK_REL).read_text(encoding="utf-8")
+
+        # Verify v10 board directly against v9 manifest AND re-write to confirm byte equality
+        self.write(PCB_REL, pcb_v10)
+        code_v, out_v = self.run_cli()
+        self.assertEqual(code_v, 0, out_v)
+        self.assertEqual(self.run_cli("--write")[0], 0)
+        manifest_v10 = (self.root / LOCK_REL).read_text(encoding="utf-8")
+        self.assertEqual(manifest_v9, manifest_v10)
+
+    def test_kicad10_format_20260206_no_net_table(self):
+        """Real KiCad 10 (format 20260206): no top-level (net N "name") table;
+        pads, segments, arcs, vias, and zones carry (net "NAME") directly."""
+        pro_v10 = {
+            "net_settings": {
+                "netclass_assignments": {
+                    "SW_BUCK": ["CRIT_SW"],
+                },
+                "netclass_patterns": [
+                    {"pattern": "USB_*", "netclass": "CRIT_USB"},
+                    {"pattern": "CLK_*", "netclass": "CRIT_CLK"},
+                ],
+            }
+        }
+
+        def build_v10_pcb(usb_locked="yes"):
+            lock_str = "(locked yes)" if usb_locked == "yes" else ""
+            fps = [
+                '\t(footprint "obri:ESP32" (locked yes) (layer "F.Cu") (at 5 5 0)\n'
+                '\t\t(property "Reference" "U100" (at 0 0) (layer "F.SilkS"))\n'
+                '\t\t(property "LayoutLock" "yes" (at 0 0) (layer "F.Fab"))\n'
+                '\t\t(pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net "USB_MCU_DP"))\n'
+                '\t\t(pad "2" smd rect (at 1 0) (size 1 1) (layers "F.Cu") (net "USB_MCU_DN"))\n'
+                '\t\t(pad "3" smd rect (at 2 0) (size 1 1) (layers "F.Cu") (net "GND"))\n'
+                "\t)\n",
+                '\t(footprint "obri:Reg" (locked yes) (layer "F.Cu") (at 25 10 0)\n'
+                '\t\t(property "Reference" "U500" (at 0 0) (layer "F.SilkS"))\n'
+                '\t\t(pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net "SW_BUCK"))\n'
+                '\t\t(pad "2" smd rect (at 1 0) (size 1 1) (layers "F.Cu") (net "CLK_MCLK"))\n'
+                "\t)\n",
+            ]
+            copper = [
+                f'\t(segment (start 5 5) (end 12 5) (width 0.25) (layer "F.Cu") (net "USB_MCU_DP") {lock_str} (uuid "u1"))\n',
+                '\t(segment (start 5 6) (end 12 6) (width 0.25) (layer "B.Cu") (net "USB_MCU_DN") (locked yes) (uuid "u2"))\n',
+                '\t(via (at 12 5) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net "USB_MCU_DP") (locked yes) (uuid "u3"))\n',
+                '\t(via (at 12 6) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net "USB_MCU_DN") (locked yes) (uuid "u4"))\n',
+                '\t(arc (start 25 10) (mid 27 11) (end 29 10) (width 0.3) (layer "F.Cu") (net "SW_BUCK") (locked yes) (uuid "u5"))\n',
+                '\t(segment (start 26 10) (end 35 10) (width 0.2) (layer "In2.Cu") (net "CLK_MCLK") (locked yes) (uuid "u6"))\n',
+                '\t(segment (start 40 40) (end 45 40) (width 0.2) (layer "B.Cu") (net "GND") (uuid "u7"))\n',
+            ]
+            zones = [
+                '\t(zone (net "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (name "KEEPOUT_ANTENNA") (locked yes) '
+                '(keepout (tracks not_allowed) (vias not_allowed) (copperpour not_allowed)) '
+                '(polygon (pts (xy 0 0) (xy 15 0) (xy 15 10) (xy 0 10))))\n',
+                '\t(zone (net "GND") (layer "In1.Cu") (polygon (pts (xy 0 0) (xy 50 0) (xy 50 50) (xy 0 50))))\n',
+            ]
+            return (
+                '(kicad_pcb\n\t(version 20260206)\n\t(generator "pcbnew")\n\t(generator_version "10.0")\n'
+                + stackup_sexpr()
+                + "".join(fps)
+                + "".join(copper)
+                + "".join(zones)
+                + ")\n"
+            )
+
+        # 1) Exact PR #150 bug: unlocked CRIT_USB track on format 20260206 MUST fail
+        self.write_project(pcb_text=build_v10_pcb(usb_locked=None), pro_data=pro_v10)
+        code, out = self.run_cli()
+        self.assertEqual(code, 1)
+        self.assertIn("USB_MCU_DP", out)
+        self.assertIn("unlocked", out.lower())
+
+        # 2) Properly locked format 20260206 board round-trips --write and verify cleanly
+        self.write_project(pcb_text=build_v10_pcb(usb_locked="yes"), pro_data=pro_v10)
+        code_w, out_w = self.run_cli("--write")
+        self.assertEqual(code_w, 0, out_w)
+        lock_data = json.loads((self.root / LOCK_REL).read_text(encoding="utf-8"))
+        self.assertEqual(
+            set(lock_data["crit_nets"].keys()),
+            {"USB_MCU_DP", "USB_MCU_DN", "SW_BUCK", "CLK_MCLK"},
+        )
+        self.assertEqual(set(lock_data["locked_footprints"].keys()), {"U100", "U500"})
+
+        code_v, out_v = self.run_cli()
+        self.assertEqual(code_v, 0, out_v)
+
+    def test_kicad10_numeric_quoted_net_names_resolve_as_strings(self):
+        # Purely numeric quoted KiCad 10 net names (net "0") and (net "1") must resolve
+        # as "0" and "1" even if a legacy top-level table has (net 0 "") and (net 1 "GND").
+        pcb = (
+            '(kicad_pcb (version 20260206)\n'
+            + stackup_sexpr()
+            + '\t(net 0 "")\n\t(net 1 "GND")\n'
+            + '\t(segment (start 1 1) (end 5 1) (width 0.25) (layer "F.Cu") (net "0"))\n'
+            + '\t(segment (start 1 2) (end 5 2) (width 0.25) (layer "F.Cu") (net "1"))\n'
+            + keepout_zone()
+            + ')\n'
+        )
+        pro = {
+            "net_settings": {
+                "netclass_assignments": {
+                    "0": ["CRIT_SW"],
+                    "1": ["CRIT_CLK"],
+                }
+            }
+        }
+        tree = ccl.parse_sexpr(pcb)
+        nets = ccl.parse_pcb_nets(tree)
+        self.assertIn("0", nets.values())
+        self.assertIn("1", nets.values())
+        crit = ccl.resolve_crit_net_classes(nets, pro)
+        self.assertEqual(crit, {"0": {"CRIT_SW"}, "1": {"CRIT_CLK"}})
+        lock_errs, lv_errs = ccl.check_copper_items(tree, nets, crit)
+        self.assertEqual(lv_errs, [])
+        self.assertEqual(len(lock_errs), 2, lock_errs)
+        self.assertTrue(any("'0'" in e for e in lock_errs), lock_errs)
+        self.assertTrue(any("'1'" in e for e in lock_errs), lock_errs)
 
 
 if __name__ == "__main__":

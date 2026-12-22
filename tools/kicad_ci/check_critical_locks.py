@@ -12,10 +12,12 @@ Implements ADR-0013 Decision 3 (REQ-TOOL-006). For each KiCad board (.kicad_pcb
 3. Net-class resolution from .kicad_pro (assignments and patterns) for CRIT_*.
 4. Every segment, arc, and via on a CRIT_* net is locked.
 5. Every footprint with a pad on a CRIT_* net or with LayoutLock=yes is locked.
-6. Layer and via rules: CRIT_SW, CRIT_CLK, CRIT_USB, CRIT_AUDIO tracks/arcs stay
-   on F.Cu; CRIT_USB forbids vias.
+6. Layer and via rules: CRIT_SW, CRIT_CLK, CRIT_AUDIO tracks/arcs stay on F.Cu
+   (with CLK_MCLK allowed on F.Cu and In2.Cu per ADR-0016 D11); CRIT_USB
+   tracks/arcs stay on outer layers F.Cu/B.Cu and CRIT_USB vias must be paired
+   across differential partners (ADR-0017).
 7. Unrouted CRIT_* nets from DRC JSON fail when a manifest exists,
-   --require-manifest is set, --write is set, or any CRIT_* copper exists.
+   --require-manifest is set, --write is set, or any routed copper exists.
 8. Lock manifest critical-routing.lock.json beside the board: written with
    --write (only when all checks pass) and verified otherwise.
 """
@@ -58,8 +60,22 @@ KEEPOUT_NAME = "KEEPOUT_ANTENNA"
 REQUIRED_KEEPOUT_RULES = ("tracks", "vias", "copperpour")
 
 CRIT_PREFIX = "CRIT_"
-L1_ONLY_CLASSES = frozenset({"CRIT_SW", "CRIT_CLK", "CRIT_USB", "CRIT_AUDIO"})
-NO_VIA_CLASSES = frozenset({"CRIT_USB"})
+L1_ONLY_CLASSES = frozenset({"CRIT_SW", "CRIT_CLK", "CRIT_AUDIO"})
+OUTER_ONLY_CLASSES = frozenset({"CRIT_USB"})
+OUTER_LAYERS = frozenset({"F.Cu", "B.Cu"})
+LAYER_EXCEPTIONS: dict[str, dict[str, frozenset[str]]] = {
+    "CRIT_CLK": {
+        "CLK_MCLK": frozenset({"F.Cu", "In2.Cu"}),
+    },
+}
+_USB_PAIR_SUFFIXES = (
+    ("_DP", "_DN"),
+    ("_DN", "_DP"),
+    ("_P", "_N"),
+    ("_N", "_P"),
+    ("+", "-"),
+    ("-", "+"),
+)
 TRUTHY_LOCK_VALUES = frozenset({"yes", "true", "1"})
 MAX_LISTED = 20
 
@@ -293,8 +309,31 @@ def check_keepout_antenna(tree: list) -> list[str]:
     return errors
 
 
+def _collect_inline_net_nodes(tree: list):
+    """Yield `(net ...)` child nodes from copper items, zones, and footprint pads/zones."""
+    for node in tree[1:]:
+        if not isinstance(node, list) or not node:
+            continue
+        tag = node[0]
+        if tag in ("segment", "arc", "via", "zone"):
+            net_node = child(node, "net")
+            if net_node is not None:
+                yield net_node
+        elif tag == "footprint":
+            for sub in node[1:]:
+                if isinstance(sub, list) and sub and sub[0] in ("pad", "zone"):
+                    net_node = child(sub, "net")
+                    if net_node is not None:
+                        yield net_node
+
+
 def parse_pcb_nets(tree: list) -> dict[int, str]:
-    """Read top-level (net <id> "<name>") table from a .kicad_pcb."""
+    """Read nets from a .kicad_pcb (both KiCad <=9 top-level `(net <id> "<name>")`
+    tables and KiCad 10 format 20251028+ inline `(net "<name>")` nodes).
+
+    KiCad 10 inline nets receive negative synthetic IDs (-1, -2, ...) so they
+    can never collide with legacy positive `(net <id>)` references.
+    """
     nets: dict[int, str] = {}
     for node in children(tree, "net"):
         if len(node) < 3:
@@ -305,6 +344,16 @@ def parse_pcb_nets(tree: list) -> dict[int, str]:
             continue
         if isinstance(node[2], str):
             nets[net_id] = str(node[2])
+
+    known_names = set(nets.values())
+    next_id = min(min(nets.keys(), default=0), 0) - 1
+    for node in _collect_inline_net_nodes(tree):
+        if len(node) == 2 and isinstance(node[1], Str):
+            name = str(node[1])
+            if name and name not in known_names:
+                nets[next_id] = name
+                known_names.add(name)
+                next_id -= 1
     return nets
 
 
@@ -335,6 +384,42 @@ def _pattern_matches(net_name: str, pattern: str) -> bool:
         except re.error:
             return False
     return re.match(_wildcard_to_regex(pattern), net_name) is not None
+
+
+def _pro_defines_crit_classes(pro_data: dict) -> bool:
+    """Return True if .kicad_pro configures any CRIT_* class, assignment, or pattern."""
+    net_settings = pro_data.get("net_settings") if isinstance(pro_data, dict) else None
+    if not isinstance(net_settings, dict):
+        return False
+    classes = net_settings.get("classes")
+    if isinstance(classes, list):
+        for entry in classes:
+            if isinstance(entry, dict):
+                name = entry.get("name")
+                if isinstance(name, str) and name.startswith(CRIT_PREFIX):
+                    return True
+    assignments = net_settings.get("netclass_assignments")
+    if isinstance(assignments, dict):
+        for assigned in assignments.values():
+            if isinstance(assigned, str) and assigned.startswith(CRIT_PREFIX):
+                return True
+            if isinstance(assigned, list) and any(
+                isinstance(c, str) and c.startswith(CRIT_PREFIX) for c in assigned
+            ):
+                return True
+    patterns = net_settings.get("netclass_patterns")
+    if isinstance(patterns, list):
+        for entry in patterns:
+            if not isinstance(entry, dict):
+                continue
+            nc = entry.get("netclass")
+            if isinstance(nc, str) and nc.startswith(CRIT_PREFIX):
+                return True
+            if isinstance(nc, list) and any(
+                isinstance(c, str) and c.startswith(CRIT_PREFIX) for c in nc
+            ):
+                return True
+    return False
 
 
 def resolve_crit_net_classes(pcb_nets: dict[int, str], pro_data: dict) -> dict[str, set[str]]:
@@ -395,15 +480,68 @@ def _resolve_node_net(node: list, pcb_nets: dict[int, str]) -> str | None:
     net_node = child(node, "net")
     if net_node is None or len(net_node) < 2:
         return None
+    # KiCad 10 (format 20251028+): `(net "NAME")` carries the net name directly
+    # as a quoted Str. Check this BEFORE int() so purely numeric net names like
+    # `(net "0")` or `(net "1")` are never misread as legacy numeric IDs.
+    if len(net_node) == 2 and isinstance(net_node[1], Str):
+        return str(net_node[1]) or None
     try:
         net_id = int(net_node[1])
     except (TypeError, ValueError):
         net_id = None
-    if net_id is not None and net_id in pcb_nets:
-        return pcb_nets[net_id]
+    if net_id is not None and net_id >= 0 and net_id in pcb_nets:
+        return pcb_nets[net_id] or None
     if len(net_node) > 2 and isinstance(net_node[2], str):
-        return str(net_node[2])
+        return str(net_node[2]) or None
     return None
+
+
+def _usb_partner_net(net_name: str) -> str | None:
+    """Return the differential partner net name for a CRIT_USB net, or None."""
+    prefix, sep, leaf = net_name.rpartition("/")
+    for suffix, partner_suffix in _USB_PAIR_SUFFIXES:
+        if leaf.endswith(suffix) and len(leaf) > len(suffix):
+            return f"{prefix}{sep}{leaf[:-len(suffix)]}{partner_suffix}"
+    return None
+
+
+def _allowed_track_layers(net_name: str, classes: set[str]) -> tuple[frozenset[str] | None, list[str]]:
+    """Return (allowed_layers or None if unconstrained, constraining class list)."""
+    constraining = sorted(classes & (L1_ONLY_CLASSES | OUTER_ONLY_CLASSES))
+    if not constraining:
+        return None, []
+    leaf = net_name.rsplit("/", 1)[-1]
+    allowed: frozenset[str] | None = None
+    for cls in constraining:
+        cls_exceptions = LAYER_EXCEPTIONS.get(cls, {})
+        exc = cls_exceptions.get(net_name) or cls_exceptions.get(leaf)
+        if exc is not None:
+            cls_allowed = exc
+        elif cls in L1_ONLY_CLASSES:
+            cls_allowed = frozenset({"F.Cu"})
+        else:
+            cls_allowed = OUTER_LAYERS
+        allowed = cls_allowed if allowed is None else (allowed & cls_allowed)
+    return allowed, constraining
+
+
+def count_copper_items(
+    tree: list,
+    pcb_nets: dict[int, str],
+    crit_nets: dict[str, set[str]],
+) -> tuple[int, int]:
+    """Return (crit_copper_count, non_crit_copper_count) across top-level segments/arcs/vias."""
+    crit_count = 0
+    non_crit_count = 0
+    for node in tree[1:]:
+        if not isinstance(node, list) or not node or node[0] not in ("segment", "arc", "via"):
+            continue
+        net_name = _resolve_node_net(node, pcb_nets)
+        if net_name and net_name in crit_nets:
+            crit_count += 1
+        else:
+            non_crit_count += 1
+    return crit_count, non_crit_count
 
 
 def check_copper_items(
@@ -414,6 +552,7 @@ def check_copper_items(
     """Checks 4 & 6: Lock check and layer/via rules on CRIT_* segments, arcs, and vias."""
     lock_errors: list[str] = []
     layer_via_errors: list[str] = []
+    usb_via_counts: dict[str, int] = {}
 
     for node in tree[1:]:
         if not isinstance(node, list) or not node or node[0] not in ("segment", "arc", "via"):
@@ -431,18 +570,49 @@ def check_copper_items(
             )
 
         if kind in ("segment", "arc"):
-            l1_classes = sorted(classes & L1_ONLY_CLASSES)
+            allowed, constraining = _allowed_track_layers(net_name, classes)
             layer = str(child_value(node, "layer") or "")
-            if l1_classes and layer != "F.Cu":
+            if allowed is not None and layer not in allowed:
+                ordered = [cu for cu in COPPER_LAYERS if cu in allowed]
+                allowed_desc = (
+                    " or ".join(ordered)
+                    if ordered
+                    else "no allowed layer (conflicting net-class rules)"
+                )
                 layer_via_errors.append(
-                    f"{kind} on net '{net_name}' ({', '.join(l1_classes)}) is on layer '{layer}' "
-                    f"at {coords}; must be on F.Cu"
+                    f"{kind} on net '{net_name}' ({', '.join(constraining)}) is on layer '{layer}' "
+                    f"at {coords}; must be on {allowed_desc}"
                 )
         elif kind == "via":
-            no_via = sorted(classes & NO_VIA_CLASSES)
-            if no_via:
+            if "CRIT_USB" in classes:
+                usb_via_counts[net_name] = usb_via_counts.get(net_name, 0) + 1
+
+    # ADR-0017 paired-via check for CRIT_USB nets
+    reported_pairs: set[tuple[str, str]] = set()
+    for net_name in sorted(usb_via_counts):
+        count = usb_via_counts[net_name]
+        partner = _usb_partner_net(net_name)
+        if partner is None:
+            layer_via_errors.append(
+                f"CRIT_USB net '{net_name}' has {count} via(s) but no recognizable differential partner net"
+            )
+            continue
+        pair_key = (min(net_name, partner), max(net_name, partner))
+        if pair_key in reported_pairs:
+            continue
+        partner_is_crit_usb = partner in crit_nets and "CRIT_USB" in crit_nets[partner]
+        partner_count = usb_via_counts.get(partner, 0) if partner_is_crit_usb else 0
+        if not partner_is_crit_usb or partner_count != count:
+            reported_pairs.add(pair_key)
+            if not partner_is_crit_usb:
                 layer_via_errors.append(
-                    f"via on net '{net_name}' ({', '.join(no_via)}) at {coords} is forbidden"
+                    f"CRIT_USB net '{net_name}' has {count} via(s), but partner '{partner}' "
+                    f"is not a CRIT_USB net on the board (0 via(s)); CRIT_USB vias must be paired"
+                )
+            else:
+                layer_via_errors.append(
+                    f"CRIT_USB net '{net_name}' has {count} via(s), but partner '{partner}' "
+                    f"has {partner_count} via(s); CRIT_USB vias must be paired"
                 )
 
     return lock_errors, layer_via_errors
@@ -822,16 +992,38 @@ def check_project(
         fp_errs, required_fps = check_footprints(tree, pcb_nets, crit_nets)
         result["checks"].append(("Footprint locks", "pass" if not fp_errs else f"{len(fp_errs)} issue(s)", not fp_errs))
 
-        # Compute manifest + count CRIT_* copper
+        # Compute manifest + count CRIT_* and non-critical copper
         manifest_path = pcb_path.parent / MANIFEST_NAME
         manifest_exists = manifest_path.is_file()
         computed_manifest, crit_copper_count = compute_manifest(
             pcb_path.name, tree, pcb_nets, crit_nets, required_fps, keepout_zones
         )
+        _, non_crit_copper_count = count_copper_items(tree, pcb_nets, crit_nets)
     except ValueError as exc:
         result["errors"].append(f"{pcb_rel}: malformed PCB geometry ({exc})")
         return result
     has_crit_copper = crit_copper_count > 0
+
+    vacuous_errs: list[str] = []
+    if non_crit_copper_count > 0 and crit_copper_count == 0:
+        if crit_nets:
+            vacuous_errs.append(
+                f"board has {non_crit_copper_count} routed non-critical copper item(s) and "
+                f"{len(crit_nets)} CRIT_* net(s), but zero CRIT_* copper; verify net-class "
+                f"patterns and KiCad net format"
+            )
+        elif _pro_defines_crit_classes(pro_data) or not pcb_nets:
+            reason = (
+                "0 parsed PCB nets"
+                if not pcb_nets
+                else "CRIT_* net classes configured in .kicad_pro"
+            )
+            vacuous_errs.append(
+                f"board has {non_crit_copper_count} routed copper item(s) and {reason}, "
+                f"but 0 PCB nets resolved to CRIT_*; verify net-class patterns and KiCad net format"
+            )
+        if vacuous_errs:
+            result["checks"].append(("CRIT_* copper coverage", "0 CRIT_* copper", False))
 
     # 7. Unrouted CRIT_* nets from DRC JSON
     drc_errs: list[str] = []
@@ -841,7 +1033,13 @@ def check_project(
         result["checks"].append(("Unrouted CRIT_* nets (DRC)", "error", False))
     elif drc_data is not None:
         unrouted = sorted(find_unrouted_crit_nets(drc_data, crit_nets))
-        enforce_unrouted = write_manifest or manifest_exists or require_manifest or has_crit_copper
+        enforce_unrouted = (
+            write_manifest
+            or manifest_exists
+            or require_manifest
+            or has_crit_copper
+            or non_crit_copper_count > 0
+        )
         if unrouted and enforce_unrouted:
             for net in unrouted:
                 cls_str = ", ".join(sorted(crit_nets[net]))
@@ -861,7 +1059,7 @@ def check_project(
         result["checks"].append(("Unrouted CRIT_* nets (DRC)", "no DRC JSON", None))
 
     structural_errors = (
-        stackup_errs + keepout_errs + copper_lock_errs + fp_errs + layer_via_errs + drc_errs
+        stackup_errs + keepout_errs + copper_lock_errs + fp_errs + layer_via_errs + vacuous_errs + drc_errs
     )
     result["errors"].extend(structural_errors)
 
@@ -894,6 +1092,8 @@ def check_project(
                 f"missing {MANIFEST_NAME}; run check_critical_locks.py --write"
             )
             result["checks"].append(("Lock manifest", "missing", False))
+        elif vacuous_errs:
+            result["checks"].append(("Lock manifest", "not verified (0 CRIT_* copper)", False))
         else:
             result["notes"].append(
                 f"pre-layout: no {MANIFEST_NAME} yet (0 CRIT_* copper items)"
