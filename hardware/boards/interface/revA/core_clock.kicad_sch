@@ -843,6 +843,84 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no))
+		(symbol "obri_core_clock:Shield_Frame_17.8x20.6"
+			(pin_names
+				(offset 0.508))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SH"
+				(at -7.62 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Value" "Shield_Frame_17.8x20.6"
+				(at -7.62 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Footprint" "obri:Shield_Frame_Masach_MS206-10F_Wurth_3670206_17.8x20.6mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" "https://www.masach.com/media/catalog/product/file/MS206-10.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "Board-level shield frame 17.8 x 20.6 x 3.0 mm, solder ring to GND, snap-on cover (Masach MS206-10F/-10C, Wurth 3670206/3671206)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "ki_keywords" "EMI RFI shield can frame cover"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "Shield_Frame_17.8x20.6_0_1"
+				(rectangle
+					(start -7.62 2.54)
+					(end 7.62 -2.54)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type background))))
+			(symbol "Shield_Frame_17.8x20.6_1_1"
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "SHIELD"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
 		(symbol "obri_core_clock:XO_3225_OE"
 			(pin_names
 				(offset 0.508))
@@ -4845,6 +4923,73 @@
 					(unit 1)))))
 	(wire
 		(pts
+			(xy 228.6 55.88)
+			(xy 228.6 58.42))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "d6e82029-53ad-59c1-bd09-0c511d43f91c"))
+	(symbol
+		(lib_id "power:GND")
+		(at 228.6 58.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "a67cce89-975d-5a76-913b-53a1e165497f")
+		(property "Reference" "#PWRcore_clock045"
+			(at 231.14 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)
+				(hide yes)))
+		(property "Value" "GND"
+			(at 231.14 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" ""
+			(at 228.6 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" ""
+			(at 228.6 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 228.6 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "b0ecedc6-03b1-5fca-801e-bc2b2e010c5f"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
+					(reference "#PWRcore_clock045")
+					(unit 1)))))
+	(wire
+		(pts
 			(xy 381 118.11)
 			(xy 381 120.65))
 		(stroke
@@ -4874,7 +5019,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "d40d182b-a003-5c96-af43-74dd9ff8b8ad"))
-	(text "CLOCK (ADR-0004 D4, ADR-0002, ADR-0012: isolated-supply branch removed)\nY501 18.432 MHz KYOCERA KC3225Z +-20 ppm all-inclusive (alt ECS-3225SMV +-10 ppm, 1 ps), both 3.2x2.5 mm,\npin 1 OE, open = on; YXC part dropped (stocked by neither distributor) -> U502..U504 SN74LVC1G80 ripple divider (D = ~Q,\neach stage /2) -> CLK_2M304 = 2.304 MHz, 50 % duty. Star from U504 pin 4 with 33 ohm series\nresistors at the driver: R505 -> CLK_MCLK (codec MCLK, PLL to 48 kHz), U505 -> R504 -> CLK_SYNC (buck).\nEvery buck harmonic from 160 m to 10 m is >= 88 kHz outside the US bands.\nLAYOUT: CLK_18M432 (Y501 pin 3 -> U502 pin 2) under 5 mm; R501 at U502. R504/R505 at U504/U505.\nDecoupling 100 nF at every VCC pin (KC3225Z: >= 10 nF at the part).\nLand: Abracon ASE 2.1 x 1.65 pitch; KC3225Z asks 2.2 x 1.75, ECS 2.2 x 1.6 (within 0.05 mm per pad).\nC515 (CLK_SYNC) / C516 (CLK_MCLK) 0402 DNP (review U3-15): 22-47 pF C0G shunts after R504/R505 to slow\nthe 1-2 ns edges if the bench finds VHF/UHF comb lines; both inputs need only 2.304 MHz.\nUpgrade: a direct 2.304 MHz MEMS oscillator (+-20 ppm, low jitter) replaces Y501+U502..U504 if <= ~$0.86."
+	(text "CLOCK (ADR-0004 D4, ADR-0002, ADR-0012: isolated-supply branch removed)\nY501 18.432 MHz KYOCERA KC3225Z +-20 ppm all-inclusive (alt ECS-3225SMV +-10 ppm, 1 ps), both 3.2x2.5 mm,\npin 1 OE, open = on; YXC part dropped (stocked by neither distributor) -> U502..U504 SN74LVC1G80 ripple divider (D = ~Q,\neach stage /2) -> CLK_2M304 = 2.304 MHz, 50 % duty. Star from U504 pin 4 with series RC at the\ndriver: R505 100R + C516 -> CLK_MCLK (codec MCLK, PLL to 48 kHz), U505 -> R504 330R + C515 -> CLK_SYNC (buck).\nEvery buck harmonic from 160 m to 10 m is >= 88 kHz outside the US bands.\nLAYOUT: CLK_18M432 (Y501 pin 3 -> U502 pin 2) under 5 mm; R501 at U502. R504/R505 at U504/U505.\nDecoupling 100 nF at every VCC pin (KC3225Z: >= 10 nF at the part).\nLand: Abracon ASE 2.1 x 1.65 pitch; KC3225Z asks 2.2 x 1.75, ECS 2.2 x 1.6 (within 0.05 mm per pad).\nC515 (CLK_SYNC) / C516 (CLK_MCLK) 33 pF C0G, fitted (review U3-15, U3-12): edge-rate control, see EMC note.\nUpgrade: a direct 2.304 MHz MEMS oscillator (+-20 ppm, low jitter) replaces Y501+U502..U504 if <= ~$0.86."
 		(exclude_from_sim no)
 		(at 190.5 132.08 0)
 		(effects
@@ -4890,6 +5035,14 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "16133df6-19ff-5d08-ae27-708356fd1e62"))
+	(text "EMC: 2.304 MHz COMB IN VHF/UHF (review U3-12/U3-13, maintainer decision 2026-12-21: mitigate now)\nNo frequency change clears it: a ~2.3 MHz comb has a line in every band wider than 2.3 MHz; 2.304 MHz is fixed by\n  ADR-0004 (HF rule, LMR43620 sync 0.2-2.5 MHz) and the codec PLL. 97 x 2.304 = 223.488 MHz (1.25 m) and the odd\n  harmonics in 6 m/2 m/70 cm stay; they are reduced at the source. Real levels are a bench measurement (#115).\n1. EDGE RATE (fitted). R504 330R + C515 33 pF: tau ~12 ns with the MODE/SYNC pin, tr ~26 ns; LMR43620 needs\n  pulses >= 100 ns (half period 217 ns) and 1.0/1.6 V thresholds: met. R505 100R + C516 33 pF: tau 3.3 ns, tr ~7 ns\n  into codec MCLK (SLAS510G gives no MCLK edge limit; at 0.36 V/ns, 10 mV of noise is < 30 ps of jitter ahead of\n  the codec PLL). Before: odd harmonic n of a 3.3 V 50 % square = 2A/(n pi) = 22 mV at n = 97, edge factor\n  0 to -3 dB (1-2 ns LVC edges). Added single pole 1/sqrt(1 + (2 pi f tau)^2) on the routed net:\n  CLK_SYNC -24 dB at 223.5 MHz, -21 dB at 145.2 MHz, -30 dB at 432 MHz; CLK_MCLK -13.5 / -10 / -19 dB.\n  Expect less above ~500 MHz (C ESL and via: 33 pF + 1 nH resonates at 880 MHz). Bench may go to R504 1k,\n  C515 47 pF; keep CLK_MCLK tr <= 10 ns. U3-13's 432.000 MHz is 24/12 MHz (usb sheet), not this comb.\n2. SHIELD SH501 (fitted): Masach MS206-10F frame + MS206-10C snap-on cover; alt Wurth 3670206 + 3671206,\n  same land (Digi-Key and Mouser listings, 2026-12-21). 20.6 x 17.8 x 3.0 mm; parts inside <= 2.7 mm tall.\n  Inside: U501, L501, C504-C509, R506, Y501, U502-U505, R501-R505, C510-C516, TP502. C501-C503 (1210, up\n  to 2.5 mm) outside the ring. Fitted on rev A so #115 compares cover on/off without reflow; production fit\n  decided after #115. Expected 15-30 dB on direct radiation (neither vendor states a value); no effect on\n  what leaves on +3V3, VSYS or CLK_MCLK, so item 1 stays. U501 (~0.35 W) is inside: check its temperature.\nLAYOUT (#76, ADR-0013):\n- Ring on L1 = GND, continuous. Stitching vias 0.3/0.6 mm on the L1 GND pour along the ring's outer edge\n  (no in-pad vias, ADR-0013), pitch <= 3 mm (lambda/20 in FR-4 at 2.4 GHz); a second row inside where room allows.\n- Clock nets on L1 over unbroken L2: CLK_18M432 < 5 mm, other CLK_* inside the ring < 10 mm, >= 3 mm from\n  SW_BUCK and L501, L1 GND guard pour with vias (<= 3 mm) between the clock tree and the buck.\n- R504/R505 within 1 mm of the driver pin; C515/C516 right after the resistor, own GND via at the pad.\n- Only BUCK_MODE, OSC_EN (L3/L4, GND via within 1 mm of each signal via) and the +3V3/VSYS pours (L3) cross\n  the ring. CLK_MCLK (CRIT_CLK) is the one exception to the ADR-0013 L1 rule (ADR-0016 D11): after C516 it\n  drops to L3, GND vias beside each transition, passes under the SH501 frame and returns to L1 at the codec."
+		(exclude_from_sim no)
+		(at 25.4 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left top))
+		(uuid "ea93e6d8-5a13-59e6-a010-e44f10e5158c"))
 	(symbol
 		(lib_id "obri_core_clock:LMR43620MC3RPERQ1")
 		(at 80.01 80.01 0)
@@ -7503,7 +7656,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "33R 1%"
+		(property "Value" "330R 1%"
 			(at 375.92 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7543,7 +7696,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "RC0402FR-0733RL"
+		(property "MPN" "RC0402FR-07330RL"
 			(at 373.38 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7559,7 +7712,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-2RKF33R0X"
+		(property "Alt-MPN" "ERJ-2RKF3300X"
 			(at 373.38 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7595,7 +7748,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "33R 1%"
+		(property "Value" "100R 1%"
 			(at 391.16 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7635,7 +7788,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "RC0402FR-0733RL"
+		(property "MPN" "RC0402FR-07100RL"
 			(at 388.62 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7651,7 +7804,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-2RKF33R0X"
+		(property "Alt-MPN" "ERJ-2RKF1000X"
 			(at 388.62 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7677,7 +7830,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "014e7cf8-e8cf-544b-8245-eb8dde42462e")
 		(property "Reference" "C515"
 			(at 368.3 116.84 0)
@@ -7687,7 +7840,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "33p DNP"
+		(property "Value" "33p"
 			(at 368.3 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7769,7 +7922,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "ffb71e77-ea5f-529d-ae44-25201b5f2ef3")
 		(property "Reference" "C516"
 			(at 396.24 116.84 0)
@@ -7779,7 +7932,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "33p DNP"
+		(property "Value" "33p"
 			(at 396.24 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7851,6 +8004,120 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
 					(reference "C516")
+					(unit 1)))))
+	(symbol
+		(lib_id "obri_core_clock:Shield_Frame_17.8x20.6")
+		(at 228.6 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dd8c31fe-67de-53d5-9a44-6288da507194")
+		(property "Reference" "SH501"
+			(at 220.98 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "MS206-10F + MS206-10C"
+			(at 220.98 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "obri:Shield_Frame_Masach_MS206-10F_Wurth_3670206_17.8x20.6mm"
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.masach.com/media/catalog/product/file/MS206-10.pdf"
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "Board-level shield frame 17.8 x 20.6 x 3.0 mm, solder ring to GND, snap-on cover (Masach MS206-10F/-10C, Wurth 3670206/3671206)"
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Masach Tech Ltd."
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "MS206-10F"
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "Wurth Elektronik"
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "3670206"
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Pinmap" "MS206-10F"
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Cover" "Masach Tech MS206-10C (snap-on, removable)"
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Cover-Alt" "Wurth Elektronik 3671206 (snap-on, removable)"
+			(at 228.6 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "b3d475a5-1c7f-54dd-8c93-d08b4b915c92"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/b9792d4d-f550-5652-99d4-80e8e074452a"
+					(reference "SH501")
 					(unit 1)))))
 	(symbol
 		(lib_id "Connector:TestPoint")

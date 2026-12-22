@@ -453,6 +453,109 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no))
+		(symbol "obri_usb:744231091"
+			(pin_names
+				(offset 0.508))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -7.62 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Value" "744231091"
+				(at -7.62 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(justify left)))
+			(property "Footprint" "Inductor_SMD:L_CommonModeChoke_Coilank_ACM2012"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Datasheet" "https://www.we-online.com/components/products/datasheet/744231091.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(property "Description" "2-line common-mode choke, 90 ohm at 100 MHz, 370 mA, 0805 (2.0 x 1.2), AEC-Q200; pads 1-4 line 1, pads 2-3 line 2 (footprint numbering)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))
+					(hide yes)))
+			(symbol "744231091_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -2.54)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type background))))
+			(symbol "744231091_1_1"
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "L1a"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "L2a"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "L1b"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "L2b"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
 		(symbol "obri_usb:BQ24392QRSERQ1"
 			(pin_names
 				(offset 0.508))
@@ -5132,7 +5235,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "c6fd8160-65b2-5151-a1d7-318ce73d336d"))
-	(text "HUB CONFIGURATION AND CRYSTAL\nConfigured over SMBus (JP403/JP404 fitted): CFG_SEL = SMBCLK is high at RESET_N release through the\n  module's I2C pull-ups, so firmware loads the registers: self- or bus-powered by power source (review\n  U3-01), MAXPB 500 mA, ports 1 and 2 non-removable (ADR-0011 R3; review U3-02 open). Strap mode can\n  only report self-powered (DS Table 4-1). Load order: firmware notes (review U3-06). (verify: I2C idle\n  at RESET_N release.)\nFallback, not fitted: remove JP403/JP404, fit R423/R424 (strap mode, self-powered descriptors).\nY401 24 MHz, CL 18 pF: C409/C410 = 2 x CL - Cs = 27 pF C0G (verify on the bench; hub needs +-350 ppm)."
+	(text "HUB CONFIGURATION AND CRYSTAL\nConfigured over SMBus (JP403/JP404 fitted): CFG_SEL = SMBCLK is high at RESET_N release through the\n  module's I2C pull-ups, so firmware loads the registers: self- or bus-powered by power source (review\n  U3-01), MAXPB 500 mA, NRD (09h) = 04h: port 1 (J904, external USB-A) removable, port 2 (ESP32-S3) non-\n  removable (DS 4.4.10: bit 1 = port 1, bit 2 = port 2; review U3-02, maintainer approved 2026-12-21;\n  ADR-0011 R3 to follow). Strap mode can only report self-powered (DS Table 4-1). Load order: firmware\n  notes (review U3-06). (verify: I2C idle at RESET_N release.)\nFallback, not fitted: remove JP403/JP404, fit R423 (strap mode, self-powered descriptors); R424 stays\n  off, so NON_REM = 00 (all removable): straps cannot mark port 2 alone (DS pin 13 table).\nY401 24 MHz, CL 18 pF: C409/C410 = 2 x CL - Cs = 27 pF C0G (verify on the bench; hub needs +-350 ppm).\nU3-13 (maintainer decision 2026-12-21: mitigate now): 24 MHz x 18/54 = 432.000/1296.000 MHz, FS 12 MHz x\n  35-37 = 420/432/444 MHz. XTALOUT is a 1.2 Vpp, < 1 mA driver (DS pin 21), so the crystal's own\n  harmonics are low; drive level <= ~75 uW at ESR 40 ohm vs 100 uW max (ECX-32). R437 0R (fitted) at pin\n  21: the bench (#115) may fit 47-100 ohm (100 ohm + C410: -17 dB at 432 MHz on that trace) only if a\n  negative-resistance test keeps >= 200 ohm (5 x ESR). No can over the hub: CRIT_USB stays on L1 without\n  vias (ADR-0013) and cannot cross a soldered ring; the 12 MHz lines leave on the USB cables, where\n  FL401 (common-mode choke at J904) acts."
 		(exclude_from_sim no)
 		(at 284.48 214.63 0)
 		(effects
@@ -5262,7 +5365,7 @@
 			(width 0)
 			(type default))
 		(uuid "af6ba8c4-3e91-5c91-a131-46f71544e99a"))
-	(label "CLK_HUB_XO"
+	(label "CLK_HUB_XO_DRV"
 		(at 251.46 106.68 180)
 		(effects
 			(font
@@ -7345,7 +7448,7 @@
 			(width 0)
 			(type default))
 		(uuid "04faa523-340b-53c1-b2f2-d5f16d100d83"))
-	(label "USBRAD_DP"
+	(label "USBRAD_SW_DP"
 		(at 353.06 71.12 180)
 		(effects
 			(font
@@ -7360,7 +7463,7 @@
 			(width 0)
 			(type default))
 		(uuid "6be6a787-92b3-513b-95b5-7ff52e069bcf"))
-	(label "USBRAD_DN"
+	(label "USBRAD_SW_DN"
 		(at 353.06 73.66 180)
 		(effects
 			(font
@@ -10576,6 +10679,104 @@
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
 					(reference "#PWRusb082")
 					(unit 1)))))
+	(wire
+		(pts
+			(xy 246.38 238.76)
+			(xy 243.84 238.76))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "a33f662d-9660-539d-ab73-496864bdb210"))
+	(label "USBRAD_DP"
+		(at 243.84 238.76 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "c11d5cea-249a-5eae-a20a-d34f17b76b08"))
+	(wire
+		(pts
+			(xy 266.7 238.76)
+			(xy 269.24 238.76))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "522e7ca6-a210-531c-9496-199a7e397054"))
+	(label "USBRAD_SW_DP"
+		(at 269.24 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "ff9fd7da-5b87-5aa1-a839-6b23ac20d98c"))
+	(wire
+		(pts
+			(xy 246.38 241.3)
+			(xy 243.84 241.3))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "8920b845-b541-5b8f-a70b-627ca62aa0e0"))
+	(label "USBRAD_DN"
+		(at 243.84 241.3 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "c790af41-c849-5b04-b41c-04e9f7bd11d6"))
+	(wire
+		(pts
+			(xy 266.7 241.3)
+			(xy 269.24 241.3))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "b6705809-3fd0-5770-9ea4-03cdc43df3f6"))
+	(label "USBRAD_SW_DN"
+		(at 269.24 241.3 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "9c8ee0ac-3dfa-5963-b963-89e2ff163ad9"))
+	(text "FL401 CMC (review U3-13, maintainer decision\n  2026-12-21: fit now)\nJ904 -> D405 (ESD at the connector) -> FL401 -> U403.\n  CM 90 ohm at 100 MHz, ~200 ohm at 432 MHz, ~600 ohm\n  near 1 GHz; differential < 15 ohm at 240 MHz (WE\n  curve): blocks the FS 420/432/444 MHz lines on the\n  radio cable, little HS loss.\nBears on U3-10 HS eye margin: #115 bench item.\nLayout: next to D405, symmetric pair on L1, no vias."
+		(exclude_from_sim no)
+		(at 167.64 231.14 0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left top))
+		(uuid "836b0e2d-ddfa-5450-9d87-3fbc22492a96"))
+	(wire
+		(pts
+			(xy 233.68 158.75)
+			(xy 233.68 156.21))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "73cc05f3-f51e-518d-a925-b5356f059062"))
+	(label "CLK_HUB_XO_DRV"
+		(at 233.68 156.21 90.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "5550c34f-1daa-58cf-894a-9dffbefcdb74"))
+	(wire
+		(pts
+			(xy 233.68 166.37)
+			(xy 233.68 168.91))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "01d86a6c-7dbe-5b10-a324-10b7a2ae196f"))
+	(label "CLK_HUB_XO"
+		(at 233.68 168.91 270.0)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "63472035-bcb9-52f8-8542-25f11e03b39b"))
 	(text "FIRMWARE NOTES (pass-1 review; no circuit change)\nU3-01: firmware sets the hub's SELF_BUS_PWR (CFG1 bit 7) to self-powered on vehicle, radio DC or charger power, bus-powered only on USB-host\n  power; reload the hub (HUB_RESET_N cycle) on a source change. Bench: per-radio bMaxPower (#115).\nU3-06: SMBus load order: release HUB_RESET_N, retry on NACK, write the full register table (SMBus defaults are 00h, VID/PID included), keep\n  CFG2.DYNAMIC = 0 (pin 17 stays SUSP_IND), set STCD.USB_ATTACH = 1 last; I2C <= 100 kHz while the hub is out of reset.\nU3-09: VBUS_DET (R416/R417) and CHG_DET (R412/R413) can be live while 3.3 V < 3.0 V (start-up, variant M crank reset); the dividers limit\n  the clamp current to about 50 uA. Accepted.\nU3-11: radio VBUS off: RADIO_VBUS_EN low, then RADIO_5V_EN low; on: the reverse (else the U406 reverse-voltage comparator latches FAULT). A\n  VBUS-sensing radio re-enumerates after host suspend: document it for users."
 		(exclude_from_sim no)
 		(at 142.24 262.89 0)
@@ -10584,7 +10785,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "ed3fd02d-3746-50b0-b477-4d8a6cf5afbd"))
-	(text "LAYOUT AND OPEN ITEMS (pass-1 review)\nU3-07: C405 (1 uF) at U402 pin 9, C404 at pin 1, C406 at pin\n  18, C408 at pin 10 (CRFILT), C407 at pin 23 (PLLFILT).\nU3-08: D401 thermal pad (pin 9) floats: no net, no vias, no\n  zone connection.\nU3-04/05: C419 at U406 pin 6; D404 and C413 at J904 pin 1 with\n  direct GND vias.\nU3-02 OPEN (maintainer): port 1 (J904, external) is declared\n  non-removable (ADR-0011 R3); the review proposes port 1\n  removable, port 2 (ESP32-S3) non-removable."
+	(text "LAYOUT AND OPEN ITEMS (pass-1 review)\nU3-07: C405 (1 uF) at U402 pin 9, C404 at pin 1, C406 at pin\n  18, C408 at pin 10 (CRFILT), C407 at pin 23 (PLLFILT).\nU3-08: D401 thermal pad (pin 9) floats: no net, no vias, no\n  zone connection.\nU3-04/05: C419 at U406 pin 6; D404 and C413 at J904 pin 1 with\n  direct GND vias.\nU3-13: Y401, C409/C410 and R437 within 3 mm of U402 pins 21/22\n  on L1, CLK_HUB_* < 5 mm; L1 GND guard around them, vias to\n  L2 at <= 2 mm pitch; no other net under them on L3/L4."
 		(exclude_from_sim no)
 		(at 340.36 180.34 0)
 		(effects
@@ -15073,7 +15274,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Variant-Note" "DNP: strap-mode fallback, NON_REM1 = 1 (ports 1 and 2 non-removable)"
+		(property "Variant-Note" "DNP in both modes (review U3-02): fitted = NON_REM 10 (ports 1 and 2 non-removable); off = 00, all removable"
 			(at 322.58 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17875,5 +18076,209 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
 					(reference "C419")
+					(unit 1)))))
+	(symbol
+		(lib_id "obri_usb:744231091")
+		(at 256.54 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fb16f2c0-41d8-5c82-a70b-e724f99f446e")
+		(property "Reference" "FL401"
+			(at 248.92 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "744231091"
+			(at 248.92 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Inductor_SMD:L_CommonModeChoke_Coilank_ACM2012"
+			(at 256.54 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/744231091.pdf"
+			(at 256.54 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" "2-line common-mode choke, 90 ohm at 100 MHz, 370 mA, 0805 (2.0 x 1.2), AEC-Q200; pads 1-4 line 1, pads 2-3 line 2 (footprint numbering)"
+			(at 256.54 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 256.54 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "744231091"
+			(at 256.54 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "Murata"
+			(at 256.54 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "DLW21SN900SQ2L (2.0 x 1.2, same land; pins 1-2/4-3 = pads 1-4/2-3)"
+			(at 256.54 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Pinmap" "744231091"
+			(at 256.54 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "cf50fe29-7f2c-5593-b2d9-da7536b2f4db"))
+		(pin "2"
+			(uuid "a18bbac6-a5d0-575e-b816-074cda9bab0e"))
+		(pin "4"
+			(uuid "a12e456b-f230-5002-9f24-1b813d151f23"))
+		(pin "3"
+			(uuid "ad059a0a-26d1-5bc4-8fb1-4eef2c4aea3f"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
+					(reference "FL401")
+					(unit 1)))))
+	(symbol
+		(lib_id "Device:R")
+		(at 233.68 162.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c9a2037c-ff70-5514-ae87-dbb0ad5f441d")
+		(property "Reference" "R437"
+			(at 236.22 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Value" "0R"
+			(at 236.22 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 233.68 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/products/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 233.68 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Description" ""
+			(at 233.68 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Manufacturer" "Yageo"
+			(at 233.68 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "MPN" "RC0402JR-070RL"
+			(at 233.68 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-Manufacturer" "Panasonic"
+			(at 233.68 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Alt-MPN" "ERJ-2GE0R00X"
+			(at 233.68 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(property "Variant-Note" "Fitted 0R; bench (#115) may fit 47-100R at XTALOUT if oscillation margin stays >= 200 ohm (review U3-13)"
+			(at 233.68 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(hide yes)))
+		(pin "1"
+			(uuid "ff071071-f8ff-510e-8e87-ff9191a085e8"))
+		(pin "2"
+			(uuid "86143b14-deaf-5f2b-a3b8-e901b1b9f66d"))
+		(instances
+			(project "interface"
+				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/d9bc53ea-2642-5481-897f-709309860247"
+					(reference "R437")
 					(unit 1)))))
 	(embedded_fonts no))
