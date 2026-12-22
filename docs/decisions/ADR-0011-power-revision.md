@@ -29,6 +29,17 @@ decisions ([next section](#new-in-this-revision-for-maintainer-review)).
 | 6 | **Radio USB VBUS** (ADR-0012, PR #125): capped at 150 mA by a TPS2553-1 and enabled only when the source can supply it | U2 |
 | 7 | **No galvanic isolation on either variant.** The isolated supplies, isolators and transformers are gone; PTT stays through the PhotoMOS | Budgets in R3, U1, U2 |
 
+## Maintainer review of the revision (2026-12-22)
+
+- **PTT inhibit:** remove the TPS3710 7.0 V PTT inhibit (item 3 below).
+  Brownout is covered by ADR-0012's 2.93 V supervisor and the watchdog.
+- **`5V_RADIO` on USB-C power:** accept the 3.65–4.5 V range and document
+  it. The radio USB port is guaranteed on vehicle or radio DC power only;
+  bench-test on USB-C power in #115 (item 7).
+- **M USB-C stage and BC 1.2:** accept the second TPS26600 eFuse and the
+  BQ24392 detector, including 100 mA on chargers with open data pins
+  (items 1 and 5). TPS26600 stock is a watch item.
+
 ## New in this revision (for maintainer review)
 
 Design choices made here to carry out the decisions above. The maintainer did
