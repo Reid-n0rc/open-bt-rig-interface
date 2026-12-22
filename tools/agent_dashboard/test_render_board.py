@@ -87,6 +87,19 @@ class RenderBoardTests(unittest.TestCase):
         self.assertIn("2026-12-22T10:00:00Z", board)
         self.assertNotIn("2026-12-22T17:45:00Z", board)
 
+    def test_generated_board_pr_is_excluded_from_recent_merges(self):
+        generated = item(
+            9,
+            [],
+            mergedAt="2026-12-22T17:50:00Z",
+            headRefName="automation/agent-board",
+        )
+        ordinary = item(8, [], mergedAt="2026-12-22T17:00:00Z", headRefName="docs/change")
+        board = render_board([], [], [generated, ordinary], now=NOW)
+        recent = board.split("## Recently Merged", 1)[1]
+        self.assertNotIn("Task 9", recent)
+        self.assertIn("Task 8", recent)
+
 
 if __name__ == "__main__":
     unittest.main()
