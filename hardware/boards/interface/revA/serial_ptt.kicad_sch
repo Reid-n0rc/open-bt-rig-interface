@@ -3985,14 +3985,14 @@
 		(uuid "d87f1777-cfca-5b90-94c3-5108f12aec06"))
 	(wire
 		(pts
-			(xy 113.03 38.1)
-			(xy 115.57 38.1))
+			(xy 161.29 22.86)
+			(xy 163.83 22.86))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "2478b03e-dfd0-518d-9842-f66f8cf12358"))
-	(label "PTT_EN"
-		(at 115.57 38.1 0.0)
+		(uuid "e4419e80-96ea-5832-9714-f118550989a2"))
+	(label "PTT_LED_A"
+		(at 163.83 22.86 0.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -4000,15 +4000,15 @@
 		(uuid "5fb0f130-5b50-5528-88d7-de6a60b632ef"))
 	(wire
 		(pts
-			(xy 105.41 38.1)
-			(xy 102.87 38.1))
+			(xy 153.67 22.86)
+			(xy 151.13 22.86))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "b74dc2d2-3803-56d8-8966-a56fb1ad1571"))
-	(global_label "PTT_EN_SENSE"
+		(uuid "f19308eb-37b6-5104-8285-90a77f3ff001"))
+	(global_label "PTT_LED_SENSE"
 		(shape bidirectional)
-		(at 102.87 38.1 180.0)
+		(at 151.13 22.86 180.0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4016,7 +4016,7 @@
 			(justify right))
 		(uuid "f274ac67-1723-50b5-88ed-4821abc8f0b2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 102.87 38.1 0)
+			(at 151.13 22.86 0)
 			(effects
 				(font
 					(size 1.27 1.27))
@@ -4063,43 +4063,13 @@
 		(uuid "13064784-2e31-514f-bb17-15ad2c8c9402"))
 	(wire
 		(pts
-			(xy 62.23 80.01)
-			(xy 64.77 80.01))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "a1191a63-a4c6-56bf-9ffd-8a023c041712"))
-	(label "PTT_REQ_F"
-		(at 64.77 80.01 0.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "65bfac13-14ca-5b78-bb31-a921f6ea8335"))
-	(wire
-		(pts
-			(xy 54.61 80.01)
-			(xy 52.07 80.01))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "2e58518b-d8c0-512e-b183-6937203c2889"))
-	(label "PTT_REQ_P"
-		(at 52.07 80.01 180.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "ec6266fa-1e9b-5bf2-a678-c913e0858d72"))
-	(wire
-		(pts
 			(xy 87.63 80.01)
 			(xy 90.17 80.01))
 		(stroke
 			(width 0)
 			(type default))
 		(uuid "e2d007a0-3791-52b2-92b0-1ada185d36b8"))
-	(label "PTT_REQ_P"
+	(label "PTT_REQ_F"
 		(at 90.17 80.01 0.0)
 		(effects
 			(font
@@ -4287,295 +4257,6 @@
 					(unit 1)))))
 	(wire
 		(pts
-			(xy 36.83 100.33)
-			(xy 39.37 100.33))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "1a10a10c-f4f5-53b4-ae5c-db74b3d4efa1"))
-	(label "PTT_REQ_F"
-		(at 39.37 100.33 0.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "c29cf9e0-07bb-53a0-8021-010d5f4b3bde"))
-	(wire
-		(pts
-			(xy 29.21 100.33)
-			(xy 26.67 100.33))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "914cbf16-370d-5f7b-ae99-06fa256e1b3e"))
-	(label "PTT_DM_AC"
-		(at 26.67 100.33 180.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "ba22e011-2978-5a59-af75-9a08c2ed05e6"))
-	(wire
-		(pts
-			(xy 55.88 100.33)
-			(xy 53.34 100.33))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "14bfd949-d746-561a-87ec-9a7b54c90ed5"))
-	(symbol
-		(lib_id "power:GND")
-		(at 53.34 100.33 270.0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "578c39bd-eff3-5df3-aa87-7855ed828ed5")
-		(property "Reference" "#PWRserial_ptt009"
-			(at 53.34 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Value" "GND"
-			(at 53.34 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))))
-		(property "Footprint" ""
-			(at 53.34 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" ""
-			(at 53.34 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 53.34 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "5df34bbc-2bfa-5486-b2af-57e8fe773587"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt009")
-					(unit 1)))))
-	(wire
-		(pts
-			(xy 71.12 100.33)
-			(xy 73.66 100.33))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "2b7678d5-16d7-566d-ae14-224ee73cad48"))
-	(label "PTT_REQ_P"
-		(at 73.66 100.33 0.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "50aa5647-b36d-5f68-ad7c-cdbf4ec9a597"))
-	(wire
-		(pts
-			(xy 63.5 105.41)
-			(xy 63.5 107.95))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "8645113d-144c-545a-ae38-793e48254a8c"))
-	(label "PTT_DM_AC"
-		(at 63.5 107.95 270.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify right bottom))
-		(uuid "b85ee9e6-6531-5d29-8d1b-ffc0875ad4cc"))
-	(wire
-		(pts
-			(xy 88.9 99.06)
-			(xy 88.9 96.52))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "8ca75293-14c2-5b92-bb74-58f082d28d88"))
-	(label "PTT_REQ_P"
-		(at 88.9 96.52 90.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "60950648-7ec3-54dc-884e-eb96f474fb26"))
-	(wire
-		(pts
-			(xy 88.9 106.68)
-			(xy 88.9 109.22))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "4dc1e1c9-29a7-5852-9194-431df88da00a"))
-	(symbol
-		(lib_id "power:GND")
-		(at 88.9 109.22 0.0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "10b2c6cb-2305-5400-9edb-58f1db9f1bb7")
-		(property "Reference" "#PWRserial_ptt010"
-			(at 91.44 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)
-				(hide yes)))
-		(property "Value" "GND"
-			(at 91.44 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" ""
-			(at 88.9 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" ""
-			(at 88.9 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 88.9 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "62df4669-8c11-5369-ab7b-917a696a8aac"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt010")
-					(unit 1)))))
-	(wire
-		(pts
-			(xy 101.6 99.06)
-			(xy 101.6 96.52))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "149be118-096c-56f1-aeb1-2dee9c17f829"))
-	(label "PTT_REQ_P"
-		(at 101.6 96.52 90.0)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left bottom))
-		(uuid "fe84edd2-4f9e-5b9a-9f87-5529abe42527"))
-	(wire
-		(pts
-			(xy 101.6 106.68)
-			(xy 101.6 109.22))
-		(stroke
-			(width 0)
-			(type default))
-		(uuid "be4cc204-dac7-5301-9fc2-e7422512596c"))
-	(symbol
-		(lib_id "power:GND")
-		(at 101.6 109.22 0.0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "7ef540c0-e5e8-5f5d-b9c6-9089204eda0a")
-		(property "Reference" "#PWRserial_ptt011"
-			(at 104.14 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)
-				(hide yes)))
-		(property "Value" "GND"
-			(at 104.14 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" ""
-			(at 101.6 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" ""
-			(at 101.6 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 101.6 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "aae68dab-4c38-5ef9-877f-ce9e27eeebf1"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt011")
-					(unit 1)))))
-	(wire
-		(pts
 			(xy 134.62 45.72)
 			(xy 132.08 45.72))
 		(stroke
@@ -4622,8 +4303,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9ca40615-ebed-539d-81d2-72416e21651a")
-		(property "Reference" "#PWRserial_ptt012"
+		(uuid "578c39bd-eff3-5df3-aa87-7855ed828ed5")
+		(property "Reference" "#PWRserial_ptt009"
 			(at 147.32 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4665,11 +4346,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "06924a6d-034c-5b78-acea-7f74cde21768"))
+			(uuid "5df34bbc-2bfa-5486-b2af-57e8fe773587"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt012")
+					(reference "#PWRserial_ptt009")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4689,8 +4370,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c2542940-2434-512b-b8c1-8ea1d4c199a9")
-		(property "Reference" "#PWRserial_ptt013"
+		(uuid "10b2c6cb-2305-5400-9edb-58f1db9f1bb7")
+		(property "Reference" "#PWRserial_ptt010"
 			(at 147.32 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4732,11 +4413,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "2b8cadd1-7143-5950-946c-11bedeab1e02"))
+			(uuid "62df4669-8c11-5369-ab7b-917a696a8aac"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt013")
+					(reference "#PWRserial_ptt010")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4771,8 +4452,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4ed5370e-8a60-581f-a1e1-712cbb5d171c")
-		(property "Reference" "#PWRserial_ptt014"
+		(uuid "7ef540c0-e5e8-5f5d-b9c6-9089204eda0a")
+		(property "Reference" "#PWRserial_ptt011"
 			(at 129.54 25.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4814,11 +4495,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "64d8601e-980d-5cc9-900c-dd195cdf2e33"))
+			(uuid "aae68dab-4c38-5ef9-877f-ce9e27eeebf1"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt014")
+					(reference "#PWRserial_ptt011")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4838,8 +4519,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "cc448f51-908d-5a9e-bdc5-fb7c349cb77c")
-		(property "Reference" "#PWRserial_ptt015"
+		(uuid "9ca40615-ebed-539d-81d2-72416e21651a")
+		(property "Reference" "#PWRserial_ptt012"
 			(at 129.54 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4881,11 +4562,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "7702fb42-cd04-55e0-a011-1c1463caed4e"))
+			(uuid "06924a6d-034c-5b78-acea-7f74cde21768"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt015")
+					(reference "#PWRserial_ptt012")
 					(unit 1)))))
 	(wire
 		(pts
@@ -4965,8 +4646,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "370028ce-ee05-5d7e-9496-e62a33c1afcb")
-		(property "Reference" "#PWRserial_ptt016"
+		(uuid "c2542940-2434-512b-b8c1-8ea1d4c199a9")
+		(property "Reference" "#PWRserial_ptt013"
 			(at 205.74 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5006,11 +4687,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "a2eedcd4-2d91-5ad0-a76f-73aae5a6c7f4"))
+			(uuid "2b8cadd1-7143-5950-946c-11bedeab1e02"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt016")
+					(reference "#PWRserial_ptt013")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5174,8 +4855,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "6011f277-69db-54db-befc-028a87284a87")
-		(property "Reference" "#PWRserial_ptt017"
+		(uuid "4ed5370e-8a60-581f-a1e1-712cbb5d171c")
+		(property "Reference" "#PWRserial_ptt014"
 			(at 205.74 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5215,11 +4896,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "ee059fd5-148a-58dd-8635-e3c325372fd9"))
+			(uuid "64d8601e-980d-5cc9-900c-dd195cdf2e33"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt017")
+					(reference "#PWRserial_ptt014")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5239,8 +4920,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "69875f89-31a0-5b1b-88ba-435fd0b091f2")
-		(property "Reference" "#PWRserial_ptt018"
+		(uuid "cc448f51-908d-5a9e-bdc5-fb7c349cb77c")
+		(property "Reference" "#PWRserial_ptt015"
 			(at 238.76 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5280,11 +4961,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "304f70df-a10e-56ce-ae4f-3a96f4501ac8"))
+			(uuid "7702fb42-cd04-55e0-a011-1c1463caed4e"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt018")
+					(reference "#PWRserial_ptt015")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5304,8 +4985,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e95fbf62-07ea-5624-9662-4eb69974f1e3")
-		(property "Reference" "#PWRserial_ptt019"
+		(uuid "370028ce-ee05-5d7e-9496-e62a33c1afcb")
+		(property "Reference" "#PWRserial_ptt016"
 			(at 238.76 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5345,11 +5026,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "6e0d251b-3b9a-5006-aec8-2e9db861dea1"))
+			(uuid "a2eedcd4-2d91-5ad0-a76f-73aae5a6c7f4"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt019")
+					(reference "#PWRserial_ptt016")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5369,8 +5050,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "d4cacafb-0ffb-55f4-ad99-c0b30495da39")
-		(property "Reference" "#PWRserial_ptt020"
+		(uuid "6011f277-69db-54db-befc-028a87284a87")
+		(property "Reference" "#PWRserial_ptt017"
 			(at 238.76 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5410,11 +5091,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "dbfaa772-a655-5f21-be95-e8ca77851af9"))
+			(uuid "ee059fd5-148a-58dd-8635-e3c325372fd9"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt020")
+					(reference "#PWRserial_ptt017")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5494,8 +5175,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "d512e11f-ffe9-58ed-9fe1-7021f620c940")
-		(property "Reference" "#PWRserial_ptt021"
+		(uuid "69875f89-31a0-5b1b-88ba-435fd0b091f2")
+		(property "Reference" "#PWRserial_ptt018"
 			(at 238.76 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5535,11 +5216,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "6fb3405e-47ff-5d77-a306-11441fb62c5c"))
+			(uuid "304f70df-a10e-56ce-ae4f-3a96f4501ac8"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt021")
+					(reference "#PWRserial_ptt018")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5559,8 +5240,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "27f63b59-cbeb-505b-a5a1-73b9ea271024")
-		(property "Reference" "#PWRserial_ptt022"
+		(uuid "e95fbf62-07ea-5624-9662-4eb69974f1e3")
+		(property "Reference" "#PWRserial_ptt019"
 			(at 269.24 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5600,11 +5281,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "e8c2d744-0d0d-50c2-a93f-9e7082262978"))
+			(uuid "6e0d251b-3b9a-5006-aec8-2e9db861dea1"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt022")
+					(reference "#PWRserial_ptt019")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5735,8 +5416,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9841891c-9df5-5533-bc1f-cd6bb1d567e1")
-		(property "Reference" "#PWRserial_ptt023"
+		(uuid "d4cacafb-0ffb-55f4-ad99-c0b30495da39")
+		(property "Reference" "#PWRserial_ptt020"
 			(at 294.64 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5778,11 +5459,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "6ce55645-511f-5fa7-96ad-dc6428fc6de5"))
+			(uuid "dbfaa772-a655-5f21-be95-e8ca77851af9"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt023")
+					(reference "#PWRserial_ptt020")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5802,8 +5483,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "2828e61f-ecad-534d-8371-618bf3329813")
-		(property "Reference" "#PWRserial_ptt024"
+		(uuid "d512e11f-ffe9-58ed-9fe1-7021f620c940")
+		(property "Reference" "#PWRserial_ptt021"
 			(at 294.64 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5845,11 +5526,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "8812b3fe-279e-5743-94c4-3a23a94e93db"))
+			(uuid "6fb3405e-47ff-5d77-a306-11441fb62c5c"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt024")
+					(reference "#PWRserial_ptt021")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5869,8 +5550,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f0670663-87f2-5eb8-b77c-73ba6c2feef8")
-		(property "Reference" "#PWRserial_ptt025"
+		(uuid "27f63b59-cbeb-505b-a5a1-73b9ea271024")
+		(property "Reference" "#PWRserial_ptt022"
 			(at 144.78 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5910,11 +5591,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "88c30ef5-51a1-55f4-9835-2935e4509a53"))
+			(uuid "e8c2d744-0d0d-50c2-a93f-9e7082262978"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt025")
+					(reference "#PWRserial_ptt022")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5934,8 +5615,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5eab7e68-6169-57db-95d5-14626a9f1819")
-		(property "Reference" "#PWRserial_ptt026"
+		(uuid "9841891c-9df5-5533-bc1f-cd6bb1d567e1")
+		(property "Reference" "#PWRserial_ptt023"
 			(at 144.78 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5975,11 +5656,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "6749d955-32a4-5f50-93e8-8ca766b25bdc"))
+			(uuid "6ce55645-511f-5fa7-96ad-dc6428fc6de5"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt026")
+					(reference "#PWRserial_ptt023")
 					(unit 1)))))
 	(wire
 		(pts
@@ -5999,8 +5680,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a1ddf0a8-c042-50a8-8d82-dd272af8fd70")
-		(property "Reference" "#PWRserial_ptt027"
+		(uuid "2828e61f-ecad-534d-8371-618bf3329813")
+		(property "Reference" "#PWRserial_ptt024"
 			(at 144.78 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6040,11 +5721,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "60d25e9e-a698-562d-ad13-5c93838b6035"))
+			(uuid "8812b3fe-279e-5743-94c4-3a23a94e93db"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt027")
+					(reference "#PWRserial_ptt024")
 					(unit 1)))))
 	(wire
 		(pts
@@ -6160,8 +5841,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "fce4c22c-ccc6-5831-9469-15b0dcb8dbe5")
-		(property "Reference" "#PWRserial_ptt028"
+		(uuid "f0670663-87f2-5eb8-b77c-73ba6c2feef8")
+		(property "Reference" "#PWRserial_ptt025"
 			(at 144.78 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6201,11 +5882,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "1c1c5925-946e-5d7f-91b7-13abd35e15fc"))
+			(uuid "88c30ef5-51a1-55f4-9835-2935e4509a53"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt028")
+					(reference "#PWRserial_ptt025")
 					(unit 1)))))
 	(wire
 		(pts
@@ -6225,8 +5906,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e7d8564a-0b8a-5eb4-9211-008ae097d7d6")
-		(property "Reference" "#PWRserial_ptt029"
+		(uuid "5eab7e68-6169-57db-95d5-14626a9f1819")
+		(property "Reference" "#PWRserial_ptt026"
 			(at 175.26 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6266,11 +5947,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "babd390d-0de6-5648-8a9e-a57a633b91fc"))
+			(uuid "6749d955-32a4-5f50-93e8-8ca766b25bdc"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt029")
+					(reference "#PWRserial_ptt026")
 					(unit 1)))))
 	(wire
 		(pts
@@ -6419,8 +6100,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "98bf9f5a-7b7b-5499-a715-3d9ec879ead2")
-		(property "Reference" "#PWRserial_ptt030"
+		(uuid "a1ddf0a8-c042-50a8-8d82-dd272af8fd70")
+		(property "Reference" "#PWRserial_ptt027"
 			(at 190.5 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6462,11 +6143,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "316fc156-6399-5361-bb03-e42410549810"))
+			(uuid "60d25e9e-a698-562d-ad13-5c93838b6035"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt030")
+					(reference "#PWRserial_ptt027")
 					(unit 1)))))
 	(wire
 		(pts
@@ -6486,8 +6167,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0795a88b-2927-56be-99b5-ce79e34a8460")
-		(property "Reference" "#PWRserial_ptt031"
+		(uuid "fce4c22c-ccc6-5831-9469-15b0dcb8dbe5")
+		(property "Reference" "#PWRserial_ptt028"
 			(at 190.5 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6529,11 +6210,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "3dc0c3ce-9a35-5de4-bb8f-5a21d43c94b5"))
+			(uuid "1c1c5925-946e-5d7f-91b7-13abd35e15fc"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt031")
+					(reference "#PWRserial_ptt028")
 					(unit 1)))))
 	(wire
 		(pts
@@ -6553,8 +6234,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "51cbf16a-a896-5126-8262-03d45feb7987")
-		(property "Reference" "#PWRserial_ptt032"
+		(uuid "e7d8564a-0b8a-5eb4-9211-008ae097d7d6")
+		(property "Reference" "#PWRserial_ptt029"
 			(at 200.66 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6596,11 +6277,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "1d77bb89-a1aa-505a-a204-d65f200d89ae"))
+			(uuid "babd390d-0de6-5648-8a9e-a57a633b91fc"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt032")
+					(reference "#PWRserial_ptt029")
 					(unit 1)))))
 	(wire
 		(pts
@@ -6659,8 +6340,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "79174294-e661-5356-bc5f-5f1946cd3c21")
-		(property "Reference" "#PWRserial_ptt033"
+		(uuid "98bf9f5a-7b7b-5499-a715-3d9ec879ead2")
+		(property "Reference" "#PWRserial_ptt030"
 			(at 226.06 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6702,11 +6383,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "f3c2bf1e-1bcf-5592-9e9f-59b42e8fbdba"))
+			(uuid "316fc156-6399-5361-bb03-e42410549810"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt033")
+					(reference "#PWRserial_ptt030")
 					(unit 1)))))
 	(wire
 		(pts
@@ -6741,8 +6422,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8d2e1aab-21d2-5591-a114-ed0a70d64062")
-		(property "Reference" "#PWRserial_ptt034"
+		(uuid "0795a88b-2927-56be-99b5-ce79e34a8460")
+		(property "Reference" "#PWRserial_ptt031"
 			(at 240.03 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6784,11 +6465,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "e149bdb4-5d99-5379-9193-f8f4867924ce"))
+			(uuid "3dc0c3ce-9a35-5de4-bb8f-5a21d43c94b5"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt034")
+					(reference "#PWRserial_ptt031")
 					(unit 1)))))
 	(wire
 		(pts
@@ -6823,8 +6504,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3a41fda7-cec8-5e82-9e79-d4bba5398f10")
-		(property "Reference" "#PWRserial_ptt035"
+		(uuid "51cbf16a-a896-5126-8262-03d45feb7987")
+		(property "Reference" "#PWRserial_ptt032"
 			(at 254 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6866,11 +6547,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "a0b2112a-c768-556f-a134-1806fb9f54a9"))
+			(uuid "1d77bb89-a1aa-505a-a204-d65f200d89ae"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt035")
+					(reference "#PWRserial_ptt032")
 					(unit 1)))))
 	(wire
 		(pts
@@ -6920,8 +6601,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "2f0e3504-ca72-5329-8af3-b46b0ba05350")
-		(property "Reference" "#PWRserial_ptt036"
+		(uuid "79174294-e661-5356-bc5f-5f1946cd3c21")
+		(property "Reference" "#PWRserial_ptt033"
 			(at 281.94 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6963,11 +6644,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "745dd75f-c88b-58ac-bb91-268f90cba2a6"))
+			(uuid "f3c2bf1e-1bcf-5592-9e9f-59b42e8fbdba"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt036")
+					(reference "#PWRserial_ptt033")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7017,8 +6698,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "8651a9fc-02a4-5eaa-9cb2-2c95d849d8ef")
-		(property "Reference" "#PWRserial_ptt037"
+		(uuid "8d2e1aab-21d2-5591-a114-ed0a70d64062")
+		(property "Reference" "#PWRserial_ptt034"
 			(at 295.91 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7060,11 +6741,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "804bec36-09e4-5cd6-95d6-c15f7c8e591f"))
+			(uuid "e149bdb4-5d99-5379-9193-f8f4867924ce"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt037")
+					(reference "#PWRserial_ptt034")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7084,8 +6765,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "628aa2be-e87e-5c68-8025-05bdad67ee1c")
-		(property "Reference" "#PWRserial_ptt038"
+		(uuid "3a41fda7-cec8-5e82-9e79-d4bba5398f10")
+		(property "Reference" "#PWRserial_ptt035"
 			(at 309.88 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7127,11 +6808,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "bfdd21d5-1c8d-5908-bf81-e13841fb2567"))
+			(uuid "a0b2112a-c768-556f-a134-1806fb9f54a9"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt038")
+					(reference "#PWRserial_ptt035")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7241,8 +6922,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "094370fd-6fed-52d6-8f6a-ed0d34183577")
-		(property "Reference" "#PWRserial_ptt039"
+		(uuid "2f0e3504-ca72-5329-8af3-b46b0ba05350")
+		(property "Reference" "#PWRserial_ptt036"
 			(at 355.6 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7282,11 +6963,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "9fc55449-90dd-5402-a58c-dab8ecc3cdd7"))
+			(uuid "745dd75f-c88b-58ac-bb91-268f90cba2a6"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt039")
+					(reference "#PWRserial_ptt036")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7366,8 +7047,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4bb377ef-8efe-5bbd-a5b3-6f2c48d2762a")
-		(property "Reference" "#PWRserial_ptt040"
+		(uuid "8651a9fc-02a4-5eaa-9cb2-2c95d849d8ef")
+		(property "Reference" "#PWRserial_ptt037"
 			(at 355.6 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7407,11 +7088,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "b1fbd073-6b63-527c-88fb-4c444f2ccad1"))
+			(uuid "804bec36-09e4-5cd6-95d6-c15f7c8e591f"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt040")
+					(reference "#PWRserial_ptt037")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7560,8 +7241,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ba9ae37c-c261-5264-91ea-042cdca75552")
-		(property "Reference" "#PWRserial_ptt041"
+		(uuid "628aa2be-e87e-5c68-8025-05bdad67ee1c")
+		(property "Reference" "#PWRserial_ptt038"
 			(at 342.9 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7603,11 +7284,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "12e1bbfb-8a65-5b10-8e00-47f8be80d229"))
+			(uuid "bfdd21d5-1c8d-5908-bf81-e13841fb2567"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt041")
+					(reference "#PWRserial_ptt038")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7642,8 +7323,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3d8d025a-0d87-5c23-9e7c-3c8cfe3db103")
-		(property "Reference" "#PWRserial_ptt042"
+		(uuid "094370fd-6fed-52d6-8f6a-ed0d34183577")
+		(property "Reference" "#PWRserial_ptt039"
 			(at 355.6 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7685,11 +7366,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "e027f085-d879-5e44-8103-e412a8acaa42"))
+			(uuid "9fc55449-90dd-5402-a58c-dab8ecc3cdd7"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt042")
+					(reference "#PWRserial_ptt039")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7709,8 +7390,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "912f8683-fe20-5f11-bcd5-d0c8fc6089cb")
-		(property "Reference" "#PWRserial_ptt043"
+		(uuid "4bb377ef-8efe-5bbd-a5b3-6f2c48d2762a")
+		(property "Reference" "#PWRserial_ptt040"
 			(at 245.11 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7750,11 +7431,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "0c7d355c-4895-58b9-87be-672232a27204"))
+			(uuid "b1fbd073-6b63-527c-88fb-4c444f2ccad1"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt043")
+					(reference "#PWRserial_ptt040")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7789,8 +7470,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c2d2fbc8-2bc8-541a-9566-d31466860e3c")
-		(property "Reference" "#PWRserial_ptt044"
+		(uuid "ba9ae37c-c261-5264-91ea-042cdca75552")
+		(property "Reference" "#PWRserial_ptt041"
 			(at 226.06 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7830,11 +7511,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "9497dc4c-d862-5618-a68d-e870b07bf1c4"))
+			(uuid "12e1bbfb-8a65-5b10-8e00-47f8be80d229"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt044")
+					(reference "#PWRserial_ptt041")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7899,8 +7580,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "dcde0992-12e7-59a9-8235-36b35f2b26d3")
-		(property "Reference" "#PWRserial_ptt045"
+		(uuid "3d8d025a-0d87-5c23-9e7c-3c8cfe3db103")
+		(property "Reference" "#PWRserial_ptt042"
 			(at 241.3 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7942,11 +7623,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "836a8759-7aa4-54fb-adfc-9cd65fd0b9fb"))
+			(uuid "e027f085-d879-5e44-8103-e412a8acaa42"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt045")
+					(reference "#PWRserial_ptt042")
 					(unit 1)))))
 	(wire
 		(pts
@@ -7990,8 +7671,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9e7f7815-093d-5042-ab18-818cd836ee19")
-		(property "Reference" "#PWRserial_ptt046"
+		(uuid "912f8683-fe20-5f11-bcd5-d0c8fc6089cb")
+		(property "Reference" "#PWRserial_ptt043"
 			(at 223.52 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8033,11 +7714,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "5c6c43f0-4889-5c61-8600-02d9b2b0c9ea"))
+			(uuid "0c7d355c-4895-58b9-87be-672232a27204"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt046")
+					(reference "#PWRserial_ptt043")
 					(unit 1)))))
 	(wire
 		(pts
@@ -8072,8 +7753,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "59f379c9-7b87-535d-9cd0-60e40e9cb756")
-		(property "Reference" "#PWRserial_ptt047"
+		(uuid "c2d2fbc8-2bc8-541a-9566-d31466860e3c")
+		(property "Reference" "#PWRserial_ptt044"
 			(at 261.62 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8115,11 +7796,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "fcb1515a-6354-53e3-a7be-d0f79b1d5ece"))
+			(uuid "9497dc4c-d862-5618-a68d-e870b07bf1c4"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt047")
+					(reference "#PWRserial_ptt044")
 					(unit 1)))))
 	(wire
 		(pts
@@ -8184,8 +7865,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f72f1836-e68d-5067-ac2f-68d6a4f8e4c1")
-		(property "Reference" "#PWRserial_ptt048"
+		(uuid "dcde0992-12e7-59a9-8235-36b35f2b26d3")
+		(property "Reference" "#PWRserial_ptt045"
 			(at 287.02 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8227,11 +7908,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "0170a48c-7c31-5760-a099-3be2221cf350"))
+			(uuid "836a8759-7aa4-54fb-adfc-9cd65fd0b9fb"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt048")
+					(reference "#PWRserial_ptt045")
 					(unit 1)))))
 	(wire
 		(pts
@@ -8266,8 +7947,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "31a9a43b-fdef-5976-9236-8cd221eac558")
-		(property "Reference" "#PWRserial_ptt049"
+		(uuid "9e7f7815-093d-5042-ab18-818cd836ee19")
+		(property "Reference" "#PWRserial_ptt046"
 			(at 299.72 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8309,11 +7990,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "6b864f44-475a-5059-865c-78d23d69f74d"))
+			(uuid "5c6c43f0-4889-5c61-8600-02d9b2b0c9ea"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt049")
+					(reference "#PWRserial_ptt046")
 					(unit 1)))))
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -8325,8 +8006,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "1d9f5075-93aa-555f-bbc1-c13e06670e4a")
-		(property "Reference" "#FLGserial_ptt050"
+		(uuid "23e11df5-b8c9-58d9-822d-3abc0fad6865")
+		(property "Reference" "#FLGserial_ptt047"
 			(at 307.34 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8368,11 +8049,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "fdcf1d8c-3c1b-5c85-b5fd-04380f1d5850"))
+			(uuid "ca578872-9c87-51bc-8384-3b8255ffdc36"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#FLGserial_ptt050")
+					(reference "#FLGserial_ptt047")
 					(unit 1)))))
 	(wire
 		(pts
@@ -8388,7 +8069,7 @@
 			(font
 				(size 1.27 1.27))
 			(justify right bottom))
-		(uuid "f249541f-58b6-5cce-8a33-bfc29b146f49"))
+		(uuid "14e4cdd5-52d2-57ce-9708-da6eafaf9ecc"))
 	(wire
 		(pts
 			(xy 236.22 190.5)
@@ -8521,8 +8202,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f0cd9c74-e9fb-50fa-a963-f255a5808dc8")
-		(property "Reference" "#PWRserial_ptt051"
+		(uuid "f72f1836-e68d-5067-ac2f-68d6a4f8e4c1")
+		(property "Reference" "#PWRserial_ptt048"
 			(at 233.68 208.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8562,11 +8243,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "3d1203b6-ab60-5603-af4f-e668e634aa88"))
+			(uuid "0170a48c-7c31-5760-a099-3be2221cf350"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt051")
+					(reference "#PWRserial_ptt048")
 					(unit 1)))))
 	(wire
 		(pts
@@ -8781,8 +8462,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "247fb9f4-8d5b-5718-962e-a88949c94e11")
-		(property "Reference" "#PWRserial_ptt052"
+		(uuid "31a9a43b-fdef-5976-9236-8cd221eac558")
+		(property "Reference" "#PWRserial_ptt049"
 			(at 297.18 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8824,11 +8505,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "dc147844-2f52-5a2c-bc3b-beb6421100f2"))
+			(uuid "6b864f44-475a-5059-865c-78d23d69f74d"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt052")
+					(reference "#PWRserial_ptt049")
 					(unit 1)))))
 	(wire
 		(pts
@@ -8848,8 +8529,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e399fbad-e974-576c-9694-831913c87080")
-		(property "Reference" "#PWRserial_ptt053"
+		(uuid "d4cccb57-9d19-5495-804b-228f8901a893")
+		(property "Reference" "#PWRserial_ptt050"
 			(at 309.88 203.2 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8891,11 +8572,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "ee840670-3712-5ce2-9a78-671634664c07"))
+			(uuid "6b802406-8dd8-5fa5-9bb0-03818b38e217"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt053")
+					(reference "#PWRserial_ptt050")
 					(unit 1)))))
 	(wire
 		(pts
@@ -8930,8 +8611,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "fad0edac-5d3f-52f1-9105-654497d218e4")
-		(property "Reference" "#PWRserial_ptt054"
+		(uuid "f0cd9c74-e9fb-50fa-a963-f255a5808dc8")
+		(property "Reference" "#PWRserial_ptt051"
 			(at 226.06 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8973,11 +8654,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "4008d8da-19b2-5d74-a7fe-8a9e14122e58"))
+			(uuid "3d1203b6-ab60-5603-af4f-e668e634aa88"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt054")
+					(reference "#PWRserial_ptt051")
 					(unit 1)))))
 	(wire
 		(pts
@@ -8997,8 +8678,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "adb3649a-dea8-50ed-b2c2-ae4b451e7ce4")
-		(property "Reference" "#PWRserial_ptt055"
+		(uuid "247fb9f4-8d5b-5718-962e-a88949c94e11")
+		(property "Reference" "#PWRserial_ptt052"
 			(at 226.06 175.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9040,11 +8721,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "c32ffb4b-0a91-56b4-821a-96edc35115cb"))
+			(uuid "dc147844-2f52-5a2c-bc3b-beb6421100f2"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt055")
+					(reference "#PWRserial_ptt052")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9064,8 +8745,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0fdf23a3-2549-5d6c-bc75-e41f6ec498c7")
-		(property "Reference" "#PWRserial_ptt056"
+		(uuid "e399fbad-e974-576c-9694-831913c87080")
+		(property "Reference" "#PWRserial_ptt053"
 			(at 245.11 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9105,11 +8786,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "46eacc78-9f6c-55c1-a1b6-a128f70de26b"))
+			(uuid "ee840670-3712-5ce2-9a78-671634664c07"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt056")
+					(reference "#PWRserial_ptt053")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9159,8 +8840,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "244e2c62-d125-58aa-9658-7d34eafb41d3")
-		(property "Reference" "#PWRserial_ptt057"
+		(uuid "fad0edac-5d3f-52f1-9105-654497d218e4")
+		(property "Reference" "#PWRserial_ptt054"
 			(at 256.54 175.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9202,11 +8883,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "d7f115cc-c6dc-5b1b-8d10-5a7529721069"))
+			(uuid "4008d8da-19b2-5d74-a7fe-8a9e14122e58"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt057")
+					(reference "#PWRserial_ptt054")
 					(unit 1)))))
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -9218,8 +8899,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ffc5d87a-e4c2-5665-9dcb-77743bc6d0d8")
-		(property "Reference" "#FLGserial_ptt058"
+		(uuid "80ab241f-6273-53c8-83ff-d885cc0b5fbd")
+		(property "Reference" "#FLGserial_ptt055"
 			(at 279.4 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9261,11 +8942,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "edd71ead-ed5d-5779-9634-ef16f74d7d48"))
+			(uuid "460fc45e-1ce8-595f-91d9-9843308690e0"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#FLGserial_ptt058")
+					(reference "#FLGserial_ptt055")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9281,7 +8962,7 @@
 			(font
 				(size 1.27 1.27))
 			(justify right bottom))
-		(uuid "91c9bc8a-a100-5787-8919-2a2406d7bcf2"))
+		(uuid "5dd09777-fa32-5b10-bc21-a0090953d9b3"))
 	(wire
 		(pts
 			(xy 266.7 166.37)
@@ -9315,8 +8996,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "680bc8f9-dcef-5ab6-a0c2-14cea28b3a90")
-		(property "Reference" "#PWRserial_ptt059"
+		(uuid "0fdf23a3-2549-5d6c-bc75-e41f6ec498c7")
+		(property "Reference" "#PWRserial_ptt056"
 			(at 269.24 175.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9358,11 +9039,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "809bab9f-1e06-59d8-8670-447ec7d8da6b"))
+			(uuid "46eacc78-9f6c-55c1-a1b6-a128f70de26b"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt059")
+					(reference "#PWRserial_ptt056")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9382,8 +9063,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "e365b836-7d83-5973-8224-18d865e08ec6")
-		(property "Reference" "#PWRserial_ptt060"
+		(uuid "244e2c62-d125-58aa-9658-7d34eafb41d3")
+		(property "Reference" "#PWRserial_ptt057"
 			(at 292.1 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9425,11 +9106,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "2d1b0134-bd52-5215-83eb-76ca33c13a2e"))
+			(uuid "d7f115cc-c6dc-5b1b-8d10-5a7529721069"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt060")
+					(reference "#PWRserial_ptt057")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9494,8 +9175,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c3222208-f40b-5b30-9513-010a71b6f44e")
-		(property "Reference" "#PWRserial_ptt061"
+		(uuid "da0092c4-5cd2-5588-bc2a-be35ff9da32c")
+		(property "Reference" "#PWRserial_ptt058"
 			(at 323.85 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9537,11 +9218,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "197378bf-eac4-5583-8d94-6d71ed1e0dd4"))
+			(uuid "1df0e70b-f432-55f4-b20e-5479498d5580"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt061")
+					(reference "#PWRserial_ptt058")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9612,8 +9293,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b196c428-b28a-574f-ab9d-e25136869021")
-		(property "Reference" "#PWRserial_ptt062"
+		(uuid "680bc8f9-dcef-5ab6-a0c2-14cea28b3a90")
+		(property "Reference" "#PWRserial_ptt059"
 			(at 337.82 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9655,11 +9336,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "32a2e264-3187-5e46-a45d-273bfa950be4"))
+			(uuid "809bab9f-1e06-59d8-8670-447ec7d8da6b"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt062")
+					(reference "#PWRserial_ptt059")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9679,8 +9360,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a57b065f-cf94-5d04-bb11-31f3b78e43f6")
-		(property "Reference" "#PWRserial_ptt063"
+		(uuid "e365b836-7d83-5973-8224-18d865e08ec6")
+		(property "Reference" "#PWRserial_ptt060"
 			(at 337.82 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9722,11 +9403,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "312f4ba8-e2e9-50cd-95ff-de5cd00b5f45"))
+			(uuid "2d1b0134-bd52-5215-83eb-76ca33c13a2e"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt063")
+					(reference "#PWRserial_ptt060")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9761,8 +9442,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b3222166-441b-5326-8d35-3ef572d67a3c")
-		(property "Reference" "#PWRserial_ptt064"
+		(uuid "c3222208-f40b-5b30-9513-010a71b6f44e")
+		(property "Reference" "#PWRserial_ptt061"
 			(at 313.69 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9802,11 +9483,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "1e1ec273-c1f1-5cd9-b397-f1c6a68c25a1"))
+			(uuid "197378bf-eac4-5583-8d94-6d71ed1e0dd4"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt064")
+					(reference "#PWRserial_ptt061")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9826,8 +9507,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "750752a6-5f06-5249-a39d-73c3624803f7")
-		(property "Reference" "#PWRserial_ptt065"
+		(uuid "b196c428-b28a-574f-ab9d-e25136869021")
+		(property "Reference" "#PWRserial_ptt062"
 			(at 326.39 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9867,11 +9548,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "da91c4a0-b322-5156-9a7f-04cf9e17aa7b"))
+			(uuid "32a2e264-3187-5e46-a45d-273bfa950be4"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt065")
+					(reference "#PWRserial_ptt062")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9891,8 +9572,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "cd218235-2cbe-5f17-a2c1-f644111edbde")
-		(property "Reference" "#PWRserial_ptt066"
+		(uuid "a57b065f-cf94-5d04-bb11-31f3b78e43f6")
+		(property "Reference" "#PWRserial_ptt063"
 			(at 325.12 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9932,11 +9613,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "1d0664c4-f906-5d6f-acbf-aa3d5e731590"))
+			(uuid "312f4ba8-e2e9-50cd-95ff-de5cd00b5f45"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt066")
+					(reference "#PWRserial_ptt063")
 					(unit 1)))))
 	(wire
 		(pts
@@ -9956,8 +9637,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4c0a7e2d-d7a2-5b19-a20d-06d1d817456e")
-		(property "Reference" "#PWRserial_ptt067"
+		(uuid "b3222166-441b-5326-8d35-3ef572d67a3c")
+		(property "Reference" "#PWRserial_ptt064"
 			(at 345.44 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9997,11 +9678,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "5e952795-7214-5786-a613-19798a056c02"))
+			(uuid "1e1ec273-c1f1-5cd9-b397-f1c6a68c25a1"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt067")
+					(reference "#PWRserial_ptt064")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10096,8 +9777,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "2dee32fe-bf68-545a-a63b-6c244804301f")
-		(property "Reference" "#PWRserial_ptt068"
+		(uuid "750752a6-5f06-5249-a39d-73c3624803f7")
+		(property "Reference" "#PWRserial_ptt065"
 			(at 398.78 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10139,11 +9820,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "3bbd8230-598e-573f-bf87-d0ed23d962a4"))
+			(uuid "da91c4a0-b322-5156-9a7f-04cf9e17aa7b"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt068")
+					(reference "#PWRserial_ptt065")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10178,8 +9859,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "26f65662-8a8e-5c94-8697-636cea5e143b")
-		(property "Reference" "#PWRserial_ptt069"
+		(uuid "cd218235-2cbe-5f17-a2c1-f644111edbde")
+		(property "Reference" "#PWRserial_ptt066"
 			(at 365.76 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10219,11 +9900,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "13365995-e228-51f5-bae2-df056410971f"))
+			(uuid "1d0664c4-f906-5d6f-acbf-aa3d5e731590"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt069")
+					(reference "#PWRserial_ptt066")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10243,8 +9924,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "df2d60a1-c099-53d4-bd55-90a988ebe932")
-		(property "Reference" "#PWRserial_ptt070"
+		(uuid "4c0a7e2d-d7a2-5b19-a20d-06d1d817456e")
+		(property "Reference" "#PWRserial_ptt067"
 			(at 386.08 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10284,11 +9965,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "0203a4ba-e3cf-5760-a4c8-6c5d0de19232"))
+			(uuid "5e952795-7214-5786-a613-19798a056c02"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt070")
+					(reference "#PWRserial_ptt067")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10341,8 +10022,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c91027ed-fde6-5652-8123-0767e534215f")
-		(property "Reference" "#PWRserial_ptt071"
+		(uuid "2dee32fe-bf68-545a-a63b-6c244804301f")
+		(property "Reference" "#PWRserial_ptt068"
 			(at 378.46 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10384,11 +10065,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "6d88c180-e75f-5fe6-902f-02e8262e9418"))
+			(uuid "3bbd8230-598e-573f-bf87-d0ed23d962a4"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt071")
+					(reference "#PWRserial_ptt068")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10408,8 +10089,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "081935da-80bc-5ffe-ba85-4044086d198a")
-		(property "Reference" "#PWRserial_ptt072"
+		(uuid "26f65662-8a8e-5c94-8697-636cea5e143b")
+		(property "Reference" "#PWRserial_ptt069"
 			(at 378.46 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10451,11 +10132,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "c51c5073-d141-5fdc-b681-63ba822614a6"))
+			(uuid "13365995-e228-51f5-bae2-df056410971f"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt072")
+					(reference "#PWRserial_ptt069")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10490,8 +10171,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b351b398-c67d-51d0-8e2f-9d5cfb9a217a")
-		(property "Reference" "#PWRserial_ptt073"
+		(uuid "df2d60a1-c099-53d4-bd55-90a988ebe932")
+		(property "Reference" "#PWRserial_ptt070"
 			(at 354.33 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10531,11 +10212,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "97f5ec4f-7060-563c-8688-038ae62d0028"))
+			(uuid "0203a4ba-e3cf-5760-a4c8-6c5d0de19232"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt073")
+					(reference "#PWRserial_ptt070")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10555,8 +10236,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5e10ac3b-15da-55e9-892a-c8db307db50e")
-		(property "Reference" "#PWRserial_ptt074"
+		(uuid "c91027ed-fde6-5652-8123-0767e534215f")
+		(property "Reference" "#PWRserial_ptt071"
 			(at 367.03 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10596,11 +10277,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "711f7a11-1b96-520d-b65c-5620e92f2dac"))
+			(uuid "6d88c180-e75f-5fe6-902f-02e8262e9418"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt074")
+					(reference "#PWRserial_ptt071")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10659,8 +10340,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "6fcf20a5-1803-5616-a1c2-2ad07424fd23")
-		(property "Reference" "#PWRserial_ptt075"
+		(uuid "081935da-80bc-5ffe-ba85-4044086d198a")
+		(property "Reference" "#PWRserial_ptt072"
 			(at 337.82 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10702,11 +10383,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "1f4d2184-3dd7-558f-b386-7bc4f19f87ec"))
+			(uuid "c51c5073-d141-5fdc-b681-63ba822614a6"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt075")
+					(reference "#PWRserial_ptt072")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10726,8 +10407,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a1211bcf-4b78-597c-993f-d876315f213f")
-		(property "Reference" "#PWRserial_ptt076"
+		(uuid "b351b398-c67d-51d0-8e2f-9d5cfb9a217a")
+		(property "Reference" "#PWRserial_ptt073"
 			(at 337.82 167.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10769,11 +10450,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "6a317363-e2c1-5f0c-9e1d-be3437c50ab0"))
+			(uuid "97f5ec4f-7060-563c-8688-038ae62d0028"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt076")
+					(reference "#PWRserial_ptt073")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10808,8 +10489,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c8a4bc12-adbd-51e0-972c-b7f529c0069e")
-		(property "Reference" "#PWRserial_ptt077"
+		(uuid "5e10ac3b-15da-55e9-892a-c8db307db50e")
+		(property "Reference" "#PWRserial_ptt074"
 			(at 313.69 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10849,11 +10530,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "7f146521-93b3-560a-88c1-ce74d50398e5"))
+			(uuid "711f7a11-1b96-520d-b65c-5620e92f2dac"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt077")
+					(reference "#PWRserial_ptt074")
 					(unit 1)))))
 	(wire
 		(pts
@@ -10873,8 +10554,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f0ce6cb6-b0dd-54b1-b741-55175ebed1aa")
-		(property "Reference" "#PWRserial_ptt078"
+		(uuid "6fcf20a5-1803-5616-a1c2-2ad07424fd23")
+		(property "Reference" "#PWRserial_ptt075"
 			(at 326.39 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10914,11 +10595,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "26e518ed-16c7-5add-9546-85fb2fa66834"))
+			(uuid "1f4d2184-3dd7-558f-b386-7bc4f19f87ec"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt078")
+					(reference "#PWRserial_ptt075")
 					(unit 1)))))
 	(no_connect
 		(at 365.76 158.75)
@@ -10956,8 +10637,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c20429a2-a899-56cf-91b9-0fdd0b9f7992")
-		(property "Reference" "#PWRserial_ptt079"
+		(uuid "a1211bcf-4b78-597c-993f-d876315f213f")
+		(property "Reference" "#PWRserial_ptt076"
 			(at 378.46 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10999,11 +10680,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "a3c73b06-fb5e-5767-8545-f58a7907d4a3"))
+			(uuid "6a317363-e2c1-5f0c-9e1d-be3437c50ab0"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt079")
+					(reference "#PWRserial_ptt076")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11023,8 +10704,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "21d39cd8-f7e2-56e5-a576-962221dfe2d8")
-		(property "Reference" "#PWRserial_ptt080"
+		(uuid "c8a4bc12-adbd-51e0-972c-b7f529c0069e")
+		(property "Reference" "#PWRserial_ptt077"
 			(at 378.46 167.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11066,11 +10747,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "9dcf13e4-9c50-5a1c-9ddd-21da04cf6a3a"))
+			(uuid "7f146521-93b3-560a-88c1-ce74d50398e5"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt080")
+					(reference "#PWRserial_ptt077")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11105,8 +10786,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c1df4a71-3de6-5a50-b551-e2fcf164e552")
-		(property "Reference" "#PWRserial_ptt081"
+		(uuid "f0ce6cb6-b0dd-54b1-b741-55175ebed1aa")
+		(property "Reference" "#PWRserial_ptt078"
 			(at 354.33 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11146,11 +10827,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "be5b7e17-fdab-5fae-a5af-341c0c431ae9"))
+			(uuid "26e518ed-16c7-5add-9546-85fb2fa66834"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt081")
+					(reference "#PWRserial_ptt078")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11170,8 +10851,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "fcc9dafd-a95c-59a7-9137-1a9b57074ca2")
-		(property "Reference" "#PWRserial_ptt082"
+		(uuid "c20429a2-a899-56cf-91b9-0fdd0b9f7992")
+		(property "Reference" "#PWRserial_ptt079"
 			(at 367.03 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11211,11 +10892,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "76b235b0-9c5c-55f2-8662-9f01cb6e1b01"))
+			(uuid "a3c73b06-fb5e-5767-8545-f58a7907d4a3"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt082")
+					(reference "#PWRserial_ptt079")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11235,8 +10916,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0896d933-8ff7-50d2-a7a5-e592b41e7a09")
-		(property "Reference" "#PWRserial_ptt083"
+		(uuid "21d39cd8-f7e2-56e5-a576-962221dfe2d8")
+		(property "Reference" "#PWRserial_ptt080"
 			(at 398.78 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11278,11 +10959,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "b612a97a-7153-5f29-bb59-1817bd883938"))
+			(uuid "9dcf13e4-9c50-5a1c-9ddd-21da04cf6a3a"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt083")
+					(reference "#PWRserial_ptt080")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11317,8 +10998,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "29a56142-2c49-53fc-8f57-c1add4009744")
-		(property "Reference" "#PWRserial_ptt084"
+		(uuid "c1df4a71-3de6-5a50-b551-e2fcf164e552")
+		(property "Reference" "#PWRserial_ptt081"
 			(at 398.78 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11360,11 +11041,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "a4ab5613-e681-558b-b98c-1281d5971ff2"))
+			(uuid "be5b7e17-fdab-5fae-a5af-341c0c431ae9"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt084")
+					(reference "#PWRserial_ptt081")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11399,8 +11080,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9b4e0994-47fc-5bcd-ac54-4d6eef1d7b98")
-		(property "Reference" "#PWRserial_ptt085"
+		(uuid "fcc9dafd-a95c-59a7-9137-1a9b57074ca2")
+		(property "Reference" "#PWRserial_ptt082"
 			(at 365.76 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11440,11 +11121,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "de34e580-73d7-5977-a49f-2c7907dfbdf9"))
+			(uuid "76b235b0-9c5c-55f2-8662-9f01cb6e1b01"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt085")
+					(reference "#PWRserial_ptt082")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11464,8 +11145,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "75001e94-7476-534d-83a8-489be3eb562e")
-		(property "Reference" "#PWRserial_ptt086"
+		(uuid "0896d933-8ff7-50d2-a7a5-e592b41e7a09")
+		(property "Reference" "#PWRserial_ptt083"
 			(at 386.08 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11505,11 +11186,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "8e785f9e-758a-56f4-b70e-52437b01045d"))
+			(uuid "b612a97a-7153-5f29-bb59-1817bd883938"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt086")
+					(reference "#PWRserial_ptt083")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11592,8 +11273,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c474247b-ffa1-555a-b069-d651bd1b4d2e")
-		(property "Reference" "#PWRserial_ptt087"
+		(uuid "29a56142-2c49-53fc-8f57-c1add4009744")
+		(property "Reference" "#PWRserial_ptt084"
 			(at 337.82 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11635,11 +11316,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "154c57f4-6a9f-50d8-9b3b-252b02664d90"))
+			(uuid "a4ab5613-e681-558b-b98c-1281d5971ff2"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt087")
+					(reference "#PWRserial_ptt084")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11659,8 +11340,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0c15689b-03ce-5022-9c9d-bba188bf47c1")
-		(property "Reference" "#PWRserial_ptt088"
+		(uuid "9b4e0994-47fc-5bcd-ac54-4d6eef1d7b98")
+		(property "Reference" "#PWRserial_ptt085"
 			(at 337.82 208.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11702,11 +11383,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "8b52c813-8c0d-5760-8a48-7a38462f0a13"))
+			(uuid "de34e580-73d7-5977-a49f-2c7907dfbdf9"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt088")
+					(reference "#PWRserial_ptt085")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11741,8 +11422,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "01132c3c-0c87-5bce-9935-8818287f27d4")
-		(property "Reference" "#PWRserial_ptt089"
+		(uuid "75001e94-7476-534d-83a8-489be3eb562e")
+		(property "Reference" "#PWRserial_ptt086"
 			(at 313.69 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11782,11 +11463,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "8cdbdfb1-f52c-56f6-9e36-4c335ded6aa2"))
+			(uuid "8e785f9e-758a-56f4-b70e-52437b01045d"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt089")
+					(reference "#PWRserial_ptt086")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11806,8 +11487,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f3952de5-851a-5005-acff-334e292019d6")
-		(property "Reference" "#PWRserial_ptt090"
+		(uuid "c474247b-ffa1-555a-b069-d651bd1b4d2e")
+		(property "Reference" "#PWRserial_ptt087"
 			(at 326.39 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11847,11 +11528,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "f26d1ce4-1028-519e-be13-2694de4cae59"))
+			(uuid "154c57f4-6a9f-50d8-9b3b-252b02664d90"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt090")
+					(reference "#PWRserial_ptt087")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11916,8 +11597,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "62e6e2ef-50dc-59fc-af11-9ae9dc3dbac6")
-		(property "Reference" "#PWRserial_ptt091"
+		(uuid "0c15689b-03ce-5022-9c9d-bba188bf47c1")
+		(property "Reference" "#PWRserial_ptt088"
 			(at 378.46 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11959,11 +11640,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "f9025d7f-2572-5358-9f61-62cca1dc5d04"))
+			(uuid "8b52c813-8c0d-5760-8a48-7a38462f0a13"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt091")
+					(reference "#PWRserial_ptt088")
 					(unit 1)))))
 	(wire
 		(pts
@@ -11983,8 +11664,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "18485c44-acf2-50c0-9a2d-1c5fce20ef80")
-		(property "Reference" "#PWRserial_ptt092"
+		(uuid "01132c3c-0c87-5bce-9935-8818287f27d4")
+		(property "Reference" "#PWRserial_ptt089"
 			(at 378.46 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12026,11 +11707,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "d00b739b-6d1b-5e85-87ff-84b22ca9a26d"))
+			(uuid "8cdbdfb1-f52c-56f6-9e36-4c335ded6aa2"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt092")
+					(reference "#PWRserial_ptt089")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12074,8 +11755,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "189c6731-64d9-5a46-afa7-5099c43fef16")
-		(property "Reference" "#PWRserial_ptt093"
+		(uuid "f3952de5-851a-5005-acff-334e292019d6")
+		(property "Reference" "#PWRserial_ptt090"
 			(at 354.33 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12115,11 +11796,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "b5a44f36-79c9-5dfa-83ff-4d2cdc1bdf02"))
+			(uuid "f26d1ce4-1028-519e-be13-2694de4cae59"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt093")
+					(reference "#PWRserial_ptt090")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12139,8 +11820,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "80497824-d20d-5685-9ac8-7f0d4f80a9a6")
-		(property "Reference" "#PWRserial_ptt094"
+		(uuid "62e6e2ef-50dc-59fc-af11-9ae9dc3dbac6")
+		(property "Reference" "#PWRserial_ptt091"
 			(at 367.03 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12180,11 +11861,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "af5010d4-1723-50ed-81e3-14055c8feccb"))
+			(uuid "f9025d7f-2572-5358-9f61-62cca1dc5d04"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt094")
+					(reference "#PWRserial_ptt091")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12255,8 +11936,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "013d612a-a69f-5802-870f-1c74e0612d94")
-		(property "Reference" "#PWRserial_ptt095"
+		(uuid "18485c44-acf2-50c0-9a2d-1c5fce20ef80")
+		(property "Reference" "#PWRserial_ptt092"
 			(at 179.07 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12296,11 +11977,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "79677fe1-ce33-5958-8a3c-d862e6c782f6"))
+			(uuid "d00b739b-6d1b-5e85-87ff-84b22ca9a26d"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt095")
+					(reference "#PWRserial_ptt092")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12335,8 +12016,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0f5640d5-2ac9-56f5-8eec-fbc5d8746760")
-		(property "Reference" "#PWRserial_ptt096"
+		(uuid "189c6731-64d9-5a46-afa7-5099c43fef16")
+		(property "Reference" "#PWRserial_ptt093"
 			(at 187.96 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12378,11 +12059,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "be23a728-6dae-5118-988a-929c7110ee26"))
+			(uuid "b5a44f36-79c9-5dfa-83ff-4d2cdc1bdf02"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt096")
+					(reference "#PWRserial_ptt093")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12447,8 +12128,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "9a9077ee-26e3-5e76-8341-38b03bffc874")
-		(property "Reference" "#PWRserial_ptt097"
+		(uuid "80497824-d20d-5685-9ac8-7f0d4f80a9a6")
+		(property "Reference" "#PWRserial_ptt094"
 			(at 162.56 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12490,11 +12171,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "a421a2d5-6cca-51db-abec-6c4f0e2981b5"))
+			(uuid "af5010d4-1723-50ed-81e3-14055c8feccb"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt097")
+					(reference "#PWRserial_ptt094")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12559,8 +12240,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "39ae932e-963c-5770-91bc-bbed13f259a1")
-		(property "Reference" "#PWRserial_ptt098"
+		(uuid "013d612a-a69f-5802-870f-1c74e0612d94")
+		(property "Reference" "#PWRserial_ptt095"
 			(at 187.96 219.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12602,11 +12283,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "4b14e0f8-0a84-5003-837a-c5c2ce96a7de"))
+			(uuid "79677fe1-ce33-5958-8a3c-d862e6c782f6"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt098")
+					(reference "#PWRserial_ptt095")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12671,8 +12352,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "6311cdfb-1327-5675-b706-78f18cd47c63")
-		(property "Reference" "#PWRserial_ptt099"
+		(uuid "0f5640d5-2ac9-56f5-8eec-fbc5d8746760")
+		(property "Reference" "#PWRserial_ptt096"
 			(at 162.56 218.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12714,11 +12395,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "8d6b0ad7-c7e3-5f76-b5df-45cabdce3186"))
+			(uuid "be23a728-6dae-5118-988a-929c7110ee26"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt099")
+					(reference "#PWRserial_ptt096")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12783,8 +12464,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ca8fcb16-6f5b-540c-bd1d-dea884a54a33")
-		(property "Reference" "#PWRserial_ptt100"
+		(uuid "9a9077ee-26e3-5e76-8341-38b03bffc874")
+		(property "Reference" "#PWRserial_ptt097"
 			(at 187.96 264.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12826,11 +12507,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "37546253-d8c9-5b5a-a489-e1d6dfd88329"))
+			(uuid "a421a2d5-6cca-51db-abec-6c4f0e2981b5"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt100")
+					(reference "#PWRserial_ptt097")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12895,8 +12576,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0bb5980c-707b-5657-9a41-b24702f63284")
-		(property "Reference" "#PWRserial_ptt101"
+		(uuid "39ae932e-963c-5770-91bc-bbed13f259a1")
+		(property "Reference" "#PWRserial_ptt098"
 			(at 162.56 262.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12938,11 +12619,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "eb75d192-147f-5f51-b0b1-a2fc4cd04648"))
+			(uuid "4b14e0f8-0a84-5003-837a-c5c2ce96a7de"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt101")
+					(reference "#PWRserial_ptt098")
 					(unit 1)))))
 	(wire
 		(pts
@@ -12962,8 +12643,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5e8376ef-d93c-574d-bd6f-b1847d606f40")
-		(property "Reference" "#PWRserial_ptt102"
+		(uuid "6311cdfb-1327-5675-b706-78f18cd47c63")
+		(property "Reference" "#PWRserial_ptt099"
 			(at 27.94 177.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13005,11 +12686,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "6a161ddc-387a-50f0-88c3-84d0f124db91"))
+			(uuid "8d6b0ad7-c7e3-5f76-b5df-45cabdce3186"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt102")
+					(reference "#PWRserial_ptt099")
 					(unit 1)))))
 	(wire
 		(pts
@@ -13104,8 +12785,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "37f64938-ea07-5c96-9b59-65baccc25c78")
-		(property "Reference" "#PWRserial_ptt103"
+		(uuid "ca8fcb16-6f5b-540c-bd1d-dea884a54a33")
+		(property "Reference" "#PWRserial_ptt100"
 			(at 63.5 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13145,11 +12826,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "31bf7fea-cad8-508c-a567-02de15a90c3e"))
+			(uuid "37546253-d8c9-5b5a-a489-e1d6dfd88329"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt103")
+					(reference "#PWRserial_ptt100")
 					(unit 1)))))
 	(wire
 		(pts
@@ -13253,8 +12934,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c4c0690d-c1ad-52d2-920e-dd99016a0dd9")
-		(property "Reference" "#PWRserial_ptt104"
+		(uuid "0bb5980c-707b-5657-9a41-b24702f63284")
+		(property "Reference" "#PWRserial_ptt101"
 			(at 63.5 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13294,11 +12975,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "dcadab4e-5617-564c-b06d-99ab47a02597"))
+			(uuid "eb75d192-147f-5f51-b0b1-a2fc4cd04648"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt104")
+					(reference "#PWRserial_ptt101")
 					(unit 1)))))
 	(wire
 		(pts
@@ -13342,8 +13023,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "2538a9f8-1bfa-50f8-92dc-c97a88d7b95a")
-		(property "Reference" "#PWRserial_ptt105"
+		(uuid "5e8376ef-d93c-574d-bd6f-b1847d606f40")
+		(property "Reference" "#PWRserial_ptt102"
 			(at 27.94 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13385,11 +13066,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "ffc97a4d-dff6-5407-96a6-1a7c04a07315"))
+			(uuid "6a161ddc-387a-50f0-88c3-84d0f124db91"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt105")
+					(reference "#PWRserial_ptt102")
 					(unit 1)))))
 	(wire
 		(pts
@@ -13424,8 +13105,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "c70324e9-c31d-5af1-a504-38288ced087e")
-		(property "Reference" "#PWRserial_ptt106"
+		(uuid "37f64938-ea07-5c96-9b59-65baccc25c78")
+		(property "Reference" "#PWRserial_ptt103"
 			(at 115.57 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13465,11 +13146,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "c4d18051-fb80-5548-b86b-8d6b77b3d199"))
+			(uuid "31bf7fea-cad8-508c-a567-02de15a90c3e"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt106")
+					(reference "#PWRserial_ptt103")
 					(unit 1)))))
 	(wire
 		(pts
@@ -13549,8 +13230,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "48d04d86-ae8c-5204-8df3-82082818b9cc")
-		(property "Reference" "#PWRserial_ptt107"
+		(uuid "c4c0690d-c1ad-52d2-920e-dd99016a0dd9")
+		(property "Reference" "#PWRserial_ptt104"
 			(at 137.16 208.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13592,11 +13273,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "5774feaa-c16b-5fbd-bf1a-66321aa7c810"))
+			(uuid "dcadab4e-5617-564c-b06d-99ab47a02597"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt107")
+					(reference "#PWRserial_ptt104")
 					(unit 1)))))
 	(wire
 		(pts
@@ -13630,14 +13311,14 @@
 		(uuid "07289c61-45e5-5340-ae3d-4d0a9ecf08b1"))
 	(wire
 		(pts
-			(xy 78.74 210.82)
-			(xy 76.2 210.82))
+			(xy 85.09 210.82)
+			(xy 82.55 210.82))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "c9fe4171-a7cf-5344-9166-789d528c9bbe"))
-	(label "SER_R2_C"
-		(at 76.2 210.82 180)
+		(uuid "8bf7d590-b82e-5f01-bd8b-27a08188961d"))
+	(label "SER_R2_CL"
+		(at 82.55 210.82 180.0)
 		(effects
 			(font
 				(size 1.27 1.27))
@@ -13645,22 +13326,19 @@
 		(uuid "6c510de3-0a55-5d3f-b39a-f0be24e8a19f"))
 	(wire
 		(pts
-			(xy 99.06 210.82)
-			(xy 101.6 210.82))
+			(xy 92.71 210.82)
+			(xy 95.25 210.82))
 		(stroke
 			(width 0)
 			(type default))
-		(uuid "2affe14b-fdbd-56a5-8421-6a6ecafae971"))
-	(label "SER_R2_CL"
-		(at 101.6 210.82 0)
+		(uuid "b67d1ba9-ce6b-5ebd-adad-1b5fc0c7142b"))
+	(label "SER_R2_C"
+		(at 95.25 210.82 0.0)
 		(effects
 			(font
 				(size 1.27 1.27))
 			(justify left bottom))
-		(uuid "20bb4e1f-8e7f-5ce2-b7bb-373e1655e74b"))
-	(no_connect
-		(at 88.9 215.9)
-		(uuid "82ddf1f5-5bba-5f5c-b860-76b7e5c32549"))
+		(uuid "fd6bada1-a30e-5658-ab10-4f097a0a6a14"))
 	(wire
 		(pts
 			(xy 111.76 214.63)
@@ -13694,8 +13372,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "44145052-e712-5c89-8190-0e22e62b05e5")
-		(property "Reference" "#PWRserial_ptt108"
+		(uuid "2538a9f8-1bfa-50f8-92dc-c97a88d7b95a")
+		(property "Reference" "#PWRserial_ptt105"
 			(at 114.3 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13737,11 +13415,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "bfeca0c7-a648-5716-9b2d-a0ef5fa0479b"))
+			(uuid "ffc97a4d-dff6-5407-96a6-1a7c04a07315"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt108")
+					(reference "#PWRserial_ptt105")
 					(unit 1)))))
 	(wire
 		(pts
@@ -13815,8 +13493,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7610982d-b424-57cd-8059-b9267fe2cc92")
-		(property "Reference" "#PWRserial_ptt109"
+		(uuid "c70324e9-c31d-5af1-a504-38288ced087e")
+		(property "Reference" "#PWRserial_ptt106"
 			(at 91.44 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13856,11 +13534,11 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(pin "1"
-			(uuid "75a16f26-b67e-5857-807d-ead823269f36"))
+			(uuid "c4d18051-fb80-5548-b86b-8d6b77b3d199"))
 		(instances
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "#PWRserial_ptt109")
+					(reference "#PWRserial_ptt106")
 					(unit 1)))))
 	(wire
 		(pts
@@ -13952,7 +13630,7 @@
 				(size 1.27 1.27))
 			(justify right bottom))
 		(uuid "451f7a9f-153e-5922-b527-8f5e07cc8bd3"))
-	(text "PTT SUPERVISOR (ADR-0012 D2, D-2): TLV803EA29R (R pinout 1 RESET, 2 GND, 3 VDD), open drain,\nVIT- 2.93 V +/-2 % (2.871-2.989 V), release <= 3.034 V, valid from VDD 0.7 V, delay 130/200/270 ms\n(alternate APX803S-29SR: valid from 1.0 V, 140 ms min). Drives NRESET (ESP32-S3 EN);\nits 10k pull-up is on the module sheet. D301 BAT54: NRESET low pulls PTT_EN to <= 0.54 V at 25 C\n(VOL 0.30 V at <= 2 mA + VF 0.24 V; ~0.67 V at -40 C), below Q301 VGS(th) 0.85 V min;\nR102 3.3k keeps the sink <= 1.5 mA, inside the VOL test current (review PTT-05).\nPTT_EN: 22k pull-up, 1 nF C0G; R302 100k -> PTT_EN_SENSE (GPIO6) reads high whenever the\nMCU runs, so it checks nothing (review PTT-09, open: maintainer). ADR-0011 M4 removed the TPS3710."
+	(text "PTT SUPERVISOR (ADR-0012 D2, D-2): TLV803EA29R (R pinout 1 RESET, 2 GND, 3 VDD), open drain,\nVIT- 2.93 V +/-2 % (2.871-2.989 V), release <= 3.034 V, valid from VDD 0.7 V, delay 130/200/270 ms\n(alternate APX803S-29SR: valid from 1.0 V, 140 ms min). Drives NRESET (ESP32-S3 EN);\nits 10k pull-up is on the module sheet. D301 BAT54: NRESET low pulls PTT_EN to <= 0.54 V at 25 C\n(VOL 0.30 V at <= 2 mA + VF 0.24 V; ~0.67 V at -40 C), below Q301 VGS(th) 0.85 V min;\nR102 3.3k keeps the sink <= 1.5 mA, inside the VOL test current (review PTT-05).\nPTT_EN: 22k pull-up, 1 nF C0G. ADR-0011 M4 removed the TPS3710. GPIO6 now reads the PTT drive,\nnot PTT_EN (see PTT OUTPUT)."
 		(exclude_from_sim no)
 		(at 20.32 17.78 0)
 		(effects
@@ -13960,31 +13638,23 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "24c23c06-25a8-5f23-980f-433e875367b9"))
-	(text "PTT_REQ (GPIO4) -> ferrite -> JP301 0R (fitted) -> 330R -> gate B, 4.7k + 10n C0G to GND (52 kHz).\nLow: 4.7k holds B below VIL up to 170 uA injected; weak pull-up on -> 0.31 V. Driven high (VOH >= 0.8 VDD):\nB >= 2.47 V at 3.3 V, >= 2.24 V at 3.0 V (VIH 2.0 V) (review PTT-07)."
+	(text "PTT_REQ (GPIO4) -> ferrite -> 330R -> gate B, 4.7k + 10n C0G to GND (52 kHz).\nLow: 4.7k holds B below VIL up to 170 uA injected; weak pull-up on -> 0.31 V. Driven high (VOH >= 0.8 VDD):\nB >= 2.47 V at 3.3 V, >= 2.24 V at 3.0 V (VIH 2.0 V) (review PTT-07).\nDead-man stage removed (review PTT-03, maintainer decision)."
 		(exclude_from_sim no)
 		(at 20.32 66.04 0)
 		(effects
 			(font
 				(size 1 1))
 			(justify left top))
-		(uuid "9805e67b-5d4c-59dc-8251-482129b2eb64"))
-	(text "DEAD-MAN STAGE: footprints reserved, NOT FITTED (ADR-0012 D2, maintainer decision 4). DO NOT FIT AS DRAWN:\na pump referenced to GND gives <= VOH - 2 VF (1.8-2.1 V), below VIH 2.0 V (review PTT-03). Moving D302 pin 1\nto +3V3 was NOT added: +3V3 -> D1 -> D2 -> B is a DC path (B ~2.5 V with PTT_REQ static), which removes the\ndead-man function. Needs a redesign (open: maintainer). Toggle from the PTT task, never LEDC/RMT (PTT-14)."
+		(uuid "abf925a9-9a35-5e23-92f1-a1de40dc972f"))
+	(text "PTT OUTPUT (ADR-0012 D2): gate Y -> 200R -> AQY212EHAX LED -> Q301 BSS138 (gate = PTT_EN) -> GND.\nLED ~10 mA nominal, >= 5.1 mA worst case (VOH 2.4 V at 3.0 V, VF 1.3 V cold; operate 3.0 mA max, turn-off\n0.4 mA min); gate load ~11.5 mA of 24 mA (review PTT-06). Y -> 1k -> red LED\n-> Q301 drain (lit only when the PhotoMOS LED is driven); Y -> 10k -> PTT_STATUS (local) -> U315 P4.\nREADBACK (review PTT-09, maintainer decision): PTT_LED_A -> R302 47k -> PTT_LED_SENSE (GPIO6, ADC1_CH5).\n~0 V = Y low; 1.2-1.6 V = LED conducting (Y high AND Q301 on); ~3.3 V = Y high, Q301 off or LED open.\nNode stays within 0..+3V3 (gate and MCU share +3V3: no back-power). 47k: GPIO6 set as output by mistake\ndrives <= 55 uA into the LED (turn-off 0.4 mA min) -> no keying; keyed-state load 28 uA.\nU303 pin 3 -> PTT_OUT_A = AUDIO J901 ring 2 (audio sheet, with its ferrite, C0G and ESD);\npin 4 -> GND = sleeve (ADR-0012 D6). PTT_* nets: net class CRIT_PTT."
 		(exclude_from_sim no)
-		(at 20.32 113.03 0)
+		(at 20.32 101.6 0)
 		(effects
 			(font
 				(size 1 1))
 			(justify left top))
-		(uuid "403c29a7-81c7-588b-8068-541354e96639"))
-	(text "PTT OUTPUT (ADR-0012 D2): gate Y -> 200R -> AQY212EHAX LED -> Q301 BSS138 (gate = PTT_EN) -> GND.\nLED ~10 mA nominal, >= 5.1 mA worst case (VOH 2.4 V at 3.0 V, VF 1.3 V cold; operate 3.0 mA max, turn-off\n0.4 mA min); gate load ~11.5 mA of 24 mA (review PTT-06). Y -> 1k -> red LED\n-> Q301 drain (lit only when the PhotoMOS LED is driven); Y -> 10k -> PTT_STATUS (local) -> U315 P4.\nU303 pin 3 -> PTT_OUT_A = AUDIO J901 ring 2 (audio sheet, with its ferrite, C0G and ESD);\npin 4 -> GND = sleeve (ADR-0012 D6). PTT_* nets: net class CRIT_PTT."
-		(exclude_from_sim no)
-		(at 20.32 121.92 0)
-		(effects
-			(font
-				(size 1 1))
-			(justify left top))
-		(uuid "40c7073e-79b0-5074-898a-efb51c167053"))
-	(text "PTT FAIL-SAFE TABLE (ADR-0012, 'PTT fail-safe argument'; #68). The closure conducts only with BOTH series switches\non: gate Y high AND Q301 on (gate = PTT_EN). PhotoMOS guaranteed open below 0.4 mA LED current.\n1. Rail < 0.7 V (supervisor not yet valid): PTT_EN can't exceed the rail, below Q301 VGS(th) and the LED VF;\n    gate unpowered -> OPEN.\n2. Rail 0.7-1.65 V: supervisor valid and low -> Q301 off (0.5 uA); gate unspecified -> OPEN whatever the gate does.\n3. Rail 1.65 V to VIT- (2.871-2.989 V), brownout, slow ramp: PTT_EN <= 0.54 V -> Q301 off. Input A is a guaranteed\n    low only from VCC 2.3 V (VIL 0.7 V; 0.35 VCC below): there, EN has fallen within 4.6 ms, the MCU is in reset and\n    B is held low (row 5); Q301 off -> OPEN (review PTT-05).\n4. Rail back above 3.034 V: PTT_EN low for 130-270 ms more; Y low -> OPEN during the delay.\n5. MCU in reset (EN low, software, watchdog or brown-out reset): GPIO4 Hi-Z, no pull; 4.7k holds B low -> OPEN.\n    Firmware rule: never gpio_hold_en / RTC hold on GPIO4 (it would latch the pad through resets) (review PTT-14).\n6. MCU unpowered or absent, GPIO4 trace open: 4.7k at the gate input holds B low -> OPEN.\n7. GPIO4 floating with 170 uA injected (RF, leakage), or its weak pull-up enabled: B below VIL -> OPEN.\n8. Boot (straps, ROM, bootloader): GPIO4 is not a strap; only a low-level glitch; bootloader drives it low -> OPEN.\n9. Pairing button held through a reset: no strap pin on a user control -> normal boot, OPEN.\n10. Variant M input < 7.0 V (TPS3710 on PTT_EN): ADR-0011 M4 removed the TPS3710; row not applicable.\n11. Firmware lock-up: watchdog reset within seconds, then as row 5 -> OPEN after the watchdog time.\n12. 3.3 V absent: as row 1 -> OPEN.\nNot covered (ADR-0012): a stuck-high gate output while Q301 is on (the normal keyed state), and firmware that runs\nbut holds PTT_REQ high: the firmware max-TX timer and the radio's time-out timer remain the defenses.\nRTS/DTR on the radio's own USB-serial chip is outside this circuit and is not a hardware fail-safe.\nAny change to this PTT drive needs the maintainer (ADR-0012)."
+		(uuid "08392c7f-3449-5b88-8cc9-2202b796ca45"))
+	(text "PTT FAIL-SAFE TABLE (ADR-0012, 'PTT fail-safe argument'; #68). The closure conducts only with BOTH series switches\non: gate Y high AND Q301 on (gate = PTT_EN). PhotoMOS guaranteed open below 0.4 mA LED current.\n1. Rail < 0.7 V (supervisor not yet valid): PTT_EN can't exceed the rail, below Q301 VGS(th) and the LED VF;\n    gate unpowered -> OPEN.\n2. Rail 0.7-1.65 V: supervisor valid and low -> Q301 off (0.5 uA); gate unspecified -> OPEN whatever the gate does.\n3. Rail 1.65 V to VIT- (2.871-2.989 V), brownout, slow ramp: PTT_EN <= 0.54 V -> Q301 off. Input A is a guaranteed\n    low only from VCC 2.3 V (VIL 0.7 V; 0.35 VCC below): there, EN has fallen within 4.6 ms, the MCU is in reset and\n    B is held low (row 5); Q301 off -> OPEN (review PTT-05).\n4. Rail back above 3.034 V: PTT_EN low for 130-270 ms more; Y low -> OPEN during the delay.\n5. MCU in reset (EN low, software, watchdog or brown-out reset): GPIO4 Hi-Z, no pull; 4.7k holds B low -> OPEN.\n    Firmware rule: never gpio_hold_en / RTC hold on GPIO4 (it would latch the pad through resets) (review PTT-14).\n6. MCU unpowered or absent, GPIO4 trace open: 4.7k at the gate input holds B low -> OPEN.\n7. GPIO4 floating with 170 uA injected (RF, leakage), or its weak pull-up enabled: B below VIL -> OPEN.\n    GPIO6 (readback) driven high by mistake: <= 55 uA through R302 into the LED -> OPEN (review PTT-09).\n8. Boot (straps, ROM, bootloader): GPIO4 is not a strap; only a low-level glitch; bootloader drives it low -> OPEN.\n9. Pairing button held through a reset: no strap pin on a user control -> normal boot, OPEN.\n10. Variant M input < 7.0 V (TPS3710 on PTT_EN): ADR-0011 M4 removed the TPS3710; row not applicable.\n11. Firmware lock-up: watchdog reset within seconds, then as row 5 -> OPEN after the watchdog time.\n12. 3.3 V absent: as row 1 -> OPEN.\nNot covered (ADR-0012): a stuck-high gate output while Q301 is on (the normal keyed state), and firmware that runs\nbut holds PTT_REQ high: the firmware max-TX timer and the radio's time-out timer remain the defenses.\nRTS/DTR on the radio's own USB-serial chip is outside this circuit and is not a hardware fail-safe.\nAny change to this PTT drive needs the maintainer (ADR-0012)."
 		(exclude_from_sim no)
 		(at 20.32 133.35 0)
 		(effects
@@ -13992,14 +13662,14 @@
 				(size 1 1))
 			(justify left top))
 		(uuid "808cc32f-41b9-5aa6-ae4f-ea4af2245ce9"))
-	(text "RING-2 3.3 V OUT (ADR-0003 D1, ADR-0012 D12, D-4): +3V3 -> R_S 27R -> Q302 pass\n(E2/B2/C2) with limiter (E1/B1/C1): 0.6 V / 27R = 22 mA (verify over temperature).\nOff by default by two switches, both from RING2_EN (R330 pull-down): Q303 (pass base)\nand U314 PhotoMOS. D310 blocks +15 V; D311 clamps >= -0.4 V (Q302 <= 81 mW);\nF301 100 mA PTC; R327 10R 2512 carries ~1.1 A until F301 trips (bench item 11;\n22R fallback). Q304 flags the limit: RING2_LIMIT high -> U315 P5 (verify; not in ADR-0012).\nOPEN POINT (ADR-0012 D12): 2.0-2.2 V worst case at 10 mA (2.5 V typ), not 3.3 V\n(review PTT-01, open: maintainer). -15 V on ring 2 drives ~1.25 A, at the PhotoMOS\n1.5 A/100 ms limit; R327 value waits on that decision (review PTT-12, open: maintainer).\nNever powers the radio; never selected for a cable that uses ring 2 (KX2)."
+	(text "RING-2 OUT (ADR-0003 D1, ADR-0012 D12, D-4): +3V3 -> R_S 27R -> Q302 pass\n(E2/B2/C2) with limiter (E1/B1/C1): 0.6 V / 27R = 22 mA (verify over temperature).\nOff by default by two switches, both from RING2_EN (R330 pull-down): Q303 (pass base)\nand U314 PhotoMOS. D310 B0530WS (VF <= 0.36 V) blocks +15 V; D311 clamps >= -0.4 V;\nF301 100 mA PTC; R327 10R 2512 carries ~1.1 A until F301 trips (bench item 11;\n22R fallback). Q304 flags the limit: RING2_LIMIT high -> U315 P5 (verify; not in ADR-0012).\nREQ-RIF-003: >= 2.0 V at 10 mA, current-limited, short-circuit protected. Worst case\n2.07-2.2 V at 10 mA, 25 C (~0.1 V lower at -40 C; bench item); ~2.6 V typ (review PTT-01,\nmaintainer decision 2026-12-21: REQ-RIF-003 lowered). Supply not raised, so R327 stays\n10R: -15 V on ring 2 drives ~1.25 A vs PhotoMOS 1.5 A/100 ms; bench item 11 (PTT-12).\nNever powers the radio; never selected for a cable that uses ring 2 (KX2)."
 		(exclude_from_sim no)
 		(at 218.44 241.3 0)
 		(effects
 			(font
 				(size 1 1))
 			(justify left top))
-		(uuid "df7cb042-273b-5ea0-9440-e677eeb95bc0"))
+		(uuid "849af4c4-9164-5b5e-9677-040a818cfc29"))
 	(text "SERIAL MODE CONTROL (ADR-0003 D1, ADR-0012 D6): U307 TCA9534 at\nI2C 0x20 (A2..A0 = 000), on I2C_SDA/SCL and +3V3 directly. Its pins\nare inputs at power-on: pulls set the default = 3.3 V logic,\nRS-232 off, CI-V driver off, ring 2 off (RING2_EN pull-down).\nP0 MUXA_EN PD (review PTT-02), P1 MUX_S0 PD (SA0 = SB0), P2 MUXA_S1 PD,\nP3 MUXB_EN PU, P4 CIV_DIS PU, P5 RS232_ON PD (FORCEOFF and\nFORCEON), P6 RS232_RXEN_N PU, P7 <- INVALID. SB1 = GND.\nPower-on: ENA=0 (TX open) ENB=1 SA=00 (B0 RX). R336 10k holds\nUART_TXD at mark; firmware drives TXD idle, then sets ENA=1.\n3V3 logic: ENA=1 SA=00 ENB=1 (A0 TX buf, B0 RX), P4-P6 = 1 0 1\nRS-232: ENA=1 SA=01 ENB=1 (A1 DOUT, B1 RIN), P4-P6 = 1 1 0\nCI-V: ENA=1 SA=10 ENB=0 (A2 CI-V node), P4-P6 = 0 0 1\nAll off: ENA=0 ENB=0, P4-P6 = 1 0 1. Changes go through\nall off and never touch PTT (REQ-PTT-009). No reset pin: firmware\nrewrites U307/U315 at every boot after an I2C bus clear (PTT-08)."
 		(exclude_from_sim no)
 		(at 218.44 17.78 0)
@@ -14048,7 +13718,7 @@
 				(size 1 1))
 			(justify left top))
 		(uuid "bf6a86b8-38a5-5a49-9d00-c70e487b27b7"))
-	(text "SERIAL J902: tip = data out / CI-V, ring 1 = data in,\nring 2 = 3.3 V out (logic + power mode only), sleeve = GND.\nPer contact: CDSOD323-T15C, 600R ferrite, C0G (220p tip and\nring 1, 1n ring 2), pulse-rated series R (REQ-EMC-002)."
+	(text "SERIAL J902: tip = data out / CI-V, ring 1 = data in,\nring 2 = >= 2.0 V out (logic + power mode only), sleeve = GND.\nPer contact: CDSOD323-T15C, 600R ferrite, C0G (220p tip and\nring 1, 1n ring 2), pulse-rated series R (REQ-EMC-002)."
 		(exclude_from_sim no)
 		(at 218.44 231.14 0)
 		(effects
@@ -14546,7 +14216,7 @@
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
-		(at 109.22 38.1 270)
+		(at 157.48 22.86 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14556,21 +14226,21 @@
 		(dnp no)
 		(uuid "93b7a024-de6c-5c1a-8fee-bc93dd0c7bc7")
 		(property "Reference" "R302"
-			(at 109.22 35.56 0)
+			(at 157.48 20.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Value" "100k 1% 0402"
-			(at 109.22 40.64 0)
+		(property "Value" "47k 1% 0402"
+			(at 157.48 25.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 109.22 38.1 0)
+			(at 157.48 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14578,7 +14248,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
-			(at 109.22 38.1 0)
+			(at 157.48 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14586,7 +14256,7 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Description" ""
-			(at 109.22 38.1 0)
+			(at 157.48 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14594,15 +14264,15 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Manufacturer" "YAGEO"
-			(at 109.22 38.1 0)
+			(at 157.48 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "RC0402FR-07100KL"
-			(at 109.22 38.1 0)
+		(property "MPN" "RC0402FR-0747KL"
+			(at 157.48 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14610,15 +14280,15 @@
 					(size 1.27 1.27))
 				(hide yes)))
 		(property "Alt-Manufacturer" "Panasonic"
-			(at 109.22 38.1 0)
+			(at 157.48 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "ERJ-2RKF1003X"
-			(at 109.22 38.1 0)
+		(property "Alt-MPN" "ERJ-2RKF4702X"
+			(at 157.48 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14723,112 +14393,6 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
 					(reference "FB301")
-					(unit 1)))))
-	(symbol
-		(lib_id "Device:R")
-		(at 58.42 80.01 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aad6accd-5a63-5c05-8565-47fc9c1e76f5")
-		(property "Reference" "JP301"
-			(at 58.42 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))))
-		(property "Value" "0R 0603"
-			(at 58.42 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 58.42 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
-			(at 58.42 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 58.42 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Manufacturer" "YAGEO"
-			(at 58.42 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "MPN" "RC0603JR-070RL"
-			(at 58.42 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-Manufacturer" "Panasonic"
-			(at 58.42 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-MPN" "ERJ-3GEY0R00V"
-			(at 58.42 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Pinmap" "Link_0R_0603"
-			(at 58.42 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Variant-Note" "FITTED: static PTT_REQ drive. Remove only when the dead-man stage is fitted"
-			(at 58.42 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "fef1d34c-ca37-5e40-8ed5-9281be39900f"))
-		(pin "2"
-			(uuid "8038cef3-aa07-5678-a95c-45fe3b099a8b"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "JP301")
 					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
@@ -15103,414 +14667,6 @@
 			(project "interface"
 				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
 					(reference "C304")
-					(unit 1)))))
-	(symbol
-		(lib_id "Device:C")
-		(at 33.02 100.33 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "48137efa-0352-52e5-bdf1-da229f3837ca")
-		(property "Reference" "C305"
-			(at 33.02 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))))
-		(property "Value" "100n 16V X7R 0402"
-			(at 33.02 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))))
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 33.02 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D"
-			(at 33.02 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 33.02 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Manufacturer" "Murata"
-			(at 33.02 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "MPN" "GRM155R71C104KA88D"
-			(at 33.02 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-Manufacturer" "TDK"
-			(at 33.02 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-MPN" "C1005X7R1C104K050BC"
-			(at 33.02 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Variant-Note" "DNP: dead-man stage footprint (ADR-0012 D2, maintainer decision 4); values (verify)"
-			(at 33.02 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "b898b232-beff-52ee-a210-2f133785207b"))
-		(pin "2"
-			(uuid "9a677578-f32c-5ca0-952a-0fdc9655f4ca"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "C305")
-					(unit 1)))))
-	(symbol
-		(lib_id "Device:D_Schottky_Dual_Series_AKC")
-		(at 63.5 100.33 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "cfc50a3c-e0e5-5670-815a-6d680a9c6f1e")
-		(property "Reference" "D302"
-			(at 66.04 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Value" "BAT54S DNP"
-			(at 66.04 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 63.5 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
-			(at 63.5 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 63.5 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Manufacturer" "Diodes Incorporated"
-			(at 63.5 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "MPN" "BAT54S-7-F"
-			(at 63.5 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-Manufacturer" "onsemi"
-			(at 63.5 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-MPN" "BAT54SLT1G"
-			(at 63.5 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Pinmap" "BAT54S"
-			(at 63.5 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Variant-Note" "DNP: dead-man stage footprint (ADR-0012 D2, maintainer decision 4); values (verify)"
-			(at 63.5 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "ad7c2782-74e3-5700-8810-1a99679d0841"))
-		(pin "2"
-			(uuid "d95264b8-a7eb-5b5f-8152-94016cdb5f71"))
-		(pin "3"
-			(uuid "ecee0160-3194-5166-b9d7-b885a64716a9"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "D302")
-					(unit 1)))))
-	(symbol
-		(lib_id "Device:C")
-		(at 88.9 102.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "7d5499fd-39b0-567b-b287-5c617a807411")
-		(property "Reference" "C306"
-			(at 91.44 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Value" "1u 16V X7R 0603"
-			(at 91.44 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 88.9 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GCM188R71C105KA64D"
-			(at 88.9 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 88.9 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Manufacturer" "Murata"
-			(at 88.9 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "MPN" "GCM188R71C105KA64D"
-			(at 88.9 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-Manufacturer" "TDK"
-			(at 88.9 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-MPN" "C1608X7R1C105K080AC"
-			(at 88.9 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Variant-Note" "DNP: dead-man stage footprint (ADR-0012 D2, maintainer decision 4); values (verify)"
-			(at 88.9 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "5b6ab7a5-a46c-52e4-8625-d7559231e872"))
-		(pin "2"
-			(uuid "9dea89ae-e1cd-5ab8-bda0-f33b0ebc55fb"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "C306")
-					(unit 1)))))
-	(symbol
-		(lib_id "Device:R")
-		(at 101.6 102.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "dc2938c8-4369-5208-b7dc-cb3ff8a30df4")
-		(property "Reference" "R305"
-			(at 104.14 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Value" "100k 1% 0402"
-			(at 104.14 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(justify left)))
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 101.6 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
-			(at 101.6 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Description" ""
-			(at 101.6 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Manufacturer" "YAGEO"
-			(at 101.6 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "MPN" "RC0402FR-07100KL"
-			(at 101.6 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-Manufacturer" "Panasonic"
-			(at 101.6 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Alt-MPN" "ERJ-2RKF1003X"
-			(at 101.6 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(property "Variant-Note" "DNP: dead-man stage footprint (ADR-0012 D2, maintainer decision 4); values (verify)"
-			(at 101.6 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27))
-				(hide yes)))
-		(pin "1"
-			(uuid "1f1b9069-c563-55db-99b1-639b6a1b7569"))
-		(pin "2"
-			(uuid "c9cd751f-07be-5e1d-aa45-17a6717869c7"))
-		(instances
-			(project "interface"
-				(path "/f4932e1b-737b-58ed-ae32-7950498da2b4/8a46f3d2-b409-5485-9ec2-7441ae2b8182"
-					(reference "R305")
 					(unit 1)))))
 	(symbol
 		(lib_id "obri_serial_ptt:SN74LVC1G08DBVR")
@@ -23793,7 +22949,7 @@
 					(reference "R333")
 					(unit 1)))))
 	(symbol
-		(lib_id "obri_serial_ptt:BAT54")
+		(lib_id "Device:D_Schottky")
 		(at 88.9 210.82 0)
 		(unit 1)
 		(body_style 1)
@@ -23804,22 +22960,22 @@
 		(dnp no)
 		(uuid "f0c9369e-ce9b-5baa-93e0-c3d54c23d91c")
 		(property "Reference" "D310"
-			(at 81.28 207.01 0)
+			(at 91.44 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "BAT54"
-			(at 81.28 218.44 0)
+		(property "Value" "B0530WS 30V 0.5A SOD-323"
+			(at 91.44 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Diode_SMD:D_SOD-323"
 			(at 88.9 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23827,7 +22983,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/B0530WS.pdf"
 			(at 88.9 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23835,7 +22991,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Description" "Schottky diode 30 V 200 mA, single, SOT-23 (1 = A, 3 = K, 2 = NC)"
+		(property "Description" ""
 			(at 88.9 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23851,7 +23007,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "MPN" "BAT54-7-F"
+		(property "MPN" "B0530WS-7-F"
 			(at 88.9 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23859,7 +23015,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-Manufacturer" "Nexperia"
+		(property "Alt-Manufacturer" "Toshiba"
 			(at 88.9 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23867,7 +23023,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Alt-MPN" "BAT54,215"
+		(property "Alt-MPN" "CUS10S30,H3F"
 			(at 88.9 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23875,7 +23031,7 @@
 				(font
 					(size 1.27 1.27))
 				(hide yes)))
-		(property "Pinmap" "BAT54"
+		(property "Pinmap" "B0530WS-7-F"
 			(at 88.9 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23885,8 +23041,6 @@
 				(hide yes)))
 		(pin "1"
 			(uuid "daee4172-4bda-56dd-81a3-84a9fe8c4f35"))
-		(pin "3"
-			(uuid "3c50c981-90f5-588b-bbcd-c338f8fbf184"))
 		(pin "2"
 			(uuid "50dd9866-0039-5440-b851-1cc9cc036ed8"))
 		(instances

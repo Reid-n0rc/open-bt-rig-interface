@@ -17,7 +17,7 @@ pad,pin_name,electrical_type,expected_net
 7,IO3,bidirectional,RADIO_VBUS_FAULT_N
 8,IO4,bidirectional,PTT_REQ
 9,IO5,bidirectional,IGN_SENSE
-10,IO6,bidirectional,PTT_EN_SENSE
+10,IO6,bidirectional,PTT_LED_SENSE
 11,IO7,bidirectional,CC2_SENSE
 12,IO8,bidirectional,HUB_SUSP_IND
 13,IO9,bidirectional,PAIR_BTN_N

@@ -42,7 +42,7 @@ Direction is seen from the ESP32-S3 (module sheet). Pin numbers are fixed by
 | `CODEC_LDO_EN` | out | audio | Codec analog LDO enable (ADR-0011 table, staged power-up); pull-down = off |
 | `RX_ATT_EN` | out | audio | RX attenuator PhotoMOS LED; pull-down = off (ADR-0012 D9) |
 | `PTT_REQ` | out | serial_ptt | GPIO4 (fixed). Not a strapping or high-glitch pin |
-| `PTT_EN_SENSE` | in | serial_ptt | PTT_EN through 100 kΩ |
+| `PTT_LED_SENSE` | in (ADC1_CH5) | serial_ptt | PhotoMOS LED anode (PTT_LED_A) through R302 47 kΩ: PTT drive readback (ADR-0016 D3) |
 | `PTT_STATUS` | in | serial_ptt | Gate output through 10 kΩ |
 | `NRESET` | — | serial_ptt | ESP32-S3 EN (CHIP_PU). TLV803EA29 (serial_ptt) pulls it low; 10 kΩ pull-up and the UART0 header on the module sheet |
 | `UART_TXD`, `UART_RXD` | out / in | serial_ptt | Data UART to the SERIAL-jack transceivers (not UART0) |
