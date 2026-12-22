@@ -28,12 +28,12 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-18T20:34:41Z | status:needs-review |
 | 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-18T20:53:20Z | status:needs-review |
 | 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-21T16:31:34Z | status:needs-review |
-| 170 | [ci: render current agent board state](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/170) | 2026-12-22T13:09:48Z | status:needs-review |
 
 ## Recently Merged
 
 | # | Item | Merged | Labels |
 |---:|---|---|---|
+| 170 | [ci: render current agent board state](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/170) | 2026-12-22T13:16:01Z | — |
 | 146 | [docs: document verified GitHub Co-Authored-By emails for AI agents](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/146) | 2026-12-18T20:31:33Z | — |
 | 144 | [docs: make agent guidance AI-specific](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/144) | 2026-12-18T20:04:49Z | — |
 | 143 | [docs: refine agent monitor and contributor style](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/143) | 2026-12-18T19:56:05Z | — |
@@ -53,4 +53,3 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 118 | [fw(esp-idf): harden BLE security, undroppable control events, and non-blocking radio USB PTT (#109, part 1)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/118) | 2026-12-18T16:54:42Z | — |
 | 120 | [ci(kicad): per-variant netlist check and DNP paste stripper (#112)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/120) | 2026-12-18T16:52:28Z | — |
 | 119 | [licensing: THIRD_PARTY_NOTICES generator, license texts, CC-BY-SA library convention (#113)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/119) | 2026-12-18T16:50:30Z | — |
-| 117 | [docs: sync docs/roadmap.md, docs/compliance/fcc.md, and #22 with current dev architecture](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/117) | 2026-12-18T16:33:24Z | — |
