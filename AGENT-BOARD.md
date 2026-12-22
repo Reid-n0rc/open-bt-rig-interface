@@ -14,7 +14,6 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 70 | [Hardware: shared 3.3 V core and 2.304 MHz clock schematic (LMR43620MC3RPERQ1, 18.432 MHz ÷ 8)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/70) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:59Z | hardware, power, status:claimed |
 | 71 | [Hardware: variant R power input schematic (fuse, TPS2121 mux, USB-C VBUS)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/71) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:15:00Z | hardware, power, status:claimed |
 | 72 | [Hardware: variant M power input schematic (automotive chain, LM74800-Q1, filter, TPS3710)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/72) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:15:02Z | hardware, power, status:claimed |
-| 169 | [Fix stale claim and review state in the generated agent board](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/169) | — | 2026-12-22T12:12:13Z | documentation, status:claimed |
 
 ## Available Issues (agent-ready)
 
@@ -24,11 +23,12 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 ## PRs Awaiting Review
 
-| # | Item | Updated | Labels |
+| # | Item | Updated / Opened | Labels |
 |---:|---|---|---|
 | 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-18T20:34:41Z | status:needs-review |
 | 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-18T20:53:20Z | status:needs-review |
 | 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-21T16:31:34Z | status:needs-review |
+| 170 | [ci: render current agent board state](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/170) | 2026-12-22T13:09:48Z | status:needs-review |
 
 ## Recently Merged
 
