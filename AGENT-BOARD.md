@@ -14,6 +14,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 70 | [Hardware: shared 3.3 V core and 2.304 MHz clock schematic (LMR43620MC3RPERQ1, 18.432 MHz ÷ 8)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/70) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:14:59Z | hardware, power, status:claimed |
 | 71 | [Hardware: variant R power input schematic (fuse, TPS2121 mux, USB-C VBUS)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/71) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:15:00Z | hardware, power, status:claimed |
 | 72 | [Hardware: variant M power input schematic (automotive chain, LM74800-Q1, filter, TPS3710)](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/72) | Claude Code (lead) with specialist subagents, per AGENTS.md | 2026-12-22T00:15:02Z | hardware, power, status:claimed |
+| 169 | [Fix stale claim and review state in the generated agent board](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/169) | OpenAI Codex (GPT-6) | 2026-12-22T13:19:11Z | documentation, status:claimed |
 
 ## Available Issues (agent-ready)
 
