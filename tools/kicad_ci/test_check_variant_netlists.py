@@ -367,12 +367,24 @@ class RunTests(unittest.TestCase):
 
     def test_bridge_fails_the_isolated_variant_only(self):
         self.add_project()
-        code, out = self.run_main()  # C9 not allowed
+        code, out = self.run_main("--isolated-variant", "M")  # C9 not allowed
         self.assertEqual(code, 1)
         self.assertIn("variant M", out)
         self.assertIn("C9", out)
-        self.assertNotIn("R20", out)  # R is not an isolated variant by default
+        self.assertNotIn("R20", out)  # R is not named as an isolated variant
         self.assertIn("❌", self.summary.read_text())
+
+    def test_no_isolated_variant_by_default(self):
+        # ADR-0013: no variant is isolated, so a part on both grounds and a missing GND_ISO both pass
+        self.add_project()
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+        self.assertIn("no isolated variant (none configured)", out)
+
+    def test_missing_iso_net_passes_by_default(self):
+        self.add_project(netlist([comp("R1")], {"GND": "R1.1"}))
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
 
     def test_isolated_variant_is_configurable(self):
         self.add_project()
@@ -382,7 +394,7 @@ class RunTests(unittest.TestCase):
 
     def test_ground_names_are_configurable(self):
         self.add_project(netlist([comp("C1")], {"DGND": "C1.1", "RGND": "C1.2"}))
-        code, out = self.run_main("--gnd-net", "DGND", "--iso-net", "RGND")
+        code, out = self.run_main("--gnd-net", "DGND", "--iso-net", "RGND", "--isolated-variant", "M")
         self.assertEqual(code, 1)
         self.assertIn("C1", out)
 

@@ -10,6 +10,9 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- CI (#167): the variant netlist check no longer treats variant M as isolated
+  by default (ADR-0013 removed isolation); name a variant with
+  `--isolated-variant` to check it.
 - Protocol 0.2.0 and firmware (#111 part A): every `AUDIO_FRAME` fits one
   ATT PDU (`AUDIO.max_frame_samples` is the PCM16 limit for the active link:
   115 samples at ATT_MTU 247; 8 ms / 96 samples recommended at 12 kHz);

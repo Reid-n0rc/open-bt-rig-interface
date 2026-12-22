@@ -18,7 +18,8 @@ netlist once per declared design variant
   - The board must agree: each footprint is DNP in the same variants as its
     symbol, since the position files are exported from the board.
   - The schematic and the board must declare the same variants.
-- Isolation, for each isolated variant (--isolated-variant, default M). No
+- Isolation, for each isolated variant named with --isolated-variant (none by
+  default: ADR-0013 removed galvanic isolation from both variants). No
   fitted component may have pins on both the device ground (--gnd-net, GND)
   and the isolated radio-side ground (--iso-net, GND_ISO), unless it is an
   isolation-barrier part: named by --allow-bridge (refdes or glob, e.g. the
@@ -430,7 +431,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--gnd-net", default="GND", help="device-side ground net (default: GND)")
     ap.add_argument("--iso-net", default="GND_ISO", help="isolated radio-side ground net (default: GND_ISO)")
     ap.add_argument("--isolated-variant", action="append", metavar="VARIANT",
-                    help="variant that must keep the grounds apart; repeatable (default: M)")
+                    help="variant that must keep the grounds apart; repeatable (default: none, ADR-0013)")
     ap.add_argument("--allow-bridge", action="append", default=[], metavar="REF",
                     help="refdes (or glob) of an isolation-barrier part that may connect to both grounds, "
                          "e.g. the Y capacitor; repeatable")
@@ -442,7 +443,7 @@ def main(argv: list[str] | None = None) -> int:
                          "(default: VariantOnly; '' to disable)")
     args = ap.parse_args(argv)
     if args.isolated_variant is None:
-        args.isolated_variant = ["M"]
+        args.isolated_variant = []
     root = Path(args.root)
 
     if args.project_json:

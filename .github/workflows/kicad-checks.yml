@@ -8,7 +8,8 @@
 #
 # ERC and DRC have no --variant option (ADR-0006), so each selected project
 # also gets tools/kicad_ci/check_variant_netlists.py: per-variant fitting and
-# GND / GND_ISO isolation, from `kicad-cli sch export netlist --variant <V>`.
+# GND / GND_ISO isolation for variants named with --isolated-variant (none
+# since ADR-0013), from `kicad-cli sch export netlist --variant <V>`.
 # It passes when a project declares no design variants.
 
 name: KiCad checks
