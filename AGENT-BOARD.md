@@ -23,6 +23,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-21T16:31:34Z | status:needs-review |
 | 174 | [fw(security,ci): add CycloneDX SBOM, opt-in production eFuse profile, Wi-Fi guard, and EN 18031-1 gap plan (#64)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/174) | 2026-12-22T13:28:11Z | status:needs-review |
 | 150 | [ci(kicad): add ADR-0013 critical-net lock & pin-map gates, KRT pin, and netlist default](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/150) | 2026-12-22T21:00:15Z | status:needs-review |
+| 154 | [docs(adr): ADR-0011 revised to the maintainer decisions (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/154) | 2026-12-23T14:31:51Z | status:needs-review |
 
 ## Recently Merged
 
