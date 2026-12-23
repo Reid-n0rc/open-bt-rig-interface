@@ -6,7 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-
+| 181 | [Docs: sync constraints.md, architecture.md, roadmap.md, and decisions README with accepted ADR-0011, ADR-0012, and ADR-0013](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/181) | Antigravity (Gemini 4 Neon) | 2026-12-23T14:59:22Z | documentation, status:claimed |
 
 ## Available Issues (agent-ready)
 
