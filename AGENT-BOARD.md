@@ -6,7 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-| 177 | [tools: fix agent watchdog defects found in the #126 review](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/177) | Antigravity (Gemini 4 Neon) | 2026-12-23T14:33:19Z | bug, status:claimed |
+
 
 ## Available Issues (agent-ready)
 
@@ -22,6 +22,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-23T14:48:47Z | status:needs-review |
 | 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-23T14:49:40Z | status:needs-review |
 | 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-23T14:52:43Z | status:needs-review |
+| 180 | [fix(dev): resolve agent watchdog signal, pgid, git lock, timezone, and parser defects (#177)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/180) | 2026-12-23T14:57:54Z | status:needs-review |
 
 ## Recently Merged
 
