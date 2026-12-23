@@ -10,6 +10,17 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Hardware (#21): KiCad 10 project skeleton for revision A in
+  `hardware/boards/interface/revA/`, per ADR-0006 and ADR-0013: root schematic
+  with the module, audio, SERIAL/PTT, USB, core/clock and the two power-input
+  sheets (no isolation sheet, ADR-0012); design variants `R` and `M`, each
+  power-input sheet DNP in the other variant; 4-layer `JLC04161H-7628`
+  stack-up; `CRIT_*` net classes with net-name patterns; `interface.kicad_dru`
+  (0.8 mm clearance and creepage for `CRIT_HV`, USB pair geometry); one symbol
+  library per block (`hardware/lib/symbols/obri_*.kicad_sym`); title blocks,
+  the front silkscreen template and a jobset. Design notes in
+  `hardware/boards/README.md`.
+
 - Protocol 0.2.0 and firmware (#111 part A): every `AUDIO_FRAME` fits one
   ATT PDU (`AUDIO.max_frame_samples` is the PCM16 limit for the active link:
   115 samples at ATT_MTU 247; 8 ms / 96 samples recommended at 12 kHz);

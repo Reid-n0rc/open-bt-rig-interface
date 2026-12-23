@@ -1,0 +1,30 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "697f674d-3e77-5283-8c1d-b9fd138e9daf")
+	(paper "A4")
+	(title_block
+		(title "open-bt-rig-interface")
+		(date "2026-12-21")
+		(rev "A")
+		(company "Reid Crowe, N0RC")
+		(comment 1 "Variant ${VARIANT} (${VARIANT_DESC})")
+		(comment 2 "License: CC BY-NC-SA 4.0")
+		(comment 3 "https://github.com/Reid-n0rc/open-bt-rig-interface")
+		(comment 4 "Sheet: module")
+	)
+	(lib_symbols)
+	(text "module: ESP32-S3-MINI-1-N8, strapping, UART0 header, antenna keep-out.\nReference designators 100-199. Symbols: obri_module.kicad_sym.\nSchematic capture: #66."
+		(exclude_from_sim no)
+		(at 20 20 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "503a3ad1-7e66-5c17-96b8-f8186d221db1")
+	)
+	(embedded_fonts no)
+)

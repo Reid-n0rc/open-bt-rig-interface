@@ -1,0 +1,30 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "8253c3fb-55fc-5da8-95c2-377f95bf04f6")
+	(paper "A4")
+	(title_block
+		(title "open-bt-rig-interface")
+		(date "2026-12-21")
+		(rev "A")
+		(company "Reid Crowe, N0RC")
+		(comment 1 "Variant ${VARIANT} (${VARIANT_DESC})")
+		(comment 2 "License: CC BY-NC-SA 4.0")
+		(comment 3 "https://github.com/Reid-n0rc/open-bt-rig-interface")
+		(comment 4 "Sheet: power_in_R")
+	)
+	(lib_symbols)
+	(text "power_in_R: Variant R input chain (ADR-0011); DNP on M.\nReference designators 600-699. Symbols: obri_power_in_R.kicad_sym.\nSchematic capture: #71."
+		(exclude_from_sim no)
+		(at 20 20 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a5bfa865-351d-5a1f-b853-9d37c7f94db7")
+	)
+	(embedded_fonts no)
+)
