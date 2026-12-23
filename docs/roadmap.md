@@ -41,14 +41,14 @@ direct PTT line) and full-duplex audio**. It connects over two host links
 ## Merge gates
 
 Every PR targets `dev` and links its issue (`Closes #N`). Signed commits (SSH or
-GPG) are preferred but not required (see [`AGENTS.md`](../AGENTS.md)). In addition:
+GPG) are preferred but not required (see [`CONTRIBUTING.md`](../CONTRIBUTING.md)). In addition:
 
 | Change in the PR | Must pass before merge |
 |---|---|
 | Any file | **`REUSE lint`**; **`KiCad version consistency`** (`KICAD_VERSION` against every checked-in KiCad file and every doc quoting `KiCad ≥ 10.0.6`); **`Silkscreen revision check`**; **`CI gate`** (path-filtered on PRs to `dev`, full regression before releases; #91). |
-| A schematic (`*.kicad_sch`) | **`KiCad ERC/DRC gate`**: **ERC** on the project's root schematic (`kicad-cli sch erc`). KiCad's default severity: **errors and warnings fail**; excluded items with a documented justification pass. |
-| A PCB (`*.kicad_pcb`) | **`KiCad ERC/DRC gate`**: **DRC** with `--schematic-parity --refill-zones` (`kicad-cli pcb drc`). KiCad's default severity: **errors and warnings fail**; excluded items with a documented justification pass. Plus the **`Silkscreen revision check`** (`${VARIANT}` and `${REVISION}` on the front silkscreen, title-block revision matching the `rev<X>` folder and tag). |
-| Project, design rules or libs (`*.kicad_pro`, `*.kicad_dru`, lib tables, `hardware/lib/**`) | Both **ERC** and **DRC** under **`KiCad ERC/DRC gate`**. |
+| A schematic (`*.kicad_sch`) | **`KiCad ERC/DRC gate`**: **ERC** on the project's root schematic (`kicad-cli sch erc`), per-variant netlists (`check_variant_netlists.py`, DNP fitting; no default isolation variant per [ADR-0013](decisions/ADR-0013-pcb-stackup-and-tooling.md)), and symbol/footprint pin-map verification (`check_pinmap.py`), with stock KiCad library tables installed in the CI image (#159, PR #160). KiCad's default severity: **errors and warnings fail**; excluded items with a documented justification pass. |
+| A PCB (`*.kicad_pcb`) | **`KiCad ERC/DRC gate`**: **DRC** with `--schematic-parity --refill-zones` (`kicad-cli pcb drc`; skipped automatically on pre-layout boards with zero footprints per #159, PR #160), critical-net lock and `JLC04161H-7628` 4-layer stack-up gate (`check_critical_locks.py`, enforcing `CRIT_*` locks, `KEEPOUT_ANTENNA`, and `critical-routing.lock.json`; #149, PR #150), and the **`Silkscreen revision check`** (`${VARIANT}` and `${REVISION}` on the front silkscreen, title-block revision matching the `rev<X>` folder and tag). KiCad's default severity: **errors and warnings fail**; excluded items with a documented justification pass. |
+| Project, design rules or libs (`*.kicad_pro`, `*.kicad_dru`, lib tables, `hardware/lib/**`, `critical-routing.lock.json`) | Both **ERC** and **DRC** (when footprints are placed) plus `check_variant_netlists.py`, `check_critical_locks.py`, and `check_pinmap.py` under **`KiCad ERC/DRC gate`**. |
 | Firmware (`firmware/`, `protocol/`) | **`Firmware host tests`** (including 100% line and branch coverage of `firmware/app/`, #90) and **`Firmware target build (ESP-IDF)`** (added by #14). |
 
 - Checks run in GitHub Actions (`.github/workflows/checks.yml` and
@@ -58,7 +58,7 @@ GPG) are preferred but not required (see [`AGENTS.md`](../AGENTS.md)). In additi
 - **ERC/DRC severity:** KiCad's default — **errors and warnings fail; excluded
   items don't.** To accept a specific warning, exclude that instance in KiCad
   with a comment explaining why, where PR review sees it. Don't weaken the gate
-  in CI (see [`AGENTS.md`](../AGENTS.md#ercdrc-merge-gate-required)).
+  in CI (see [`CONTRIBUTING.md`](../CONTRIBUTING.md#hardware-contributions)).
 
 ## Phases
 
@@ -77,8 +77,7 @@ GPG) are preferred but not required (see [`AGENTS.md`](../AGENTS.md)). In additi
   - #99 Docs/Tools: agent-agnostic multi-agent concurrency protocol and `coord` helper (PR #102)
   - #100 Docs: require `Co-Authored-By` trailer on agent commits (PR #101)
   - #103 Docs: let agents merge or approve PRs when the maintainer explicitly asks (PR #104)
-- Open tooling:
-  - #92 Tools: local development watchdog for agent sessions (optional contributor tool; not part of CI)
+  - #92 Tools: local development watchdog for agent sessions (PR #126; optional contributor tool, not part of CI)
 
 **Exit criteria:** the check workflows are green on `dev` and marked as
 required status checks (met).
@@ -96,8 +95,8 @@ required status checks (met).
 
 **Exit criteria:** requirements merged; each research issue has merged its
 findings or ADR; every `(verify)` item in `constraints.md` is confirmed,
-corrected or tracked in a follow-up issue (met; hardware-ADR amendments tracked
-in Phase 2 gate issues #105–#108).
+corrected or tracked in a follow-up issue (met; hardware-ADR amendments accepted
+in `ADR-0011`–`ADR-0013` under Phase 2).
 
 ### Phase 2: Key decisions and pre-schematic adversarial-review gate (#116)
 
@@ -106,22 +105,26 @@ in Phase 2 gate issues #105–#108).
   - #12 Decision: variants, board strategy, folder layout, tag scheme (`ADR-0006`, PR #63)
   - #13 Architecture and app-neutral versioned protocol spec with golden vectors (`ADR-0007`, PR #58)
   - #59 Research/decision: EU market compliance (RED, CRA, RoHS, REACH, WEEE, GPSR) (`ADR-0009`, PR #62)
-- Open pre-schematic adversarial-review gate (tracked by #116; must close before Phase 4 schematic capture / schematic freeze):
+- Completed pre-schematic adversarial-review gate items (tracked by #116; merged on `dev`):
+  - #105 Decision / Hardware (Power): [ADR-0011](decisions/ADR-0011-power-revision.md) — **accepted** (PR #124, PR #154); supersedes parts of `ADR-0004` and `ADR-0005`
+  - #106 Decision / Hardware (Safety, Isolation, Audio, Radio USB): [ADR-0012](decisions/ADR-0012-safety-isolation-audio-radio-usb.md) — **accepted** (PR #125, PR #153); supersedes parts of `ADR-0002` and `ADR-0003` (no galvanic isolation on either variant, direct-coupled audio, switched radio VBUS, unified PTT supervisor)
+  - #107 Decision / Hardware (PCB & Tooling): [ADR-0013](decisions/ADR-0013-pcb-stackup-and-tooling.md) — **accepted** (PR #122, PR #153); supersedes parts of `ADR-0006` (4-layer `JLC04161H-7628` stack-up, no isolation barrier, critical-net lock and pin-map QA gates, per-block libraries)
+  - #108 Decision / Regulatory & Program: [ADR-0014](decisions/ADR-0014-rev-a-regulatory-scope.md) — **accepted** (PR #121); supersedes parts of `ADR-0009` (non-commercial reference-design scope, regional TX-power jumper)
+  - #110 Docs: sync `docs/roadmap.md`, `docs/compliance/fcc.md`, and tracking issue `#22` with `dev` architecture (PR #117)
+  - #112 CI / KiCad: per-variant netlist fitting check (`--variant R/M`) and DNP solder-paste stripping (PR #120; default isolation variant cleared in #149 / PR #150)
+  - #113 Licensing / CI: `THIRD_PARTY_NOTICES` release generator, missing SPDX texts, and `CC-BY-SA-4.0` KiCad library handling (PR #119)
+  - #149 CI / KiCad: `ADR-0013` critical-net lock and pin-map QA gates (`check_critical_locks.py`, `check_pinmap.py`), `KICADROUTINGTOOLS_VERSION` pin, and netlist default update (PR #150)
+  - #151 Docs / Compliance & Requirements: apply accepted `ADR-0014` regulatory scope, commercial-licensee checklist, and requirement edits (PR #152)
+  - #159 CI / KiCad: install stock KiCad library tables in CI image and skip DRC before layout (PR #160)
+- Open pre-schematic adversarial-review gate items (tracked by #116; must close before schematic freeze #75):
   - #116 Tracking: Adversarial Plan Review Remediation (Pre-Rev-A Gate)
-  - #105 Decision / Hardware (Power): revise `ADR-0004` (Variant M) and `ADR-0005` (Variant R) before schematic capture
-  - #106 Decision / Hardware (Safety, Isolation, Audio, Radio USB): revise `ADR-0002` and `ADR-0003` before schematic capture
-  - #107 Decision / Hardware (PCB & Tooling): revise `ADR-0006` for 4-layer stackup, Variant R isolation, and `KiCadRoutingTools` QA gate
-  - #108 Decision / Regulatory & Program: decouple Rev A hobbyist scope from commercial EU CRA / UN R10 / CISPR 25 Class 5 (`ADR-0009`, FCC, licensing)
-  - #110 Docs: sync `docs/roadmap.md`, `docs/compliance/fcc.md`, and tracking issue `#22` with current `dev` architecture
-  - #112 CI / KiCad: per-variant netlist isolation check (`--variant R/M`) and DNP solder-paste stripping
-  - #113 Licensing / CI: add `THIRD_PARTY_NOTICES` release generator, missing SPDX texts, and `CC-BY-SA-4.0` KiCad library handling
   - 👤 #115 Pre-schematic Rev A bench gate: radio USB VBUS/hub enumeration, ESP32-S3-N8 DRAM/FIFO, MAX14778 HF noise, and Espressif R2112A1104-R1V1 antenna gain
 
 **Exit criteria:**
 
-- `ADR-0008`, `ADR-0006`, `ADR-0007`, `ADR-0009`, and the pre-schematic
-  adversarial-review remediation items (#116: #105–#108, #110, #112, #113, and
-  👤 #115) are accepted/closed.
+- `ADR-0008`, `ADR-0011`, `ADR-0012`, `ADR-0013`, and `ADR-0014` are accepted
+  (met), and the pre-schematic remediation items (#110, #112, #113, #149, #151,
+  #159 merged on `dev`; 👤 #115 pending before schematic freeze #75) are closed.
 - The module's FCC ID and integration-guide constraints (antenna, keep-out) are
   recorded (`docs/compliance/fcc.md`).
 - `protocol/` has a versioned spec and golden vectors.
@@ -140,7 +143,7 @@ in Phase 2 gate issues #105–#108).
   - #90 Firmware tests: 100% line and branch coverage of `firmware/app` (host coverage gate merged in PR #94), and QEMU ESP32-S3 platform tests
   - #16 Firmware: audio pipeline (analog codec and radio USB sound card to BLE stream and USB Audio device)
   - #44 Firmware: wired USB-C mode (USB CDC-ACM + USB Audio device, mode detection, USB routing, DFU)
-  - #64 Firmware: product security to Cyber Resilience Act level (plan for EN 18031-1; scope subject to #108)
+  - #64 Firmware: product security to Cyber Resilience Act level (design target; reduced EN 18031-1 plan ending 2027-12-11 per accepted [ADR-0014](decisions/ADR-0014-rev-a-regulatory-scope.md))
   - #17 Firmware (optional): on-device scheduled tone-sequence TX
   - #45 Host software (later): desktop Bluetooth bridge
   - 👤 #18 Bench test the audio paths against a wired interface on all five OSes
@@ -156,24 +159,24 @@ in Phase 2 gate issues #105–#108).
 
 ### Phase 4: Hardware
 
-- #21 KiCad ≥ 10.0.6 project setup: one board, `hardware/boards/interface/revA/`, with design variants `R` and `M` ([ADR-0006](decisions/ADR-0006-variants-and-board-strategy.md)); title block, `${VARIANT}`/`${REVISION}` silkscreen, libs, jobset
-- Per-block schematics (into the ADR-0006 project, direct/scripted KiCad editing or KiCad GUI, verified with `kicad-cli sch erc`; each blocked by #21 and the relevant pre-schematic ADR revisions #105–#107):
-  - #66 Radio module (ESP32-S3-MINI-1-N8, strapping, UART0 header, antenna keep-out)
-  - #67 Audio (TLV320AIC3104, SM-LP-5001E transformers on M / 0 Ω bypass on R, LDOs)
-  - #68 SERIAL jack and PTT (MAX14778, TRS3221E, PhotoMOS PTT, supervisor, ring-2 3.3 V output)
-  - #69 USB routing (USB2422 hub, TS3USB221A switches, USB-C sink, radio USB with VBUS blocked, optional ADuM4160)
-  - #70 Shared 3.3 V core and 2.304 MHz clock (LMR43620MC3RPERQ1, 18.432 MHz ÷ 8)
-  - #71 Power input R (fuse, TPS2121 mux, USB-C VBUS)
-  - #72 Power input M (automotive chain, LM74800-Q1, filter, TPS3710)
-  - #73 Jack isolation (2.304 MHz push-pull isolated supply, ISO7721/ISO1540)
+- #21 KiCad ≥ 10.0.6 project setup: one 4-layer board on `JLC04161H-7628` in `hardware/boards/interface/revA/`, with design variants `R` and `M` ([ADR-0006](decisions/ADR-0006-variants-and-board-strategy.md) + [ADR-0013](decisions/ADR-0013-pcb-stackup-and-tooling.md)); `CRIT_*` net classes, `.kicad_dru` ≥ 0.8 mm HV clearance/creepage rule, per-block symbol libraries and reference ranges, title block, `${VARIANT}`/`${REVISION}` silkscreen, and jobset
+- Per-block schematics (into the `ADR-0006`/`ADR-0013` project, direct/scripted KiCad editing or KiCad GUI, verified with `kicad-cli sch erc`, `check_variant_netlists.py`, and `check_pinmap.py`; each blocked by #21, following accepted `ADR-0011`–`ADR-0014`):
+  - #66 Radio module (ESP32-S3-MINI-1-N8, strapping, UART0 header, 4-layer antenna keep-out, regional TX-power jumper per `ADR-0014`)
+  - #67 Audio (`TLV320AIC3104` direct-coupled audio: `HPLOUT` TX + ground-sensed RX with PhotoMOS attenuator, LDOs; no transformers or 0 Ω bypass links per `ADR-0012`/`ADR-0013`)
+  - #68 SERIAL jack and PTT (`MAX14778`, `TRS3221E`, PhotoMOS PTT with unified 2.93 V supervisor `TLV803EA29`, ring-2 3.3 V output with PTC/clamp per `ADR-0012`)
+  - #69 USB routing (`USB2422` hub, `TS3USB221A` switches, USB-C sink with `BQ24392` charger detect, radio USB-A with switched current-limited 5 V VBUS via `TPS7B8250-Q1` + `TPS2553DBVR-1` at 110–150 mA; no `ADuM4160` per `ADR-0011`/`ADR-0012`)
+  - #70 Shared 3.3 V core and 2.304 MHz clock (`LMR43620MC3RPERQ1` with unified 2.2 µH inductor, 18.432 MHz ÷ 8 clock per `ADR-0011`)
+  - #71 Power input R (`0466.750NRHF` fuse, `SMBJ18CA`, `TPS26600` eFuse, `TPS2121` mux, USB-C VBUS per `ADR-0011`)
+  - #72 Power input M (automotive transient chain: `LM74800-Q1`, `VS` follower, filter, ≥ 0.8 mm HV clearance / 0805 min, plus `TPS26600` USB-C power input; no `TPS3710` per `ADR-0011`/`ADR-0013`)
+  - #73 ~~Jack isolation~~ — **obsolete / withdrawn** (no galvanic isolation on either variant per accepted [ADR-0012](decisions/ADR-0012-safety-isolation-audio-radio-usb.md) and [ADR-0013](decisions/ADR-0013-pcb-stackup-and-tooling.md))
 - #74 Parts list / BOM per variant with two-source check (Digi-Key, Mouser, LCSC), lifecycle, RoHS/REACH
-- #75 Design review (checklist-based engineering review + `kicad-cli` ERC/DRC and `KiCadRoutingTools` checks): schematic freeze and pre-fab
-- #76 PCB layout of the one board, both variants (`KiCadRoutingTools` / KiCad GUI; antenna keep-out, EMC, band notes)
-- #77 CI: hardware release workflow (fab outputs exported with `--variant <variant>` from the jobset, attached to `hw-<variant>-rev<X>-v<semver>` releases)
+- #75 Design review (checklist-based engineering review + `kicad-cli` ERC/DRC, `check_pinmap.py`, `check_critical_locks.py`, visual review artifacts, and `KiCadRoutingTools` checks): schematic freeze and pre-fab
+- #76 PCB layout of the one 4-layer `JLC04161H-7628` board, both variants: two-phase layout — critical `CRIT_*` nets routed by hand and locked (`critical-routing.lock.json`, enforced by `check_critical_locks.py`), then pinned `KiCadRoutingTools` autoroute phase (antenna keep-out, EMC, band notes per `ADR-0013`)
+- #77 CI: hardware release workflow (fab outputs exported with `--variant <variant>` from the jobset, DNP paste stripped per #112, `JLC04161H-7628` stack-up noted, attached to `hw-<variant>-rev<X>-v<semver>` releases)
 
 **Exit criteria:**
 
-- ERC and DRC are clean in CI for the board (they check every variant's parts at once).
+- ERC, DRC, per-variant netlists, `check_pinmap.py`, and `check_critical_locks.py` are clean in CI for the board.
 - The #75 design review is signed off.
 - The #74 parts list has at least two sources per key part, all with an active
   lifecycle.
@@ -192,14 +195,14 @@ keep-out is respected. The ASA version of variant M passes the heat soak.
 - 👤 #78 Fabricate and assemble revision A per variant (one board design, R and M builds)
 - 👤 #79 Bench bring-up per variant (power rails, clock, PTT fail-safe, CAT, audio, radio-VBUS enumeration test)
 - 👤 #80 Variant M automotive pulse testing (ISO 7637-2 / ISO 16750-2)
-- 👤 #81 FCC Part 15B pre-scan and SDoC documentation
-- 👤 #82 EU conformity testing and technical file (ADR-0009; scope subject to #108)
+- 👤 #81 FCC Part 15B pre-scan and KDB 996369 D04 spot check (engineering measurements; SDoC applies only if units are marketed per [ADR-0014](decisions/ADR-0014-rev-a-regulatory-scope.md))
+- 👤 #82 EU conformity testing and technical file (commercial-manufacturer scope per accepted [ADR-0014](decisions/ADR-0014-rev-a-regulatory-scope.md); not required for non-commercial Rev A reference design)
 - 👤 #83 On-air testing with several radios and all five host OSes
 - #65 Docs: user guide (setup, modes, safety settings, per-OS and per-radio notes)
 
 **Exit criteria:**
 
-- Bring-up reports are in `docs/bringup/` and the compliance evidence is in
+- Bring-up reports are in `docs/bringup/` and engineering test records are in
   `docs/compliance/`.
 - User documentation (#65) is merged.
 - The first releases are tagged `hw-R-revA-v1.0`, `hw-M-revA-v1.0` and
@@ -242,7 +245,9 @@ flowchart LR
   I59 --> I108["#108 Reg/Scope ADR rev"]
   I107 --> I112["#112 CI variant netlist/paste"]
   I108 -.-> I113["#113 Licensing/notices CI"]
-  I106 -.-> I115["👤 #115 Pre-sch bench gate"]
+  I105 -.-> I115["👤 #115 Pre-sch bench gate"]
+  I106 -.-> I115
+  I108 -.-> I115
 
   I7 --> I14["#14 FW core + CI"]
   I13 --> I14
@@ -274,12 +279,15 @@ flowchart LR
   I7 --> I21
   I3 --> I21
   I21 --> I66["#66 Radio sch"]
+  I105 --> I66
   I106 --> I66
+  I108 --> I66
   I21 --> I67["#67 Audio sch"]
   I106 --> I67
   I21 --> I68["#68 SERIAL/PTT sch"]
   I106 --> I68
   I21 --> I69["#69 USB routing sch"]
+  I105 --> I69
   I106 --> I69
   I21 --> I70["#70 3.3V/clock sch"]
   I105 --> I70
@@ -287,8 +295,6 @@ flowchart LR
   I105 --> I71
   I21 --> I72["#72 Power M sch"]
   I105 --> I72
-  I21 --> I73["#73 Isolation sch"]
-  I106 --> I73
 
   I66 --> I74["#74 BOM two-source"]
   I67 --> I74
@@ -297,7 +303,6 @@ flowchart LR
   I70 --> I74
   I71 --> I74
   I72 --> I74
-  I73 --> I74
   I74 --> I75["#75 Design review"]
   I112 -.-> I75
   I115 --> I75
@@ -310,7 +315,7 @@ flowchart LR
   I76 --> I78["👤 #78 Fab + assemble"]
   I78 --> I79["👤 #79 Bench bring-up"]
   I79 --> I80["👤 #80 Auto pulse test"]
-  I79 --> I81["👤 #81 FCC SDoC"]
+  I79 --> I81["👤 #81 FCC pre-scan & D04"]
   I108 -.-> I81
   I79 --> I82["👤 #82 EU conformity"]
   I108 -.-> I82
@@ -318,9 +323,9 @@ flowchart LR
   I79 -.-> I65["#65 User guide"]
 ```
 
-Critical path to the first board: **Phase 1–2 ADRs (done) → pre-schematic gate
-(#116: #105, #106, #107, 👤 #115) → #21 → schematics (#66–#73) → #74/#75 → #76
-→ #78 (👤) → #79 (👤)**.
+Critical path to the first board: **Phase 1–2 ADRs & pre-schematic ADR/CI gates
+(done: ADR-0008, ADR-0011–ADR-0014, #112, #149, #159) → #21 → schematics
+(#66–#72) → #74/#75 (with 👤 #115) → #76 → #78 (👤) → #79 (👤)**.
 
 ## Releases and tags
 
