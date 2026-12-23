@@ -1,0 +1,193 @@
+(footprint "Diodes_PowerDI5060-8_SWP"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Diodes PowerDI5060-8/SWP (Type UX) MOSFET package, 5.15x6.4 mm, drain tab as pad 9 with pins 5-8 on its fingers; suggested pad layout per DS43904 Rev. 3-2 p. 7")
+	(tags "PowerDI5060 PowerDI5060-8 SWP MOSFET Diodes")
+	(property "Reference" "REF**"
+		(at 0 -4.305 0)
+		(layer "F.SilkS")
+		(uuid "bafbd7a4-40b5-5112-81b5-4da3d1c720d6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Diodes_PowerDI5060-8_SWP"
+		(at 0 4.905 0)
+		(layer "F.Fab")
+		(uuid "af886464-611b-5830-86fe-87bc4b967afe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMTH15H017SPSWQ.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "22c83c29-35b1-50d7-8c77-be6a402f1bac")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Diodes PowerDI5060-8/SWP (Type UX) MOSFET package, 5.15x6.4 mm, drain tab as pad 9 with pins 5-8 on its fingers; suggested pad layout per DS43904 Rev. 3-2 p. 7"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "aabf2690-2673-5ba5-a6ef-254394757731")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -2.45 -2.9) (xy 2.45 -2.9) (xy 2.45 2.9) (xy -1.65 2.9) (xy -2.45 2.1)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "0d66da3e-0af8-5358-a60f-841b61ed5a45")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0.3 0)
+		(layer "F.Fab")
+		(uuid "0fa86690-2285-558f-9fca-7038ab206268")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_line
+		(start -2.685 -2.9)
+		(end -2.685 2.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3b803b44-759b-57bb-9bc6-2506eb78bdaa")
+	)
+	(fp_line
+		(start 2.685 -2.9)
+		(end 2.685 2.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fbb4ee9c-cbbe-5fa7-a1ff-f9854a78c7dc")
+	)
+	(fp_circle
+		(center -1.905 3.655)
+		(end -1.785 3.655)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "dd0ba08e-102a-566e-a38b-7e021898a37e")
+	)
+	(fp_rect
+		(start -2.82 -3.56)
+		(end 2.82 3.56)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e24fdd0e-6548-563a-affd-eef7007a6929")
+	)
+	(pad "1" smd roundrect
+		(at -1.905 2.67)
+		(size 0.61 1.27)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "bee5c3ce-b8fa-5600-aae3-d6f23cb305e8")
+	)
+	(pad "2" smd roundrect
+		(at -0.635 2.67)
+		(size 0.61 1.27)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "3bfde2da-8a8b-589d-9bfd-1be051826e07")
+	)
+	(pad "3" smd roundrect
+		(at 0.635 2.67)
+		(size 0.61 1.27)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "b204330e-2828-5f07-a749-228d649fd852")
+	)
+	(pad "4" smd roundrect
+		(at 1.905 2.67)
+		(size 0.61 1.27)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "9fbccedc-2f31-5da7-b679-84eb208d0420")
+	)
+	(pad "5" smd rect
+		(at 1.905 -2.795)
+		(size 0.61 1.02)
+		(layers "F.Cu" "F.Mask")
+		(uuid "18493041-5dc6-5430-a6c0-d985685d7239")
+	)
+	(pad "6" smd rect
+		(at 0.635 -2.795)
+		(size 0.61 1.02)
+		(layers "F.Cu" "F.Mask")
+		(uuid "e1303491-fcb5-5b14-b711-8eb81893392e")
+	)
+	(pad "7" smd rect
+		(at -0.635 -2.795)
+		(size 0.61 1.02)
+		(layers "F.Cu" "F.Mask")
+		(uuid "b4b8f299-c255-5fef-89e3-a1817699272e")
+	)
+	(pad "8" smd rect
+		(at -1.905 -2.795)
+		(size 0.61 1.02)
+		(layers "F.Cu" "F.Mask")
+		(uuid "dbf38b7e-6586-5535-a2a6-b9f76f272b54")
+	)
+	(pad "9" smd custom
+		(at 0 0)
+		(size 0.01 0.01)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -2.21 -3.305) (xy -1.6 -3.305) (xy -1.6 -2.595) (xy -0.94 -2.595) (xy -0.94 -3.305) (xy -0.33 -3.305) (xy -0.33 -2.595) (xy 0.33 -2.595) (xy 0.33 -3.305) (xy 0.94 -3.305) (xy 0.94 -2.595) (xy 1.6 -2.595) (xy 1.6 -3.305) (xy 2.21 -3.305) (xy 2.21 -2.285) (xy 2.05 -2.285) (xy 2.05 1.215) (xy -2.05 1.215) (xy -2.05 -2.285) (xy -2.21 -2.285)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "094ffd83-9762-5c33-afce-62fcecee2250")
+	)
+	(embedded_fonts no)
+)

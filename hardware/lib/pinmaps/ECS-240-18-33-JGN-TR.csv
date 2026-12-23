@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm
+# Datasheet-Ref: ecs-ecx32-ds
+# Datasheet-Rev: Rev. 2021
+# Datasheet-Page: 1
+# Entered-by: Claude Code (Claude Opus 5.5), usb specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+# Used by: Y401 on the usb sheet; generic part: expected_net given for power and ground pins only; '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+1,X1,passive,
+2,GND,passive,GND
+3,X2,passive,
+4,GND,passive,GND

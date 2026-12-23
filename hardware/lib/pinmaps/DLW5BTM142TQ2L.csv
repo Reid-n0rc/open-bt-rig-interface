@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Inductor_SMD:L_CommonModeChoke_Murata_DLW5BTMxxxSQ2x_5x5mm
+# Datasheet-Ref: murata-dlw5btm-ds
+# Datasheet-Rev: JEFL243C-0025J-01
+# Datasheet-Page: 2, 9
+# Entered-by: Claude Code (Claude Opus 5.5), power_in_M specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 3
+
+pad,pin_name,electrical_type,expected_net
+1,1,passive,M_PROT
+2,2,passive,VIN_RADIO5V
+3,3,passive,GND
+4,4,passive,GND_IN

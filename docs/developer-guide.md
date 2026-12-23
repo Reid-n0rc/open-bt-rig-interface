@@ -199,7 +199,11 @@ kicad-cli pcb drc --schematic-parity --refill-zones --severity-all \
   hardware/boards/<board>/rev<X>/<board>.kicad_pcb
 ```
 CI runs the same checks with the scripts in [`tools/kicad_ci/`](../tools/kicad_ci/),
-inside the `kicad/kicad` image pinned by `KICAD_VERSION`. Their unit tests:
+inside the `kicad/kicad` image pinned by `KICAD_VERSION`, after installing the
+image's default global library tables so stock symbols and footprints resolve.
+Before layout starts (the board holds no footprints) CI runs ERC only: DRC with
+schematic parity begins with the layout PRs (ADR-0013 §5), and the job summary
+says when it was skipped. Their unit tests:
 `python3 -m unittest discover -s tools/kicad_ci -p 'test_*.py'`.
 
 A nonzero exit code means violations. Fix them, or document an intentional

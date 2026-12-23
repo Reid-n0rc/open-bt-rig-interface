@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: obri:ESP32-S3-MINI-1
+# Datasheet-Ref: esp32s3-mini1-ds
+# Datasheet-Rev: v1.7 (2026-03-02)
+# Datasheet-Page: 11-12
+# Entered-by: Claude Code (Claude Opus 5.5), module specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,GND,power_in,GND
+2,GND,power_in,GND
+3,3V3,power_in,+3V3
+4,IO0,bidirectional,GPIO0_BOOT
+5,IO1,bidirectional,VBUS_C_SENSE
+6,IO2,bidirectional,CHG_DET
+7,IO3,bidirectional,RADIO_VBUS_FAULT_N
+8,IO4,bidirectional,PTT_REQ
+9,IO5,bidirectional,IGN_SENSE
+10,IO6,bidirectional,PTT_LED_SENSE
+11,IO7,bidirectional,CC2_SENSE
+12,IO8,bidirectional,HUB_SUSP_IND
+13,IO9,bidirectional,PAIR_BTN_N
+14,IO10,bidirectional,CC1_SENSE
+15,IO11,bidirectional,UART_TXD
+16,IO12,bidirectional,UART_RXD
+17,IO13,bidirectional,I2C_SDA
+18,IO14,bidirectional,I2C_SCL
+19,IO15,bidirectional,I2S_BCLK
+20,IO16,bidirectional,I2S_WCLK
+21,IO17,bidirectional,I2S_DOUT
+22,IO18,bidirectional,I2S_DIN
+23,IO19,bidirectional,USB_D_N
+24,IO20,bidirectional,USB_D_P
+25,IO21,bidirectional,HUB_RESET_N
+26,IO26,bidirectional,EFUSE_FLT_N
+27,IO47,bidirectional,BUCK_MODE
+28,IO33,bidirectional,RADIO_VBUS_EN
+29,IO34,bidirectional,RADIO_5V_EN
+30,IO48,bidirectional,CODEC_LDO_EN
+31,IO35,bidirectional,S2_OE
+32,IO36,bidirectional,RX_ATT_EN
+33,IO37,bidirectional,RING2_EN
+34,IO38,bidirectional,SERIAL_PWR_EN
+35,IO39,bidirectional,S1_OE
+36,IO40,bidirectional,CODEC_RESET_N
+37,IO41,bidirectional,PWR_HOLD
+38,IO42,bidirectional,USB_PWR_OFF
+39,TXD0,bidirectional,U0TXD
+40,RXD0,bidirectional,U0RXD
+41,IO45,bidirectional,
+42,GND,power_in,GND
+43,GND,power_in,GND
+44,IO46,bidirectional,GPIO46_STRAP
+45,EN,input,EN
+46,GND,power_in,GND
+47,GND,power_in,GND
+48,GND,power_in,GND
+49,GND,power_in,GND
+50,GND,power_in,GND
+51,GND,power_in,GND
+52,GND,power_in,GND
+53,GND,power_in,GND
+54,GND,power_in,GND
+55,GND,power_in,GND
+56,GND,power_in,GND
+57,GND,power_in,GND
+58,GND,power_in,GND
+59,GND,power_in,GND
+60,GND,power_in,GND
+61,GND,power_in,GND
+62,GND,power_in,GND
+63,GND,power_in,GND
+64,GND,power_in,GND
+65,GND,power_in,GND

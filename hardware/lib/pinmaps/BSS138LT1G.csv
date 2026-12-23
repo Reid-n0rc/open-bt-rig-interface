@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_TO_SOT_SMD:SOT-23
+# Datasheet-Ref: onsemi-bss138lt1-ds
+# Datasheet-Rev: BSS138LT1/D Rev. 15 (September 2026)
+# Datasheet-Page: 1 (SOT-23 style 21)
+# Entered-by: Claude Code (Claude Opus 5.5), serial_ptt specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+
+pad,pin_name,electrical_type,expected_net
+1,G,input,
+2,S,passive,
+3,D,passive,

@@ -1,0 +1,23 @@
+(version 1)
+
+# Variant M nets that can exceed 50 V (net class CRIT_HV): >= 0.8 mm clearance and
+# creepage to every other net, on every layer (ADR-0013 Decision 2, IPC-2221B
+# Table 6-1, 101-150 V; figures to verify against the standard).
+(rule "CRIT_HV clearance"
+	(condition "A.NetClass == 'CRIT_HV' && B.NetClass != 'CRIT_HV'")
+	(constraint clearance (min 0.8mm)))
+
+(rule "CRIT_HV creepage"
+	(condition "A.NetClass == 'CRIT_HV' && B.NetClass != 'CRIT_HV'")
+	(constraint creepage (min 0.8mm)))
+
+# USB pairs: 90 ohm differential on L1 over the L2 ground plane (ADR-0013 Decision 1).
+# Geometry from a 2D field solver; replace with JLCPCB calculator values (verify).
+(rule "CRIT_USB pair geometry"
+	(condition "A.NetClass == 'CRIT_USB'")
+	(constraint track_width (min 0.2mm) (opt 0.25mm) (max 0.3mm))
+	(constraint diff_pair_gap (min 0.15mm) (opt 0.15mm) (max 0.2mm))
+	(layer "F.Cu"))
+
+# The module antenna keep-out is a rule area named KEEPOUT_ANTENNA on all copper
+# layers, drawn when the module is placed (#66, #76).

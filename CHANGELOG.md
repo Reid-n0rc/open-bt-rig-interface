@@ -10,6 +10,31 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Hardware (#74): revision A BOM notes (`hardware/boards/interface/revA/BOM-notes.md`):
+  - every fitted line of variants R and M, with dated Digi-Key and Mouser stock and price, lifecycle, RoHS, REACH SVHC, temperature range and alternate;
+  - single-source and lifecycle risks;
+  - cost at 10 and 100 boards: R $87.58 / $71.55 per board, M $100.27 / $81.81;
+  - the ADR-0002/0003/0004 sourcing follow-ups.
+- Hardware (#66-#72): block schematics for revision A: module, audio,
+  SERIAL/PTT, USB, core and clock, and the variant R and M power inputs
+  (350 parts), per ADR-0002/0003/0004/0006/0008/0011/0012/0013. Every part
+  other than two-pad passives has a pin map, checked against its datasheet
+  by a second agent; five project footprints in `obri.pretty`; the
+  inter-sheet net contract in `hardware/boards/interface/revA/nets.md`.
+- Hardware (#21): KiCad 10 project skeleton for revision A in
+  `hardware/boards/interface/revA/`, per ADR-0006 and ADR-0013: root schematic
+  with the module, audio, SERIAL/PTT, USB, core/clock and the two power-input
+  sheets (no isolation sheet, ADR-0012); design variants `R` and `M`, each
+  power-input sheet DNP in the other variant; 4-layer `JLC04161H-7628`
+  stack-up; `CRIT_*` net classes with net-name patterns; `interface.kicad_dru`
+  (0.8 mm clearance and creepage for `CRIT_HV`, USB pair geometry); one symbol
+  library per block (`hardware/lib/symbols/obri_*.kicad_sym`); title blocks,
+  the front silkscreen template and a jobset. Design notes in
+  `hardware/boards/README.md`.
+
+- CI (#159): the KiCad ERC/DRC job installs KiCad's default global library
+  tables, so stock symbols and footprints resolve; DRC is skipped on a board
+  with no footprints yet (schematic PRs run ERC only, ADR-0013 §5).
 - Protocol 0.2.0 and firmware (#111 part A): every `AUDIO_FRAME` fits one
   ATT PDU (`AUDIO.max_frame_samples` is the PCM16 limit for the active link:
   115 samples at ATT_MTU 247; 8 ms / 96 samples recommended at 12 kHz);

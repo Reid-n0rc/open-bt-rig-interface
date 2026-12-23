@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Diode_SMD:D_SOD-323
+# Datasheet-Ref: bourns-cdsod323-txxc-ds
+# Datasheet-Rev: REV. 04/23
+# Datasheet-Page: 1 (Electrical Characteristics, T15C), 2 (Product Dimensions)
+# Entered-by: Claude Code (Claude Opus 5.5), audio fixer
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,K1,passive,
+2,K2,passive,

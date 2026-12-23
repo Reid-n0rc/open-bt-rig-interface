@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "obri") (type "KiCad") (uri "${KIPRJMOD}/../../../lib/footprints/obri.pretty") (options "") (descr "open-bt-rig-interface footprints"))
+)

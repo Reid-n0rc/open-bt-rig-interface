@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: obri:L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm
+# Datasheet-Ref: murata-dfe322520fd-ds
+# Datasheet-Rev: J(E)TE243A-9104F-01
+# Datasheet-Page: 1-2, 4
+# Entered-by: Claude Code (Claude Opus 5.5), power fixer
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,1,passive,SW_BUCK|VIN_RADIO5V
+2,2,passive,+3V3|M_PIOUT
