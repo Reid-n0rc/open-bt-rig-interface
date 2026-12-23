@@ -5,17 +5,35 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # EU: applicable legislation, harmonised standards and conformity route
 
-Issue: [#59](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/59).
+Issue: [#59](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/59);
+updated for [ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md) (#151).
 Written 2026-09-25 for revision A (ESP32-S3-MINI-1-N8,
 [ADR-0008](../decisions/ADR-0008-host-links-esp32-s3.md)), both variants:
-**R** (radio DC or USB-C powered) and **M** (vehicle 12 V). The decision that EU
-conformity is required is [ADR-0009](../decisions/ADR-0009-eu-compliance.md).
+**R** (radio DC or USB-C powered) and **M** (vehicle 12 V). Revision A's
+regulatory scope is governed by accepted
+[ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md), which supersedes
+[ADR-0009](../decisions/ADR-0009-eu-compliance.md) in part.
 The FCC side is in [`fcc.md`](fcc.md).
 
-**These are facts from the legal texts, not legal advice.** Where a text can be
-read two ways, both readings and their consequences are given, and the choice
-is marked **(maintainer)**. Testing, the declaration of conformity and
-registrations need a person, a lab and accounts; they are `human-task` work.
+> **Revision A scope ([ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md)):**
+> Revision A is a **non-commercial reference design for self-build**. The
+> project does **not** place units on the EU market, does **not** affix CE or
+> WEEE markings in project artwork or silkscreen, and makes **no compliance
+> claim** about any unit. Low-cost EU-ready design hooks are kept in Revision A
+> (§13.1); conformity assessment, declarations, markings, registrations, CRA
+> support and reporting, and all other market obligations sit with any
+> commercial manufacturer or licensee placing units on the EU market (see
+> [`commercial-licensee.md`](commercial-licensee.md)). Only the maintainer
+> states project compliance status ([`GOVERNANCE.md`](../../GOVERNANCE.md)).
+
+**This document is engineering analysis of public legal texts, not legal
+advice.** Items marked **(lawyer)** or **(lab)** need confirmation from that
+person, and items marked **(unverified)** could not be checked against a
+primary source in this work. Where a text can be read two ways, both readings
+and their consequences are given so a manufacturer placing units on the EU
+market can decide with counsel or a test lab. Testing, the declaration of
+conformity and registrations need a person, a lab and accounts; they are
+`human-task` work.
 
 | Item | Value |
 |---|---|
@@ -48,13 +66,17 @@ authentic. Each reference entry links the EUR-Lex page by CELEX number.
 
 ## 2. Applicability per variant
 
+Applies to units **placed on the EU market** (a self-built unit for personal
+use is not placed on the market; see §11 and
+[ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md)):
+
 | Legislation / requirement | Variant R | Variant M | Basis |
 |---|---|---|---|
 | RED 2014/53/EU | **Applies** | **Applies** | Radio equipment: intentionally emits radio waves for radio communication (Art. 2(1)(1)). The amateur-radio exclusion doesn't cover units made available on the market (§3.5) |
 | RED 3.1(a) safety and RF exposure | Applies, **no voltage limit** | Applies, no voltage limit | Art. 3(1)(a); §3.4 |
 | RED 3.1(b) EMC | Applies | Applies, as **vehicular** equipment | Art. 3(1)(b); EN 301 489-17 Table 3 and 5 (§3.3) |
 | RED 3.2 spectrum | Applies | Applies | Art. 3(2); EN 300 328 (§3.1) |
-| RED 3.3(d)(e) cybersecurity (2022/30) | Depends on "internet-connected", only for units placed on the market before 2027-12-11. **Decided:** design to the CRA level; EN 18031-1 gap analysis and cost in [#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64) | Same | §4 |
+| RED 3.3(d)(e) cybersecurity (2022/30) | Applies only to units placed on the EU market before 2027-12-11, and depends on "internet-connected". Rev A units are not placed on the market; USB network is removable by a build option (`REQ-HOST-013`), and project EN 18031-1 work ends at a short gap plan in [#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64) | Same | §4 |
 | RED 3.3(f) fraud | No | No | No money transfer (2022/30 Art. 1(3)) |
 | RED Art. 3(4), common charger (2022/2380) | No | No | No battery; not an Annex Ia category (§8) |
 | LVD 2014/35/EU, EMC Directive 2014/30/EU | No | No | RED Art. 1(4); EMCD Art. 2(2)(a) with RED Art. 50 ([RED guide](../references/index.md#ec-red-guide-2018) §9.5) |
@@ -64,7 +86,7 @@ authentic. Each reference entry links the EUR-Lex page by CELEX number.
 | WEEE 2012/19/EU | Applies (marking, registration per Member State) | Same | §6.3 |
 | GPSR (EU) 2023/988 | Partly: distance sales, accidents, recalls | Same | Art. 2(1) (§7) |
 | EU economic operator (2019/1020 Art. 4) | Required | Required | RED and RoHS are listed in Art. 4(5) (§7) |
-| UN ECE Regulation No 10 (E-mark) | No | **Two readings (maintainer)** | §8 |
+| UN ECE Regulation No 10 (E-mark) | No | Depends on installation (07 series §3.2.1 chart; aftermarket declaration under §3.2.9); manufacturer decision | §8 |
 | Battery Regulation (EU) 2023/1542 | No (no battery) | No | Revisit if a coin cell or battery is added |
 
 ## 3. Radio Equipment Directive
@@ -88,25 +110,41 @@ e.i.r.p. and 10 mW/MHz for non-hopping modulation, harmonised across the Union
 So the device can be used in every Member State (RED Art. 10(2)), and there are
 no Art. 10(10) restrictions to print on the packaging.
 
-**Against the FCC cap.** The FCC grant certifies BLE at 10.3 dBm
-**conducted** ([`fcc.md`](fcc.md) §1.3). Espressif's EU certificate lists BLE
-at **9.96 dBm e.i.r.p.** (annex A.6, whose footnote gives e.i.r.p. for
-non-cellular technologies). The antenna gain isn't published: the
-certificate leaves it blank and the datasheet doesn't give it **(verify, from
-Espressif's EN 300 328 report R2112A1104-R1V1)**. So:
+**Against the FCC cap and antenna gain ([ADR-0014 §4](../decisions/ADR-0014-rev-a-regulatory-scope.md#4-antenna-gain-and-module-integration-obligations), maintainer decision 2026-12-18).**
+The FCC grant certifies BLE at 10.3 dBm **conducted** ([`fcc.md`](fcc.md) §1.3).
+Espressif's EU certificate lists BLE at **9.96 dBm e.i.r.p.** (annex A.6, whose
+footnote gives e.i.r.p. for non-cellular technologies). The working antenna-gain
+basis for the `-1` integral PCB antenna is **3.96 dBi** (from the FCC module
+manual as read in [`module-selection.md`](../research/module-selection.md) §3.1,
+replacing the wrong 2.33 dBi `-1U` external-antenna figure). A 4.54 dBi figure
+also appears in the same filing with variant attribution **(unverified)** and
+is tracked in #115 against Espressif's EN 300 328 report R2112A1104-R1V1 and
+the public FCC exhibits. So:
 
-- The FCC cap (10.3 dBm conducted plus a PCB antenna's gain) can exceed
+- The FCC conducted ceiling (10.3 dBm plus the PCB antenna gain) exceeds
   **10 dBm e.i.r.p.** The PSD limit (10 dBm/MHz) always applies, and a
   1 Mbit/s BLE channel puts most of its power within 1 MHz, so about 10 dBm
-  e.i.r.p. is also the practical PSD ceiling **(verify with the lab)**. At or
-  above 10 dBm e.i.r.p. the duty-cycle, medium-utilisation and adaptivity
-  rules apply as well.
-- *Project rule (proposed):* one firmware TX-power setting for all markets, no
-  higher than the setting Espressif used for the 9.96 dBm e.i.r.p. result.
-  This keeps the device below 10 dBm e.i.r.p., inside both the FCC grant and the
-  module's EU test, and out of the adaptivity requirements. Which ESP-IDF power
-  index that is **(verify)**. PR #58 §6.3 already makes the cap a firmware
-  constant that the protocol can only lower; only its value changes. REQ-REG-008.
+  e.i.r.p. is also the practical PSD ceiling **(lab: verify)**. At or above
+  10 dBm e.i.r.p. the duty-cycle, medium-utilisation and adaptivity rules apply
+  as well.
+- **Regional TX-power hardware jumper (#128, maintainer decision 2026-12-18):**
+  the board carries a **US / EU region jumper** that firmware reads at boot,
+  and the host protocol can only lower TX power below the active cap, never
+  raise it (`REQ-REG-008`):
+  - **EU:** **+6 dBm** (`ESP_PWR_LVL_P6`) for now on the 3.96 dBi working basis
+    (9.96 dBm e.i.r.p., **0 dB nominal margin** to Espressif's EU certificate
+    ceiling). If #115 confirms 4.54 dBi for the `-1` PCB antenna, the EU cap
+    falls to **+3 dBm** (`ESP_PWR_LVL_P3`, 7.54 dBm e.i.r.p.).
+  - **US:** **+9 dBm** (`ESP_PWR_LVL_P9`), the highest ESP-IDF step
+    ([`esp_bt.h`](../references/index.md#esp-idf-esp-bt-h-s3), 3 dB steps) at
+    or below the module's 10.3 dBm conducted FCC grant ceiling ([`fcc.md`](fcc.md) §1.3).
+  - **Commercial EU units:** a manufacturer placing units on the EU market
+    should make the region jumper **not user-changeable** (for example a solder
+    jumper fitted at assembly), because RED expects that a user cannot set the
+    radio out of compliance. Because the 3.96 dBi basis leaves zero nominal
+    margin and actual applied power can differ from the requested step, the EU
+    power figure declared by a manufacturer must come from its **own e.i.r.p.
+    measurement** **(lab)**.
 
 ### 3.2 Reusing Espressif's RED documents
 
@@ -152,9 +190,9 @@ vehicle's main battery in its intended use as vehicular.
 - Variant M is vehicular. Its [#10](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/10)
   targets (ISO 7637-2:2011 level IV, PR #57) are stricter than level III.
 - Variant R powered from a **mobile** radio's accessory socket is indirectly
-  on a vehicle battery. Whether R is declared vehicular depends on its stated
-  intended use **(maintainer)**. If the manual allows use in a vehicle, test R
-  as vehicular too.
+  on a vehicle battery. Whether R is declared vehicular depends on the
+  manufacturer's stated intended use ([ADR-0014 §7](../decisions/ADR-0014-rev-a-regulatory-scope.md#7-what-in-adr-0009-is-superseded-and-what-stands)).
+  If the manual allows use in a vehicle, test R as vehicular too.
 
 ### 3.4 Safety and RF exposure (Art. 3.1(a))
 
@@ -219,12 +257,23 @@ experimental and scientific purposes related to amateur radio".
 
 ### 4.2 Is the device "internet-connected"?
 
-**Decision (maintainer, 2026-09-25):** design product security to the Cyber
-Resilience Act level now (§4.4, §5). At implementation time, also plan for the
-internet-connected level (EN 18031-1), with its complexity and production cost
-explained before it is built. The EN 18031-1 gap analysis and cost go to
-[#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64) ([ADR-0009](../decisions/ADR-0009-eu-compliance.md)). The analysis
-below is kept as the basis for that work.
+**Scope and decision ([ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md),
+maintainer decision 2026-12-18):** Revision A units are **not placed on the EU
+market**, so Delegated Regulation 2022/30 does not apply to self-built
+Revision A units. The project designs firmware and protocol security to the
+Cyber Resilience Act Annex I Part I controls as **design targets** (§4.4, §5,
+[#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64)). Because
+2022/30 is repealed with effect from **2027-12-11** (when the CRA applies in
+full), project EN 18031-1 work ends at a **short gap plan** in
+[#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64), closed as
+moot on 2027-12-11 unless a manufacturer commits to EU placement before then.
+To keep the choice open for any pre-2027-12-11 manufacturer, the USB network
+function (`WIRED_PROFILE` network / CDC-NCM) is **removable by a single build
+option** (`REQ-HOST-013`, with a host test verifying the no-network build
+exposes no IP stack), so a manufacturer placing units on the EU market before
+2027-12-11 can either build without network connectivity or apply
+EN 18031-1/-2 (see [`commercial-licensee.md`](commercial-licensee.md)). The
+analysis below is kept as the basis for that decision.
 
 No Commission guidance that defines the term further was found **(verify)**.
 The only structured reading found is an industry paper ([Orgalim 2022](../references/index.md#orgalim-internet-connected-2022),
@@ -257,11 +306,13 @@ Consequences:
   network out only for radios whose serial is on the SERIAL jack; for radios
   with their own USB serial chip, the wired function sets always include the
   network (PR #58 §14.1). Either way the capability is in the product.
-- A design option, if the maintainer wants reading A to be clear-cut for units
-  placed before 2027-12-11: ship those units without the network function. That
-  loses the protocol over TCP, so wired iOS hosts lose PTT and configuration,
-  and radios with USB serial and analog audio lose the wired protocol transport
-  (PR #58 §14.1). To be weighed in [#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64).
+- **No-network build option (`REQ-HOST-013`):** a manufacturer placing units
+  on the EU market before 2027-12-11 who wants reading A to be clear-cut can
+  build firmware with the USB network function disabled. That loses the
+  protocol over TCP, so wired iOS hosts lose PTT and configuration, and radios
+  with USB serial and analog audio lose the wired protocol transport
+  (PR #58 §14.1). That trade-off is the manufacturer's choice
+  ([`commercial-licensee.md`](commercial-licensee.md)).
 
 ### 4.3 EN 18031-1 in brief
 
@@ -290,8 +341,8 @@ the reading.
 | BLE pairing | LE Secure Connections, bonded and encrypted link for RX, TX and L2CAP; "Just Works"; new bonds only in a pairing window opened by a local action (§13.5) | Keep. Reject legacy pairing and unencrypted access to everything but Info. Record the "Just Works" MITM risk and the pairing-window mitigation in the risk assessment | ACM, AUM, SCM; CRA Annex I(2)(d)(e) |
 | Wired control port (CDC-ACM) and TCP 51621 over the USB network | No authentication; trust rests on physical access to the USB-C cable | Decide and document the trust boundary. If a host that forwards traffic is in scope (reading B), add authentication to the TCP transport: for example a per-device secret shown or set by a local action, never a shared default. Accept connections only from the link's own subnet or link-local addresses. Keep one session at a time and rate-limit `HELLO` | ACM, AUM, RLM; CRA Annex I(2)(d)(h)(j) |
 | Passwords | None | If any credential is added, no default or shared password: unique per device, or set by the user, and the user can't skip it (the OJ restriction above) | AUM; 2022/2191 row 164 notice 2 |
-| Firmware update | OTA transport deferred to #14; signed images required if OTA exists (REQ-FW-006) | Updates must be possible and secure: signed images (Secure Boot v2), anti-rollback, updates accepted only on an authenticated channel or by a local action. Decide production state of the ROM download mode on UART0 and USB (it bypasses signed updates unless secure download mode is set **(verify, #14)**) | SUM, GEC; CRA Annex I(2)(c), Part II(7)(8) |
-| Secure storage | Bond storage in NimBLE (#14) | Keep LTKs, IRKs and any secrets in encrypted NVS with flash encryption; no keys in logs | SSM, CCK; CRA Annex I(2)(e)(f) |
+| Firmware update | Every release image is signed and verified by the running firmware before accepting an update in all profiles (`REQ-FW-006`); default build burns no eFuses (`REQ-FW-009`) | Updates must be possible and secure: signed images verified on update in all profiles, updates accepted only on an authenticated channel or by a local action; Secure Boot v2 and anti-rollback enabled only in the opt-in commercial production (`P`) profile with the manufacturer's own keys. UART0 ROM download stays open on `D` and `T` units and switches to secure download mode on commercial `P` units (`REQ-FW-008`, [ADR-0014 §5](../decisions/ADR-0014-rev-a-regulatory-scope.md#5-efuse-and-secure-boot-strategy)) | SUM, GEC; CRA Annex I(2)(c), Part II(7)(8) |
+| Secure storage | Bond storage in NimBLE (#14) | Plain NVS on unlocked `D` units (documented as a limitation in the user guide); release-mode flash encryption with a device-generated key on commercial `P` units; no keys in logs ([ADR-0014 §3.4, §5](../decisions/ADR-0014-rev-a-regulatory-scope.md#5-efuse-and-secure-boot-strategy)) | SSM, CCK; CRA Annex I(2)(e)(f) |
 | Factory reset | Not specified | A local action that erases bonds, secrets and configuration | CRA Annex I(2)(b)(m) |
 | Logging | Not specified | Keep a small log of security events (pairing, rejected connections, update results), readable by the user; opt-out | CRA Annex I(2)(l); EN 18031-2 logging |
 | Robustness | Framing with payload limits and a CRC (§3, §12) | Fuzz the frame parser and TCP listener; bounded buffers; no crash on malformed input | RLM; CRA Annex I(2)(h)(k) |
@@ -325,20 +376,24 @@ the reading.
   Noncommercial doesn't. Whether publishing the source counts as making it
   available on the market is covered in §11.
 
-Manufacturer obligations when a unit is placed on the market from 2027-12-11:
+Manufacturer obligations when a commercial manufacturer places a unit on the EU
+market from 2027-12-11 (Revision A keeps the design targets and release hooks
+listed in §13.1; the market obligations belong to the manufacturer — see
+[`commercial-licensee.md`](commercial-licensee.md) and
+[ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md)):
 
-| Obligation | Where | Project status |
+| Obligation | Where | Rev A hook vs manufacturer duty |
 |---|---|---|
-| Meet Annex I Part I; documented cybersecurity risk assessment in the technical documentation | Art. 13(1)–(4), Annex VII | To do ([#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64), #13, #14; §4.4) |
-| Due diligence on third-party components (ESP-IDF, NimBLE, TinyUSB, lwIP) | Art. 13(5) | [`THIRD_PARTY.md`](../../THIRD_PARTY.md) records licences; add security tracking |
-| Support period of **at least five years**, end date (month and year) shown at purchase | Art. 13(8), 13(19) | To decide **(maintainer)** |
-| Each security update kept available for 10 years or the support period, whichever is longer | Art. 13(9) | Release workflow |
-| SBOM (at least top-level dependencies, machine-readable) | Annex I Part II(1) | To do (CI) |
-| Coordinated vulnerability disclosure policy and contact | Annex I Part II(5)(6), Art. 13(17) | [`SECURITY.md`](../../SECURITY.md) has private reporting; add the support period and advisory publication |
-| Free security updates, with advisories | Annex I Part II(2)(4)(8) | Release workflow |
-| Report actively exploited vulnerabilities and severe incidents to the coordinating CSIRT and ENISA through the single reporting platform: early warning within 24 h, notification within 72 h, final report within 14 days of a fix (vulnerabilities) or one month (incidents) | Art. 14 | Add to `SECURITY.md` before the first unit is placed on the market |
-| User information and instructions (Annex II) | Art. 13(18) | User documentation (issue to be created) |
-| EU declaration of conformity and CE marking; technical documentation kept 10 years or the support period | Art. 13(12)–(13), 28, 30 | §10 |
+| Meet Annex I Part I; documented cybersecurity risk assessment in the technical documentation | Art. 13(1)–(4), Annex VII | Rev A design target ([#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64), #13, #14; §4.4); manufacturer owns the risk assessment and conformity file |
+| Due diligence on third-party components (ESP-IDF, NimBLE, TinyUSB, lwIP) | Art. 13(5) | [`THIRD_PARTY.md`](../../THIRD_PARTY.md) records licences; manufacturer owns ongoing security due diligence |
+| Support period of **at least five years**, end date (month and year) shown at purchase | Art. 13(8), 13(19) | Manufacturer duty (no project support period) |
+| Each security update kept available for 10 years or the support period, whichever is longer | Art. 13(9) | Manufacturer duty |
+| SBOM (at least top-level dependencies, machine-readable) | Annex I Part II(1) | Project CI generates an SBOM per firmware release (`REQ-REG-017`); manufacturer maintains it for its production build |
+| Coordinated vulnerability disclosure policy and contact | Annex I Part II(5)(6), Art. 13(17) | [`SECURITY.md`](../../SECURITY.md) is volunteer/best-effort for the project; manufacturer runs its own contact and advisory process and may report upstream |
+| Free security updates, with advisories | Annex I Part II(2)(4)(8) | Manufacturer duty (signed with its own keys on production-locked `P` units; [ADR-0014 §5](../decisions/ADR-0014-rev-a-regulatory-scope.md#5-efuse-and-secure-boot-strategy)) |
+| Report actively exploited vulnerabilities and severe incidents to the coordinating CSIRT and ENISA through the single reporting platform: early warning within 24 h, notification within 72 h, final report within 14 days of a fix (vulnerabilities) or one month (incidents) | Art. 14 | Manufacturer duty (project makes no Art. 14 commitment; `SECURITY.md` is not an Art. 14 process) |
+| User information and instructions (Annex II) | Art. 13(18) | Manufacturer duty (required Member State languages) |
+| EU declaration of conformity and CE marking; technical documentation kept 10 years or the support period | Art. 13(12)–(13), 28, 30 | Manufacturer duty (§10; no CE mark in project artwork) |
 
 ## 6. Substances and waste
 
@@ -406,31 +461,57 @@ Manufacturer obligations when a unit is placed on the market from 2027-12-11:
   mandate, or a fulfilment service provider) is responsible for the Art. 4(3)
   tasks, and its name and postal address are on the product, packaging, parcel
   or an accompanying document (Regulation (EU) 2019/1020 Art. 4(1)–(5)).
-- The maintainer is in the United States. Selling to EU customers directly
-  from the US therefore needs an EU authorised representative or an importer,
-  plus WEEE authorised representatives (§6.3). **(maintainer)**
+- The project does not sell units ([ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md)),
+  so no EU economic operator is appointed for Revision A. Any manufacturer
+  established outside the Union selling to EU customers directly (including the
+  maintainer if the maintainer ever sells units into the EU) needs an EU
+  authorised representative or an importer, plus WEEE authorised
+  representatives (§6.3; see [`commercial-licensee.md`](commercial-licensee.md)).
 
 ## 8. Variant M in vehicles, and the common charger
 
-**UN ECE Regulation No 10.** Paragraph 3.2.9 (05 series as published in
-[OJ L 41, 2017](../references/index.md#unece-r10-oj-2017)): aftermarket
-components for installation in motor vehicles "need no type-approval if they
-are not related to immunity related functions"; the manufacturer then issues a
-declaration that the ESA meets the Regulation, in particular the emission limits
-of paragraphs 6.5 to 6.9. Whether the current 06 series keeps this paragraph
-unchanged is **(verify against Revision 6 on unece.org, which blocks scripted
-access)**.
+**UN Regulation No. 10 ([ADR-0014 Deviation D4](../decisions/ADR-0014-rev-a-regulatory-scope.md#2-deviations-from-the-fixes-proposed-in-108)).**
+The current text is the **07 series** (in force June 2025; 06-series approvals
+accepted until 2029-09-01, per test-lab notices; UNECE original
+**(unverified)**), not the 06 series. A bilingual later-than-05 copy published
+by Japan's MLIT (edition not stated on the pages read **(unverified)**) was
+reviewed alongside the 05 series as published in
+[OJ L 41, 2017](../references/index.md#unece-r10-oj-2017).
 
-| | Reading A: RED only | Reading B: RED plus an R10 declaration |
+- **Paragraph 3.2.1 applicability chart:** applicability turns on how the
+  electronic sub-assembly (ESA) is mounted and powered:
+  - **Outside R10:** a unit that is **not tool-fastened** to the vehicle (can
+    be removed without tools) **and** is powered through an R10-approved
+    interface — or is not connected to the vehicle wiring harness at all.
+  - **Inside R10 (aftermarket equipment, paragraph 3.2.9):** a unit that is
+    **hard-wired to the vehicle wiring harness** (permanently or temporarily,
+    other than through an R10-approved interface) or **screwed/fastened down**
+    so that it cannot be removed without tools.
+- **Paragraph 3.2.9 (aftermarket declaration, no E-mark):** aftermarket
+  components for installation in motor vehicles "need no type-approval if they
+  are not related to immunity related functions"; the manufacturer then issues
+  a declaration that the ESA meets the Regulation, in particular the emission
+  limits of paragraphs 6.5, 6.6, 6.7, 6.8 and 6.9 (no type approval and no
+  E-mark). The device does not control the vehicle, so it has no
+  immunity-related function (R10 §2.12).
+- **Scope boundary:** UN R10 is type-approval law for those placing vehicle
+  components on the market. It is **not a gate for private self-build** of
+  variant M. Under [ADR-0014](../decisions/ADR-0014-rev-a-regulatory-scope.md),
+  the R10 applicability reading and any paragraph 3.2.9 declaration belong to a
+  **commercial manufacturer** placing vehicle equipment on the market (see
+  [`commercial-licensee.md`](commercial-licensee.md)). National rules on
+  retrofitted equipment in vehicles were not researched — confirm with counsel
+  or a test lab **(lawyer / lab)**.
+
+| | Installation outside R10 (§3.2.1) — RED only | Hard-wired or tool-fastened (§3.2.1) — RED plus R10 §3.2.9 declaration |
 |---|---|---|
-| Basis | The device isn't a vehicle component under type approval; the RED applies to radio equipment installed in vehicles ([RED guide](../references/index.md#ec-red-guide-2018) §1.6.3.10), and EN 301 489-1/-17 already contain the vehicular clauses (§3.3). ETSI removed its aftermarket-vehicle annex when the EU motor-vehicle EMC Directive ended (EN 301 489-1 V2.2.3 history) | R10 §3.2.9 describes exactly this case: aftermarket equipment with no immunity-related function, self-declared |
+| Basis | Not tool-fastened and powered via an R10-approved interface (or not from the vehicle harness). The RED applies to radio equipment used in vehicles ([RED guide](../references/index.md#ec-red-guide-2018) §1.6.3.10), with EN 301 489-1/-17 vehicular clauses (§3.3) | Hard-wired to the vehicle harness or screwed down, with no immunity-related function: aftermarket equipment under R10 §3.2.9, self-declared |
 | E-mark | None | None: §3.2.9 needs no type approval, so no E-mark |
-| Extra work | None beyond §3.3 | Test to the R10 ESA emission limits (CISPR 25 methods **(verify)**) and write the declaration. PR #57 already targets CISPR 25 Class 3, so the extra cost is mainly the report |
-| Risk | A vehicle manufacturer, dealer or fleet may ask for R10 evidence | Small |
+| Extra work (commercial manufacturer) | None beyond §3.3 | Verify against the 07-series R10 ESA limits (CISPR 25 methods **(lab)**) and issue the §3.2.9 declaration. Variant M targets CISPR 25 Class 3 pass / Class 5 conducted at the supply input (`REQ-EMC-006`, #80) |
+| Risk | A vehicle manufacturer, dealer or fleet may still ask for R10 evidence; confirm national retrofit rules **(lawyer / lab)** | Small, once verified against the 07-series text **(lab)** |
 
-The device doesn't control the vehicle, so it has no immunity-related function
-(R10 §2.12). ISO 7637-2 (#10) is a test method used by both paths; EN 301 489-1
-§9.6 uses the 2004 edition at level III, #10 targets the 2011 edition at level IV.
+ISO 7637-2 (#10) is a test method used by both paths; EN 301 489-1 §9.6 uses
+the 2004 edition at level III, while #10 targets the 2011 edition at level IV.
 
 **Common charger ([Directive (EU) 2022/2380](../references/index.md#eu-common-charger-2022-2380), RED Art. 3(4) and Annex Ia).** Applies
 to 13 listed categories (phones, tablets, cameras, headphones, headsets,
@@ -460,8 +541,12 @@ standard is presumed to meet the requirement it covers (RED Art. 16).
 | WEEE marking | EN 50419:2022 | Named in WEEE Art. 14(4) and 15(2) | "Preferably" applied |
 | CRA | None published yet | — | Check before 2027-12-11 **(verify)** |
 
-Not EU requirements, but project design targets: CISPR 25 Class 3 (variant M,
-REQ-EMC-006) and FCC Part 15B Class B (REQ-REG-003).
+Not EU statutory requirements, but project design targets: for variant M
+(`REQ-EMC-006`, #80), **CISPR 25 Class 3** is the **pass level** (pre-scan) and
+**CISPR 25 Class 5** is the **conducted design target** at the supply input,
+with margin reported (CISPR 25 classes are vehicle-maker targets rather than US
+or EU legal limits; UN R10 sets its own ESA limits using CISPR 25 definitions
+and methods); and FCC Part 15B Class B (`REQ-REG-003`).
 
 ## 10. Conformity route, declaration and technical documentation
 
@@ -526,9 +611,16 @@ people involved to decide, with advice where needed.
 | A licensee under [`COMMERCIAL.md`](../../COMMERCIAL.md) builds and sells units under its own name | The licensee is the manufacturer: conformity assessment, declaration, CE and WEEE marking, WEEE registration, CRA duties, EU economic operator if outside the Union. The licence is a copyright licence; it doesn't move regulatory obligations to the project |
 | A licensee sells kits | The kit maker is responsible for compliance when the kit is assembled per the instructions; an assembler who sells assembled kits becomes the manufacturer if the function changes or the instructions weren't followed ([RED guide](../references/index.md#ec-red-guide-2018) §1.6.3.8) |
 | The maintainer sells units | The maintainer is the manufacturer, and needs an EU economic operator (§7) |
-| The maintainer publishes the design and firmware source | Publishing files isn't supplying a product; "the sole act of hosting products with digital elements on open repositories" isn't making available (CRA recital 20). **Open question:** under the CRA, software is itself a product with digital elements (Art. 3(1)). If the firmware is supplied to licensees for payment, the firmware may be "made available on the market" by the maintainer as a component, with CRA manufacturer duties for it **(maintainer; get advice)** |
+| The maintainer publishes the design and firmware source | Publishing files for non-commercial self-build isn't supplying a product; "the sole act of hosting products with digital elements on open repositories" isn't making available (CRA recital 20). Because PolyForm Noncommercial restricts commercial use, the firmware is **not FOSS** under CRA Art. 3(48) (Commission CRA guidance C/2026/6013, OJ C, 17.11.2026, points 44–46, non-binding), so CRA scope turns on whether supply is **in the course of a commercial activity** (confirm with counsel whether hosting non-commercial source beside paid licences affects that **(lawyer)**). **Commercial firmware licences ([ADR-0014 Deviation D1](../decisions/ADR-0014-rev-a-regulatory-scope.md#2-deviations-from-the-fixes-proposed-in-108)):** under Commission CRA guidance **C/2026/6013 (point 24 and example 7, non-binding)**, licensing firmware source code commercially as a product to a company serving the EU market counts as placing that source code on the market and can trigger **CRA software-manufacturer obligations** (Art. 13 and Art. 14) on the licensor (though not for the licensee's later adaptations), regardless of licence terms. Commercial EU firmware supply terms therefore require **legal advice (lawyer)** before any such licence is granted (for example, whether the licensee builds from public source as manufacturer of its own firmware build, or the maintainer accepts software-manufacturer duties for a priced, time-limited support term) |
 
 ## 12. Marking and user information
+
+These marking and user-information rules apply to a **commercial manufacturer
+placing units on the EU market** (see
+[`commercial-licensee.md`](commercial-licensee.md)). Revision A project artwork
+and silkscreen carry **no CE mark or WEEE symbol**, only label recess space
+next to the FCC label
+([ADR-0014 §3.2](../decisions/ADR-0014-rev-a-regulatory-scope.md#32-what-revision-a-commits-to-project-side)).
 
 On the product (or, where the RED allows, on the packaging or documents):
 
@@ -562,31 +654,44 @@ State determines (RED Art. 10(8); CRA Art. 13(18)):
 
 ## 13. Design-affecting rules (checklist)
 
-- [ ] **BLE TX power:** one setting for all markets, no higher than the
-      module's CE-tested 9.96 dBm e.i.r.p. and the FCC's 10.3 dBm conducted;
-      firmware test (REQ-REG-008, #14).
-- [ ] **Antenna:** only the module's PCB antenna, per the integration guide
-      (keeps the module test results relevant) (REQ-REG-002).
-- [ ] **EMC:** design both variants to EN 301 489-1/-17 and EN 55032 Class B
-      emissions and EN 55035 immunity; variant M, and R if declared for vehicle
-      use, to the vehicular clauses (REQ-EMC-008, -009; #10, #11).
-- [ ] **Safety:** assess to EN IEC 62368-1 including foreseeable faults (load
-      dump, reverse polarity, shorted jacks); enclosure material and temperature (#10, #11, #19).
-- [ ] **RoHS and REACH:** every part RoHS-compliant, RoHS and REACH SVHC status
-      recorded in the BOM notes (REQ-REG-009; #8, #9, #10, #11).
-- [ ] **Labels:** space and artwork for CE, WEEE, type/serial, manufacturer and
-      EU operator address on the enclosure and packaging (REQ-REG-010; #19).
-- [ ] **Security by design:** §4.4 for #13 and #14; signed, user-installable
-      updates; factory reset; SBOM in CI (REQ-REG-012, -013).
-- [ ] **Support period** of at least five years and a vulnerability-reporting
-      process that meets CRA Art. 14 (REQ-REG-013; [`SECURITY.md`](../../SECURITY.md)).
-- [ ] **Security level (decided):** CRA level now; EN 18031-1 gap analysis and
-      cost in [#64](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/64) (§4.2).
-- [ ] **Decisions for the maintainer:** whether R is declared for vehicle use (§3.3); the R10 reading (§8); the EU
-      economic operator (§7); the firmware's CRA status under commercial licences (§11).
+Per [ADR-0014 §3](../decisions/ADR-0014-rev-a-regulatory-scope.md#3-scope-boundary),
+work is split between what Revision A builds as project design hooks and what a
+commercial manufacturer must complete before placing units on the EU market.
+
+### 13.1 Rev A project design hooks and engineering evidence
+
+| Area | Rev A hook / engineering commitment | Reference |
+|---|---|---|
+| **BLE TX power & region jumper** | Regional US / EU hardware jumper read at boot: **US +9 dBm** (`ESP_PWR_LVL_P9`, ≤ 10.3 dBm conducted FCC grant); **EU +6 dBm** (`ESP_PWR_LVL_P6`) for now on the 3.96 dBi working basis (falling to **+3 dBm** if #115 confirms 4.54 dBi). Protocol can only lower power; firmware test | §3.1, [`fcc.md`](fcc.md) §1.3, `REQ-REG-008`, #128 |
+| **Antenna & module integration** | Integral PCB antenna only; keep-out and ≥ 15 mm enclosure clearance; Wi-Fi off in every build (checked by a build test) | [`fcc.md`](fcc.md) §1.1–§1.3, `REQ-REG-002`, `REQ-REG-016` |
+| **EMC & automotive design targets** | Design both variants to EN 301 489-1/-17, EN 55032 Class B, EN 55035, and FCC Part 15B Class B; variant M targets CISPR 25 **Class 3** pass level (pre-scan) and **Class 5** conducted at the supply input with margin reported. Record variant R FCC Part 15B pre-scan + KDB 996369 D04 spot check (#81) and variant M bench robustness (#80) as engineering evidence, not compliance claims | §3.3, §9, `REQ-EMC-006`, `REQ-EMC-008`, `REQ-EMC-009`, #80, #81 |
+| **Safety design considerations** | Design against EN IEC 62368-1 foreseeable faults (load dump, reverse polarity, shorted jacks) and enclosure material/temperature | §3.4, #10, #11, #19 |
+| **RoHS & REACH distributor data** | Select RoHS-compliant parts and record distributor RoHS status (and published REACH SVHC status) in the BOM notes | §6.1–§6.2, `REQ-REG-009` |
+| **Label recess (no CE/WEEE artwork)** | Enclosure reserves recess space sized for FCC and EU markings; project artwork carries **only** `Contains FCC ID: 2AC7Z-ESPS3MINI1` and **no CE mark or WEEE symbol** | §12, `REQ-REG-004`, `REQ-REG-010`, #19 |
+| **Security design targets & removable USB network** | CRA Annex I Part I controls as design targets (#64); signed release images verified on update (`REQ-FW-006`); machine-readable SBOM per release (`REQ-REG-017`); USB network (`WIRED_PROFILE` network / CDC-NCM) removable by one build option (`REQ-HOST-013`, with a host test); short EN 18031-1 gap plan in #64 (closed as moot on 2027-12-11) | §4.2, §4.4, §5, #64 |
+| **Unlocked `D` and `T` builds** | Default Rev A build burns **no eFuses** (`D` and `T` units keep UART0 ROM download and JTAG open); public releases carry only the development-profile image; opt-in production eFuse profile kept separate and verified in CI | [ADR-0014 §5](../decisions/ADR-0014-rev-a-regulatory-scope.md#5-efuse-and-secure-boot-strategy) |
+| **User guide & disclosure policy** | User guide carries Part 15 statements, 20 cm separation, fixed/mobile use only, and a plain notice that a self-built unit is not CE-marked and has not been placed on the EU market (`REQ-REG-016`, #65). [`SECURITY.md`](../../SECURITY.md) remains volunteer/best-effort with no CRA Art. 14 or support-period commitment | [ADR-0014 §3.2](../decisions/ADR-0014-rev-a-regulatory-scope.md#32-what-revision-a-commits-to-project-side), #65 |
+
+### 13.2 Commercial manufacturer duties
+
+Every obligation below sits with whoever places units on the EU market (see
+[`commercial-licensee.md`](commercial-licensee.md) for the complete market
+checklist):
+
+| Area | Commercial manufacturer duty | Reference |
+|---|---|---|
+| **RED conformity, DoC & CE marking** | Complete RED Art. 3.1(a), 3.1(b) and 3.2 conformity assessment on the production build, compile technical documentation (kept 10 years), sign the EU declaration of conformity, and affix the CE mark | §3, §10, §12 |
+| **EU RF power & region lock** | Make the EU region jumper non-user-changeable (e.g. solder jumper fitted at assembly) and declare EU RF power from the manufacturer's own e.i.r.p. measurement **(lab)** | §3.1 |
+| **RoHS, REACH & WEEE** | Compile EN IEC 63000 RoHS documentation, fulfil REACH Art. 33 / SCIP duties, affix the WEEE bin (EN 50419:2022), and register as a WEEE producer (with authorised representatives if outside the EU) in every Member State of sale | §6 |
+| **Economic operator, GPSR & languages** | Appoint an EU economic operator (2019/1020 Art. 4), provide GPSR Art. 19 distance-selling info and Safety Gate processes, and supply user instructions and DoC in the required Member State languages | §7, §12 |
+| **Pre-2027-12-11 RED 2022/30** | Decide "internet-connected" status for units placed before 2027-12-11: build with the USB network disabled (`REQ-HOST-013`) or apply EN 18031-1/-2 | §4.2–§4.3 |
+| **From 2027-12-11 CRA & production locking** | Complete the CRA risk assessment and Annex I conformity, commit to a ≥ 5-year support period and 10-year update/doc retention, run an Art. 14 reporting process, and lock production (`P`) units with the manufacturer's own Secure Boot v2 keys, flash encryption and secure download mode | §5, [ADR-0014 §5](../decisions/ADR-0014-rev-a-regulatory-scope.md#5-efuse-and-secure-boot-strategy) |
+| **Vehicles (variant M, and variant R if vehicular)** | State vehicular intended use, perform EN 301 489-1 §9.6 vehicular tests, and make the UN R10 (07 series) applicability reading and §3.2.9 declaration where applicable **(lawyer / lab)** | §3.3, §8 |
+| **Commercial EU firmware supply** | Obtain legal advice **(lawyer)** before granting or taking a commercial firmware licence for the EU market (CRA software-manufacturer implications under C/2026/6013, Deviation D1) | §11 |
 
 ## 14. Not covered
 
 UKCA (Great Britain), Switzerland, ISED (Canada) and other markets are outside
-this issue. Testing
-and certification are later `human-task` issues.
+this issue. Project engineering pre-scans and bench tests (#80, #81) are
+`human-task` issues; formal compliance testing and certification sit with any
+commercial manufacturer placing units on a market.
