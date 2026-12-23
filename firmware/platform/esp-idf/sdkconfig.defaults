@@ -18,8 +18,12 @@ CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
 CONFIG_BT_NIMBLE_EXT_ADV=n
 CONFIG_BT_NIMBLE_SECURITY_ENABLE=y
 CONFIG_BT_NIMBLE_SM_SC=y
-# Enforce LE Secure Connections Only (int option in IDF v6.0.3 Kconfig; SPEC §15.1, REQ-HOST-014).
-CONFIG_BT_NIMBLE_SM_SC_ONLY=1
+# LE Secure Connections required, LE Legacy pairing refused (SPEC §15.1, REQ-HOST-014):
+# legacy is compiled out, so a pairing request without the SC bit fails. SC Only
+# mode stays off: it also demands MITM on every protected attribute, which
+# "Just Works" pairing never gives (#127).
+CONFIG_BT_NIMBLE_SM_LEGACY=n
+CONFIG_BT_NIMBLE_SM_SC_ONLY=0
 CONFIG_BT_NIMBLE_NVS_PERSIST=y
 CONFIG_BT_NIMBLE_MAX_BONDS=8
 # 8 bonded hosts can use multiple CCCDs each (Service Changed + TX); give ample

@@ -10,6 +10,15 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Firmware (#127, findings 1 and 3): Bluetooth LE control works for bonded
+  hosts again. NimBLE's SC Only mode is off, because with "Just Works" pairing
+  it rejected the RX write and the TX subscription with *Insufficient
+  Authentication*. LE Legacy pairing is now refused by compiling it out
+  (`CONFIG_BT_NIMBLE_SM_LEGACY=n`), so SPEC §15.1 still holds, and a link
+  encrypted with a key shorter than 16 bytes is dropped. A pairing-window
+  change that the NimBLE host queue drops is now posted again until the host
+  applies it.
+
 - Protocol 0.2.0 and firmware (#111 part A): every `AUDIO_FRAME` fits one
   ATT PDU (`AUDIO.max_frame_samples` is the PCM16 limit for the active link:
   115 samples at ATT_MTU 247; 8 ms / 96 samples recommended at 12 kHz);
