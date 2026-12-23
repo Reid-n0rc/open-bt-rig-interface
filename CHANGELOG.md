@@ -10,6 +10,9 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- CI (#159): the KiCad ERC/DRC job installs KiCad's default global library
+  tables, so stock symbols and footprints resolve; DRC is skipped on a board
+  with no footprints yet (schematic PRs run ERC only, ADR-0013 §5).
 - Protocol 0.2.0 and firmware (#111 part A): every `AUDIO_FRAME` fits one
   ATT PDU (`AUDIO.max_frame_samples` is the PCM16 limit for the active link:
   115 samples at ATT_MTU 247; 8 ms / 96 samples recommended at 12 kHz);
