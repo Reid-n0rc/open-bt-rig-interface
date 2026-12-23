@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_TO_SOT_SMD:SOT-23-5
+# Datasheet-Ref: ti-sn74lvc1g08-ds
+# Datasheet-Rev: SCES217AA (revised August 2026)
+# Datasheet-Page: 3 (DBV package, Pin Functions)
+# Entered-by: Claude Code (Claude Opus 5.5), core_clock specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,A,input,
+2,B,input,
+3,GND,power_in,GND
+4,Y,output,
+5,VCC,power_in,+3V3

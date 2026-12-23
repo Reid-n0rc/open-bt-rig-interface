@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm
+# Datasheet-Ref: ti-tps7b82-q1-ds
+# Datasheet-Rev: SLVSDQ0K, September 2025
+# Datasheet-Page: 3
+# Entered-by: Claude Code (Claude Opus 5.5), usb specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+# Used by: U405 on the usb sheet (expected_net from the first); '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+1,IN,power_in,VIN_RADIO5V
+2,EN,input,RADIO_5V_EN
+3,GND,power_in,GND
+4,GND,power_in,GND
+5,DNC,no_connect,
+6,OUT,power_out,5V_RADIO
+7,PAD,power_in,GND

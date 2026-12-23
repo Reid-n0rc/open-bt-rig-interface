@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm
+# Datasheet-Ref: ti-bq24392-q1-ds
+# Datasheet-Rev: SLIS160D, March 2017
+# Datasheet-Page: 3
+# Entered-by: Claude Code (Claude Opus 5.5), usb specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 3
+# Used by: U401 on the usb sheet (expected_net from the first); '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+1,SW_OPEN,open_collector,BQ_SW_OPEN
+2,DM_HOST,bidirectional,USBHUB_UP_DN
+3,DP_HOST,bidirectional,USBHUB_UP_DP
+4,CHG_AL_N,open_collector,CHG_AL_N
+5,GOOD_BAT,input,BQ_GOOD_BAT
+6,GND,power_in,GND
+7,DP_CON,bidirectional,USBCBQ_DP
+8,DM_CON,bidirectional,USBCBQ_DN
+9,VBUS,power_in,BQ_VBUS
+10,CHG_DET,output,BQ_CHG_DET

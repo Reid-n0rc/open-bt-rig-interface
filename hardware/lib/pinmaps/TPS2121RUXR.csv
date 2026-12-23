@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm
+# Datasheet-Ref: ti-tps2121-ds
+# Datasheet-Rev: SLVSEA3F (August 2020)
+# Datasheet-Page: 4-5
+# Entered-by: Claude Code (Claude Opus 5.5), power_in_R specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+
+pad,pin_name,electrical_type,expected_net
+1,OUT,power_out,R_MUX_OUT
+2,IN2,power_in,VBUS_C
+3,CP2,input,GND
+4,OV2,input,R_OV2
+5,OV1,input,R_OV1
+6,PR1,input,R_PR1
+7,IN1,power_in,R_EF_OUT
+8,OUT,passive,R_MUX_OUT
+9,ST,open_collector,PWR_MUX_ST
+10,ILM,passive,R_ILM
+11,SS,passive,R_SS
+12,GND,power_in,GND

@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: obri:Texas_RPE0009A_VQFN-HR-9_2x2mm_P0.5mm
+# Datasheet-Ref: ti-lmr436x0-q1-ds
+# Datasheet-Rev: SNVSBE0H (revised March 2026)
+# Datasheet-Page: 4 (Table 5-1)
+# Entered-by: Claude Code (Claude Opus 5.5), core_clock specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+
+pad,pin_name,electrical_type,expected_net
+1,MODE/SYNC,input,CLK_SYNC
+2,PGOOD,open_collector,
+3,EN/UVLO,input,VSYS
+4,VIN,power_in,VSYS
+5,SW,passive,SW_BUCK
+6,BOOT,passive,SW_BOOT
+7,VCC,power_out,BUCK_VCC
+8,VOUT/FB,input,+3V3
+9,GND,power_in,GND

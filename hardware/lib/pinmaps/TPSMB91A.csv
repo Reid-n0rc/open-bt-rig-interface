@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Diode_SMD:D_SMB
+# Datasheet-Ref: littelfuse-tpsmb-ds
+# Datasheet-Rev: BA.12/03/20
+# Datasheet-Page: 1-2
+# Entered-by: Claude Code (Claude Opus 5.5), power_in_M specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,K,passive,HV_VIN
+2,A,passive,HV_TVS_MID

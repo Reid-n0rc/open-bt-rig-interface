@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_TO_SOT_SMD:SOT-23-6
+# Datasheet-Ref: ti-tps2553-ds
+# Datasheet-Rev: SLVS841G, October 2026
+# Datasheet-Page: 4
+# Entered-by: Claude Code (Claude Opus 5.5), usb specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+# Used by: U406 on the usb sheet; generic part: expected_net given for power and ground pins only; '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+1,IN,power_in,5V_RADIO
+2,GND,power_in,GND
+3,EN,input,
+4,FAULT,open_collector,
+5,ILIM,passive,
+6,OUT,power_out,RADIO_VBUS_SW

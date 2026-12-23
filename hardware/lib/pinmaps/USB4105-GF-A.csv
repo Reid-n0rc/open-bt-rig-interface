@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal
+# Datasheet-Ref: gct-usb4105-ds
+# Datasheet-Rev: drawing rev. B4, 2023-12-18
+# Datasheet-Page: 1
+# Entered-by: Claude Code (Claude Opus 5.5), usb specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 3
+# Used by: J903 on the usb sheet (expected_net from the first); '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+A1,GND,passive,GND
+A12,GND,passive,GND
+A4,VBUS,passive,USBC_VBUS
+A5,CC1,passive,USBC_CC1
+A6,Dp1,passive,USBC_DP
+A7,Dn1,passive,USBC_DN
+A8,SBU1,passive,
+A9,VBUS,passive,USBC_VBUS
+B1,GND,passive,GND
+B12,GND,passive,GND
+B4,VBUS,passive,USBC_VBUS
+B5,CC2,passive,USBC_CC2
+B6,Dp2,passive,USBC_DP
+B7,Dn2,passive,USBC_DN
+B8,SBU2,passive,
+B9,VBUS,passive,USBC_VBUS
+SH,SHELL,passive,GND

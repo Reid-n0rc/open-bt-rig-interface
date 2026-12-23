@@ -1,0 +1,124 @@
+(footprint "L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Power inductor 3.2x2.5 mm (1210), common land for Murata DFE322520F (J(E)TE243A-9104F-01 p. 4) and Bourns SRP3212A (REV. 10/26 p. 2): pads 1.0x2.8, gap 1.7, overall 3.7")
+	(tags "inductor power 3225 1210 DFE322520F SRP3212A")
+	(property "Reference" "REF**"
+		(at 0 -2.6 0)
+		(layer "F.SilkS")
+		(uuid "39fceb54-a9d5-5af7-99d5-701e03afdcce")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Murata_DFE322520F_Bourns_SRP3212A_3.2x2.5mm"
+		(at 0 2.6 0)
+		(layer "F.Fab")
+		(uuid "cec62755-6924-5e7e-8e02-c870bbd2ba42")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/J(E)TE243A-9104_PDF_INDUCTOR"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1a3d1e19-45d4-5184-9e3a-19aff45ab108")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Power inductor 3.2x2.5 mm (1210), common land for Murata DFE322520F (J(E)TE243A-9104F-01 p. 4) and Bourns SRP3212A (REV. 10/26 p. 2): pads 1.0x2.8, gap 1.7, overall 3.7"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2079c56e-dbec-5059-bf48-964c5cf8d3b3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.6 -1.25)
+		(end 1.6 1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "33850644-4298-591b-9954-6a09c0253d43")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "ffc544f1-0c30-5d44-80bf-11bfa30e2b61")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_line
+		(start -0.6 -1.57)
+		(end 0.6 -1.57)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a8fc934a-0b2d-54d6-923f-d0fc47e5cbd1")
+	)
+	(fp_line
+		(start -0.6 1.57)
+		(end 0.6 1.57)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3575fece-227c-5dd8-a865-e669df6956b1")
+	)
+	(fp_rect
+		(start -2.1 -1.65)
+		(end 2.1 1.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "5d12d959-2e60-562e-9f05-9cc729d3d120")
+	)
+	(pad "1" smd roundrect
+		(at -1.35 0)
+		(size 1 2.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "2a61fd07-fe90-5fb5-be23-659930bd0858")
+	)
+	(pad "2" smd roundrect
+		(at 1.35 0)
+		(size 1 2.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "1a4b7abf-f040-551c-8d6d-257dac406cc4")
+	)
+	(embedded_fonts no)
+)

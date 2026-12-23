@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm
+# Datasheet-Ref: ti-ts3usb221a-ds
+# Datasheet-Rev: SCDS277C, October 2024
+# Datasheet-Page: 3
+# Entered-by: Claude Code (Claude Opus 5.5), usb specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+# Used by: U403, U404 on the usb sheet; generic part: expected_net given for power and ground pins only; '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+1,1D+,bidirectional,
+2,1D-,bidirectional,
+3,2D+,bidirectional,
+4,2D-,bidirectional,
+5,GND,power_in,GND
+6,OE,input,
+7,D-,bidirectional,
+8,D+,bidirectional,
+9,S,input,
+10,VCC,power_in,+3V3
