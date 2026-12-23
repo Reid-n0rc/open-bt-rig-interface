@@ -15,12 +15,25 @@ Job selection and the merge gate for `.github/workflows/checks.yml` (see `AGENTS
 - `gate.py`: `CI gate`, from the workflow's `needs` context: every job that ran passed, `Select checks` succeeded, and the full regression skipped nothing (except the tag-only jobs off a tag).
 - `test_*.py`: unit tests (`python3 -m unittest discover -s tools/ci -p 'test_*.py'`).
 
+## notices
+
+`THIRD_PARTY_NOTICES` for releases ([`THIRD_PARTY.md`](../THIRD_PARTY.md) rule 7), Python standard library only. CI runs the tests and the check in `.github/workflows/checks.yml` (`REUSE lint`); `Release draft` generates the firmware notices for `fw-v*` tags and ships them inside the firmware zip and as `<tag>-THIRD_PARTY_NOTICES.txt`.
+
+- `notices.py`: reads the "Release notices" table in `THIRD_PARTY.md` and writes, for one scope, each component's name, version, license, copyright lines and upstream notice file, then each license text from `LICENSES/` once. `python3 tools/notices/notices.py --scope firmware --release fw-v1.0.0 -o build/THIRD_PARTY_NOTICES` (`--scope hardware` for hardware bundles, #77); `--check` fails on a missing license text, an empty required field, an `OR` license, a missing notice file, or a shipped "Currently included" row without notice rows.
+- `upstream/`: upstream notice files reproduced verbatim (NimBLE `NOTICE`, Picolibc's COPYING), pinned and listed in `THIRD_PARTY.md`; `REUSE.toml` gives them their own licenses.
+- `test_notices.py`: unit tests with string fixtures, plus a check of the real ledger (`python3 -m unittest discover -s tools/notices -p 'test_*.py'`).
+
 ## kicad_ci
 
 KiCad CI checks (see `AGENTS.md`, Build and test). The ERC/DRC merge gate used by `.github/workflows/kicad-checks.yml`:
 
 - `select_projects.py`: works out which projects need ERC and/or DRC from the changed files, and reads the pinned image tag from `KICAD_VERSION`.
 - `run_checks.py`: runs `kicad-cli sch erc` / `pcb drc` for one project, writes JSON reports and logs, and summarises the results.
+- `check_variant_netlists.py`: ERC and DRC have no `--variant` option, so this exports each declared design variant's netlist (`kicad-cli sch export netlist --variant <V>`) and checks it. Fitting: a part with a `VariantOnly` field (for example `M`) is fitted in exactly the variants it lists, each footprint is DNP in the same variants as its symbol, and the schematic and board declare the same variants. Isolation, for the isolated variants (`--isolated-variant`, default `M`): no fitted part connects `GND` and `GND_ISO` (`--gnd-net`, `--iso-net`), directly or through 0 Ω links, except isolation-barrier parts named with `--allow-bridge` or carrying an `IsolationBarrier` field. Passes when there are no projects or no variants. Writes the netlists and each variant's not-fitted list (`<slug>-<variant>.dnp.txt`) to `--out`.
+
+Release post-processing (not yet called by a workflow; the hardware release export, #77, will call it):
+
+- `strip_dnp_paste.py`: KiCad plots the same paste layer for every variant, so this removes the paste of a variant's DNP parts from exported `F_Paste`/`B_Paste` Gerbers and leaves every other byte unchanged. The DNP list comes from the variant's netlist (`--netlist <file> --variant <V>`), `--dnp-file` or `--dnp R1,R2`. It needs the `%TO.C,<refdes>*%` component attributes, so export without `--no-netlist`; a paste Gerber without them, or a file that isn't a paste layer, is refused. Example: `python3 tools/kicad_ci/strip_dnp_paste.py --netlist interface-M.net --variant M --out-dir gerbers-M/ gerbers/*-F_Paste.gtp gerbers/*-B_Paste.gbp`.
 
 Used by `.github/workflows/checks.yml`:
 
@@ -59,3 +72,15 @@ Headless export of the 3D-printed enclosures ([ADR-0010](../docs/decisions/ADR-0
 
 - `export_enclosures.py`: finds every `hardware/enclosure/<V>/enclosure_<V>.scad`, runs the fit check (enclosure ∩ board model must be empty), and exports each part in `export_parts` as STL and 3MF into `build/enclosure/` (gitignored). Any OpenSCAD warning or failed assert fails it. `--list` shows the variants without OpenSCAD.
 - `test_export_enclosures.py`: checks the script finds both variants and builds the right commands (`python3 -m unittest discover -s tools/enclosure -p 'test_*.py'`); no OpenSCAD needed.
+
+## dev
+
+Optional local development helpers (#92), Python standard library only. **Never used by CI/CD** — CI runs plain GitHub Actions with zero AI-agent or external service dependency.
+
+- `agent_watchdog.py`: agent-neutral process watchdog that wraps any local agent command (`--cmd` or positional command after `--`). Restarts stalled runs on hang (`--idle`, default 15 min, checking stdout/stderr and working-tree progress), sleeps and resumes on usage limits (configurable regex with reset-time parsing or 1 h→5 h exponential backoff), restarts crashes up to `--max-restarts` (default 3), logs restarts to `.agent-watchdog.log` (gitignored), and accepts an optional JSON `--config`. Example with Claude Code:
+
+  ```sh
+  python3 tools/dev/agent_watchdog.py --resume-cmd 'claude -p "Continue from the current branch." --continue' -- claude -p "<task>"
+  ```
+
+- `test_*.py`: unit tests (`python3 -m unittest discover -s tools/dev -p 'test_*.py'`), run in `.github/workflows/checks.yml` with plain Python and no AI or network calls.

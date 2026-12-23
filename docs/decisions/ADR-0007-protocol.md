@@ -108,7 +108,8 @@ version 0.1.0) is one framed byte stream:
   choice, even though variant M may then exceed its off-state drain target).
   The delay runs only while no USB host is connected; the device stays
   awake in wired mode.
-- **Audio:** PCM16 at 12 or 16 kHz (LC3 optional), 10 ms frames with a
+- **Audio:** PCM16 at 12 or 16 kHz (LC3 optional), frames sized to fit one
+  ATT PDU (8 ms at 12 kHz since protocol 0.2.0, SPEC §9.4) with a
   sequence number and a sample timestamp, one direction at a time, the
   device's sample clock as the stream clock, and optional scheduled start.
 - **Clock sync:** NTP-style exchanges with min-RTT filtering, then a UTC

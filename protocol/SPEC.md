@@ -5,7 +5,12 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Host-device protocol specification
 
-- **Protocol version:** 0.1.0 (draft; nothing has been released yet)
+- **Protocol version:** 0.2.0 (draft; nothing has been released yet)
+- **Changes since 0.1.0** ([#111](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/111)):
+  every `AUDIO_FRAME` fits one link PDU, and `AUDIO.max_frame_samples`
+  follows the link (§9.4); the UTC mapping is fresh while its predicted
+  error fits ±20 ms, with drift learnt from successive `TIME_SET`s, instead
+  of for a fixed 10 minutes (§10.3)
 - **Issue:** [#13](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/13)
 - **Decision record:** [ADR-0007](../docs/decisions/ADR-0007-protocol.md)
 - **Golden vectors:** [`vectors/`](vectors/)
@@ -124,8 +129,8 @@ A receiver must:
 Frames are never interleaved: each is sent whole. When several are waiting, a
 sender should send them in this order: `RESULT`, `PTT_*`, `KEEPALIVE` and other
 control messages first, then `CAT_DATA`, then `AUDIO_FRAME`. Audio frames are
-small (§9.4) so that control is never delayed by more than about one audio
-frame.
+small (§9.4), one link PDU each, so that control is never delayed by more
+than one audio frame.
 
 ## 4. Session, versioning and compatibility
 
@@ -218,7 +223,7 @@ radio USB-serial chip or sound card enumerates or disappears.
 | 0x01 | `FEATURES` | `features u32`, bits below. Always present. |
 | 0x02 | `SERIAL_JACK` | `port u8` (0), `modes u8` (bit *n* = SERIAL-jack mode *n* of §6.2 is supported), `min_baud u32`, `max_baud u32`, `tx_buffer u16` (initial CAT credit, §7.4) |
 | 0x03 | `RADIO_USB_SERIAL` | `port u8` (1–4), `chip u8` (0 other, 1 CP210x, 2 FTDI, 3 CH34x, 4 CDC-ACM), `vid u16`, `pid u16`, `interface u8` (USB interface number), `tx_buffer u16` |
-| 0x04 | `AUDIO` | `directions u8` (bit 0 RX, bit 1 TX), `codecs u8` (bit 0 PCM16, bit 1 LC3), `rates u8` (bit 0 12 000 Hz, bit 1 16 000 Hz), `paths u8` (bit 0 analog codec, bit 1 radio USB sound card present now), `max_frame_samples u16`, `tx_buffer_samples u16` |
+| 0x04 | `AUDIO` | `directions u8` (bit 0 RX, bit 1 TX), `codecs u8` (bit 0 PCM16, bit 1 LC3), `rates u8` (bit 0 12 000 Hz, bit 1 16 000 Hz), `paths u8` (bit 0 analog codec, bit 1 radio USB sound card present now), `max_frame_samples u16` (the largest PCM16 `frame_samples` whose frame fits one PDU of the active link, §9.4), `tx_buffer_samples u16` |
 | 0x05 | `PTT` | `outputs u8` (bit 0 AUDIO-jack closure, bit 1 RTS on a radio USB-serial port, bit 2 DTR on a radio USB-serial port), `keepalive_min_ms u16`, `keepalive_max_ms u16`, `max_tx_min_s u32` (the smallest `MAX_TX_S`; there is no upper bound) |
 | 0x06 | `TONE` | `max_symbols u16`, `max_tone_index u8`, `shaping u8` (bit 0 phase-continuous FSK, bit 1 GFSK), `min_symbol_us u32`, `max_symbol_us u32` |
 | 0x07 | `BLE_TX_POWER` | `min_dbm i8`, `max_dbm i8`. `max_dbm` is the firmware cap (§6.3) |
@@ -616,10 +621,52 @@ measured throughput per OS is **(verify, #18)**.
 
 ### 9.4 Frame size
 
-`frame_samples` should be 10 ms of audio (120 samples at 12 kHz, 240 bytes of
-PCM), and must not exceed `AUDIO.max_frame_samples` or fit a payload larger
-than `max_payload`. A 10 ms frame fits in two full 2M-PHY packets and keeps
-control latency low (§3.5).
+Every `AUDIO_FRAME` must fit **one link PDU**: one GATT notification or
+write (ATT_MTU − 3 bytes) or one L2CAP CoC SDU (the channel MTU). A frame
+split over two PDUs doubles the packet rate, may wait for another connection
+event, and makes control frames wait longer (§3.5).
+
+An `AUDIO_FRAME` with *D* data bytes takes at most this many bytes on the
+wire (§3.1, §3.2; all non-zero bytes is the COBS worst case):
+
+```text
+L    = 11 + D                  # type, token, seq, timestamp, flags, data, CRC
+wire = L + ceil(L / 254) + 1   # COBS code bytes, then the 0x00 delimiter
+```
+
+So a PDU of *P* bytes carries at most
+*D* = (*P* − 1) − ceil((*P* − 1) / 255) − 11 data bytes, and never more than
+the receiver's `max_payload` − 7.
+
+| Link | PDU *P* | Max *D* | Max PCM16 `frame_samples` |
+|---|---|---|---|
+| ATT_MTU 23 (the minimum) | 20 | 7 | 3 |
+| ATT_MTU 247 (what the device asks for, §13.4) | 244 | 231 | 115 |
+| ATT_MTU 517, `max_payload` 1024 | 514 | 499 | 249 |
+
+- The device reports in `AUDIO.max_frame_samples` the largest PCM16
+  `frame_samples` that fits the active link and the host's `max_payload`, and
+  resends `CAPS` when that changes (after the MTU exchange, or when the L2CAP
+  channel becomes the active transport).
+- **PCM16:** *D* = 2 × `frame_samples`. `frame_samples` should be the
+  largest whole millisecond that fits: **96 samples (8 ms) at 12 kHz** and
+  **112 samples (7 ms) at 16 kHz** at ATT_MTU 247 (205 and 237 bytes on the
+  wire). At 12 kHz that is 125 frames, so 125 PDUs, per second.
+- **LC3:** one LC3 frame per `AUDIO_FRAME`, 10 ms or 7.5 ms
+  (`frame_samples` 160 or 120 at 16 kHz; LC3 has no 12 kHz rate), and
+  *D* = `codec_param`, which LC3 allows from 20 to 400 bytes.
+  `max_frame_samples` doesn't apply to LC3; `codec_param` must fit the PDU
+  (at most 231 at ATT_MTU 247).
+- The device answers an `AUDIO_START` it can't accept with `BAD_VALUE` (a
+  direction other than 1 or 2, an unknown codec, `frame_samples` 0, a PCM16
+  `codec_param` other than 0, an LC3 frame that isn't 10 ms or 7.5 ms, or an
+  LC3 `codec_param` outside 20–400), `UNSUPPORTED` (LC3 without
+  `AUDIO_LC3`), or `OUT_OF_RANGE` (a rate the device doesn't support, or a
+  frame that wouldn't fit one PDU).
+- A sender also keeps each payload within the peer's `max_payload` (§12.2).
+  Vector `audio_frame_8ms` is a whole 8 ms frame, and
+  [`vectors/gatt.json`](vectors/gatt.json) `audio_one_pdu` shows it in one
+  notification.
 
 ### 9.5 Flow control and gaps
 
@@ -681,10 +728,39 @@ Whether this reaches ±20 ms on every OS is **(verify, #18)**.
 ### 10.3 Setting UTC
 
 The host converts its UTC clock to device time with the offset and sends
-`TIME_SET`. The device keeps the mapping across sessions, reports it with
-`STATUS` flag bit 3, and treats it as stale after 10 minutes without a new
-`TIME_SET` **(verify)**. A UTC-scheduled request without a fresh mapping gets
-`STATE_ERROR`.
+`TIME_SET`. The device keeps the mapping across sessions and reports with
+`STATUS` flag bit 3 whether it is **fresh**: whether its predicted error is
+within the ±20 ms of REQ-TIM-002. A UTC-scheduled request without a fresh
+mapping gets `STATE_ERROR`.
+
+- **Model.** UTC = `utc_us` + *age* × (1 + *drift*), from the latest
+  `TIME_SET`, where *age* is the device time since its `device_time_us`.
+  The device crystal's *drift* is unknown but within ±50 ppm (REQ-AUD-011).
+  Each later `TIME_SET` narrows it: with the first `TIME_SET` of the
+  estimate (point 0) and the new one (point 1), the drift is within
+  ((UTC₁ − UTC₀) − Δ ± (*u*₀ + *u*₁)) / Δ, where Δ is the device time between
+  them and *u* the uncertainties, and within ±50 ppm. The device uses the
+  middle of that interval.
+- **Predicted error** at a device time = the latest `uncertainty_us` +
+  *age* × (half the interval's width + 2 ppm for drift changes the estimate
+  can't see yet **(verify, #18)**), but never more than the ±50 ppm bound
+  allows. The mapping is fresh while that is within 20 ms, less 10 µs for
+  rounding.
+- So one `TIME_SET` with uncertainty *u* stays fresh for
+  (20 ms − *u*) / 50 ppm: about 400 s with *u* = 0, 300 s with *u* = 5 ms.
+  Re-syncing every 60 s (§10.2) narrows the drift: after an hour with
+  *u* = 5 ms the drift is known to ±2.8 ppm or better, and the mapping
+  stays fresh for about 50 minutes or more after the last `TIME_SET`.
+- A UTC-scheduled request (§9.3, §11) needs the predicted error within the
+  budget both now and at its start time; otherwise `STATE_ERROR`.
+- `TIME_SET` is refused with `BAD_VALUE` if `device_time_us` is in the
+  future or not after the latest `TIME_SET`'s, and with `OUT_OF_RANGE` if
+  `uncertainty_us` is over 20 000. A refused `TIME_SET` changes nothing.
+- A `TIME_SET` that contradicts the model (further from the predicted UTC
+  than the predicted error plus its own uncertainty, or implying a drift
+  beyond ±50 ppm) means the host's UTC stepped or an earlier point was
+  wrong. The host is the authority for UTC: the device accepts it and starts
+  the drift estimate again from it, as if it were the first `TIME_SET`.
 
 ## 11. Scheduled tone-sequence TX (optional)
 

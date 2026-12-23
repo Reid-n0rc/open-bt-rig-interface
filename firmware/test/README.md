@@ -53,3 +53,40 @@ cmake --build build/fw-cov --target coverage   # report: build/fw-cov/coverage.t
 CI runs it as `Firmware coverage`. gcovr (BSD-3-Clause) is a host tool, never
 part of a firmware image. A branch no test can reach is removed, or made a
 compile-time check, rather than excluded from the report.
+
+## Fuzzing
+
+[`fuzz/`](fuzz/) has [libFuzzer](https://llvm.org/docs/LibFuzzer.html)
+targets for the parsers that take bytes from outside the device (#114), built
+with AddressSanitizer and UndefinedBehaviorSanitizer (any report aborts):
+
+| Target | Fuzzes | Also checks |
+|---|---|---|
+| `fuzz_rx_stream` | `proto_rx_feed`: a byte stream split into chunks, with `max_payload` 1024 or 256 | Each non-empty delimited frame is delivered or counted exactly once; delivered frames are in bounds with a good CRC; a delimiter and a good frame always resynchronise |
+| `fuzz_decode_payload` | `proto_decode_payload` for every type | A payload that decodes re-encodes to the same bytes and survives `proto_encode` → `proto_rx_feed`; CAPS TLV and TRUST_LIST walks |
+| `fuzz_codec` | COBS (with tight output room), `proto_config_decode`, `proto_info_decode`, `proto_frame_check`, `proto_tlv_next`, `proto_trust_next` | Round trips through the matching encoder |
+| `fuzz_cfg` | `cfg_deserialize`, raw or with a good header and CRC added, on several boards | Reject count in range; an invalid blob leaves the defaults; BLE TX power never above the cap; the result serializes and reloads unchanged |
+
+The first input byte(s) steer each target; see the comment at the top of each
+file. `fuzz/gen_corpus.py` builds the seed corpus from `protocol/vectors/` at
+build time (nothing binary is committed).
+
+The fuzz build needs LLVM Clang with libFuzzer (`-fsanitize=fuzzer`). Apple
+Clang and GCC have none: with them the targets link `fuzz/replay_main.c`
+instead, which only replays the seeds under the sanitizers.
+
+```sh
+# Linux: clang from the distribution. macOS: Homebrew LLVM, for example
+# CC=$(brew --prefix llvm@22)/bin/clang (llvm@21's ASan hung on macOS 27)
+CC=clang cmake -S firmware/test -B build/fw-fuzz -DFW_FUZZ=ON
+cmake --build build/fw-fuzz
+ctest --test-dir build/fw-fuzz -L fuzz --output-on-failure   # every seed once
+cmake --build build/fw-fuzz --target fuzz-smoke             # 60 s per target
+```
+
+`-DFW_FUZZ_SECONDS=<n>` sets the time per target and
+`-DFW_FUZZ_REQUIRE_LIBFUZZER=ON` (CI) fails the configure without libFuzzer.
+Findings go to `build/fw-fuzz/fuzz/artifacts/`; replay one with
+`build/fw-fuzz/fuzz/fuzz_<target> <file>`. `FW_FUZZ` is off by default and
+can't be combined with `FW_TEST_COVERAGE`, so the host tests and the
+coverage gate are unchanged. CI runs it as `Firmware fuzz smoke`.

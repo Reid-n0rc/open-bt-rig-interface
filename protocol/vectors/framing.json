@@ -1,5 +1,5 @@
 {
-  "protocol_version": "0.1.0",
+  "protocol_version": "0.2.0",
   "spec": "protocol/SPEC.md",
   "generated_by": "tools/protocol/make_vectors.py",
   "crc16": [

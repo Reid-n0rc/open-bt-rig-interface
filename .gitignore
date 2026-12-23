@@ -39,6 +39,7 @@ __pycache__/
 .claude/
 .codex/
 .cursor/
+.agent-watchdog.log
 
 # OS junk
 .DS_Store

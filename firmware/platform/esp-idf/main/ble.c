@@ -8,16 +8,18 @@
  *
  *  - GATT service and characteristics with the SPEC §13.1 UUIDs. RX and TX
  *    need an encrypted link with a bonded host; Info is readable by anyone.
- *  - Pairing: LE Secure Connections, "Just Works", bonding only while the
- *    pairing window is open (SPEC §13.5). With the window closed, a new host
- *    can connect and read Info, but its link is dropped if it pairs, and RX
- *    refuses an unbonded writer. (Refusing the pairing request itself, and
- *    the rest of the security design, is #64.)
+ *  - Pairing: LE Secure Connections Only, "Just Works", bonding only while
+ *    the pairing window is open (SPEC §13.5, §15.1). LE Legacy pairing is
+ *    refused at the SMP layer. With the window closed, an unbonded central
+ *    can connect and read Info briefly (until the idle watchdog disconnects
+ *    it so it cannot squat on the single connection slot), cannot write RX
+ *    or subscribe to TX, and cannot persist or evict bonds.
  *  - TX power: capped at BLE_TX_POWER_CAP_DBM (ble_power.h).
  *  - L2CAP CoC (SPEC §13.3) comes later; Info reports it absent.
  */
 #include "ble.h"
 
+#include <stdatomic.h>
 #include <string.h>
 
 #include "ble_power.h"
@@ -42,9 +44,16 @@ _Static_assert(BLE_DBM_TO_LEVEL(BLE_TX_POWER_CAP_DBM) == ESP_PWR_LVL_P6,
                "BLE TX power cap must be ESP_PWR_LVL_P6 (+6 dBm)");
 _Static_assert(CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_EFF <= ESP_PWR_LVL_P6,
                "sdkconfig: the default BLE TX power level is above the cap");
+_Static_assert(CONFIG_BT_NIMBLE_SM_SC_ONLY == 1,
+               "sdkconfig: LE Secure Connections Only must be enabled (SPEC §15.1)");
 
 /* Declared by the NimBLE store config component (see bleprph). */
 void ble_store_config_init(void);
+
+/* Maximum time an unbonded peer may hold the single BLE connection slot while
+ * the pairing window is closed (prevents 1-slot BLE squatting DoS while still
+ * letting a new host connect and read the Info characteristic). */
+#define UNBONDED_IDLE_TIMEOUT_MS 15000u
 
 static const char *TAG = "ble";
 
@@ -63,22 +72,80 @@ static const ble_uuid128_t info_uuid = BLE_UUID128_INIT(
     0x00, 0xc0, 0x8b, 0xa9, 0x0a, 0xff, 0x32, 0x9d, 0x23, 0x4c, 0x9f, 0xb6, 0x0a, 0xea, 0x6a, 0x9e);
 
 static uint16_t s_tx_handle;
-static uint16_t s_conn = BLE_HS_CONN_HANDLE_NONE;
-static volatile bool s_tx_subscribed;
+static _Atomic uint16_t s_conn = BLE_HS_CONN_HANDLE_NONE;
+static _Atomic bool s_tx_subscribed = false;
+static _Atomic uint32_t s_gatt_gen = 0;
+static _Atomic bool s_host_ready = false;
 static uint8_t s_own_addr_type;
 
 static portMUX_TYPE s_lock = portMUX_INITIALIZER_UNLOCKED;
 static uint8_t s_info[PROTO_INFO_LEN];
-static volatile bool s_pairing_open;
+static bool s_pairing_open;
+static uint32_t s_pair_epoch;
+
+/* Host-task-only pairing/store state (serialized on NimBLE's default eventq). */
+static ble_store_write_fn *s_store_write_orig;
+static struct ble_npl_event s_pair_state_ev;
+static struct ble_npl_callout s_unbonded_timer;
+static bool s_last_pair_open;
+static bool s_bond_persisted;
+static bool s_bond_write_failed;
+static bool s_bond_closed_pending;
+static uint32_t s_bond_closed_epoch;
 
 static void advertise(void);
 
-void ble_publish(const uint8_t info[PROTO_INFO_LEN], bool pairing_open)
+static void pairing_state(bool *open_out, uint32_t *epoch_out)
 {
     taskENTER_CRITICAL(&s_lock);
-    memcpy(s_info, info, PROTO_INFO_LEN);
-    s_pairing_open = pairing_open;
+    *open_out = s_pairing_open;
+    *epoch_out = s_pair_epoch;
     taskEXIT_CRITICAL(&s_lock);
+}
+
+/* Host-task view of whether a new bond is currently permitted. Once a new bond
+ * persists, s_bond_closed_pending blocks any further bonding until app_main
+ * advances s_pair_epoch (closing the window or opening a fresh one). */
+static bool bonding_allowed(void)
+{
+    bool open;
+    uint32_t epoch;
+    pairing_state(&open, &epoch);
+    if (s_bond_closed_pending && epoch == s_bond_closed_epoch) {
+        return false;
+    }
+    return open;
+}
+
+static bool is_bond_store_obj(int obj_type)
+{
+    return obj_type == BLE_STORE_OBJ_TYPE_OUR_SEC ||
+           obj_type == BLE_STORE_OBJ_TYPE_PEER_SEC ||
+           obj_type == BLE_STORE_OBJ_TYPE_PEER_ADDR;
+}
+
+void ble_publish(const uint8_t info[PROTO_INFO_LEN], bool pairing_open)
+{
+    bool changed;
+    taskENTER_CRITICAL(&s_lock);
+    memcpy(s_info, info, PROTO_INFO_LEN);
+    changed = (s_pairing_open != pairing_open);
+    if (changed) {
+        s_pairing_open = pairing_open;
+        s_pair_epoch++;
+    }
+    taskEXIT_CRITICAL(&s_lock);
+
+    if (changed && atomic_load(&s_host_ready)) {
+        ble_npl_eventq_put(nimble_port_get_dflt_eventq(), &s_pair_state_ev);
+    }
+}
+
+bool ble_gatt_session_matches(uint32_t gen)
+{
+    return atomic_load(&s_conn) != BLE_HS_CONN_HANDLE_NONE &&
+           atomic_load(&s_tx_subscribed) &&
+           atomic_load(&s_gatt_gen) == gen;
 }
 
 static bool conn_bonded(uint16_t conn)
@@ -86,6 +153,107 @@ static bool conn_bonded(uint16_t conn)
     struct ble_gap_conn_desc desc;
     return ble_gap_conn_find(conn, &desc) == 0 && desc.sec_state.encrypted &&
            desc.sec_state.bonded;
+}
+
+/* Guards bond writes against pairing-window TOCTOU directly on the NimBLE host
+ * task. Once the first record of an allowed pairing succeeds, the remaining
+ * records of that same pairing (OUR_SEC/PEER_SEC/PEER_ADDR) complete together
+ * without tearing if the pairing window timer expires mid-NVS write. */
+static int store_write_cb(int obj_type, const union ble_store_value *val)
+{
+    if (!s_store_write_orig) {
+        return BLE_HS_ENOTSUP;
+    }
+    if (is_bond_store_obj(obj_type)) {
+        bool allowed = bonding_allowed() || (s_bond_persisted && !s_bond_write_failed);
+        if (!allowed) {
+            ESP_LOGW(TAG, "refused bond write outside pairing window (type %d)", obj_type);
+            s_bond_write_failed = true;
+            return BLE_HS_EREJECT;
+        }
+        int rc = s_store_write_orig(obj_type, val);
+        if (rc == 0) {
+            if (obj_type == BLE_STORE_OBJ_TYPE_OUR_SEC ||
+                obj_type == BLE_STORE_OBJ_TYPE_PEER_SEC) {
+                s_bond_persisted = true;
+            }
+        } else if (rc != BLE_HS_ESTORE_CAP) {
+            ESP_LOGW(TAG, "bond write failed (type %d, rc %d)", obj_type, rc);
+            s_bond_write_failed = true;
+        }
+        return rc;
+    }
+    return s_store_write_orig(obj_type, val);
+}
+
+/* Refuse ANY store overflow eviction outside an open pairing window: every
+ * branch of ble_store_util_status_rr() deletes an existing bond (including on
+ * CCCD/CSFC overflow). BLE_STORE_EVENT_FULL still falls through. */
+static int store_status_cb(struct ble_store_status_event *event, void *arg)
+{
+    if (event->event_code == BLE_STORE_EVENT_OVERFLOW) {
+        if (!(bonding_allowed() || (s_bond_persisted && !s_bond_write_failed))) {
+            ESP_LOGW(TAG, "refused store eviction outside pairing window (type %d)",
+                     event->overflow.obj_type);
+            if (is_bond_store_obj(event->overflow.obj_type)) {
+                s_bond_write_failed = true;
+            }
+            return BLE_HS_ENOMEM;
+        }
+        int rc = ble_store_util_status_rr(event, arg);
+        if (rc != 0 && is_bond_store_obj(event->overflow.obj_type)) {
+            s_bond_write_failed = true;
+        }
+        return rc;
+    }
+    return ble_store_util_status_rr(event, arg);
+}
+
+static void on_unbonded_timeout(struct ble_npl_event *ev)
+{
+    (void)ev;
+    uint16_t conn = atomic_load(&s_conn);
+    if (conn != BLE_HS_CONN_HANDLE_NONE && !bonding_allowed() && !conn_bonded(conn)) {
+        ESP_LOGW(TAG, "unbonded peer idle timeout (%u ms): disconnecting",
+                 (unsigned)UNBONDED_IDLE_TIMEOUT_MS);
+        (void)ble_gap_terminate(conn, BLE_ERR_REM_USER_CONN_TERM);
+    }
+}
+
+/* Runs on the NimBLE host task whenever the pairing window opens or closes so
+ * sm_bonding is always synchronized without cross-task bitfield races. */
+static void on_pair_state_changed(struct ble_npl_event *ev)
+{
+    (void)ev;
+    bool open;
+    uint32_t epoch;
+    pairing_state(&open, &epoch);
+    if (s_bond_closed_pending && (!open || epoch != s_bond_closed_epoch)) {
+        s_bond_closed_pending = false;
+    }
+    bool allow = open && !(s_bond_closed_pending && epoch == s_bond_closed_epoch);
+    bool was_open = s_last_pair_open;
+    s_last_pair_open = allow;
+
+    ble_hs_cfg.sm_bonding = allow ? 1u : 0u;
+    ESP_LOGI(TAG, "pairing window %s; new bonds %s", allow ? "open" : "closed",
+             allow ? "allowed" : "refused");
+
+    uint16_t conn = atomic_load(&s_conn);
+    if (conn == BLE_HS_CONN_HANDLE_NONE) {
+        return;
+    }
+
+    if (allow) {
+        /* Window opened while an unbonded host is connected: let it pair. */
+        ble_npl_callout_stop(&s_unbonded_timer);
+    } else if (was_open && !conn_bonded(conn)) {
+        /* Window closed while peer is still unbonded: drop immediately so it
+         * cannot squat on the slot or reuse a pre-close pairing window. */
+        ble_npl_callout_stop(&s_unbonded_timer);
+        ESP_LOGW(TAG, "pairing window closed with unbonded peer: disconnecting");
+        (void)ble_gap_terminate(conn, BLE_ERR_REM_USER_CONN_TERM);
+    }
 }
 
 /* --- GATT --- */
@@ -105,7 +273,8 @@ static int rx_access(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt *
     if (ble_hs_mbuf_to_flat(ctxt->om, buf, sizeof(buf), &len) != 0) {
         return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
     }
-    (void)evt_post(EVT_RX, HAL_TRANSPORT_GATT, buf, len);
+    uint32_t gen = atomic_load(&s_gatt_gen);
+    (void)evt_post_gen(EVT_RX, HAL_TRANSPORT_GATT, gen, buf, len);
     return 0;
 }
 
@@ -149,7 +318,7 @@ static const struct ble_gatt_svc_def gatt_svcs[] = {
                     .uuid = &tx_uuid.u,
                     .access_cb = tx_access,
                     .val_handle = &s_tx_handle,
-                    .flags = BLE_GATT_CHR_F_NOTIFY,
+                    .flags = BLE_GATT_CHR_F_NOTIFY | BLE_GATT_CHR_F_NOTIFY_INDICATE_ENC,
                 },
                 {
                     .uuid = &info_uuid.u,
@@ -168,8 +337,8 @@ void hal_transport_send(uint8_t transport, const uint8_t *data, size_t len)
     if (transport != HAL_TRANSPORT_GATT) {
         return; /* L2CAP CoC and the wired transports come later */
     }
-    uint16_t conn = s_conn;
-    if (conn == BLE_HS_CONN_HANDLE_NONE || !s_tx_subscribed || !conn_bonded(conn)) {
+    uint16_t conn = atomic_load(&s_conn);
+    if (conn == BLE_HS_CONN_HANDLE_NONE || !atomic_load(&s_tx_subscribed) || !conn_bonded(conn)) {
         return;
     }
     size_t chunk = proto_gatt_chunk_size(ble_att_mtu(conn));
@@ -193,7 +362,7 @@ void hal_link_status(hal_link_status_t *out)
 {
     memset(out, 0, sizeof(*out));
     out->host_link = HAL_LINK_BLUETOOTH;
-    uint16_t conn = s_conn;
+    uint16_t conn = atomic_load(&s_conn);
     if (conn == BLE_HS_CONN_HANDLE_NONE) {
         return;
     }
@@ -251,46 +420,89 @@ static int gap_event(struct ble_gap_event *event, void *arg)
             advertise();
             return 0;
         }
-        s_conn = event->connect.conn_handle;
-        s_tx_subscribed = false;
+        atomic_fetch_add(&s_gatt_gen, 1u);
+        atomic_store(&s_conn, event->connect.conn_handle);
+        atomic_store(&s_tx_subscribed, false);
+        s_bond_persisted = false;
+        s_bond_write_failed = false;
         /* New bonds only while the pairing window is open (SPEC §13.5). */
-        ble_hs_cfg.sm_bonding = s_pairing_open ? 1 : 0;
-        ESP_LOGI(TAG, "connected; new bonds %s", s_pairing_open ? "allowed" : "refused");
+        {
+            bool allow = bonding_allowed();
+            s_last_pair_open = allow;
+            ble_hs_cfg.sm_bonding = allow ? 1u : 0u;
+            if (allow) {
+                ble_npl_callout_stop(&s_unbonded_timer);
+            } else {
+                ble_npl_callout_reset(&s_unbonded_timer,
+                                      ble_npl_time_ms_to_ticks32(UNBONDED_IDLE_TIMEOUT_MS));
+            }
+            ESP_LOGI(TAG, "connected; new bonds %s", allow ? "allowed" : "refused");
+        }
         return 0;
 
     case BLE_GAP_EVENT_DISCONNECT:
         ESP_LOGI(TAG, "disconnected, reason 0x%x", event->disconnect.reason);
-        s_conn = BLE_HS_CONN_HANDLE_NONE;
-        s_tx_subscribed = false;
-        (void)evt_post(EVT_TRANSPORT_CLOSED, HAL_TRANSPORT_GATT, NULL, 0);
+        ble_npl_callout_stop(&s_unbonded_timer);
+        atomic_store(&s_tx_subscribed, false);
+        atomic_store(&s_conn, BLE_HS_CONN_HANDLE_NONE);
+        atomic_fetch_add(&s_gatt_gen, 1u);
+        s_bond_persisted = false;
+        s_bond_write_failed = false;
+        evt_post_ctrl(CTRL_EVT_TRANSPORT_CLOSED);
         advertise();
         return 0;
 
-    case BLE_GAP_EVENT_ENC_CHANGE:
-        if (event->enc_change.status == 0 && ble_gap_conn_find(event->enc_change.conn_handle, &desc) == 0 &&
-            !desc.sec_state.bonded) {
-            /* Encrypted but not bonded: outside the pairing window. */
-            ESP_LOGW(TAG, "unbonded host: disconnecting");
-            (void)ble_gap_terminate(event->enc_change.conn_handle, BLE_ERR_AUTH_FAIL);
-        }
-        return 0;
+    case BLE_GAP_EVENT_ENC_CHANGE: {
+        bool persisted = s_bond_persisted;
+        bool write_failed = s_bond_write_failed;
+        s_bond_persisted = false;
+        s_bond_write_failed = false;
 
-    case BLE_GAP_EVENT_PARING_COMPLETE:
-        if (event->pairing_complete.status == 0 &&
-            ble_gap_conn_find(event->pairing_complete.conn_handle, &desc) == 0 &&
-            desc.sec_state.bonded) {
-            if (s_pairing_open) {
-                (void)evt_post(EVT_BOND_ADDED, 0, NULL, 0); /* the first new bond closes it */
+        if (event->enc_change.status == 0 &&
+            ble_gap_conn_find(event->enc_change.conn_handle, &desc) == 0) {
+            if (!desc.sec_state.encrypted || !desc.sec_state.bonded || write_failed) {
+                /* Encrypted without a bond, or bond persistence was refused /
+                 * failed. Clean up any partial write before disconnecting. */
+                if (write_failed && persisted) {
+                    (void)ble_store_util_delete_peer(&desc.peer_id_addr);
+                }
+                ESP_LOGW(TAG, "unbonded or unpersisted host: disconnecting");
+                (void)ble_gap_terminate(event->enc_change.conn_handle, BLE_ERR_AUTH_FAIL);
+            } else if (persisted) {
+                /* New bond persisted during an open window: latch bonding
+                 * closed immediately on the host task until app_main closes
+                 * the window via CTRL_EVT_BOND_ADDED. */
+                bool open;
+                uint32_t epoch;
+                pairing_state(&open, &epoch);
+                (void)open;
+                ble_hs_cfg.sm_bonding = 0;
+                s_bond_closed_epoch = epoch;
+                s_bond_closed_pending = true;
+                s_last_pair_open = false;
+                ble_npl_callout_stop(&s_unbonded_timer);
+                evt_post_ctrl(CTRL_EVT_BOND_ADDED);
             } else {
-                (void)ble_store_util_delete_peer(&desc.peer_id_addr);
-                (void)ble_gap_terminate(event->pairing_complete.conn_handle, BLE_ERR_AUTH_FAIL);
+                /* Existing bonded peer restored encryption (ENC_RESTORE):
+                 * verify the bond record is actually in our store. */
+                struct ble_store_key_sec key_sec;
+                struct ble_store_value_sec val_sec;
+                memset(&key_sec, 0, sizeof(key_sec));
+                key_sec.peer_addr = desc.peer_id_addr;
+                if (ble_store_read_our_sec(&key_sec, &val_sec) != 0) {
+                    ESP_LOGW(TAG, "bonded state without stored key: disconnecting");
+                    (void)ble_gap_terminate(event->enc_change.conn_handle, BLE_ERR_AUTH_FAIL);
+                    return 0;
+                }
+                ble_npl_callout_stop(&s_unbonded_timer);
             }
         }
         return 0;
+    }
 
     case BLE_GAP_EVENT_REPEAT_PAIRING:
         /* A bonded host lost its keys: re-pair only inside the window. */
-        if (!s_pairing_open) {
+        if (!bonding_allowed()) {
             return BLE_GAP_REPEAT_PAIRING_IGNORE;
         }
         if (ble_gap_conn_find(event->repeat_pairing.conn_handle, &desc) == 0) {
@@ -300,9 +512,18 @@ static int gap_event(struct ble_gap_event *event, void *arg)
 
     case BLE_GAP_EVENT_SUBSCRIBE:
         if (event->subscribe.attr_handle == s_tx_handle) {
-            s_tx_subscribed = event->subscribe.cur_notify;
-            if (!s_tx_subscribed) {
-                (void)evt_post(EVT_TRANSPORT_CLOSED, HAL_TRANSPORT_GATT, NULL, 0);
+            if (event->subscribe.cur_notify) {
+                if (!conn_bonded(event->subscribe.conn_handle)) {
+                    ESP_LOGW(TAG, "unbonded TX subscribe: disconnecting");
+                    atomic_store(&s_tx_subscribed, false);
+                    (void)ble_gap_terminate(event->subscribe.conn_handle, BLE_ERR_AUTH_FAIL);
+                    return 0;
+                }
+                atomic_store(&s_tx_subscribed, true);
+            } else {
+                atomic_store(&s_tx_subscribed, false);
+                atomic_fetch_add(&s_gatt_gen, 1u);
+                evt_post_ctrl(CTRL_EVT_TRANSPORT_CLOSED);
             }
         }
         return 0;
@@ -365,6 +586,9 @@ static void on_sync(void)
         return;
     }
     s_synced = true;
+    bool allow = bonding_allowed();
+    s_last_pair_open = allow;
+    ble_hs_cfg.sm_bonding = allow ? 1u : 0u;
     apply_tx_power();
     advertise();
     ESP_LOGI(TAG, "advertising");
@@ -373,6 +597,14 @@ static void on_sync(void)
 static void on_reset(int reason)
 {
     ESP_LOGE(TAG, "host reset, reason %d", reason);
+    atomic_store(&s_tx_subscribed, false);
+    atomic_fetch_add(&s_gatt_gen, 1u);
+    if (atomic_exchange(&s_conn, BLE_HS_CONN_HANDLE_NONE) != BLE_HS_CONN_HANDLE_NONE) {
+        ble_npl_callout_stop(&s_unbonded_timer);
+        s_bond_persisted = false;
+        s_bond_write_failed = false;
+        evt_post_ctrl(CTRL_EVT_TRANSPORT_CLOSED);
+    }
 }
 
 static void host_task(void *param)
@@ -390,11 +622,16 @@ esp_err_t ble_start(const char *device_name)
     }
     ble_hs_cfg.reset_cb = on_reset;
     ble_hs_cfg.sync_cb = on_sync;
-    ble_hs_cfg.store_status_cb = ble_store_util_status_rr; /* full: drop the oldest bond */
-    ble_hs_cfg.sm_io_cap = BLE_SM_IO_CAP_NO_IO;            /* "Just Works" */
-    ble_hs_cfg.sm_sc = 1;                                  /* LE Secure Connections */
+    ble_hs_cfg.store_status_cb = store_status_cb; /* full: evict oldest only during pairing */
+    ble_hs_cfg.sm_io_cap = BLE_SM_IO_CAP_NO_IO;   /* "Just Works" */
+    ble_hs_cfg.sm_sc = 1;                         /* LE Secure Connections */
+    ble_hs_cfg.sm_sc_only = 1;                    /* refuse LE Legacy pairing (SPEC §15.1) */
     ble_hs_cfg.sm_mitm = 0;
-    ble_hs_cfg.sm_bonding = 0; /* set per connection from the pairing window */
+    {
+        bool allow = bonding_allowed();
+        s_last_pair_open = allow;
+        ble_hs_cfg.sm_bonding = allow ? 1u : 0u; /* synchronized on window open/close */
+    }
     ble_hs_cfg.sm_our_key_dist = BLE_SM_PAIR_KEY_DIST_ENC | BLE_SM_PAIR_KEY_DIST_ID;
     ble_hs_cfg.sm_their_key_dist = BLE_SM_PAIR_KEY_DIST_ENC | BLE_SM_PAIR_KEY_DIST_ID;
 
@@ -412,6 +649,16 @@ esp_err_t ble_start(const char *device_name)
         return ESP_FAIL;
     }
     ble_store_config_init();
+    s_store_write_orig = ble_hs_cfg.store_write_cb;
+    ble_hs_cfg.store_write_cb = store_write_cb;
+
+    ble_npl_event_init(&s_pair_state_ev, on_pair_state_changed, NULL);
+    if (ble_npl_callout_init(&s_unbonded_timer, nimble_port_get_dflt_eventq(),
+                             on_unbonded_timeout, NULL) != 0) {
+        ESP_LOGE(TAG, "unbonded timer init failed");
+        return ESP_FAIL;
+    }
+    atomic_store(&s_host_ready, true);
     nimble_port_freertos_init(host_task);
     return ESP_OK;
 }

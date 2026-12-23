@@ -406,6 +406,10 @@ int cfg_deserialize(cfg_t *cfg, const board_t *board, const uint8_t *in, size_t 
     int rejected = 0;
     for (unsigned i = 0; i < in[3]; i++) {
         if (end - pos < 2) {
+            /* The count says more records than the blob holds: the blob is
+             * invalid, so drop what was already applied (cfg.h: -1 leaves
+             * the defaults). Found by fuzz_cfg (#114). */
+            cfg_defaults(cfg, board);
             return -1;
         }
         int vlen = proto_config_value_len(in[pos]);

@@ -11,6 +11,7 @@
  * watchdogs themselves are set in sdkconfig.defaults and never disabled.
  */
 #include <inttypes.h>
+#include <stdatomic.h>
 #include <string.h>
 
 #include "app.h"
@@ -68,8 +69,9 @@ static const board_t s_board = {
 
 static app_t s_app;
 static QueueHandle_t s_queue;
+static _Atomic uint32_t s_ctrl_events = 0;
 
-bool evt_post(evt_type_t type, uint8_t transport, const uint8_t *data, size_t len)
+bool evt_post_gen(evt_type_t type, uint8_t transport, uint32_t gen, const uint8_t *data, size_t len)
 {
     bool ok = true;
     do {
@@ -78,6 +80,7 @@ bool evt_post(evt_type_t type, uint8_t transport, const uint8_t *data, size_t le
         e.type = (uint8_t)type;
         e.transport = transport;
         e.len = (uint16_t)n;
+        e.gen = gen;
         if (n) {
             memcpy(e.data, data, n);
         }
@@ -86,6 +89,32 @@ bool evt_post(evt_type_t type, uint8_t transport, const uint8_t *data, size_t le
         len -= n;
     } while (len);
     return ok;
+}
+
+bool evt_post(evt_type_t type, uint8_t transport, const uint8_t *data, size_t len)
+{
+    return evt_post_gen(type, transport, 0u, data, len);
+}
+
+void evt_post_ctrl(uint32_t mask)
+{
+    if (!mask) {
+        return;
+    }
+    atomic_fetch_or_explicit(&s_ctrl_events, mask, memory_order_release);
+    if (s_queue != NULL) {
+        /* Non-blocking wake poke at the front of the queue: if app_main is
+         * blocked in xQueueReceive it wakes immediately; if the queue is full,
+         * app_main is already awake and drains s_ctrl_events before handling
+         * the next queued event. */
+        evt_t wake = {.type = (uint8_t)EVT_CTRL_WAKE};
+        (void)xQueueSendToFront(s_queue, &wake, 0);
+    }
+}
+
+uint32_t evt_take_ctrl(void)
+{
+    return atomic_exchange_explicit(&s_ctrl_events, 0u, memory_order_acq_rel);
 }
 
 static app_reset_t reset_cause(void)
@@ -112,11 +141,33 @@ static app_reset_t reset_cause(void)
     }
 }
 
+static void drain_ctrl(void)
+{
+    uint32_t mask = evt_take_ctrl();
+    if (!mask) {
+        return;
+    }
+    uint64_t now = hal_time_us();
+    if (mask & CTRL_EVT_TRANSPORT_CLOSED) {
+        /* Drops PTT and tears down the GATT session immediately. */
+        app_transport_closed(&s_app, HAL_TRANSPORT_GATT, now);
+    }
+    if (mask & CTRL_EVT_BOND_ADDED) {
+        app_bond_added(&s_app);
+        uint8_t info[PROTO_INFO_LEN];
+        app_info(&s_app, info);
+        ble_publish(info, app_pairing_open(&s_app));
+    }
+}
+
 static void handle(const evt_t *e)
 {
     uint64_t now = hal_time_us();
     switch (e->type) {
     case EVT_RX:
+        if (e->transport == HAL_TRANSPORT_GATT && !ble_gatt_session_matches(e->gen)) {
+            break; /* discard stale queued GATT chunks after disconnect/unsubscribe */
+        }
         app_rx(&s_app, e->transport, e->data, e->len, now);
         break;
     case EVT_TRANSPORT_CLOSED:
@@ -142,6 +193,8 @@ static void handle(const evt_t *e)
     case EVT_RADIO_USB_DETACH:
         app_radio_usb_detached(&s_app, e->transport, now);
         break;
+    case EVT_CTRL_WAKE:
+        break; /* control bits already drained by drain_ctrl() */
     default:
         break;
     }
@@ -204,11 +257,14 @@ void app_main(void)
             }
         }
         if (xQueueReceive(s_queue, &e, wait) == pdTRUE) {
+            drain_ctrl();
             handle(&e);
             while (xQueueReceive(s_queue, &e, 0) == pdTRUE) {
+                drain_ctrl();
                 handle(&e);
             }
         }
+        drain_ctrl();
         uint64_t now = hal_time_us();
         app_tick(&s_app, now);
         hal_status_led_set(app_led(&s_app, now));

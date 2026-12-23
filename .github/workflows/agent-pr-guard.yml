@@ -1,0 +1,29 @@
+name: Agent PR guard
+on:
+  pull_request: {types: [opened, synchronize, reopened]}
+  workflow_run:
+    workflows: [checks, KiCad checks]
+    types: [completed]
+permissions: {contents: read, pull-requests: write}
+jobs:
+  guard:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - env: {BASE: '${{ github.event.pull_request.base.sha }}', HEAD: '${{ github.event.pull_request.head.sha }}', AUTHOR: '${{ github.event.pull_request.user.login }}', OWNER: '${{ github.repository_owner }}'}
+        run: |
+          set -euo pipefail
+          if git diff --name-only "$BASE...$HEAD" | grep -q '^.github/workflows/'; then [[ "$AUTHOR" == "$OWNER" ]] || { echo 'Workflow changes require repository owner'; exit 1; }; fi
+  label:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - env: {GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}', SHA: '${{ github.event.workflow_run.head_sha }}'}
+        run: |
+          set -euo pipefail
+          for pr in $(gh api "repos/$REPO/commits/$SHA/pulls" --jq '.[].number'); do
+            checks=$(gh api "repos/$REPO/commits/$SHA/check-runs" --jq '[.check_runs[] | select(.name == "CI gate" or .name == "KiCad ERC/DRC gate" or .name == "REUSE lint" or .name == "KiCad version consistency" or .name == "Silkscreen revision check") | select(.conclusion == "success") | .name] | unique | contains(["CI gate", "KiCad ERC/DRC gate", "REUSE lint", "KiCad version consistency", "Silkscreen revision check"])')
+            [[ "$checks" == true ]] && gh pr edit "$pr" --repo "$REPO" --add-label status:needs-review || true
+          done

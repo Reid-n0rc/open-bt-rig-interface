@@ -18,6 +18,7 @@
 
 #include <inttypes.h>
 #include <stdatomic.h>
+#include <stdbool.h>
 #include <string.h>
 
 #include "esp_intr_alloc.h"
@@ -25,7 +26,6 @@
 #include "events.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
-#include "freertos/semphr.h"
 #include "freertos/stream_buffer.h"
 #include "freertos/task.h"
 #include "proto.h"
@@ -45,7 +45,19 @@ _Static_assert(sizeof(usb_radio_desc_t) <= EVT_DATA_MAX, "a device summary fits 
 #define TX_BUF 512u   /* per port, like the SERIAL jack's UART ring buffer */
 #define TX_CHUNK 64u  /* one full-speed bulk packet */
 #define TX_TIMEOUT_MS 50u
+#define TX_MAX_RETRIES 5u     /* absorb transient bulk-OUT NAK stalls (~360 ms) */
+#define TX_RETRY_DELAY_MS 10u /* backoff between retries; wakes immediately on PTT/close */
 #define MAX_DEVICES USB_RADIO_MAX_DEVICES
+
+/* Per-port coalesced RTS/DTR request: bit 8 marks a pending update, bits 0-1
+ * hold DTR/RTS. Latest-wins so PTT-off overwrites stale assertions and never
+ * blocks app_main. */
+#define LINES_PENDING_BIT 0x100u
+#define LINES_VALUE_MASK 0x03u
+
+/* USB Audio Class bInterfaceProtocol: UAC 1.0 is 0x00; UAC 2.0 is 0x20
+ * (not supported by esp-usb, REQ-AUD-002). */
+#define USB_AUDIO_PROTO_UAC1 0x00u
 
 /* FTDI SIO_SET_MODEM_CTRL: request 1, wValue = mask << 8 | state, bit 0 DTR,
  * bit 1 RTS (Linux ftdi_sio.h, facts only; THIRD_PARTY.md). esp-usb's FTDI
@@ -57,35 +69,48 @@ static const usb_radio_t *s_map;
 
 /* --- Worker --- */
 
-typedef enum { CMD_OPEN, CMD_CLOSE, CMD_LINES } cmd_type_t;
-
 typedef struct {
-    uint8_t type; /* cmd_type_t */
     uint8_t port;
-    uint8_t lines;
-    uint32_t seq;           /* CMD_OPEN: matches its answer */
-    usb_radio_port_t where; /* CMD_OPEN */
-    hal_uart_cfg_t cfg;     /* CMD_OPEN */
-} cmd_t;
+    bool was_open;
+    uint32_t seq; /* matches its open_result_t */
+    uint32_t gen; /* per-port generation: skips opens cancelled by timeout/close */
+    usb_radio_port_t where;
+    hal_uart_cfg_t cfg;
+} open_cmd_t;
 
-/* Worker-owned, except `open` (the app task's view: set on a successful
- * open, cleared on close) and `gone` (set by the CDC driver's task). */
-typedef struct {
-    cdc_acm_dev_hdl_t hdl;
-    uint8_t chip, interface;
-    StreamBufferHandle_t tx;
-    atomic_bool open, gone;
-} port_t;
-
-static port_t s_port[USB_RADIO_PORTS + 1];
-static QueueHandle_t s_cmds;
 typedef struct {
     uint32_t seq;
     int rc;
+    bool open;
 } open_result_t;
 
-static QueueHandle_t s_open_result; /* open_result_t, one per CMD_OPEN */
-static uint32_t s_open_seq;         /* app task only */
+/* Worker-owned, except:
+ *   `open`      the app task's view (set on open result, cleared on close);
+ *   `gone`      set by the CDC driver's task on disconnect;
+ *   `gen`       bumped by app_main on open/close to invalidate stale opens;
+ *   `lines_req` coalesced latest-wins RTS/DTR update from app_main. */
+typedef struct {
+    cdc_acm_dev_hdl_t hdl;
+    uint8_t dev, chip, interface;
+    StreamBufferHandle_t tx;
+    uint8_t tx_buf[TX_CHUNK];
+    size_t tx_len;
+    uint8_t tx_retries;
+    bool tx_retry_wait;
+    TickType_t tx_retry_start;
+    bool tx_stalled;
+    atomic_bool open, gone;
+    _Atomic uint32_t gen;
+    _Atomic uint32_t lines_req;
+} port_t;
+
+static port_t s_port[USB_RADIO_PORTS + 1];
+static _Atomic uint32_t s_close_mask; /* bit `port` set when app_main requests close */
+static atomic_bool s_open_in_flight;  /* worker is processing an open_cmd_t */
+static QueueHandle_t s_open_q;        /* depth-1 open_cmd_t */
+static QueueHandle_t s_open_result;   /* depth-1 open_result_t */
+static TaskHandle_t s_serial_task;
+static uint32_t s_open_seq; /* app task only */
 
 static bool data_cb(const uint8_t *data, size_t len, void *arg)
 {
@@ -99,7 +124,7 @@ static void event_cb(const cdc_acm_host_dev_event_data_t *event, void *arg)
     if (event->type == CDC_ACM_HOST_DEVICE_DISCONNECTED) {
         /* The handle is closed by the worker when the app closes the port,
          * after usb_client posts the detach. */
-        atomic_store(&s_port[port].gone, true);
+        atomic_store_explicit(&s_port[port].gone, true, memory_order_release);
     }
 }
 
@@ -127,29 +152,47 @@ static esp_err_t line_coding_apply(const port_t *p, const hal_uart_cfg_t *cfg)
     return cdc_acm_host_line_coding_set(p->hdl, &lc);
 }
 
+static void tx_state_reset(port_t *p)
+{
+    p->tx_len = 0;
+    p->tx_retries = 0;
+    p->tx_retry_wait = false;
+    p->tx_stalled = false;
+    xStreamBufferReset(p->tx); /* unsent bytes are discarded (§7.2) */
+}
+
 static void port_close(uint8_t port)
 {
     port_t *p = &s_port[port];
     if (p->hdl) {
-        if (!atomic_load(&p->gone)) {
+        if (!atomic_load_explicit(&p->gone, memory_order_acquire)) {
             (void)lines_apply(p, 0); /* closing deasserts RTS and DTR (SPEC §7.2) */
         }
         (void)cdc_acm_host_close(p->hdl);
         p->hdl = NULL;
     }
-    xStreamBufferReset(p->tx); /* unsent bytes are discarded (§7.2) */
+    p->dev = USB_RADIO_NO_DEVICE;
+    tx_state_reset(p);
 }
 
-static int port_open(const cmd_t *c)
+static int port_open(const open_cmd_t *c)
 {
     port_t *p = &s_port[c->port];
-    if (p->hdl && p->chip == c->where.chip && p->interface == c->where.interface &&
-        !atomic_load(&p->gone)) {
+    if (p->hdl && p->dev == c->where.dev && p->chip == c->where.chip &&
+        p->interface == c->where.interface &&
+        !atomic_load_explicit(&p->gone, memory_order_acquire)) {
         /* SERIAL_SET on an open port: new line settings (REQ-CAT-004). */
         return line_coding_apply(p, &c->cfg) == ESP_OK ? PROTO_OK : PROTO_ERR_UNSUPPORTED;
     }
+    if (c->was_open) {
+        /* app_main still views this port as open (and may call
+         * radio_usb_serial_write() concurrently if this open timed out), so
+         * avoid port_close()/xStreamBufferReset(p->tx) here; detach will close
+         * the port via radio_usb_serial_close(). */
+        return PROTO_ERR_UNSUPPORTED;
+    }
     port_close(c->port);
-    atomic_store(&p->gone, false);
+    atomic_store_explicit(&p->gone, false, memory_order_release);
 
     cdc_acm_host_device_config_t dc = {
         .connection_timeout_ms = 100, /* it has enumerated already */
@@ -196,6 +239,7 @@ static int port_open(const cmd_t *c)
         p->hdl = NULL;
         return PROTO_ERR_UNSUPPORTED;
     }
+    p->dev = w->dev;
     p->chip = w->chip;
     p->interface = w->interface;
     /* RTS and DTR inactive on open, whatever the chip did (ADR-0003 §8):
@@ -205,53 +249,234 @@ static int port_open(const cmd_t *c)
         port_close(c->port);
         return PROTO_ERR_UNSUPPORTED;
     }
-    xStreamBufferReset(p->tx);
+    tx_state_reset(p);
     ESP_LOGI(TAG, "port %u: chip %u %04x:%04x interface %u at %" PRIu32 " baud", c->port,
              w->chip, w->vid, w->pid, w->interface, c->cfg.baud);
     return PROTO_OK;
 }
 
-static void drain_tx(void)
+static bool has_close_or_ptt_off(void)
 {
-    static uint8_t chunk[TX_CHUNK];
+    if (atomic_load_explicit(&s_close_mask, memory_order_acquire) != 0u) {
+        return true;
+    }
     for (uint8_t port = 1; port <= USB_RADIO_PORTS; port++) {
-        port_t *p = &s_port[port];
-        if (!p->hdl || atomic_load(&p->gone)) {
-            continue;
-        }
-        size_t n = xStreamBufferReceive(p->tx, chunk, sizeof(chunk), 0);
-        if (n && cdc_acm_host_data_tx_blocking(p->hdl, chunk, n, TX_TIMEOUT_MS) != ESP_OK) {
-            ESP_LOGW(TAG, "port %u: %u bytes not sent", port, (unsigned)n);
+        uint32_t req = atomic_load_explicit(&s_port[port].lines_req, memory_order_acquire);
+        if ((req & LINES_PENDING_BIT) && (req & LINES_VALUE_MASK) == 0u) {
+            return true;
         }
     }
+    return false;
+}
+
+static bool has_urgent_work(void)
+{
+    if (atomic_load_explicit(&s_close_mask, memory_order_acquire) != 0u) {
+        return true;
+    }
+    for (uint8_t port = 1; port <= USB_RADIO_PORTS; port++) {
+        if (atomic_load_explicit(&s_port[port].lines_req, memory_order_acquire) != 0u) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static void service_close_and_ptt_off(void)
+{
+    while (has_close_or_ptt_off()) {
+        /* Deassert PTT (lines == 0) on open ports first so a PTT-off is never
+         * queued behind closing another port. */
+        for (uint8_t port = 1; port <= USB_RADIO_PORTS; port++) {
+            port_t *p = &s_port[port];
+            uint32_t req = atomic_load_explicit(&p->lines_req, memory_order_acquire);
+            if ((req & LINES_PENDING_BIT) && (req & LINES_VALUE_MASK) == 0u) {
+                if (atomic_compare_exchange_strong_explicit(&p->lines_req, &req, 0u,
+                                                            memory_order_acq_rel,
+                                                            memory_order_acquire)) {
+                    if (p->hdl && !atomic_load_explicit(&p->gone, memory_order_acquire)) {
+                        esp_err_t err = lines_apply(p, 0u);
+                        if (err != ESP_OK) {
+                            ESP_LOGW(TAG, "port %u: PTT-off (RTS/DTR=0) failed: %s", port,
+                                     esp_err_to_name(err));
+                        }
+                    }
+                }
+            }
+        }
+        uint32_t close_mask = atomic_exchange_explicit(&s_close_mask, 0u, memory_order_acq_rel);
+        for (uint8_t port = 1; port <= USB_RADIO_PORTS; port++) {
+            if (close_mask & ((uint32_t)1u << port)) {
+                port_close(port);
+            }
+        }
+    }
+}
+
+static void service_urgent(void)
+{
+    /* Close requests and PTT-off (lines == 0) always take highest priority. */
+    service_close_and_ptt_off();
+
+    /* One coalesced pass for any remaining line assertions, preempting
+     * immediately if a close or PTT-off arrives between ports. */
+    for (uint8_t port = 1; port <= USB_RADIO_PORTS; port++) {
+        if (has_close_or_ptt_off()) {
+            service_close_and_ptt_off();
+        }
+        port_t *p = &s_port[port];
+        uint32_t req = atomic_exchange_explicit(&p->lines_req, 0u, memory_order_acq_rel);
+        if (!(req & LINES_PENDING_BIT)) {
+            continue;
+        }
+        uint8_t lines = (uint8_t)(req & LINES_VALUE_MASK);
+        if (lines != 0u &&
+            (atomic_load_explicit(&s_close_mask, memory_order_acquire) & ((uint32_t)1u << port))) {
+            continue; /* close arrived concurrently; don't assert lines */
+        }
+        if (p->hdl && !atomic_load_explicit(&p->gone, memory_order_acquire)) {
+            esp_err_t err = lines_apply(p, lines);
+            if (err != ESP_OK) {
+                ESP_LOGW(TAG, "port %u: RTS/DTR (0x%02x) not set: %s", port, lines,
+                         esp_err_to_name(err));
+            }
+        }
+    }
+
+    service_close_and_ptt_off();
+}
+
+static void handle_open(const open_cmd_t *c)
+{
+    port_t *p = &s_port[c->port];
+    int rc = PROTO_ERR_BUSY;
+    bool is_open = p->hdl != NULL;
+
+    if (c->gen == atomic_load_explicit(&p->gen, memory_order_acquire)) {
+        rc = port_open(c);
+        /* If app_main timed out and closed this port while port_open() ran,
+         * undo the freshly opened handle before publishing completion. */
+        if (!c->was_open && p->hdl &&
+            c->gen != atomic_load_explicit(&p->gen, memory_order_acquire)) {
+            port_close(c->port);
+        }
+        is_open = p->hdl != NULL;
+    }
+
+    /* Clear s_open_in_flight before writing s_open_result so app_main sees it
+     * clear as soon as it receives the matching result. */
+    atomic_store_explicit(&s_open_in_flight, false, memory_order_release);
+    open_result_t r = {.seq = c->seq, .rc = rc, .open = is_open};
+    (void)xQueueOverwrite(s_open_result, &r);
+}
+
+typedef enum {
+    TX_WORK_IDLE = 0,
+    TX_WORK_BACKOFF = 1,
+    TX_WORK_READY = 2,
+} tx_work_t;
+
+static tx_work_t drain_tx(void)
+{
+    tx_work_t work = TX_WORK_IDLE;
+    for (uint8_t port = 1; port <= USB_RADIO_PORTS; port++) {
+        if (has_urgent_work() || uxQueueMessagesWaiting(s_open_q) > 0) {
+            return TX_WORK_READY;
+        }
+        port_t *p = &s_port[port];
+        if (!p->hdl || atomic_load_explicit(&p->gone, memory_order_acquire)) {
+            continue;
+        }
+        if (p->tx_retry_wait) {
+            if ((TickType_t)(xTaskGetTickCount() - p->tx_retry_start) <
+                pdMS_TO_TICKS(TX_RETRY_DELAY_MS)) {
+                if (work < TX_WORK_BACKOFF) {
+                    work = TX_WORK_BACKOFF;
+                }
+                continue;
+            }
+            p->tx_retry_wait = false;
+        }
+        if (p->tx_len == 0) {
+            p->tx_len = xStreamBufferReceive(p->tx, p->tx_buf, sizeof(p->tx_buf), 0);
+            p->tx_retries = 0;
+        }
+        if (p->tx_len == 0) {
+            continue;
+        }
+        esp_err_t err = cdc_acm_host_data_tx_blocking(p->hdl, p->tx_buf, p->tx_len, TX_TIMEOUT_MS);
+        if (err == ESP_OK) {
+            p->tx_len = 0;
+            p->tx_retries = 0;
+            if (p->tx_stalled) {
+                p->tx_stalled = false;
+                ESP_LOGI(TAG, "port %u: TX recovered", port);
+            }
+            if (xStreamBufferBytesAvailable(p->tx) > 0) {
+                work = TX_WORK_READY;
+            }
+        } else if (err == ESP_ERR_TIMEOUT) {
+            p->tx_retries++;
+            if (p->tx_retries <= TX_MAX_RETRIES) {
+                /* Retain chunk for retry; back off briefly without blocking
+                 * PTT-off/close or other healthy ports. */
+                p->tx_retry_wait = true;
+                p->tx_retry_start = xTaskGetTickCount();
+                if (work < TX_WORK_BACKOFF) {
+                    work = TX_WORK_BACKOFF;
+                }
+            } else {
+                size_t dropped = p->tx_len;
+                p->tx_len = 0;
+                p->tx_retries = 0;
+                if (!p->tx_stalled) {
+                    p->tx_stalled = true;
+                    ESP_LOGW(TAG, "port %u: TX stalled after %u retries, dropping %u bytes", port,
+                             (unsigned)TX_MAX_RETRIES, (unsigned)dropped);
+                }
+                if (xStreamBufferBytesAvailable(p->tx) > 0) {
+                    p->tx_retry_wait = true;
+                    p->tx_retry_start = xTaskGetTickCount();
+                    if (work < TX_WORK_BACKOFF) {
+                        work = TX_WORK_BACKOFF;
+                    }
+                }
+            }
+        } else {
+            ESP_LOGW(TAG, "port %u: TX error %s, dropping %u bytes", port, esp_err_to_name(err),
+                     (unsigned)p->tx_len);
+            p->tx_len = 0;
+            p->tx_retries = 0;
+            if (xStreamBufferBytesAvailable(p->tx) > 0) {
+                p->tx_retry_wait = true;
+                p->tx_retry_start = xTaskGetTickCount();
+                if (work < TX_WORK_BACKOFF) {
+                    work = TX_WORK_BACKOFF;
+                }
+            }
+        }
+    }
+    return work;
 }
 
 static void serial_task(void *arg)
 {
     (void)arg;
     for (;;) {
-        cmd_t c;
-        if (xQueueReceive(s_cmds, &c, pdMS_TO_TICKS(1)) == pdTRUE) {
-            switch (c.type) {
-            case CMD_OPEN: {
-                open_result_t r = {c.seq, port_open(&c)};
-                (void)xQueueOverwrite(s_open_result, &r);
-                break;
-            }
-            case CMD_CLOSE:
-                port_close(c.port);
-                break;
-            case CMD_LINES:
-                if (s_port[c.port].hdl && !atomic_load(&s_port[c.port].gone) &&
-                    lines_apply(&s_port[c.port], c.lines) != ESP_OK) {
-                    ESP_LOGW(TAG, "port %u: RTS/DTR not set", c.port);
-                }
-                break;
-            default:
-                break;
-            }
+        service_urgent();
+
+        open_cmd_t c;
+        if (xQueueReceive(s_open_q, &c, 0) == pdTRUE) {
+            handle_open(&c);
+            service_urgent();
         }
-        drain_tx();
+
+        tx_work_t tx = drain_tx();
+        if (tx == TX_WORK_READY || has_urgent_work() || uxQueueMessagesWaiting(s_open_q) > 0) {
+            continue;
+        }
+        TickType_t wait = tx == TX_WORK_BACKOFF ? pdMS_TO_TICKS(TX_RETRY_DELAY_MS) : portMAX_DELAY;
+        (void)ulTaskNotifyTake(pdTRUE, wait);
     }
 }
 
@@ -260,55 +485,97 @@ static void serial_task(void *arg)
 int radio_usb_serial_open(uint8_t port, const hal_uart_cfg_t *cfg)
 {
     const usb_radio_port_t *w = s_map ? usb_radio_port(s_map, port) : NULL;
-    if (!w || !s_cmds) {
+    if (!w || !s_open_q || !s_serial_task) {
         return PROTO_ERR_UNSUPPORTED;
     }
-    cmd_t c = {.type = CMD_OPEN, .port = port, .seq = ++s_open_seq, .where = *w, .cfg = *cfg};
-    TickType_t until = xTaskGetTickCount() + pdMS_TO_TICKS(OPEN_WAIT_MS);
-    if (xQueueSend(s_cmds, &c, pdMS_TO_TICKS(OPEN_WAIT_MS)) == pdTRUE) {
+    /* Don't stack another OPEN_WAIT_MS block on app_main while the worker is
+     * still stuck inside a previous timed-out USB open/setup transfer. */
+    if (atomic_load_explicit(&s_open_in_flight, memory_order_acquire)) {
+        return PROTO_ERR_BUSY;
+    }
+    port_t *p = &s_port[port];
+    bool was_open = atomic_load_explicit(&p->open, memory_order_relaxed);
+    uint32_t gen = atomic_load_explicit(&p->gen, memory_order_relaxed) + 1u;
+    atomic_store_explicit(&p->gen, gen, memory_order_release);
+
+    open_cmd_t c = {
+        .port = port,
+        .was_open = was_open,
+        .seq = ++s_open_seq,
+        .gen = gen,
+        .where = *w,
+        .cfg = *cfg,
+    };
+    atomic_store_explicit(&s_open_in_flight, true, memory_order_release);
+    (void)xQueueOverwrite(s_open_q, &c);
+    xTaskNotifyGive(s_serial_task);
+
+    TickType_t start = xTaskGetTickCount();
+    TickType_t wait_ticks = pdMS_TO_TICKS(OPEN_WAIT_MS);
+    for (;;) {
+        TickType_t elapsed = xTaskGetTickCount() - start;
+        if (elapsed >= wait_ticks) {
+            break;
+        }
         open_result_t r;
-        TickType_t now;
-        /* Skips a late answer to an earlier open that timed out. */
-        while ((now = xTaskGetTickCount()) < until &&
-               xQueueReceive(s_open_result, &r, until - now) == pdTRUE) {
-            if (r.seq == c.seq) {
-                atomic_store(&s_port[port].open, r.rc == PROTO_OK);
-                return r.rc;
-            }
+        if (xQueueReceive(s_open_result, &r, wait_ticks - elapsed) != pdTRUE) {
+            break;
+        }
+        if (r.seq == c.seq) {
+            atomic_store_explicit(&p->open, r.open, memory_order_release);
+            return r.rc;
         }
     }
-    /* Gave up; if the open still succeeds, this close undoes it. */
-    radio_usb_serial_close(port);
+
+    /* Timed out: cancel the open. If the port was not already open, request a
+     * close so a late open in the worker is undone immediately. */
+    if (!was_open) {
+        radio_usb_serial_close(port);
+    } else {
+        uint32_t cancel_gen = atomic_load_explicit(&p->gen, memory_order_relaxed) + 1u;
+        atomic_store_explicit(&p->gen, cancel_gen, memory_order_release);
+    }
     return PROTO_ERR_BUSY;
 }
 
 void radio_usb_serial_close(uint8_t port)
 {
-    if (port < 1 || port > USB_RADIO_PORTS || !s_cmds) {
+    if (port < 1 || port > USB_RADIO_PORTS || !s_serial_task) {
         return;
     }
-    atomic_store(&s_port[port].open, false);
-    cmd_t c = {.type = CMD_CLOSE, .port = port};
-    (void)xQueueSend(s_cmds, &c, portMAX_DELAY); /* must not be lost */
+    port_t *p = &s_port[port];
+    atomic_store_explicit(&p->open, false, memory_order_release);
+    /* Cancel any queued line assertion; port_close() deasserts RTS/DTR. */
+    atomic_store_explicit(&p->lines_req, 0u, memory_order_release);
+    uint32_t gen = atomic_load_explicit(&p->gen, memory_order_relaxed) + 1u;
+    atomic_store_explicit(&p->gen, gen, memory_order_release);
+    atomic_fetch_or_explicit(&s_close_mask, (uint32_t)1u << port, memory_order_release);
+    xTaskNotifyGive(s_serial_task);
 }
 
 size_t radio_usb_serial_write(uint8_t port, const uint8_t *data, size_t len)
 {
-    if (port < 1 || port > USB_RADIO_PORTS || !atomic_load(&s_port[port].open)) {
+    if (port < 1 || port > USB_RADIO_PORTS || !s_serial_task ||
+        !atomic_load_explicit(&s_port[port].open, memory_order_acquire)) {
         return 0;
     }
     /* What fits now; the app keeps the rest and offers it again (§7.4). */
-    return xStreamBufferSend(s_port[port].tx, data, len, 0);
+    size_t n = xStreamBufferSend(s_port[port].tx, data, len, 0);
+    if (n > 0) {
+        xTaskNotifyGive(s_serial_task);
+    }
+    return n;
 }
 
 void radio_usb_lines_set(uint8_t port, uint8_t lines)
 {
-    if (port < 1 || port > USB_RADIO_PORTS || !s_cmds) {
+    if (port < 1 || port > USB_RADIO_PORTS || !s_serial_task) {
         return;
     }
-    cmd_t c = {.type = CMD_LINES, .port = port, .lines = lines};
-    /* Must not be lost: a PTT-off is one of these (SPEC §8.5). */
-    (void)xQueueSend(s_cmds, &c, portMAX_DELAY);
+    /* Coalesced latest-wins update; never blocks app_main (SPEC §8.5). */
+    uint32_t req = LINES_PENDING_BIT | ((uint32_t)lines & LINES_VALUE_MASK);
+    atomic_store_explicit(&s_port[port].lines_req, req, memory_order_release);
+    xTaskNotifyGive(s_serial_task);
 }
 
 /* --- USB host and devices --- */
@@ -374,7 +641,17 @@ static void device_new(uint8_t addr)
     while ((cur = usb_parse_next_descriptor_of_type(cur, cd->wTotalLength,
                                                     USB_B_DESCRIPTOR_TYPE_INTERFACE, &offset))) {
         const usb_intf_desc_t *i = (const usb_intf_desc_t *)cur;
-        if (i->bAlternateSetting != 0 || d.n_ifaces >= USB_RADIO_MAX_IFACES) {
+        if (i->bAlternateSetting != 0) {
+            continue;
+        }
+        if (i->bInterfaceClass == USB_RADIO_CLASS_AUDIO &&
+            i->bInterfaceSubClass == USB_RADIO_SUBCLASS_AUDIO_STREAMING &&
+            i->bInterfaceProtocol != USB_AUDIO_PROTO_UAC1) {
+            ESP_LOGW(TAG, "device %u: ignoring non-UAC1 audio interface %u (proto 0x%02x)", addr,
+                     i->bInterfaceNumber, i->bInterfaceProtocol);
+            continue;
+        }
+        if (d.n_ifaces >= USB_RADIO_MAX_IFACES) {
             continue;
         }
         d.iface[d.n_ifaces++] = (usb_radio_iface_t){i->bInterfaceNumber, i->bInterfaceClass,
@@ -452,8 +729,8 @@ esp_err_t radio_usb_start(const usb_radio_t *map)
         }
     }
     s_open_result = xQueueCreate(1, sizeof(open_result_t));
-    s_cmds = xQueueCreate(16, sizeof(cmd_t));
-    if (!s_cmds || !s_open_result) {
+    s_open_q = xQueueCreate(1, sizeof(open_cmd_t));
+    if (!s_open_q || !s_open_result) {
         return ESP_ERR_NO_MEM;
     }
     if (xTaskCreate(usb_lib_task, "usb_lib", 4096, xTaskGetCurrentTaskHandle(), 10, NULL) !=
@@ -465,7 +742,7 @@ esp_err_t radio_usb_start(const usb_radio_t *map)
     if (err != ESP_OK) {
         return err;
     }
-    if (xTaskCreate(serial_task, "usb_serial", 4096, NULL, 6, NULL) != pdPASS ||
+    if (xTaskCreate(serial_task, "usb_serial", 4096, NULL, 6, &s_serial_task) != pdPASS ||
         xTaskCreate(client_task, "usb_client", 4096, NULL, 5, NULL) != pdPASS) {
         return ESP_ERR_NO_MEM;
     }

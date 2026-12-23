@@ -1,0 +1,45 @@
+name: Agent dashboard board
+on:
+  issues: {types: [opened, edited, labeled, unlabeled, closed, reopened]}
+  pull_request: {types: [opened, edited, labeled, unlabeled, closed, reopened, synchronize]}
+  issue_comment: {types: [created]}
+  workflow_dispatch: {}
+concurrency:
+  group: agent-board
+  cancel-in-progress: false
+permissions: {contents: write, issues: read, pull-requests: write}
+jobs:
+  render:
+    if: github.event.repository.default_branch == 'main' || github.ref_name == 'dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dev}
+      - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+        run: |
+          gh issue list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,updatedAt,assignees > /tmp/issues.json
+          gh pr list --repo "$GH_REPO" --state open --limit 1000 --json number,title,url,labels,createdAt,updatedAt,closingIssuesReferences,author,headRefName,files > /tmp/open-prs.json
+          gh pr list --repo "$GH_REPO" --state merged --limit 100 --json number,title,url,labels,createdAt,updatedAt,mergedAt,headRefName > /tmp/merged-prs.json
+          mkdir -p /tmp/agent-claims
+          jq -r '.[] | select(any(.labels[]; .name == "status:claimed")) | .number' /tmp/issues.json | while read -r number; do
+            gh issue view "$number" --repo "$GH_REPO" --json comments > "/tmp/agent-claims/$number.json"
+          done
+          python3 tools/agent_dashboard/render_board.py /tmp/issues.json /tmp/open-prs.json /tmp/merged-prs.json /tmp/agent-claims AGENT-BOARD.md
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          cp AGENT-BOARD.md /tmp/AGENT-BOARD.md
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin dev:refs/remotes/origin/dev
+          if git ls-remote --exit-code --heads origin automation/agent-board >/dev/null 2>&1; then
+            git fetch origin automation/agent-board:refs/remotes/origin/automation/agent-board
+            git checkout -f -B automation/agent-board origin/automation/agent-board
+          else
+            git checkout -f -B automation/agent-board origin/dev
+          fi
+          cp /tmp/AGENT-BOARD.md AGENT-BOARD.md
+          git add AGENT-BOARD.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'docs: refresh agent board [skip ci]'
+            git push origin automation/agent-board
+            gh pr create --base dev --head automation/agent-board --title 'docs: refresh agent board' --body 'Automated event-driven agent board update. [skip ci]' || true
+          fi

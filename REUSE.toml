@@ -2,7 +2,9 @@ version = 1
 
 # When several annotations match a file, the LAST matching one applies, and an
 # SPDX header inside a file takes precedence ("closest"). Order: permissive
-# defaults first, then the non-commercial hardware/ and firmware/ trees.
+# defaults first, then the non-commercial hardware/ and firmware/ trees, then
+# the third-party paths (THIRD_PARTY.md), which must come after the defaults
+# they carve out of.
 
 # Protocol spec + golden vectors, tools and CI: permissive so any host app
 # (open or commercial) can implement the protocol and interoperate.
@@ -34,3 +36,30 @@ path = ["firmware/**"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Reid Crowe, N0RC"
 SPDX-License-Identifier = "PolyForm-Noncommercial-1.0.0"
+
+# --- Third-party material (THIRD_PARTY.md). Keep these blocks LAST. ---------
+
+# Items copied or adapted from the KiCad libraries (CC-BY-SA-4.0). ShareAlike
+# forbids adding NonCommercial terms, so they must not fall under the
+# hardware/** default above; this later block wins for every file below the
+# folder. "closest": a file's own SPDX header (for example a vendor model under
+# other terms) still takes precedence. Each item needs a THIRD_PARTY.md row.
+[[annotations]]
+path = ["hardware/lib/third_party/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = ["KiCad library contributors", "2026 Reid Crowe, N0RC"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Upstream notice files reproduced verbatim in THIRD_PARTY_NOTICES
+# (tools/notices). "override": they are upstream text, never re-tagged.
+[[annotations]]
+path = ["tools/notices/upstream/esp-nimble/NOTICE"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2015-2022 The Apache Software Foundation", "2017-2022 Espressif Systems (Shanghai) CO., LTD."]
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["tools/notices/upstream/picolibc/picolibc-COPYING.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2019 Keith Packard", "2020 The Newlib Project"]
+SPDX-License-Identifier = "BSD-3-Clause"
