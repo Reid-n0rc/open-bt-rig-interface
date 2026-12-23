@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_SON:WSON-12-1EP_3x3mm_P0.5mm_EP1.5x2.5mm
+# Datasheet-Ref: ti-lm7480-q1-ds
+# Datasheet-Rev: SNOSD95C (December 2020)
+# Datasheet-Page: 3
+# Entered-by: Claude Code (Claude Opus 5.5), power_in_M specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 3
+
+pad,pin_name,electrical_type,expected_net
+1,DGATE,output,HV_DGATE
+2,A,input,M_SRC
+3,VSNS,input,HV_VS
+4,SW,passive,HV_OVTOP
+5,OV,input,M_OV
+6,EN/UVLO,input,M_EN
+7,GND,power_in,GND_IN
+8,HGATE,output,HV_HGATE
+9,OUT,input,M_SRC
+10,VS,power_in,HV_VS
+11,CAP,output,HV_CAP
+12,C,input,M_PROT
+13,EP_RTN,no_connect,

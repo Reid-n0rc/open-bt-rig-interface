@@ -1,0 +1,282 @@
+(footprint "Jack_3.5mm_Tensility_54-00177_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Tensility 54-00177 3.5 mm 4-conductor (TRRS) audio jack, SMT, horizontal, with tip and ring1 switches; PCB layout per drawing rev A; plug opening at -X, front face at x=-6")
+	(tags "audio jack 3.5mm TRRS SMD Tensility")
+	(property "Reference" "REF**"
+		(at 0 -6.4 0)
+		(layer "F.SilkS")
+		(uuid "102f108e-d81d-5d5d-a961-710cf2d0ab51")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Jack_3.5mm_Tensility_54-00177_Horizontal"
+		(at 0 5.7 0)
+		(layer "F.Fab")
+		(uuid "6ce4d261-83e2-5f29-8dd6-fc42439ecee8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://tensility.s3.amazonaws.com/uploads/pdffiles/54-00177.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "49b364a3-be82-54b4-94b5-fc022fccc9e1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Tensility 54-00177 3.5 mm 4-conductor (TRRS) audio jack, SMT, horizontal, with tip and ring1 switches; PCB layout per drawing rev A; plug opening at -X, front face at x=-6"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "56e9b8e4-9f59-5757-9153-50145703406c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -6 -3.15) (xy 6 -3.15) (xy 6 3.15) (xy -6 3.15)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "6d38a03f-8010-5782-9b3f-98f422eae9a3")
+	)
+	(fp_line
+		(start -6 -3.15)
+		(end -6 3.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6b962cde-8c88-5883-ac7c-f9483db27646")
+	)
+	(fp_rect
+		(start -8 -2.5)
+		(end -6 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "36682a8a-db63-57e6-a0a5-2f75004d4048")
+	)
+	(fp_line
+		(start -6 -5.2)
+		(end -6 5.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b7ee139f-aaa7-57bd-ab31-d4d5da822dcb")
+	)
+	(fp_text user "BOARD EDGE"
+		(at -5.5 -5.6 0)
+		(layer "F.Fab")
+		(uuid "ae185645-23bf-5cfa-a48f-a0aaa28be7e4")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(fp_text user "PLUG"
+		(at -7 0 90)
+		(layer "F.Fab")
+		(uuid "9a4c8959-be01-58e6-968a-454bd8a6e9ad")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -1.4 0)
+		(layer "F.Fab")
+		(uuid "fc93e5fd-abfa-56e7-8958-e9b9ca9a6e1f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -6.11 -3.26)
+		(end -4.85 -3.26)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cd36f054-aa6d-5ed4-b962-d82210c545d5")
+	)
+	(fp_line
+		(start -2.95 -3.26)
+		(end 2.35 -3.26)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3c43a41e-763a-59b7-95e4-f9e81e505f07")
+	)
+	(fp_line
+		(start -6.11 3.26)
+		(end -4.85 3.26)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "94e71fb7-35f9-5b17-a455-97f80bcca562")
+	)
+	(fp_line
+		(start -2.95 3.26)
+		(end -1.45 3.26)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1210ca20-86d4-5cd7-8e42-ff68bae12f5b")
+	)
+	(fp_line
+		(start 0.45 3.26)
+		(end 4.05 3.26)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "939c9e89-9120-5258-b7bc-f72784e58c4b")
+	)
+	(fp_line
+		(start -6.11 -3.26)
+		(end -6.11 3.26)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2d86c533-2e38-5c05-826b-2c6a4d4bcf92")
+	)
+	(fp_line
+		(start 6.11 -2.3)
+		(end 6.11 2.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d7a63d07-f846-5aa6-962d-83859c3fc746")
+	)
+	(fp_poly
+		(pts
+			(xy -4.95 3.5) (xy -5.45 3.2) (xy -5.45 3.8)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "29429534-6eae-5afb-a6a4-324f38090b53")
+	)
+	(fp_rect
+		(start -8.25 -4.75)
+		(end 6.5 4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "0a5f672b-09f6-5ae5-9499-339890775fe6")
+	)
+	(pad "1" smd roundrect
+		(at -3.9 3.5)
+		(size 1.5 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "cc243b24-79aa-5096-9dbc-e760d421972e")
+	)
+	(pad "2" smd roundrect
+		(at -3.9 -3.5)
+		(size 1.5 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "d3520661-a419-550f-9d2a-ecb99b673e2a")
+	)
+	(pad "3" smd roundrect
+		(at -0.5 3.5)
+		(size 1.5 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "72ba26a3-b074-5c87-8b90-6409cef71c5e")
+	)
+	(pad "4" smd roundrect
+		(at 3.3 -3.5)
+		(size 1.5 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "5140d4db-5209-50af-ae49-369263d89bfc")
+	)
+	(pad "5" smd roundrect
+		(at 5.5 -3.5)
+		(size 1.5 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "9654b958-0370-5447-8f21-09c6a0c24ef4")
+	)
+	(pad "6" smd roundrect
+		(at 5 3.5)
+		(size 1.5 2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.25)
+		(uuid "8678a5cc-c129-5397-8c15-9b9141cd014b")
+	)
+	(pad "" np_thru_hole circle
+		(at -3.5 0)
+		(size 1.5 1.5)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(uuid "c3f690ab-9c8f-5d3f-9c3b-e055a82b637b")
+	)
+	(pad "" np_thru_hole circle
+		(at 3.5 0)
+		(size 1.5 1.5)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(uuid "80b29b90-9ce9-523d-9cfb-b0a1313a7227")
+	)
+	(embedded_fonts no)
+)

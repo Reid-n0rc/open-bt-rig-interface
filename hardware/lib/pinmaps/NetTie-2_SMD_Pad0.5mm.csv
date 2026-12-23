@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: NetTie:NetTie-2_SMD_Pad0.5mm
+# Datasheet-Ref: kicad-footprint-library
+# Datasheet-Rev: 10.0
+# Datasheet-Page: NetTie.pretty
+# Entered-by: Claude Code (Claude Opus 5.5), lead
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,1,passive,
+2,2,passive,

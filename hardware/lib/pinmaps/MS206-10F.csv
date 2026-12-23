@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: obri:Shield_Frame_Masach_MS206-10F_Wurth_3670206_17.8x20.6mm
+# Datasheet-Ref: masach-ms206-10-ds
+# Datasheet-Rev: MS206-10* drawing (no revision letter; read 2026-12-21)
+# Datasheet-Page: 2 (MS206-10F frame, footprint 1:1)
+# Entered-by: Claude Code (Claude Opus 5.5), EMC specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+# Alt land check: wurth-3670206-ds rev 002.000 (2025-05-12) p. 1, identical ring
+# Used by: SH501 (core_clock)
+
+pad,pin_name,electrical_type,expected_net
+1,SHIELD,passive,GND

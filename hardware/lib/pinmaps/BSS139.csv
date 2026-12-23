@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_TO_SOT_SMD:SOT-23
+# Datasheet-Ref: infineon-bss139-ds
+# Datasheet-Rev: Rev. 1.8 (2009-08-18)
+# Datasheet-Page: 1
+# Entered-by: Claude Code (Claude Opus 5.5), power_in_M specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,G,input,HV_VS_G
+2,S,passive,HV_VS
+3,D,passive,HV_VS_D

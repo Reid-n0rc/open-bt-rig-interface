@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_SO:TSSOP-16_4.4x5mm_P0.65mm
+# Datasheet-Ref: ti-tca9534-ds
+# Datasheet-Rev: SCPS197D (October 2017)
+# Datasheet-Page: 4 (PW, Pin Functions)
+# Entered-by: Claude Code (Claude Opus 5.5), serial_ptt specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,A0,input,
+2,A1,input,
+3,A2,input,
+4,P0,bidirectional,
+5,P1,bidirectional,
+6,P2,bidirectional,
+7,P3,bidirectional,
+8,GND,power_in,GND
+9,P4,bidirectional,
+10,P5,bidirectional,
+11,P6,bidirectional,
+12,P7,bidirectional,
+13,~{INT},open_collector,
+14,SCL,bidirectional,
+15,SDA,bidirectional,
+16,VCC,power_in,+3V3

@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "id": "84c4ae45-d17c-51a3-8919-23e7b5ea9b12",
+      "type": "sch_erc",
+      "description": "ERC (default variant)",
+      "settings": {
+        "format": "json",
+        "severity": 48,
+        "fail_on_error": true,
+        "output_filename": "erc.json"
+      }
+    },
+    {
+      "id": "bd458c2f-caae-57a6-8bdf-e66f1637208b",
+      "type": "pcb_drc",
+      "description": "DRC with schematic parity",
+      "settings": {
+        "format": "json",
+        "severity": 48,
+        "fail_on_error": true,
+        "parity": true,
+        "refill_zones": true,
+        "save_board": false,
+        "output_filename": "drc.json"
+      }
+    },
+    {
+      "id": "7462c580-ae2a-563e-8efa-ac2cb5621c0b",
+      "type": "sch_export_plot_pdf",
+      "description": "Schematic PDF",
+      "settings": {
+        "output_filename": "interface-schematic.pdf"
+      }
+    },
+    {
+      "id": "c9f3ccf4-9281-5dd5-afe1-47e1dbc792a2",
+      "type": "pcb_export_gerbers",
+      "description": "Gerbers (pass --variant)",
+      "settings": {
+        "output_filename": "gerbers/"
+      }
+    },
+    {
+      "id": "3120230e-98eb-50e4-ba94-b830bc1b34fd",
+      "type": "pcb_export_drill",
+      "description": "Drill files",
+      "settings": {
+        "output_filename": "gerbers/"
+      }
+    }
+  ],
+  "meta": {
+    "version": 1
+  },
+  "outputs": [
+    {
+      "id": "27af033d-e8bb-58fb-a2df-4bc4590d299e",
+      "type": "folder",
+      "description": "Local outputs (never committed)",
+      "only": [],
+      "settings": {
+        "output_path": "outputs"
+      }
+    }
+  ]
+}

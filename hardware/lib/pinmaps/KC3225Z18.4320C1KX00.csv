@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm
+# Datasheet-Ref: kyocera-kc3225z-ds
+# Datasheet-Rev: TKY1D-H2-19558-00, first edition Dec-11-2019 (prelim)
+# Datasheet-Page: 5 (pad arrangement), 7 (land pattern)
+# Entered-by: Claude Code (Claude Opus 5.5), core_clock fixer
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,OE,input,OSC_EN
+2,GND,power_in,GND
+3,OUT,output,CLK_18M432
+4,VDD,power_in,+3V3

@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: LED_SMD:LED_0603_1608Metric
+# Datasheet-Ref: kingbright-apt1608surck-ds
+# Datasheet-Rev: DSAD0926 V.22A (04/08/2023)
+# Datasheet-Page: 1
+# Entered-by: Claude Code (Claude Opus 5.5), serial_ptt specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 3
+
+pad,pin_name,electrical_type,expected_net
+1,K,passive,PTT_LO
+2,A,passive,PTT_STAT_LED_A

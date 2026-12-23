@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Package_TO_SOT_SMD:Texas_R-PDSO-N5_DRL-5
+# Datasheet-Ref: ti-tpd2e2u06-ds
+# Datasheet-Rev: SLLSEG9C, December 2019
+# Datasheet-Page: 3
+# Entered-by: Claude Code (Claude Opus 5.5), usb specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 2
+# Used by: D402, D403, D405 on the usb sheet; generic part: expected_net given for power and ground pins only; '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+1,NC,no_connect,
+2,NC,no_connect,
+3,IO1,passive,
+4,GND,passive,GND
+5,IO2,passive,

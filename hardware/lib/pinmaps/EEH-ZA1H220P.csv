@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Capacitor_SMD:CP_Elec_6.3x5.8
+# Datasheet-Ref: panasonic-eeh-za-ds
+# Datasheet-Rev: ZA series, 01-Sep-25
+# Datasheet-Page: 1-2 (size code D, 6.3 x 5.8)
+# Entered-by: Claude Code (Claude Opus 5.5), power_in_M specialist
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 3
+
+pad,pin_name,electrical_type,expected_net
+1,~,passive,M_DAMP
+2,~,passive,GND

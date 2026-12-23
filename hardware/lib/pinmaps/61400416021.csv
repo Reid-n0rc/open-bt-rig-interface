@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Connector_USB:USB_A_Molex_67643_Horizontal
+# Datasheet-Ref: wurth-61400416021-ds
+# Datasheet-Rev: 002.000 (2022-09-22)
+# Datasheet-Page: 1 (dimensions, recommended hole pattern)
+# Entered-by: Claude Code (Claude Opus 5.5), usb fixer
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+# Used by: J904 on the usb sheet (expected_net from the first); '-' = no connect
+
+pad,pin_name,electrical_type,expected_net
+1,VBUS,passive,USBRAD_VBUS
+2,D-,passive,USBRAD_DN
+3,D+,passive,USBRAD_DP
+4,GND,passive,GND
+SH,SHIELD,passive,GND

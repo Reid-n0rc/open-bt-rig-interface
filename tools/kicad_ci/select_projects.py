@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path, PurePosixPath
 
@@ -76,6 +77,18 @@ def is_global(path: str) -> bool:
     return path in GLOBAL_FILES or path.startswith(GLOBAL_PREFIXES)
 
 
+FOOTPRINT_RE = re.compile(r"\(footprint\s+\"")
+PRE_LAYOUT_NOTE = "pre-layout board (no footprints yet): DRC with schematic parity starts with layout (ADR-0013 section 5)"
+
+
+def has_footprints(pcb: Path) -> bool:
+    """True once layout has started: the board holds at least one footprint."""
+    try:
+        return bool(FOOTPRINT_RE.search(pcb.read_text(encoding="utf-8", errors="replace")))
+    except OSError:
+        return False
+
+
 def select(changed: list[str], projects: list[str], root: Path, run_all: bool = False) -> list[dict]:
     flags = {pro: [run_all, run_all] for pro in projects}
     for path in (c.strip() for c in changed):
@@ -106,6 +119,9 @@ def select(changed: list[str], projects: list[str], root: Path, run_all: bool = 
         pcb = (project_dir / f"{stem}.kicad_pcb").as_posix()
         erc = erc and (root / sch).is_file()
         drc = drc and (root / pcb).is_file()
+        drc_skipped = None
+        if drc and not has_footprints(root / pcb):
+            drc, drc_skipped = False, PRE_LAYOUT_NOTE
         if not (erc or drc):
             continue
         dir_name = project_dir.as_posix()
@@ -118,6 +134,8 @@ def select(changed: list[str], projects: list[str], root: Path, run_all: bool = 
             "erc": erc,
             "drc": drc,
         })
+        if drc_skipped:
+            plan[-1]["drc_skipped"] = drc_skipped
     return plan
 
 

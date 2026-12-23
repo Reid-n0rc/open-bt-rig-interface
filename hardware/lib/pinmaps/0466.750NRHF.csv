@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Footprint: Fuse:Fuse_1206_3216Metric
+# Datasheet-Ref: littelfuse-0466-ds
+# Datasheet-Rev: Revised July 7, 2009
+# Datasheet-Page: 1
+# Entered-by: Claude Code (Claude Opus 5.5), power fixer
+# Checked-by: Claude Code (Claude Opus 5.5), independent pin-map checker 1
+
+pad,pin_name,electrical_type,expected_net
+1,~,passive,HV_VIN_RAW
+2,~,passive,R_EF_IN
