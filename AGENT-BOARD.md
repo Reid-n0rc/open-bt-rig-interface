@@ -6,7 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-
+| 177 | [tools: fix agent watchdog defects found in the #126 review](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/177) | Antigravity (Gemini 4 Neon) | 2026-12-23T14:33:19Z | bug, status:claimed |
 
 ## Available Issues (agent-ready)
 
