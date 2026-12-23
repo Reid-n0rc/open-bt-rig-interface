@@ -5,8 +5,9 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Contributing
 
-The complete rules are in [`AGENTS.md`](AGENTS.md). They apply to humans and AI agents
-alike. For environment setup, local checks and recipes, see the
+These contribution rules apply to human contributors and AI agents. AI agents
+also follow the agent-specific [`AGENTS.md`](AGENTS.md); it supplements this guide
+and does not replace it. For environment setup, local checks and recipes, see the
 [developer guide](docs/developer-guide.md). In short:
 
 1. **Start from an issue.** No change without one. Propose one first if it doesn't exist.
@@ -16,9 +17,10 @@ alike. For environment setup, local checks and recipes, see the
    ruleset doesn't enforce signatures; PRs are still required for `main` and `dev`.
 5. **Open a PR to `dev`** with `Closes #N` and fill in the PR template. `main` is
    updated only by release PRs.
-6. KiCad work uses **KiCad ≥ 10.0.6**, with `KiCadRoutingTools` for PCB
-   placement/routing and direct/scripted edits or the KiCad GUI for schematics
-   and libraries. Keep [`KICAD_VERSION`](KICAD_VERSION) in step with the files.
+6. KiCad work uses the version in [`KICAD_VERSION`](KICAD_VERSION) (currently
+   KiCad 10. Keep KiCad 11 out until KiCadRoutingTools supports it. Use
+   `KiCadRoutingTools` for PCB placement/routing and direct/scripted edits or the
+   KiCad GUI for schematics and libraries.
 7. Add SPDX/REUSE licensing for every new file (`uvx reuse lint`).
 8. Record any material brought in from another project (code, KiCad library
    items, copied text or figures, a firmware dependency) in
@@ -73,7 +75,7 @@ tracking issue lists what is planned and in what order.
   issue before editing by posting a structured Claim Comment (declaring any
   `Exclusive-Areas`), applying the `status:claimed` label, and working in an
   isolated sibling worktree (`../open-bt-rig-interface-wt/<issue#>-<slug>`);
-  see [`AGENTS.md` → Multi-agent concurrency](AGENTS.md#multi-agent-concurrency).
+  see [Parallel work and ownership](#parallel-work-and-ownership).
 - One issue per PR. If the work grows, split it into new issues.
 - Signed commits (SSH or GPG) are preferred, not required.
 - **AI agents take only agent-sized issues that aren't labeled `human-task`.**
@@ -81,14 +83,44 @@ tracking issue lists what is planned and in what order.
   issue instead of guessing.
 - Plan in the issue before making changes (approach, files, checks).
 
+## Parallel work and ownership
+
+This coordination protocol applies to humans and AI agents. The optional
+[`tools/coord/coord.py`](tools/coord/coord.py) helper supports `status`, `claim`,
+`heartbeat`, `release`, and `cleanup`. Use `status:blocked` when overlapping work
+or a dependency prevents progress.
+
+- Search open issues and PRs before editing. Each issue has one lead owner for
+  the claim, worktree, branch, commits, and PR. Specialists on the same issue
+  work in the lead's worktree on disjoint files; they do not create separate
+  branches, worktrees, commits, or PRs.
+- Keep the primary checkout clean on `dev`. Use a sibling worktree at
+  `../open-bt-rig-interface-wt/<issue#>-<slug>` on a branch from `origin/dev`.
+- Claim by posting a comment with `Agent`, `Branch`, `Lease-Until` (default +4 h
+  UTC), `Exclusive-Areas`, and `Plan`, then add `status:claimed`. Re-read comments
+  immediately; the earliest claim comment wins a race. Renew with a push or a
+  `Heartbeat: Lease-Until <UTC>` comment. Claims without a recent push or open PR
+  may be taken over after their lease expires by posting a `Takeover` comment.
+  If two claims race, the earliest claim-comment timestamp wins; the later claimant
+  posts a withdrawal and picks another issue.
+- On opening the PR, replace `status:claimed` with `status:needs-review`.
+- Declare shared docs (`AGENTS.md`, `CHANGELOG.md`, requirements,
+  `THIRD_PARTY.md`, and the reference manifest) in `Exclusive-Areas` before editing.
+  For KiCad, one owner may work on each non-root schematic sheet, footprint, or
+  model. PCB files, project files, root schematics, shared symbol libraries, and
+  library tables are serialized single-writer files. Never overlap active claims
+  or PRs on those files; coordinate or defer as `status:blocked`.
+
 ## Hardware contributions
 
-- Use the KiCad version in [`KICAD_VERSION`](KICAD_VERSION) (10.0.6 or newer). If
-  you save files with a newer KiCad, bump `KICAD_VERSION` in the same PR.
+- Use the KiCad version in [`KICAD_VERSION`](KICAD_VERSION). Keep the project on
+  KiCad 10 for now; do not move to KiCad 11 until KiCadRoutingTools supports it.
+  Any later version change requires an issue and must update `KICAD_VERSION` in
+  the same PR.
 - Use `KiCadRoutingTools` (and/or the KiCad GUI) for PCB placement and routing;
   edit schematics and project libraries directly, via scripts, or in the KiCad
-  GUI; verify all changes with `kicad-cli` ERC/DRC (see
-  [`AGENTS.md`](AGENTS.md)).
+  GUI; verify all changes with `kicad-cli` ERC/DRC (see the
+  [developer guide](docs/developer-guide.md#4-local-checks)).
 - **ERC must pass for any schematic change and DRC must pass for any PCB
   change.** Until the CI gate is required, paste your local
   `kicad-cli sch erc` / `kicad-cli pcb drc` output in the PR.
@@ -118,6 +150,7 @@ tracking issue lists what is planned and in what order.
 
 ## Documentation contributions
 
+- Follow the shared [issue, PR, and documentation style guide](docs/style-guide.md).
 - Keep docs app-neutral: this project serves any host application.
 - Mark unverified values as **(verify)** and link the issue that will confirm them.
 - Record significant decisions as ADRs using
@@ -148,10 +181,12 @@ tracking issue lists what is planned and in what order.
 
 ## AI-assisted contributions
 
-- AI agents are welcome and follow [`AGENTS.md`](AGENTS.md) exactly like
-  everyone else.
+- AI agents are welcome. Shared contributor rules apply to them, with the
+  additional agent-specific requirements in [`AGENTS.md`](AGENTS.md).
 - The person submitting the PR is responsible for its content.
 - Credit the agent with a `Co-Authored-By:` trailer in the commit message.
+- Disclose AI-generated or materially assisted issue/PR content by naming the
+  tool and model, following [`docs/style-guide.md`](docs/style-guide.md).
 - Don't name private, paid or credentialed tools or services in tracked files,
   issues or PRs. Keep that setup in your untracked `AGENTS.local.md` /
   `CLAUDE.local.md`.
@@ -165,6 +200,7 @@ expectations; see [`GOVERNANCE.md`](GOVERNANCE.md).
 
 ## More information
 
+- Issue, PR, and documentation style: [style guide](docs/style-guide.md).
 - Environment setup, local checks and recipes: [developer guide](docs/developer-guide.md).
 - Roles, decisions, merging and releases: [`GOVERNANCE.md`](GOVERNANCE.md).
 - Commercial use: [`COMMERCIAL.md`](COMMERCIAL.md).

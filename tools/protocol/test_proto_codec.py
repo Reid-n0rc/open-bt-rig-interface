@@ -144,6 +144,58 @@ class GattVectors(unittest.TestCase):
         self.assertEqual([m["message"] for m in msgs], ["CAPS"])
 
 
+class AudioFrameSize(unittest.TestCase):
+    """SPEC §9.4: every AUDIO_FRAME fits one link PDU (#111)."""
+
+    def _wire(self, n: int) -> int:
+        # All non-zero bytes: COBS's worst case.
+        fields = {"seq": 0xFFFF, "timestamp": 0xFFFFFFFF, "flags": 0xFF, "data": "a5" * n}
+        return len(pc.encode("AUDIO_FRAME", 0xFF, fields))
+
+    def test_bound_matches_the_encoder(self):
+        for n in range(0, pc.MAX_PAYLOAD - 7 + 1):
+            bound = pc.audio_frame_wire_max(n)
+            self.assertIn(self._wire(n), (bound - 1, bound), n)  # a CRC 0x00 may save one
+
+    def test_max_frame_bytes(self):
+        self.assertEqual(pc.audio_max_frame_bytes(244, 256), 231)  # ATT_MTU 247
+        self.assertEqual(pc.audio_frame_wire_max(231), 244)
+        self.assertEqual(pc.audio_max_frame_bytes(20, 256), 7)  # ATT_MTU 23
+        self.assertEqual(pc.audio_max_frame_bytes(13, 256), 0)
+        self.assertEqual(pc.audio_max_frame_bytes(514, 1024), 499)  # ATT_MTU 517
+        self.assertEqual(pc.audio_max_frame_bytes(514, 256), 249)
+        self.assertEqual(pc.audio_max_frame_bytes(65535, 1024), 1017)
+        for pdu in range(14, 1100):
+            n = pc.audio_max_frame_bytes(pdu, 1024)
+            self.assertLessEqual(pc.audio_frame_wire_max(n), pdu)
+            if n < 1017:
+                self.assertGreater(pc.audio_frame_wire_max(n + 1), pdu)
+
+    def test_vectors_follow_the_rule(self):
+        msgs = load("messages.json")["messages"]
+        pdu = 244
+        caps = next(m for m in msgs if m["name"] == "caps_full")
+        audio = next(t for t in caps["fields"]["tlvs"] if t["tlv"] == "AUDIO")
+        self.assertEqual(audio["max_frame_samples"], pc.audio_max_frame_bytes(pdu, 256) // 2)
+        for m in msgs:
+            f = m["fields"]
+            if m["message"] == "AUDIO_START" and f["codec"] == 0:
+                self.assertLessEqual(pc.audio_frame_wire_max(2 * f["frame_samples"]), pdu, m["name"])
+            if m["message"] == "AUDIO_START" and f["codec"] == 1:
+                self.assertLessEqual(pc.audio_frame_wire_max(f["codec_param"]), pdu, m["name"])
+            if m["message"] == "AUDIO_FRAME":
+                self.assertLessEqual(len(bytes.fromhex(m["wire_hex"])), pdu, m["name"])
+
+    def test_one_pdu_vector(self):
+        g = load("gatt.json")["audio_one_pdu"]
+        wire = bytes.fromhex(g["wire_hex"])
+        self.assertEqual(g["pdu"], g["att_mtu"] - 3)
+        self.assertEqual(g["max_frame_bytes"], pc.audio_max_frame_bytes(g["pdu"], 256))
+        self.assertEqual(g["max_pcm_samples"], g["max_frame_bytes"] // 2)
+        self.assertEqual(pc.chunk(wire, g["att_mtu"]), [wire])  # one notification
+        self.assertEqual(pc.decode(wire)["message"], "AUDIO_FRAME")
+
+
 class CodecBehaviour(unittest.TestCase):
     def test_vectors_are_current(self):
         for fname, data in make_vectors.build().items():

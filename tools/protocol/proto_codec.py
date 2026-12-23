@@ -21,7 +21,7 @@ import json
 import struct
 import sys
 
-PROTOCOL_VERSION = (0, 1, 0)
+PROTOCOL_VERSION = (0, 2, 0)
 MAX_PAYLOAD = 1024  # SPEC.md §12: the most any implementation must accept
 
 # --- CRC-16 and COBS (SPEC.md §3) -------------------------------------------
@@ -442,6 +442,29 @@ def encode_info(fields: dict) -> bytes:
 
 def decode_info(data: bytes) -> dict:
     return _unpack_fields(INFO_SCHEMA, data, "Info")
+
+
+# --- AUDIO_FRAME size (SPEC.md §9.4) ------------------------------------------
+
+AUDIO_FRAME_OVERHEAD = 11  # type, token, seq u16, timestamp u32, flags u8, CRC-16
+
+
+def audio_frame_wire_max(data_len: int) -> int:
+    """Worst-case wire bytes (COBS and the 0x00 delimiter included) of an
+    AUDIO_FRAME carrying data_len data bytes."""
+    n = AUDIO_FRAME_OVERHEAD + data_len
+    return n + -(-n // 254) + 1
+
+
+def audio_max_frame_bytes(pdu: int, max_payload: int = MAX_PAYLOAD) -> int:
+    """The most data bytes an AUDIO_FRAME may carry so that it fits one
+    pdu-byte link PDU (ATT_MTU - 3, or the L2CAP CoC MTU) and the peer's
+    max_payload. PCM16 frame_samples is half of it."""
+    if pdu <= AUDIO_FRAME_OVERHEAD + 2 or max_payload <= 7:
+        return 0
+    w = pdu - 1
+    n = w - -(-w // 255) - AUDIO_FRAME_OVERHEAD
+    return min(n, max_payload - 7)
 
 
 def chunk(wire: bytes, att_mtu: int) -> list[bytes]:

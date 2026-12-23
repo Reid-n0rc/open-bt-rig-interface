@@ -10,6 +10,40 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Protocol 0.2.0 and firmware (#111 part A): every `AUDIO_FRAME` fits one
+  ATT PDU (`AUDIO.max_frame_samples` is the PCM16 limit for the active link:
+  115 samples at ATT_MTU 247; 8 ms / 96 samples recommended at 12 kHz);
+  `AUDIO_START` format checks; new outbound priority queue `txq` (SPEC §3.5:
+  control, then CAT, then audio, whole frames only, partial sends resumed);
+  clock sync estimates drift from successive `TIME_SET`s and stays fresh only
+  while the predicted error is within ±20 ms (REQ-TIM-002), replacing the
+  fixed 10-minute window. Golden vectors regenerated.
+
+- Firmware fuzzing (#114, part 1): libFuzzer targets with ASan/UBSan in
+  `firmware/test/fuzz/` for the stream decoder, every payload decoder, the
+  codec helpers and the stored configuration, seeded from `protocol/vectors/`;
+  CI job `Firmware fuzz smoke` (seed replay plus 60 s per target). It found a
+  `cfg_deserialize` bug, now fixed: a blob whose record count overran its data
+  returned -1 but kept the records already applied, so a corrupt blob could
+  leave the max-TX timer off.
+
+- KiCad variant checks (#112): `tools/kicad_ci/check_variant_netlists.py`
+  (39 tests) exports a netlist per design variant and checks fitting (symbol
+  and footprint DNP agree; the new `VariantOnly` field) and that no fitted part
+  bridges `GND` and `GND_ISO` in isolated variants unless it has an
+  `IsolationBarrier` field; runs in the ERC/DRC job. `strip_dnp_paste.py`
+  (26 tests) removes DNP footprints' paste objects from Gerber X2 paste layers,
+  for the hardware release export (#77).
+
+- Third-party notices (#113): `tools/notices/notices.py` builds
+  `THIRD_PARTY_NOTICES` from the new "Release notices" table in
+  `THIRD_PARTY.md` and `LICENSES/`, checked on every PR (`REUSE lint` job) and
+  shipped with `fw-v*` release drafts (inside the firmware zip and as its own
+  asset). Added the Apache-2.0, BSD-3-Clause and CC-BY-SA-4.0 texts, the
+  vendored NimBLE NOTICE and Picolibc COPYING, and the
+  `hardware/lib/third_party/` convention: items adapted from the KiCad
+  libraries keep CC-BY-SA-4.0 instead of the non-commercial hardware default.
+
 - Enclosure, ADR-0010 (proposed): plain OpenSCAD 2021.01 source in
   `hardware/enclosure/` for variants R (PETG) and M (ASA, vehicle flanges),
   driven by one board parameter file (`common/board.scad`, placeholder values

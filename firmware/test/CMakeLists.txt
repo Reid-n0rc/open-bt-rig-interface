@@ -16,6 +16,12 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 option(FW_TEST_SANITIZE "Build the host tests with ASan and UBSan" ON)
 option(FW_TEST_COVERAGE "Instrument firmware/app with gcov; adds the `coverage` target" OFF)
+option(FW_FUZZ "Also build the libFuzzer targets in fuzz/ (needs Clang; see README)" OFF)
+
+if(FW_FUZZ AND (FW_TEST_COVERAGE OR NOT FW_TEST_SANITIZE))
+    message(FATAL_ERROR "FW_FUZZ needs the sanitizers: use it without FW_TEST_COVERAGE "
+                        "and with FW_TEST_SANITIZE (the default)")
+endif()
 
 # The coverage build has no sanitizers: their checks add branches of their own.
 if(FW_TEST_SANITIZE AND NOT FW_TEST_COVERAGE AND NOT MSVC)
@@ -89,9 +95,17 @@ fw_test(test_ptt)
 fw_test(test_cfg)
 fw_test(test_app fake_security.c fake_audio.c)
 fw_test(test_modules)
+fw_test(test_audio)
+fw_test(test_txq)
+fw_test(test_clock_sync)
 
 add_test(NAME test_fw_version
          COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_LIST_DIR}/test_fw_version.cmake)
+
+# Fuzz targets for the protocol and config parsers (#114), only on request.
+if(FW_FUZZ)
+    add_subdirectory(fuzz)
+endif()
 
 # Coverage gate (#90): every line and every branch of firmware/app is run by
 # the tests. `cmake --build <dir> --target coverage` runs the tests, then
@@ -104,7 +118,8 @@ if(FW_TEST_COVERAGE)
         COMMAND ${GCOVR} --root ${FW_ROOT}/app --object-directory ${CMAKE_BINARY_DIR}
                 --exclude-unreachable-branches --txt-metric branch --txt ${CMAKE_BINARY_DIR}/coverage.txt
                 --print-summary --fail-under-line 100 --fail-under-branch 100
-        DEPENDS test_proto test_ptt test_cfg test_app test_modules
+        DEPENDS test_proto test_ptt test_cfg test_app test_modules test_audio test_txq
+                test_clock_sync
         USES_TERMINAL
         COMMENT "firmware/app coverage (100% lines and branches required)")
 endif()

@@ -13,6 +13,10 @@ and **audio**.
 > **Status:** planning and research. No hardware or firmware yet. See the open
 > issues.
 
+## Agent activity
+
+[Live dashboard](https://reid-n0rc.github.io/open-bt-rig-interface/) · [Markdown board](AGENT-BOARD.md)
+
 ## Host support (target)
 
 See [ADR-0008](docs/decisions/ADR-0008-host-links-esp32-s3.md):
@@ -59,8 +63,8 @@ card and USB-serial chip. See
 ## Contributing
 
 Every change starts from an issue and lands through a PR to `dev`. Read
-[`AGENTS.md`](AGENTS.md) (the rules for humans and AI agents alike) and
-[`CONTRIBUTING.md`](CONTRIBUTING.md). Roles and decision-making, including who
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for rules shared by humans and AI agents.
+AI agents must also follow [`AGENTS.md`](AGENTS.md). Roles and decision-making, including who
 merges and releases, are in [`GOVERNANCE.md`](GOVERNANCE.md). The plan for
 revision A (phases, dependencies, exit criteria and merge gates) is in
 [`docs/roadmap.md`](docs/roadmap.md), and live status is in issue
