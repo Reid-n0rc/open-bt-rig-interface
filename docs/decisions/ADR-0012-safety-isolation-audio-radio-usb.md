@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # ADR-0012: Safety, isolation, audio and radio USB power: switched radio VBUS, one PTT supervisor, no galvanic isolation, direct-coupled audio
 
-- **Status:** proposed (revised 2026-12-18 to the maintainer decisions below; the revision awaits maintainer review)
+- **Status:** accepted (2026-12-23: the maintainer accepted the revision, including every item under "New in this revision", as written)
 - **Date:** 2026-12-18
 - **Issue:** #106 (parent: #116)
 - **Supersedes (in part):** [ADR-0002](ADR-0002-audio-codec.md) and
@@ -43,7 +43,7 @@ revised to match.
 - **`5V_RADIO`:** on USB-C power it is 3.65–4.5 V, not 4.75 V (ADR-0011
   review); the radio USB port is guaranteed on vehicle or radio DC power.
 
-## New in this revision (for maintainer review)
+## New in this revision (accepted 2026-12-23)
 
 Design choices made here that the maintainer has not picked:
 
