@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # ADR-0011: Power front-end revision: variant M transient chain and VS supply, variant R eFuse input, one 2.2 µH buck inductor, USB-C power on both variants, USB power limits
 
-- **Status:** proposed
+- **Status:** accepted (2026-12-23: the maintainer accepted the revision, including every item under "New in this revision", as written)
 - **Date:** 2026-12-18
 - **Issue:** #105 (tracking: #116)
 - **Supersedes in part:** [ADR-0004](ADR-0004-power-automotive.md) and
@@ -40,7 +40,7 @@ decisions ([next section](#new-in-this-revision-for-maintainer-review)).
   BQ24392 detector, including 100 mA on chargers with open data pins
   (items 1 and 5). TPS26600 stock is a watch item.
 
-## New in this revision (for maintainer review)
+## New in this revision (accepted 2026-12-23)
 
 Design choices made here to carry out the decisions above. The maintainer did
 not pick these; each needs a yes or a change before the ADR is accepted.
