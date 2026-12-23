@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
 # SPDX-License-Identifier: MIT
-"""Check each design variant's netlist: fitting and ground isolation.
+"""Check each design variant's netlist: fitting and optional ground isolation.
 
 `kicad-cli sch erc` and `pcb drc` have no --variant option: they check the
 base design, with every footprint of every variant fitted (ADR-0006). This
@@ -18,13 +18,15 @@ netlist once per declared design variant
   - The board must agree: each footprint is DNP in the same variants as its
     symbol, since the position files are exported from the board.
   - The schematic and the board must declare the same variants.
-- Isolation, for each isolated variant (--isolated-variant, default M). No
-  fitted component may have pins on both the device ground (--gnd-net, GND)
-  and the isolated radio-side ground (--iso-net, GND_ISO), unless it is an
-  isolation-barrier part: named by --allow-bridge (refdes or glob, e.g. the
-  Y capacitor) or carrying a non-empty `IsolationBarrier` field
-  (--barrier-field). The two nets must both exist (they are not merged or
-  renamed), and no chain of fitted 0 ohm links may join them.
+- Isolation (optional, for future isolated boards; ADR-0013 withdrew galvanic
+  isolation on Revision A so --isolated-variant defaults to none). For each
+  variant passed via --isolated-variant, no fitted component may have pins on
+  both the device ground (--gnd-net, GND) and the isolated radio-side ground
+  (--iso-net, GND_ISO), unless it is an isolation-barrier part: named by
+  --allow-bridge (refdes or glob, e.g. the Y capacitor) or carrying a non-empty
+  `IsolationBarrier` field (--barrier-field). The two nets must both exist
+  (they are not merged or renamed), and no chain of fitted 0 ohm links may
+  join them.
 
 Checks one project from select_projects.py (--project-json or $PROJECT_JSON),
 or every project under hardware/ when none is given. With no projects, or no
@@ -413,7 +415,8 @@ def summary_markdown(results: list[dict]) -> str:
             if len(r["errors"]) > MAX_LISTED:
                 lines.append(f"- …and {len(r['errors']) - MAX_LISTED} more (see the job log)")
         elif r["rows"]:
-            lines.append("✅ fitting and isolation checks passed")
+            checked_iso = any(iso != "not isolated" for _, _, iso, _ in r["rows"])
+            lines.append("✅ fitting and isolation checks passed" if checked_iso else "✅ fitting checks passed")
         lines.append("")
     return "\n".join(lines)
 
@@ -429,8 +432,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="append a Markdown summary to this file")
     ap.add_argument("--gnd-net", default="GND", help="device-side ground net (default: GND)")
     ap.add_argument("--iso-net", default="GND_ISO", help="isolated radio-side ground net (default: GND_ISO)")
-    ap.add_argument("--isolated-variant", action="append", metavar="VARIANT",
-                    help="variant that must keep the grounds apart; repeatable (default: M)")
+    ap.add_argument("--isolated-variant", action="append", default=[], metavar="VARIANT",
+                    help="variant that must keep the grounds apart; repeatable (default: none)")
     ap.add_argument("--allow-bridge", action="append", default=[], metavar="REF",
                     help="refdes (or glob) of an isolation-barrier part that may connect to both grounds, "
                          "e.g. the Y capacitor; repeatable")
@@ -441,8 +444,6 @@ def main(argv: list[str] | None = None) -> int:
                     help="symbol field listing the only variants a part is fitted in "
                          "(default: VariantOnly; '' to disable)")
     args = ap.parse_args(argv)
-    if args.isolated_variant is None:
-        args.isolated_variant = ["M"]
     root = Path(args.root)
 
     if args.project_json:

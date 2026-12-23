@@ -7,9 +7,15 @@
 # changes, or no boards yet). Rules live in tools/kicad_ci/select_projects.py.
 #
 # ERC and DRC have no --variant option (ADR-0006), so each selected project
-# also gets tools/kicad_ci/check_variant_netlists.py: per-variant fitting and
-# GND / GND_ISO isolation, from `kicad-cli sch export netlist --variant <V>`.
-# It passes when a project declares no design variants.
+# also gets:
+# - tools/kicad_ci/check_variant_netlists.py: per-variant fitting checks from
+#   `kicad-cli sch export netlist --variant <V>` (passes when a project
+#   declares no design variants; optional isolation via --isolated-variant).
+# - tools/kicad_ci/check_critical_locks.py: critical-net lock, layer, keep-out,
+#   stack-up and lock-manifest checks (ADR-0013 Decisions 3 and 5).
+# - tools/kicad_ci/check_pinmap.py: datasheet pin-map checks against symbols,
+#   footprints and netlists (ADR-0013 Decisions 4 and 5). Standalone pin maps
+#   under hardware/lib/pinmaps/ are also validated in the `plan` job.
 
 name: KiCad checks
 
@@ -53,6 +59,9 @@ jobs:
 
       - name: Self-test the KiCad CI scripts
         run: python -m unittest discover -s tools/kicad_ci -p 'test_*.py' -v
+
+      - name: Validate standalone pin maps
+        run: python tools/kicad_ci/check_pinmap.py --pinmaps-only
 
       - name: Resolve the pinned KiCad image (from KICAD_VERSION)
         id: image
@@ -100,12 +109,24 @@ jobs:
           PROJECT_JSON: ${{ toJSON(matrix.project) }}
         run: python3 tools/kicad_ci/run_checks.py --out kicad-reports
 
-      # Runs even when ERC/DRC found violations, so one push shows both results.
-      - name: Check per-variant netlists (fitting, ground isolation)
+      # Runs even when ERC/DRC found violations, so one push shows all results.
+      - name: Check per-variant netlists (fitting)
         if: ${{ !cancelled() }}
         env:
           PROJECT_JSON: ${{ toJSON(matrix.project) }}
         run: python3 tools/kicad_ci/check_variant_netlists.py --out kicad-reports
+
+      - name: Check critical-net locks
+        if: ${{ !cancelled() }}
+        env:
+          PROJECT_JSON: ${{ toJSON(matrix.project) }}
+        run: python3 tools/kicad_ci/check_critical_locks.py --out kicad-reports
+
+      - name: Check symbol and footprint pin maps
+        if: ${{ !cancelled() }}
+        env:
+          PROJECT_JSON: ${{ toJSON(matrix.project) }}
+        run: python3 tools/kicad_ci/check_pinmap.py --out kicad-reports
 
       - name: Upload reports
         if: always()
@@ -136,6 +157,6 @@ jobs:
             exit 0
           fi
           if [ "$CHECK_RESULT" != "success" ]; then
-            echo "::error::ERC/DRC did not pass ($CHECK_RESULT); see the job summaries and report artifacts"; exit 1
+            echo "::error::KiCad checks did not pass ($CHECK_RESULT); see the job summaries and report artifacts"; exit 1
           fi
-          echo "ERC/DRC passed." >> "$GITHUB_STEP_SUMMARY"
+          echo "KiCad checks passed." >> "$GITHUB_STEP_SUMMARY"
