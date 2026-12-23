@@ -23,12 +23,13 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-21T16:31:34Z | status:needs-review |
 | 174 | [fw(security,ci): add CycloneDX SBOM, opt-in production eFuse profile, Wi-Fi guard, and EN 18031-1 gap plan (#64)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/174) | 2026-12-22T13:28:11Z | status:needs-review |
 | 150 | [ci(kicad): add ADR-0013 critical-net lock & pin-map gates, KRT pin, and netlist default](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/150) | 2026-12-22T21:00:15Z | status:needs-review |
-| 154 | [docs(adr): ADR-0011 revised to the maintainer decisions (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/154) | 2026-12-23T14:31:51Z | status:needs-review |
 
 ## Recently Merged
 
 | # | Item | Merged | Labels |
 |---:|---|---|---|
+| 154 | [docs(adr): ADR-0011 revised to the maintainer decisions (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/154) | 2026-12-23T14:32:31Z | — |
+| 153 | [docs(adr): ADR-0012 revised and accepted; ADR-0013 accepted (#106, #107)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/153) | 2026-12-23T14:32:24Z | — |
 | 175 | [ci: keep 20 real PRs in the agent board history](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/175) | 2026-12-22T13:59:22Z | — |
 | 172 | [ci: exclude board refresh PRs from merged history](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/172) | 2026-12-22T13:20:52Z | — |
 | 170 | [ci: render current agent board state](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/170) | 2026-12-22T13:16:01Z | — |
@@ -47,5 +48,3 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 124 | [docs(adr): ADR-0011 power revision for variants M and R, proposed (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/124) | 2026-12-18T18:16:34Z | — |
 | 131 | [ci: add multi-agent orchestration dashboard and runner](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/131) | 2026-12-18T18:00:32Z | — |
 | 121 | [docs(adr): ADR-0014 Rev A regulatory scope, proposed (#108)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/121) | 2026-12-18T17:21:29Z | — |
-| 123 | [fw: libFuzzer harness for protocol/config parsers; fix cfg_deserialize (#114 part 1)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/123) | 2026-12-18T17:04:41Z | — |
-| 118 | [fw(esp-idf): harden BLE security, undroppable control events, and non-blocking radio USB PTT (#109, part 1)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/118) | 2026-12-18T16:54:42Z | — |
