@@ -27,6 +27,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Merged | Labels |
 |---:|---|---|---|
+| 152 | [docs(compliance,reqs): apply accepted ADR-0014 regulatory scope, licensee checklist, and requirement edits](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/152) | 2026-12-23T14:36:15Z | — |
 | 150 | [ci(kicad): add ADR-0013 critical-net lock & pin-map gates, KRT pin, and netlist default](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/150) | 2026-12-23T14:35:23Z | — |
 | 154 | [docs(adr): ADR-0011 revised to the maintainer decisions (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/154) | 2026-12-23T14:32:31Z | — |
 | 153 | [docs(adr): ADR-0012 revised and accepted; ADR-0013 accepted (#106, #107)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/153) | 2026-12-23T14:32:24Z | — |
@@ -46,4 +47,3 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 126 | [tools(dev): add agent-neutral local session watchdog with TDD unit tests (#92)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/126) | 2026-12-18T18:17:22Z | — |
 | 125 | [docs(adr): ADR-0012 PTT safety, isolation, audio and radio USB, proposed (#106)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/125) | 2026-12-18T18:17:18Z | — |
 | 124 | [docs(adr): ADR-0011 power revision for variants M and R, proposed (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/124) | 2026-12-18T18:16:34Z | — |
-| 131 | [ci: add multi-agent orchestration dashboard and runner](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/131) | 2026-12-18T18:00:32Z | — |
