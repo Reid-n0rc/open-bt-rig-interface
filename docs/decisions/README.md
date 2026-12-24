@@ -9,7 +9,7 @@ Architecture Decision Records (ADRs). Copy [`ADR-0000-template.md`](ADR-0000-tem
 
 ## Index
 
-Accepted ADRs: **ADR-0008**, **ADR-0011**, **ADR-0012**, **ADR-0013**, **ADR-0014**, and **ADR-0017**.
+Accepted ADRs: **ADR-0008**, **ADR-0011**, **ADR-0012**, **ADR-0013**, **ADR-0014**, **ADR-0017**, and **ADR-0018**.
 
 | ADR | Title | Status | Supersedes / Superseded by |
 |---|---|---|---|
@@ -26,4 +26,5 @@ Accepted ADRs: **ADR-0008**, **ADR-0011**, **ADR-0012**, **ADR-0013**, **ADR-001
 | ADR-0012 | [Safety, isolation, audio and radio USB power: switched radio VBUS, one PTT supervisor, no galvanic isolation, direct-coupled audio](ADR-0012-safety-isolation-audio-radio-usb.md) | **accepted** (2026-12-23) | Supersedes in part [ADR-0002](ADR-0002-audio-codec.md), [ADR-0003](ADR-0003-radio-interface-circuits.md), [ADR-0004](ADR-0004-power-automotive.md), [ADR-0005](ADR-0005-power-radio-usbc.md), and [ADR-0006](ADR-0006-variants-and-board-strategy.md); restores [ADR-0008](ADR-0008-host-links-esp32-s3.md) radio VBUS switch |
 | ADR-0013 | [4-layer JLC04161H-7628 stack-up, no isolation barrier, and the layout and pin-map QA gates](ADR-0013-pcb-stackup-and-tooling.md) | **accepted** (2026-12-23) | Supersedes in part [ADR-0006](ADR-0006-variants-and-board-strategy.md) (4-layer stack-up, no isolation barrier/fitting, DNP paste stripping, QA gates, per-block libraries) |
 | ADR-0014 | [Revision A regulatory scope: a non-commercial reference design; market obligations sit with whoever places units on a market](ADR-0014-rev-a-regulatory-scope.md) | **accepted** (2026-12-18) | Supersedes in part [ADR-0009](ADR-0009-eu-compliance.md) (§7); superseded in part by [ADR-0017](ADR-0017-update-signing-deferred.md) (§5 update signing and production servicing) |
-| ADR-0017 | [Update signing designed in but not enabled until EU sales; no production-locked units before signed OTA](ADR-0017-update-signing-deferred.md) | **accepted** (2026-12-24) | Supersedes in part [ADR-0014](ADR-0014-rev-a-regulatory-scope.md) (§5) |
+| ADR-0017 | [Update signing designed in but not enabled until EU sales; no production-locked units before signed OTA](ADR-0017-update-signing-deferred.md) | **accepted** (2026-12-24) | Supersedes in part [ADR-0014](ADR-0014-rev-a-regulatory-scope.md) (§5); superseded in part by [ADR-0018](ADR-0018-firmware-update-policy.md) (signing before EU sales) |
+| ADR-0018 | [Firmware update policy: open USB flashing for owner firmware, authorized Bluetooth updates, no signing or locked units for now](ADR-0018-firmware-update-policy.md) | **accepted** (2026-12-24) | Supersedes in part [ADR-0017](ADR-0017-update-signing-deferred.md) and [ADR-0014](ADR-0014-rev-a-regulatory-scope.md) §5 |
