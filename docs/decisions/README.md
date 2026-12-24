@@ -9,7 +9,7 @@ Architecture Decision Records (ADRs). Copy [`ADR-0000-template.md`](ADR-0000-tem
 
 ## Index
 
-Accepted ADRs: **ADR-0008**, **ADR-0011**, **ADR-0012**, **ADR-0013**, and **ADR-0014**.
+Accepted ADRs: **ADR-0008**, **ADR-0011**, **ADR-0012**, **ADR-0013**, **ADR-0014**, and **ADR-0017**.
 
 | ADR | Title | Status | Supersedes / Superseded by |
 |---|---|---|---|
@@ -25,4 +25,5 @@ Accepted ADRs: **ADR-0008**, **ADR-0011**, **ADR-0012**, **ADR-0013**, and **ADR
 | ADR-0011 | [Power front-end revision: variant M transient chain and VS supply, variant R eFuse input, one 2.2 µH buck inductor, USB-C power on both variants, USB power limits](ADR-0011-power-revision.md) | **accepted** (2026-12-23) | Supersedes in part [ADR-0004](ADR-0004-power-automotive.md), [ADR-0005](ADR-0005-power-radio-usbc.md), and [ADR-0006](ADR-0006-variants-and-board-strategy.md) (open question 4, USB-C receptacle) |
 | ADR-0012 | [Safety, isolation, audio and radio USB power: switched radio VBUS, one PTT supervisor, no galvanic isolation, direct-coupled audio](ADR-0012-safety-isolation-audio-radio-usb.md) | **accepted** (2026-12-23) | Supersedes in part [ADR-0002](ADR-0002-audio-codec.md), [ADR-0003](ADR-0003-radio-interface-circuits.md), [ADR-0004](ADR-0004-power-automotive.md), [ADR-0005](ADR-0005-power-radio-usbc.md), and [ADR-0006](ADR-0006-variants-and-board-strategy.md); restores [ADR-0008](ADR-0008-host-links-esp32-s3.md) radio VBUS switch |
 | ADR-0013 | [4-layer JLC04161H-7628 stack-up, no isolation barrier, and the layout and pin-map QA gates](ADR-0013-pcb-stackup-and-tooling.md) | **accepted** (2026-12-23) | Supersedes in part [ADR-0006](ADR-0006-variants-and-board-strategy.md) (4-layer stack-up, no isolation barrier/fitting, DNP paste stripping, QA gates, per-block libraries) |
-| ADR-0014 | [Revision A regulatory scope: a non-commercial reference design; market obligations sit with whoever places units on a market](ADR-0014-rev-a-regulatory-scope.md) | **accepted** (2026-12-18) | Supersedes in part [ADR-0009](ADR-0009-eu-compliance.md) (§7) |
+| ADR-0014 | [Revision A regulatory scope: a non-commercial reference design; market obligations sit with whoever places units on a market](ADR-0014-rev-a-regulatory-scope.md) | **accepted** (2026-12-18) | Supersedes in part [ADR-0009](ADR-0009-eu-compliance.md) (§7); superseded in part by [ADR-0017](ADR-0017-update-signing-deferred.md) (§5 update signing and production servicing) |
+| ADR-0017 | [Update signing designed in but not enabled until EU sales; no production-locked units before signed OTA](ADR-0017-update-signing-deferred.md) | **accepted** (2026-12-24) | Supersedes in part [ADR-0014](ADR-0014-rev-a-regulatory-scope.md) (§5) |
