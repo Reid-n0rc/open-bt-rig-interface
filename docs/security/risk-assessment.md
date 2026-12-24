@@ -86,6 +86,14 @@ to a network", including USB and Bluetooth adapters
 ([2025/2392](../references/index.md#eu-cra-2025-2392)). This device doesn't
 connect the host to a network: its USB network interface reaches only the
 device itself. Art. 7(1) applies the category by **core** functionality.
+
+Maintainer position (2026-12-24): the device is not a network adapter. It
+doesn't connect a host to the internet or to any IP network; it provides PTT,
+CAT and a sound card for a radio. The optional USB network interface is a
+point-to-point link between the host and the device itself, used only to carry
+the control protocol (for hosts such as iPadOS that have no other wired
+control path). It routes no traffic to other networks, and a build option can
+remove it (REQ-HOST-013).
 **Manufacturer:** confirm this classification before placing units on the
 market. If it were class I, Module A would be allowed only with harmonised
 standards applied in full (Art. 32(2)).
