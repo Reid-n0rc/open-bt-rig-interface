@@ -163,6 +163,19 @@ static void apply_outputs(ptt_t *p, bool force)
     }
 }
 
+/* Latches every asserted mapped or pass-through line into lockout_lines so
+ * session restart, port close, or remapping to IGNORE cannot clear lockout. */
+static void latch_lockout_lines(ptt_t *p)
+{
+    for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
+        for (int j = 0; j < 2; j++) {
+            if (action(p, i, j) != PTT_ACT_IGNORE && (p->port[i].host_lines & line_bit[j])) {
+                p->port[i].lockout_lines = (uint8_t)(p->port[i].lockout_lines | line_bit[j]);
+            }
+        }
+    }
+}
+
 /* Every host request that could key is released (SPEC §8.5 lockout). */
 static bool all_requests_released(const ptt_t *p)
 {
@@ -294,6 +307,10 @@ bool ptt_set(ptt_t *p, bool state, uint64_t now_ms, ptt_status_t *st)
     } else {
         p->set_requested = false;
         p->set_active = false;
+        /* Explicit host off clears lockout latched on idle/closed/unplugged ports. */
+        for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
+            p->port[i].lockout_lines = (uint8_t)(p->port[i].lockout_lines & p->port[i].host_lines);
+        }
     }
     update(p, now_ms, REASON_AUTO, info);
     p->suppress_notify = false;
@@ -386,9 +403,11 @@ void ptt_lines(ptt_t *p, uint8_t port, uint8_t lines, uint8_t origin, uint64_t n
 
 static void reset_port(ptt_t *p, int idx, uint8_t origin)
 {
+    if (p->locked_out) {
+        latch_lockout_lines(p);
+    }
     p->port[idx].host_lines = 0;
     p->port[idx].origin = origin;
-    p->port[idx].lockout_lines = 0;
     p->port[idx].pass_dropped = false;
     block_port(p, idx);
 }
@@ -449,12 +468,17 @@ void ptt_tone_done(ptt_t *p, uint64_t now_ms)
            PTT_R_NONE);
 }
 
-/* Releases every source and blocks every line. Native line levels are kept:
- * they are the USB host's real state, and a BLOCKED line must be seen
- * deasserted before it can key again. */
+/* Releases every active output and blocks every line. Native line levels are
+ * kept: they are the USB host's real state, and a BLOCKED line must be seen
+ * deasserted before it can key again. A MAX_TX lockout (and its latched
+ * requests) survives session end so restarting a session cannot bypass it. */
 static void release_all(ptt_t *p)
 {
-    p->set_requested = false;
+    if (p->locked_out) {
+        latch_lockout_lines(p);
+    } else {
+        p->set_requested = false;
+    }
     p->set_active = false;
     p->tone_requested = false;
     p->tone_active = false;
@@ -462,11 +486,9 @@ static void release_all(ptt_t *p)
         if (p->port[i].origin == PTT_ORIGIN_PROTOCOL) {
             p->port[i].host_lines = 0; /* §8.7: every port closes */
         }
-        p->port[i].lockout_lines = 0;
         p->port[i].pass_dropped = false;
         block_port(p, i);
     }
-    p->locked_out = false;
 }
 
 void ptt_all_off(ptt_t *p, uint8_t reason, uint64_t now_ms)
@@ -510,14 +532,7 @@ void ptt_configure(ptt_t *p, const ptt_config_t *cfg, uint64_t now_ms)
     }
     if (p->locked_out) {
         /* Keep asserted mapped lines in the lockout even if remapped to IGNORE. */
-        for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
-            for (int j = 0; j < 2; j++) {
-                if (action(p, i, j) != PTT_ACT_IGNORE &&
-                    (p->port[i].host_lines & line_bit[j])) {
-                    p->port[i].lockout_lines = (uint8_t)(p->port[i].lockout_lines | line_bit[j]);
-                }
-            }
-        }
+        latch_lockout_lines(p);
     }
     p->cfg = next;
     for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
@@ -542,6 +557,7 @@ void ptt_tick(ptt_t *p, uint64_t now_ms)
         p->set_active = false;
         p->tone_active = false;
         p->tone_requested = false; /* the device cancels its own sequence */
+        latch_lockout_lines(p);
         for (int i = 0; i < (int)PTT_NUM_PORTS; i++) {
             block_port(p, i);
             if (pass_out(p, i)) {

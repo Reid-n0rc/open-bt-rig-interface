@@ -1998,6 +1998,401 @@ static void test_max_tx_lockout_clears_after_wired_port_lock(void)
     TEST_ASSERT_FALSE(fake.closure);
 }
 
+static void test_max_tx_lockout_survives_repeated_hello_and_blocks_ptt_set(void)
+{
+    open_session();
+    config_set(0, PROTO_KEY_MAX_TX_S, 0, 1, fill_max_tx_10);
+    receive(GATT);
+    TEST_ASSERT_NOT_NULL(find(PROTO_CONFIG));
+
+    send_ptt(1, 2);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+
+    for (int i = 0; i < 10; i++) {
+        simple(PROTO_KEEPALIVE, 0);
+        advance_ms(1000);
+    }
+    TEST_ASSERT_FALSE(fake.closure);
+    receive(GATT);
+    const proto_msg_t *ps = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(ps);
+    TEST_ASSERT_EQUAL_UINT8(0, ps->u.ptt_status.state);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MAX_TX, ps->u.ptt_status.reason);
+
+    /* Repeated HELLO on the same authorized GATT transport restarts the session
+     * but must NOT clear the MAX_TX lockout. */
+    hello(GATT, PROTO_VERSION_MINOR);
+    receive(GATT);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+
+    send_ptt(1, 3);
+    receive(GATT);
+    ps = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(ps);
+    TEST_ASSERT_EQUAL_UINT8(0, ps->u.ptt_status.state);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, ps->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    /* Explicit PTT_SET(0) clears the lockout; subsequent PTT_SET(1) keys. */
+    send_ptt(0, 4);
+    receive(GATT);
+    TEST_ASSERT_FALSE(fake.closure);
+    send_ptt(1, 5);
+    receive(GATT);
+    ps = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(ps);
+    TEST_ASSERT_EQUAL_UINT8(1, ps->u.ptt_status.state);
+    TEST_ASSERT_TRUE(fake.closure);
+}
+
+static void test_max_tx_from_modem_lines_survives_hello_until_deassert(void)
+{
+    /* Path A: MAX_TX from MODEM_LINES -> HELLO -> reopen + assert stays locked
+     * out -> deassert clears lockout -> PTT_SET(1) keys. */
+    open_session();
+    config_set(0, PROTO_KEY_MAX_TX_S, 0, 1, fill_max_tx_10);
+    receive(GATT);
+    serial_open(0, 1, 2);
+    receive(GATT);
+    modem_lines(0, 0);
+    modem_lines(0, PTT_LINE_RTS);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+
+    for (int i = 0; i < 10; i++) {
+        simple(PROTO_KEEPALIVE, 0);
+        advance_ms(1000);
+    }
+    TEST_ASSERT_FALSE(fake.closure);
+    receive(GATT);
+    const proto_msg_t *ps = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(ps);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MAX_TX, ps->u.ptt_status.reason);
+
+    /* Repeated HELLO closes port 0, but MAX_TX lockout must survive. */
+    hello(GATT, PROTO_VERSION_MINOR);
+    receive(GATT);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+
+    send_ptt(1, 3);
+    receive(GATT);
+    ps = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(ps);
+    TEST_ASSERT_EQUAL_UINT8(0, ps->u.ptt_status.state);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, ps->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    /* Reopening port 0 and asserting RTS keeps lockout active; PTT_SET(0)
+     * releases the refused PTT_SET request but cannot clear active RTS lockout. */
+    serial_open(0, 1, 4);
+    receive(GATT);
+    modem_lines(0, PTT_LINE_RTS);
+    receive(GATT);
+    ps = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(ps);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, ps->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    send_ptt(0, 5);
+    receive(GATT);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+
+    /* Deasserting RTS clears the lockout and allows PTT_SET(1) to key. */
+    modem_lines(0, 0);
+    receive(GATT);
+    TEST_ASSERT_FALSE(app.ptt.locked_out);
+
+    send_ptt(1, 6);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+    send_ptt(0, 7);
+    receive(GATT);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    /* Path B: MAX_TX from MODEM_LINES -> HELLO -> explicit PTT_SET(0) clears
+     * closed-port lockout -> PTT_SET(1) keys. */
+    modem_lines(0, PTT_LINE_RTS);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+    for (int i = 0; i < 10; i++) {
+        simple(PROTO_KEEPALIVE, 0);
+        advance_ms(1000);
+    }
+    TEST_ASSERT_FALSE(fake.closure);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MAX_TX, find(PROTO_PTT_STATUS)->u.ptt_status.reason);
+
+    hello(GATT, PROTO_VERSION_MINOR);
+    receive(GATT);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+
+    send_ptt(1, 8);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, find(PROTO_PTT_STATUS)->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    send_ptt(0, 9);
+    receive(GATT);
+    TEST_ASSERT_FALSE(app.ptt.locked_out);
+
+    send_ptt(1, 10);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+}
+
+static void test_native_max_tx_host_link_change_to_ble_recovers_on_ptt_set_zero(void)
+{
+    fake_reset();
+    app_init(&app, &board, HAL_LINK_WIRED, PTT_R_BOOT, now_us);
+    wired_session(HAL_TRANSPORT_CONTROL);
+    wired_config_set(HAL_TRANSPORT_CONTROL, PROTO_KEY_MAX_TX_S, 1, fill_max_tx_10);
+
+    /* Native control port (0x0F) hits MAX_TX lockout. */
+    app_native_lines(&app, PTT_PORT_CONTROL, 0, now_us);
+    app_native_lines(&app, PTT_PORT_CONTROL, PTT_LINE_RTS, now_us);
+    TEST_ASSERT_TRUE(fake.closure);
+    for (int i = 0; i < 10; i++) {
+        advance_ms(1000);
+    }
+    TEST_ASSERT_FALSE(fake.closure);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+    receive(HAL_TRANSPORT_CONTROL);
+
+    /* Switching out of wired mode to Bluetooth without app_usb_reset() must
+     * preserve the lockout on PTT_SET(1), then recover cleanly on PTT_SET(0). */
+    app_host_link_changed(&app, HAL_LINK_BLUETOOTH, now_us);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+
+    open_session();
+    send_ptt(1, 2);
+    receive(GATT);
+    const proto_msg_t *ps = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(ps);
+    TEST_ASSERT_EQUAL_UINT8(0, ps->u.ptt_status.state);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, ps->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    send_ptt(0, 3);
+    receive(GATT);
+    TEST_ASSERT_FALSE(app.ptt.locked_out);
+
+    send_ptt(1, 4);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+}
+
+static void test_wired_profile_change_preserves_native_max_tx_lockout(void)
+{
+    wired_session(HAL_TRANSPORT_CONTROL);
+    wired_config_set(HAL_TRANSPORT_CONTROL, PROTO_KEY_MAX_TX_S, 1, fill_max_tx_10);
+
+    /* Native port 0 hits MAX_TX lockout in serial profile (1). */
+    app_native_lines(&app, 0, 0, now_us);
+    app_native_lines(&app, 0, PTT_LINE_RTS, now_us);
+    TEST_ASSERT_TRUE(fake.closure);
+    for (int i = 0; i < 10; i++) {
+        advance_ms(1000);
+    }
+    TEST_ASSERT_FALSE(fake.closure);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+    receive(HAL_TRANSPORT_CONTROL);
+
+    /* Switching WIRED_PROFILE 1 -> 0 must NOT bypass the MAX_TX lockout. */
+    wired_config_set(HAL_TRANSPORT_CONTROL, PROTO_KEY_WIRED_PROFILE, 2, fill_wired_profile_0);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+
+    proto_msg_t k = {.type = PROTO_PTT_SET, .token = 3};
+    k.u.ptt_set.state = 1;
+    send_msg(HAL_TRANSPORT_CONTROL, &k);
+    receive(HAL_TRANSPORT_CONTROL);
+    const proto_msg_t *ps = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(ps);
+    TEST_ASSERT_EQUAL_UINT8(0, ps->u.ptt_status.state);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, ps->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    /* Explicit PTT_SET(0) clears the closed-port lockout; PTT_SET(1) keys. */
+    k.u.ptt_set.state = 0;
+    k.token = 4;
+    send_msg(HAL_TRANSPORT_CONTROL, &k);
+    receive(HAL_TRANSPORT_CONTROL);
+    TEST_ASSERT_FALSE(app.ptt.locked_out);
+
+    k.u.ptt_set.state = 1;
+    k.token = 5;
+    send_msg(HAL_TRANSPORT_CONTROL, &k);
+    receive(HAL_TRANSPORT_CONTROL);
+    TEST_ASSERT_TRUE(fake.closure);
+}
+
+static void test_line_asserted_during_lockout_survives_hello(void)
+{
+    open_session();
+    config_set(0, PROTO_KEY_MAX_TX_S, 0, 1, fill_max_tx_10);
+    receive(GATT);
+    serial_open(0, 1, 2);
+    receive(GATT);
+
+    send_ptt(1, 3);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+    for (int i = 0; i < 10; i++) {
+        simple(PROTO_KEEPALIVE, 0);
+        advance_ms(1000);
+    }
+    TEST_ASSERT_FALSE(fake.closure);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+    receive(GATT);
+
+    /* Assert MODEM_LINES(0, RTS) during lockout, then clear PTT_SET. */
+    modem_lines(0, PTT_LINE_RTS);
+    send_ptt(0, 4);
+    receive(GATT);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+
+    /* Repeated HELLO must preserve lockout from the line asserted during lockout. */
+    hello(GATT, PROTO_VERSION_MINOR);
+    receive(GATT);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+
+    send_ptt(1, 5);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, find(PROTO_PTT_STATUS)->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    send_ptt(0, 6);
+    receive(GATT);
+    TEST_ASSERT_FALSE(app.ptt.locked_out);
+
+    send_ptt(1, 7);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+}
+
+static void test_passthrough_max_tx_survives_hello_until_deassert_or_ptt_off(void)
+{
+    use_usb_board();
+    open_session();
+    app_radio_usb_attached(&app, 3, &cp2105, now_us);
+    receive(GATT);
+    config_set(0, PROTO_KEY_MAX_TX_S, 0, 1, fill_max_tx_10);
+    receive(GATT);
+
+    /* Path A: pass-through on radio port 1 hits MAX_TX -> HELLO -> reopen + RTS
+     * stays locked out -> MODEM_LINES(1, 0) clears lockout. */
+    serial_open(1, 1, 2);
+    receive(GATT);
+    modem_lines(1, PTT_LINE_RTS);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_RTS, fake.radio_lines[1]);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    for (int i = 0; i < 10; i++) {
+        simple(PROTO_KEEPALIVE, 0);
+        advance_ms(1000);
+    }
+    TEST_ASSERT_EQUAL_UINT8(0, fake.radio_lines[1]);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_MAX_TX, find(PROTO_PTT_STATUS)->u.ptt_status.reason);
+
+    hello(GATT, PROTO_VERSION_MINOR);
+    receive(GATT);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+
+    send_ptt(1, 3);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, find(PROTO_PTT_STATUS)->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    serial_open(1, 1, 4);
+    receive(GATT);
+    modem_lines(1, PTT_LINE_RTS);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, find(PROTO_PTT_STATUS)->u.ptt_status.reason);
+    TEST_ASSERT_EQUAL_UINT8(0, fake.radio_lines[1]);
+
+    send_ptt(0, 5);
+    receive(GATT);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+
+    modem_lines(1, 0);
+    receive(GATT);
+    TEST_ASSERT_FALSE(app.ptt.locked_out);
+
+    /* Path B: pass-through MAX_TX -> HELLO -> explicit PTT_SET(0) clears
+     * closed-port lockout -> PTT_SET(1) keys. */
+    modem_lines(1, PTT_LINE_RTS);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_LINE_RTS, fake.radio_lines[1]);
+    for (int i = 0; i < 10; i++) {
+        simple(PROTO_KEEPALIVE, 0);
+        advance_ms(1000);
+    }
+    TEST_ASSERT_EQUAL_UINT8(0, fake.radio_lines[1]);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+    receive(GATT);
+
+    hello(GATT, PROTO_VERSION_MINOR);
+    receive(GATT);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+
+    send_ptt(1, 6);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, find(PROTO_PTT_STATUS)->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    send_ptt(0, 7);
+    receive(GATT);
+    TEST_ASSERT_FALSE(app.ptt.locked_out);
+
+    send_ptt(1, 8);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+}
+
+static void test_max_tx_lockout_survives_factory_reset(void)
+{
+    open_session();
+    config_set(0, PROTO_KEY_MAX_TX_S, 0, 1, fill_max_tx_10);
+    receive(GATT);
+
+    send_ptt(1, 2);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+    for (int i = 0; i < 10; i++) {
+        simple(PROTO_KEEPALIVE, 0);
+        advance_ms(1000);
+    }
+    TEST_ASSERT_FALSE(fake.closure);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+    receive(GATT);
+
+    fake_sec.factory_reset_result = PROTO_OK;
+    proto_msg_t f = {.type = PROTO_FACTORY_RESET, .token = 3};
+    f.u.factory_reset.confirm = PROTO_FACTORY_RESET_CONFIRM;
+    send_msg(GATT, &f);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PROTO_OK, result()->code);
+    TEST_ASSERT_TRUE(app.ptt.locked_out);
+
+    open_session();
+    send_ptt(1, 4);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, find(PROTO_PTT_STATUS)->u.ptt_status.reason);
+    TEST_ASSERT_FALSE(fake.closure);
+
+    send_ptt(0, 5);
+    receive(GATT);
+    TEST_ASSERT_FALSE(app.ptt.locked_out);
+
+    send_ptt(1, 6);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -2066,5 +2461,12 @@ int main(void)
     RUN_TEST(test_factory_reset_reports_persist_failure_and_still_tears_down);
     RUN_TEST(test_native_lines_require_serial_profile_and_unlocked_port);
     RUN_TEST(test_max_tx_lockout_clears_after_wired_port_lock);
+    RUN_TEST(test_max_tx_lockout_survives_repeated_hello_and_blocks_ptt_set);
+    RUN_TEST(test_max_tx_from_modem_lines_survives_hello_until_deassert);
+    RUN_TEST(test_native_max_tx_host_link_change_to_ble_recovers_on_ptt_set_zero);
+    RUN_TEST(test_wired_profile_change_preserves_native_max_tx_lockout);
+    RUN_TEST(test_line_asserted_during_lockout_survives_hello);
+    RUN_TEST(test_passthrough_max_tx_survives_hello_until_deassert_or_ptt_off);
+    RUN_TEST(test_max_tx_lockout_survives_factory_reset);
     return UNITY_END();
 }

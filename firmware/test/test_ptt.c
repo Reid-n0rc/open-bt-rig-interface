@@ -905,16 +905,143 @@ static void test_session_end_turns_everything_off(void)
     }
 }
 
-static void test_session_end_clears_lockout(void)
+static void test_session_end_preserves_max_tx_lockout(void)
 {
+    ptt_status_t st;
+
+    /* 1. MAX_TX from PTT_SET(1): session end preserves lockout until explicit PTT_SET(0). */
     cfg.max_tx_s = 10;
     start();
     TEST_ASSERT_TRUE(key());
     run_with_keepalive(now + 10000);
     TEST_ASSERT_TRUE(p.locked_out);
     ptt_all_off(&p, PTT_R_LINK_LOST, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    TEST_ASSERT_TRUE(ptt_set(&p, true, now, &st));
+    TEST_ASSERT_EQUAL_UINT8(0, st.state);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, st.reason);
+    TEST_ASSERT_FALSE(out.closure);
+    (void)ptt_set(&p, false, now, &st);
     TEST_ASSERT_FALSE(p.locked_out);
     TEST_ASSERT_TRUE(key());
+    TEST_ASSERT_TRUE(out.closure);
+
+    /* 2. MAX_TX from protocol MODEM_LINES: session end + port close preserves lockout. */
+    cfg.max_tx_s = 10;
+    start();
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    run_with_keepalive(now + 10000);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_all_off(&p, PTT_R_LINK_LOST, now);
+    ptt_port_closed(&p, 0, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    TEST_ASSERT_TRUE(ptt_set(&p, true, now, &st));
+    TEST_ASSERT_EQUAL_UINT8(0, st.state);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, st.reason);
+    TEST_ASSERT_FALSE(out.closure);
+    ptt_port_opened(&p, 0, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, last()->reason);
+    /* PTT_SET(0) releases the refused PTT_SET request, but port 0 RTS is still asserted. */
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_TRUE(p.locked_out);
+    /* Deasserting port 0 RTS clears the lockout. */
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_FALSE(p.locked_out);
+    TEST_ASSERT_TRUE(key());
+    TEST_ASSERT_TRUE(out.closure);
+
+    /* Closed protocol port lockout can also be cleared via explicit PTT_SET(0). */
+    cfg.max_tx_s = 10;
+    start();
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    run_with_keepalive(now + 10000);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_all_off(&p, PTT_R_LINK_LOST, now);
+    ptt_port_closed(&p, 0, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_FALSE(p.locked_out);
+    TEST_ASSERT_TRUE(key());
+    TEST_ASSERT_TRUE(out.closure);
+
+    /* 3. MAX_TX from native wired RTS: PTT_SET(0) cannot clear while native RTS is high. */
+    cfg.max_tx_s = 10;
+    start();
+    ptt_lines(&p, PTT_PORT_CONTROL, 0, PTT_ORIGIN_NATIVE, now);
+    ptt_lines(&p, PTT_PORT_CONTROL, PTT_LINE_RTS, PTT_ORIGIN_NATIVE, now);
+    run_until(now + 10000, 50);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_all_off(&p, PTT_R_LINK_LOST, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_lines(&p, PTT_PORT_CONTROL, 0, PTT_ORIGIN_NATIVE, now);
+    TEST_ASSERT_FALSE(p.locked_out);
+    TEST_ASSERT_TRUE(key());
+    TEST_ASSERT_TRUE(out.closure);
+
+    /* 4. MAX_TX from native wired RTS -> USB unplug (ptt_native_reset): PTT_SET(1)
+     * stays locked out, and explicit PTT_SET(0) (e.g. over Bluetooth) clears it. */
+    cfg.max_tx_s = 10;
+    start();
+    ptt_lines(&p, PTT_PORT_CONTROL, 0, PTT_ORIGIN_NATIVE, now);
+    ptt_lines(&p, PTT_PORT_CONTROL, PTT_LINE_RTS, PTT_ORIGIN_NATIVE, now);
+    run_until(now + 10000, 50);
+    TEST_ASSERT_FALSE(out.closure);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_native_reset(&p, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    TEST_ASSERT_TRUE(ptt_set(&p, true, now, &st));
+    TEST_ASSERT_EQUAL_UINT8(0, st.state);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, st.reason);
+    TEST_ASSERT_FALSE(out.closure);
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_FALSE(p.locked_out);
+    TEST_ASSERT_TRUE(key());
+    TEST_ASSERT_TRUE(out.closure);
+
+    /* 5. Line asserted DURING lockout (from PTT_SET MAX_TX) must stay latched
+     * across both ptt_port_closed() and ptt_all_off() until explicit PTT_SET(0). */
+    cfg.max_tx_s = 10;
+    start();
+    TEST_ASSERT_TRUE(key());
+    run_with_keepalive(now + 10000);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_port_closed(&p, 0, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    TEST_ASSERT_TRUE(ptt_set(&p, true, now, &st));
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, st.reason);
+    TEST_ASSERT_FALSE(out.closure);
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_FALSE(p.locked_out);
+
+    /* Same via ptt_all_off() (session restart). */
+    cfg.max_tx_s = 10;
+    start();
+    TEST_ASSERT_TRUE(key());
+    run_with_keepalive(now + 10000);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_all_off(&p, PTT_R_LINK_LOST, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    TEST_ASSERT_TRUE(ptt_set(&p, true, now, &st));
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, st.reason);
+    TEST_ASSERT_FALSE(out.closure);
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_FALSE(p.locked_out);
+    TEST_ASSERT_TRUE(key());
+    TEST_ASSERT_TRUE(out.closure);
 }
 
 static void test_mode_change_and_fault(void)
@@ -1116,7 +1243,8 @@ static void test_line_map_to_ignore_does_not_bypass_max_tx_lockout(void)
     TEST_ASSERT_TRUE(key());
     TEST_ASSERT_TRUE(out.closure);
 
-    /* Same for a pass-through line remapped to IGNORE during lockout, cleared by port close. */
+    /* Same for a pass-through line remapped to IGNORE during lockout: closing
+     * the port preserves lockout until explicit PTT_SET(0) off handshake. */
     cfg.max_tx_s = 10;
     start();
     ptt_lines(&p, 1, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
@@ -1127,7 +1255,13 @@ static void test_line_map_to_ignore_does_not_bypass_max_tx_lockout(void)
     ptt_configure(&p, &next, now);
     TEST_ASSERT_TRUE(p.locked_out);
     ptt_port_closed(&p, 1, now);
+    TEST_ASSERT_TRUE(p.locked_out);
+    TEST_ASSERT_TRUE(ptt_set(&p, true, now, &st));
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, st.reason);
+    (void)ptt_set(&p, false, now, &st);
     TEST_ASSERT_FALSE(p.locked_out);
+    TEST_ASSERT_TRUE(key());
+    TEST_ASSERT_TRUE(out.closure);
 }
 
 /* --- Tone sequence source (§11) --- */
@@ -1199,6 +1333,12 @@ static void test_blocked_line_rising_in_lockout_reports_locked_out(void)
     ptt_lines(&p, 0, PTT_LINE_RTS, PTT_ORIGIN_PROTOCOL, now);
     TEST_ASSERT_FALSE(out.closure);
     TEST_ASSERT_EQUAL_UINT8(PTT_R_LOCKED_OUT, last()->reason);
+    /* Releasing PTT_SET still waits for the newly asserted mapped RTS line. */
+    ptt_status_t st;
+    (void)ptt_set(&p, false, now, &st);
+    TEST_ASSERT_TRUE(p.locked_out);
+    ptt_lines(&p, 0, 0, PTT_ORIGIN_PROTOCOL, now);
+    TEST_ASSERT_FALSE(p.locked_out);
 }
 
 /* --- Several sources --- */
@@ -1307,7 +1447,7 @@ int main(void)
     RUN_TEST(test_max_tx_disabled_keeps_other_fail_safes);
     RUN_TEST(test_max_tx_sanitize);
     RUN_TEST(test_session_end_turns_everything_off);
-    RUN_TEST(test_session_end_clears_lockout);
+    RUN_TEST(test_session_end_preserves_max_tx_lockout);
     RUN_TEST(test_mode_change_and_fault);
     RUN_TEST(test_target_change_while_keyed_releases);
     RUN_TEST(test_line_map_change_while_keyed_releases);

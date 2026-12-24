@@ -361,9 +361,10 @@ static void apply_side_effects(app_t *app, uint8_t key)
         hal_ble_tx_power_set(ble_power_step_dbm(app->cfg.ble_tx_power));
     } else if (key == PROTO_KEY_WIRED_PROFILE && app->host_link == HAL_LINK_WIRED &&
                app->cfg.wired_profile != 1) {
-        /* Leaving the serial profile drops any native port 0 keying/lockout
-         * before app_native_lines() stops forwarding port 0. */
-        ptt_lines(&app->ptt, 0, 0, PTT_ORIGIN_NATIVE, ms(app->now_us));
+        /* Leaving the serial profile closes native port 0 (dropping active key
+         * while preserving any MAX_TX lockout) before app_native_lines() stops
+         * forwarding port 0. */
+        ptt_port_closed(&app->ptt, 0, ms(app->now_us));
     }
     /* HOST_MODE, WIRED_PROFILE and USB_NET_SUBNET take effect at the next
      * mode evaluation or enumeration (#44); PAIRING_WINDOW_S the next time
@@ -856,6 +857,10 @@ void app_host_link_changed(app_t *app, uint8_t host_link, uint64_t now_us)
                 radio_usb_remove(app, dev);
             }
         }
+    } else {
+        /* Native USB CDC-ACM ports are gone outside wired mode; drop stale
+         * native host_lines while preserving any MAX_TX lockout. */
+        ptt_native_reset(&app->ptt, ms(now_us));
     }
 }
 

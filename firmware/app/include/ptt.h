@@ -174,9 +174,9 @@ bool ptt_tone(ptt_t *p, bool key, uint64_t now_ms);
 /* Tone sequence finished and released PTT (reason SEQUENCE_DONE). */
 void ptt_tone_done(ptt_t *p, uint64_t now_ms);
 
-/* Everything off, every line BLOCKED, lockout cleared. For session end
- * (PTT_R_LINK_LOST), host-mode change (PTT_R_MODE_CHANGE) and internal faults
- * (PTT_R_FAULT). */
+/* Everything off and every line BLOCKED, while preserving any MAX_TX lockout
+ * until the host releases its requests. For session end (PTT_R_LINK_LOST),
+ * host-mode change (PTT_R_MODE_CHANGE) and internal faults (PTT_R_FAULT). */
 void ptt_all_off(ptt_t *p, uint8_t reason, uint64_t now_ms);
 
 /* New configuration. A change to the targets, a line map, or lengthening or
