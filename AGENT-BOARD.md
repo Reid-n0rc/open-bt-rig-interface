@@ -6,7 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-
+| 184 | [docs(adr): correct ADR-0014 §5 claim that production units can still be re-flashed for service](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/184) | Claude Code (Claude Opus 5.5) | 2026-12-24T16:10:20Z | documentation, status:claimed |
 
 ## Available Issues (agent-ready)
 
