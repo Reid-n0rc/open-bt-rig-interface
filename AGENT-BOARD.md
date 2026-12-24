@@ -19,15 +19,16 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | # | Item | Updated / Opened | Labels |
 |---:|---|---|---|
 | 174 | [fw(security,ci): add CycloneDX SBOM, opt-in production eFuse profile, Wi-Fi guard, and EN 18031-1 gap plan (#64)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/174) | 2026-12-23T14:48:25Z | status:needs-review |
-| 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-23T14:48:47Z | status:needs-review |
 | 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-23T14:49:40Z | status:needs-review |
 | 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-23T14:52:43Z | status:needs-review |
 | 180 | [fix(dev): resolve agent watchdog signal, pgid, git lock, timezone, and parser defects (#177)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/180) | 2026-12-23T14:57:54Z | status:needs-review |
+| 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-24T14:19:49Z | status:needs-review |
 
 ## Recently Merged
 
 | # | Item | Merged | Labels |
 |---:|---|---|---|
+| 182 | [docs: sync constraints, architecture, roadmap, and ADR index with accepted ADR-0011, ADR-0012, and ADR-0013](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/182) | 2026-12-24T14:19:42Z | — |
 | 160 | [ci: resolve KiCad stock libraries; no DRC before layout (#159)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/160) | 2026-12-23T14:45:48Z | — |
 | 152 | [docs(compliance,reqs): apply accepted ADR-0014 regulatory scope, licensee checklist, and requirement edits](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/152) | 2026-12-23T14:36:15Z | — |
 | 150 | [ci(kicad): add ADR-0013 critical-net lock & pin-map gates, KRT pin, and netlist default](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/150) | 2026-12-23T14:35:23Z | — |
@@ -47,4 +48,3 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 133 | [ci: fix agent board renderer context](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/133) | 2026-12-18T18:23:43Z | — |
 | 122 | [docs(adr): ADR-0013 4-layer stack-up, isolation on both variants, layout QA gates, proposed (#107)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/122) | 2026-12-18T18:23:39Z | — |
 | 126 | [tools(dev): add agent-neutral local session watchdog with TDD unit tests (#92)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/126) | 2026-12-18T18:17:22Z | — |
-| 125 | [docs(adr): ADR-0012 PTT safety, isolation, audio and radio USB, proposed (#106)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/125) | 2026-12-18T18:17:18Z | — |
