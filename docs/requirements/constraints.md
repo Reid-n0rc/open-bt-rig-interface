@@ -75,21 +75,29 @@ Consequences:
 
 ### 3.1 Sources
 
-- **The radio's USB port provides no power.** Transceivers such as the FT-891,
-  FT-710, FT-991A and IC-7300 have USB *device* ports (their internal
-  USB-serial and codec chips). **This device never supplies power to a radio
-  through USB**, as fitted by default, in either host mode (maintainer decision, 2026-09-24,
-  [ADR-0003](../decisions/ADR-0003-radio-interface-circuits.md)): the radio port's VBUS pin connects to no device rail,
-  and hardware blocks current from the device (or, in wired mode, the
-  computer) into the radio's VBUS and back. Radios whose USB chip needs VBUS
-  to attach may not enumerate **(verify per radio)**.
+- **The radio's USB port provides no power, and receives switched,
+  current-limited 5 V.** Transceivers such as the FT-891, FT-710, FT-991A and
+  IC-7300 have USB *device* ports (their internal USB-serial and codec chips),
+  many of which sense VBUS to attach. The device supplies **switched,
+  current-limited 5 V** (`5V_RADIO`, from a `TPS7B8250-Q1` linear regulator
+  through a `TPS2553DBVR-1` switch: 110–150 mA limit, latch-off on fault,
+  reverse-blocking, off at power-on, reset and MCU power loss;
+  [ADR-0011](../decisions/ADR-0011-power-revision.md),
+  [ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)) only
+  when the active power source can support it (vehicle or radio DC, a BC 1.2
+  charger, a Type-C 1.5 A / 3.0 A source, or a configured USB host). It never
+  powers a radio transceiver or charges a radio battery. Full 5.0 V is
+  guaranteed on vehicle or radio DC; on USB-C power the linear regulator is in
+  dropout (3.65–4.5 V at the connector, bench-verified per radio in `#115`).
 - **Radio accessory DC (preferred where available).** Some radios provide DC on
   an accessory jack. Documented limits: IC-7300 ACC 1 A, TS-590SG EXT.AT 4 A,
   K3 0.5 A, K3S 1 A, K4 1.5 A, all switched with the radio. The Yaesu "+13V"
   pins have no documented limit **(verify)**. Per-radio table:
   [`radio-interfaces.md`](../research/radio-interfaces.md#can-the-radio-power-the-interface).
-- **USB-C 5 V sink:** phone charger, power bank or computer.
-- **12 V vehicle or station supply:** the automotive variant (3.2).
+- **USB-C 5 V sink (both variants):** phone charger, power bank or computer;
+  Variant M also accepts USB-C power through its own reverse-blocking
+  `TPS26600` eFuse ([ADR-0011](../decisions/ADR-0011-power-revision.md)).
+- **12 V vehicle or station supply:** the automotive variant (§3.2).
 
 ### 3.2 Automotive 12 V input (variant M)
 
@@ -97,7 +105,8 @@ Must survive a harsh automotive environment. Target the 12 V-system levels of
 **ISO 16750-2:2023** and **ISO 7637-2:2011** (level IV), confirmed in
 [`power-automotive.md`](../research/power-automotive.md#1-test-levels) (#10;
 clauses and sources there). The design is in
-[ADR-0004](../decisions/ADR-0004-power-automotive.md):
+[ADR-0004](../decisions/ADR-0004-power-automotive.md) and
+[ADR-0011](../decisions/ADR-0011-power-revision.md):
 
 | Condition | Target |
 |---|---|
@@ -109,14 +118,21 @@ clauses and sources there). The design is in
 | ISO 7637-2 transients | Pulse 1 about −150 V; pulse 2a about +112 V; pulses 3a/3b about −220 V / +150 V |
 | ESD | ±15 kV air (ISO 10605) **(verify)** |
 | Temperature | −40 °C to +85 °C operating |
-| Off-state drain | < 1 mA; auto power-down when the radio or ignition is off |
+| Off-state drain | < 1 mA from the vehicle supply when off; auto power-down when the radio or ignition is off, drawing no operating current from the vehicle supply with the ignition off whether or not a USB source is connected ([ADR-0011](../decisions/ADR-0011-power-revision.md)) |
 
-Design guidance (confirmed in the power-front-end issue):
+Design guidance (confirmed in the power-front-end issues, `#10` and `#105`):
 
-- ideal-diode or reverse-polarity controller;
-- surge stopper and/or TVS for load dump;
-- AEC-Q100 wide-input buck converter;
-- input common-mode choke plus pi filter;
+- 125 V input fuse (`0452002.MRL`), ideal-diode / reverse-polarity controller
+  (`LM74800-Q1` with depletion-FET VS pre-regulator), and high-pulsed-current
+  blocking FETs;
+- load-dump / transient TVS stack (`TPSMB91A` + `SMBJ26CA`) plus a low-ESR
+  hybrid absorber capacitor with an `SMBJ36A` backstop ahead of the choke;
+- reverse-blocking USB-C power stage (`TPS26600` eFuse, 0.56 A limit, soft
+  start) joining the rail between the choke and pi filter so variant M runs
+  from USB-C without drawing from the vehicle battery when ignition is off;
+- AEC-Q100 wide-input buck converter with the unified **2.2 µH** buck inductor
+  (shared with variant R);
+- input common-mode choke plus damped pi filter;
 - **low-EMI conversion** (silent-switcher or spread-spectrum), with the switching
   frequency chosen and filtered so it doesn't land on HF amateur bands;
 - CISPR 25 **Class 3** as the pass level (pre-scan) for conducted and radiated
@@ -126,26 +142,39 @@ Design guidance (confirmed in the power-front-end issue):
 
 ### 3.3 Radio-sourced / USB-C input (variant R)
 
-- 13.8 V accessory input: 11–15 V range, reverse-polarity and TVS protection;
-  must stay within each radio's accessory-pin current limit **(verify)**.
-- USB-C: 5 V sink (USB PD not required).
+- **13.8 V accessory input:** operates up to 15.9 V, protected by a 0.75 A
+  board-level fuse (`0466.750NRHF`), bidirectional `SMBJ18CA` TVS, and
+  `TPS26600` eFuse (0.40 A nominal / ≤ 0.45 A max current limit, 17.5 V
+  overvoltage cut-off, reverse-polarity and reverse-current blocking) into the
+  `TPS2121` power mux; stays within each radio's accessory-pin current limit
+  and shares the unified **2.2 µH** buck inductor with variant M
+  ([ADR-0011](../decisions/ADR-0011-power-revision.md)).
+- **USB-C:** 5 V sink on both variants (USB PD not required; `TPS2121` mux on
+  variant R, `TPS26600` eFuse on variant M, `BQ24392` BC 1.2 charger detector
+  and −40 to +85 °C `USB4105-GF-A` receptacle on both).
 
 ### 3.4 Power budget **(verify)**
 
 | Load | Estimate |
 |---|---|
 | Radio module (ESP32-S3-MINI-1), BLE active | about 0.1 A typical, 0.34 A peak (BLE TX at +20 dBm, datasheet) @ 3.3 V |
-| USB hub (wired mode) | about 50 mA **(verify with the hub chosen)** |
-| Audio codec | about 50 mA |
-| Target total | about 1.5 W typical, 3 W peak |
+| USB hub (wired mode) | about 50–89 mA @ 3.3 V |
+| Audio codec | about 20–50 mA @ 3.3 V |
+| Radio USB VBUS (`5V_RADIO`, when enabled) | about 20 mA typical (VBUS sense), up to 150 mA max @ 5 V (0.75 W max; [ADR-0011](../decisions/ADR-0011-power-revision.md), [ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)) |
+| Target total | about 1.5 W typical, 3 W peak (no isolated-supply load) |
 
-The device supplies no power to the radio: the radio port's VBUS is blocked in
-hardware (ADR-0003, [#9](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/9)).
+The device supplies switched, current-limited 5 V (`110–150 mA`, latch-off on
+fault) to the radio USB-A port only when the active power source can support it
+(§3.1); it never powers a radio transceiver or charges a radio battery.
 
-**USB-C budget:** a USB-C host without USB PD may supply only 500 mA at 5 V
-(USB 2.0 default). In wired mode that must cover the device and the hub (the
-radio's USB port gets no power, §3.1). Use the higher USB-C current advertised on CC (1.5 A or
-3 A) when present, and report an overcurrent to the host rather than browning out.
+**USB-C budget (both variants):** draw at most **100 mA** before USB
+configuration and **2.5 mA** average in USB suspend; draw more than 100 mA only
+from a host that has configured the device (up to 500 mA), a BC 1.2 charger
+(`BQ24392`), or a Type-C source advertising 1.5 A or 3.0 A on CC
+([ADR-0011](../decisions/ADR-0011-power-revision.md)). In wired mode, the
+device, hub and 150 mA radio VBUS limit fit within a 500 mA USB 2.0 host
+budget (≤ 372 mA at 4.4 V). Report input droop or radio VBUS overcurrent faults
+to the host rather than browning out.
 
 ## 4. Regulatory
 
@@ -204,16 +233,32 @@ radio's USB port gets no power, §3.1). Use the higher USB-C current advertised 
 The device operates next to HF transmitters of 100 W or more.
 
 - PTT must **never** assert from RF pickup.
-- Filter audio, CAT and PTT lines (ferrites and RC). Plan grounding to avoid
-  ground loops.
+- Filter audio, CAT and PTT lines (ferrites and RC). The board uses one shared
+  ground across both jacks and USB ports (§6); document the ground loops this
+  allows, use ground-sensed RX audio (§8), and leave wired-USB ground loops to
+  an external USB isolator or Bluetooth mode
+  ([ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)).
 - The device must not raise the receiver's noise floor: no switching harmonics
   or digital noise in the HF bands.
 
 ## 6. Safety and fail-safe
 
-- PTT is **off** at power-on, reset, brownout, Bluetooth disconnect and watchdog timeout.
-- **Hardware default off:** a pull-down, or an opto/MOSFET that must be
-  actively driven, so a hung MCU cannot key the radio.
+- PTT is **off** at power-on, reset, brownout, Bluetooth disconnect and
+  watchdog timeout. At power-on, reset and MCU power loss, radio USB VBUS is
+  also off and the radio USB data lines are disconnected
+  ([ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)).
+- **Layered hardware fail-safe ([ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)):**
+  PTT switches through an optically isolated PhotoMOS relay (`AQY212EHAX`, off
+  unless its LED is actively driven), gated by two switches in series: an AND
+  gate with low-Z `PTT_REQ` drive (≤ 4.7 kΩ pull-down plus RF filter) and a
+  low-side series FET controlled only by a unified **2.93 V** open-drain supply
+  supervisor (`TLV803EA29`, valid down to 0.7 V, ≥ 130 ms recovery delay) on
+  **both variants** (the earlier variant M 7.0 V `TPS3710` inhibit is removed
+  so variant M can key PTT on USB-C power;
+  [ADR-0011](../decisions/ADR-0011-power-revision.md)). No user control
+  connects to an MCU strapping pin, and safety/USB-switch enables avoid
+  strapping and power-up-glitch pins. Footprints for an optional AC-coupled
+  dead-man stage are reserved (DNP in Revision A).
 - The firmware enforces a maximum continuous TX time: user-configurable,
   default 5 minutes, no upper limit, and the user can disable it
   ([ADR-0007](../decisions/ADR-0007-protocol.md), maintainer decision 2026-09-25).
@@ -221,14 +266,23 @@ The device operates next to HF transmitters of 100 W or more.
   few seconds, and PTT is off during and after the reset (hardware default).
   There is no hardware max-TX backstop
   ([ADR-0003](../decisions/ADR-0003-radio-interface-circuits.md)).
-- **Galvanic isolation** of the AUDIO and SERIAL jacks toward the radio:
-  transformer-coupled audio, isolated PTT, and digital isolators on the serial
-  lines. **Required for variant M, and on every variant whenever the USB-C data
-  link is used** (it brings the computer's ground to the device). Optional only
-  for variant R used over Bluetooth and powered from the radio.
-- The **radio USB port** is not isolated by default (like a direct USB cable).
-  A full-speed USB isolator (ADuM4160-class) is a fitting option, recommended for
-  variant M.
+- **No galvanic isolation on either variant
+  ([ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md),
+  [ADR-0013](../decisions/ADR-0013-pcb-stackup-and-tooling.md)):** the AUDIO
+  and SERIAL jack sleeves, the radio USB-A ground and the host USB-C ground
+  share one board ground. Audio transformers, serial digital isolators,
+  isolated jack supplies and the ADuM4160 USB-isolator option are removed
+  (`REQ-ISO-001`, `REQ-ISO-002` and `REQ-ISO-003`'s isolator option are
+  withdrawn). PTT still switches through the optically isolated PhotoMOS relay
+  above. Wired-USB ground loops and RF common-mode currents are left to an
+  external USB isolator (or Bluetooth mode) when needed, and user documentation
+  must state this plainly (`ADR-0012` Decision 10).
+- **Variant M high-voltage spacing
+  ([ADR-0013](../decisions/ADR-0013-pcb-stackup-and-tooling.md) Decision 2):**
+  ≥ 0.8 mm clearance and creepage on every layer for nets exceeding 50 V (pads
+  of unfitted parts included), with **0805** minimum part size (1206 preferred;
+  no 0402 or 0603 between such a net and any other), and ≥ 0.5 mm on the
+  protected input rail (≤ 40 V).
 
 ## 7. Radio interfaces
 
@@ -236,18 +290,32 @@ The device operates next to HF transmitters of 100 W or more.
   bus); 4800–115200 baud. The mode is selected in firmware, and **every mode must
   survive any cable**: RS-232 levels (±15 V) on any SERIAL-jack contact must not
   damage the logic or CI-V paths, and vice versa. Use high-voltage analog
-  switches or signal relays and an RS-232 transceiver whose drivers go
-  high-impedance when disabled. Power-on default: 3.3 V logic.
-- **PTT:** isolated closure to ground on the AUDIO jack. Host RTS/DTR (native in
-  wired mode, protocol messages over Bluetooth) map to this closure, or to the
-  radio's USB-serial chip when the radio has one. The SERIAL jack has no RS-232
-  RTS/DTR contacts ([`radio-connectors.md`](radio-connectors.md)).
+  switches (`MAX14778`) and an RS-232 transceiver (`TRS3221E`) whose drivers go
+  high-impedance when disabled, running on the shared ground and 3.3 V rail
+  with supply π-filters (no serial digital isolators). The ring-2 3.3 V output
+  is protected against ±15 V faults without relying on firmware (Schottky clamp
+  plus 100 mA PTC; [ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)
+  Decisions 6, 12–13). Power-on default: 3.3 V logic.
+- **PTT:** closure to the shared ground (AUDIO-jack sleeve) switched by an
+  optically isolated PhotoMOS relay (`AQY212EHAX`, either polarity; §6,
+  [ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)). Host
+  RTS/DTR (native in wired mode, protocol messages over Bluetooth) map to this
+  closure, or to the radio's USB-serial chip when the radio has one. The SERIAL
+  jack has no RS-232 RTS/DTR contacts
+  ([`radio-connectors.md`](radio-connectors.md)).
 - **USB host:** for radios with their own USB port. The device is the USB host to
   the radio's USB-serial chip (CP210x including dual-port CP2105, FTDI, CH34x,
   CDC-ACM) **and** its built-in USB sound card (USB Audio Class 1.0), including
   through a USB hub inside the radio. Full speed (12 Mbit/s) is enough. It
-  supplies **no VBUS** to the radio (§3.1). In wired mode the same port is routed to the
-  on-board hub so the computer reaches the radio's chips directly (§2).
+  supplies **switched, current-limited 5 V VBUS** (`110–150 mA`,
+  `TPS2553DBVR-1`, latch-off on fault, reverse-blocking; off at power-on, reset
+  and MCU power loss, and enabled only when the power source allows, §3.1,
+  [ADR-0011](../decisions/ADR-0011-power-revision.md),
+  [ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)). Its
+  data lines default to disconnected at power-on, in reset and when unpowered
+  until firmware applies the host-mode and port-lock settings. In wired mode
+  the same port is routed to the on-board hub so the computer reaches the
+  radio's chips directly (§2).
 - **Radio-type coverage, in both host modes:** radios with USB serial + USB
   audio; USB serial + analog audio; RS-232, 3.3 V logic or CI-V serial + analog
   audio.
@@ -258,8 +326,14 @@ The device operates next to HF transmitters of 100 W or more.
 
 ## 8. Audio
 
-- **Two radio audio paths, both on every board:** analog (the internal codec,
-  line level, isolated per §6) and USB (the radio's built-in USB sound card, §7).
+- **Two radio audio paths, both on every board:** analog (the internal
+  `TLV320AIC3104` codec, line level, transformerless, AC-coupled single-ended
+  on the shared ground (not isolated) — `HPLOUT` headphone driver into ≥ 600 Ω
+  (up to 2.0 Vpp full scale / 1.85 Vpp into 600 Ω), plus ground-sensed
+  differential RX at the codec with a PhotoMOS-switched ~19.6 dB attenuator up
+  to 6.8 Vrms;
+  [ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)
+  Decisions 8–9) and USB (the radio's built-in USB sound card, §7).
   The firmware uses USB audio when a radio sound card enumerates, with a manual
   override. In wired mode with a radio USB sound card, the computer uses that
   sound card directly and the device's audio path is idle.
@@ -315,10 +389,17 @@ The device operates next to HF transmitters of 100 W or more.
 
 ## 12. Manufacturing and sourcing
 
-- PCB and passive components follow [`pcb-fabrication.md`](pcb-fabrication.md):
-  JLCPCB standard (low-cost) process, 2 layers preferred and 4 acceptable,
-  0402 resistors by default, MLCC capacitors rated at least 2× the node's
-  nominal DC voltage with DC-bias derating checked.
+- PCB and passive components follow [`pcb-fabrication.md`](pcb-fabrication.md)
+  and [ADR-0013](../decisions/ADR-0013-pcb-stackup-and-tooling.md): JLCPCB
+  standard **4-layer** stack-up (**`JLC04161H-7628`**, 1.6 mm nominal; 1 oz
+  outer copper, 0.5 oz inner copper; L1 parts and critical signals, L2 unbroken
+  `GND` plane cut only by the antenna keep-out, L3 power pours and non-critical
+  signals, L4 non-critical signals and ground flood), **90 Ω ± 10 %** USB
+  differential pairs on L1 over unbroken L2, 0402 resistors by default (0805
+  minimum / 1206 preferred on variant M > 50 V nets per §6), MLCC capacitors
+  rated at least 2× the node's nominal DC voltage with DC-bias derating
+  checked, and DNP solder-paste stripping per variant in release fabrication
+  outputs.
 - At least two distributor sources for each key part (e.g. Digi-Key, Mouser, LCSC), with an
   active lifecycle status.
 - BOM cost target: **TBD by maintainer.**
@@ -327,15 +408,29 @@ The device operates next to HF transmitters of 100 W or more.
 
 - **KiCad ≥ 10.0.6.** The documented version must match the checked-in files
   ([`KICAD_VERSION`](../../KICAD_VERSION)), enforced by CI.
-- **PCB placement and routing** use
-  [`KiCadRoutingTools`](https://github.com/drandyhaas/KiCadRoutingTools) (and/or
-  the KiCad GUI); **schematics and project libraries** are edited directly, via
-  scripts, or in the KiCad GUI. All KiCad changes are verified through
-  `kicad-cli` ERC/DRC (see [`AGENTS.md`](../../AGENTS.md#hardware-kicad)).
+- **PCB placement, routing and QA gates
+  ([ADR-0013](../decisions/ADR-0013-pcb-stackup-and-tooling.md)):** critical
+  nets (`CRIT_*`) are placed and routed by hand in the KiCad GUI and locked
+  before autorouting; [`KiCadRoutingTools`](https://github.com/drandyhaas/KiCadRoutingTools)
+  at the pinned version in
+  [`KICADROUTINGTOOLS_VERSION`](../../KICADROUTINGTOOLS_VERSION) routes only
+  the remaining non-critical nets. **Schematics and project libraries** are
+  edited directly, via scripts, or in the KiCad GUI. All KiCad changes are
+  verified through `kicad-cli` ERC/DRC (see
+  [`CONTRIBUTING.md`](../../CONTRIBUTING.md#hardware-contributions)), the
+  critical-net lock gate
+  ([`check_critical_locks.py`](../../tools/kicad_ci/check_critical_locks.py)),
+  the datasheet pin-map gate
+  ([`check_pinmap.py`](../../tools/kicad_ci/check_pinmap.py), where every
+  non-exempt part's pin map is entered from the datasheet and checked by a
+  second person or different agent), and per-variant DNP netlist checks.
 - **PCB silkscreen:** project name, variant, `${REVISION}`, `${ISSUE_DATE}`,
   "Designed by Reid Crowe, N0RC", and the license mark. The revision is never
   hard-coded.
 - Board variants (R = radio/USB-powered, M = mobile/automotive; others possible)
-  share one core design. [ADR-0006](../decisions/ADR-0006-variants-and-board-strategy.md)
-  (proposed): one board with KiCad 10 design variants `R` and `M`, differing in
-  the power input chain and the isolation fitting.
+  share one core design
+  ([ADR-0006](../decisions/ADR-0006-variants-and-board-strategy.md),
+  [ADR-0013](../decisions/ADR-0013-pcb-stackup-and-tooling.md)): one board with
+  KiCad 10 design variants `R` and `M`, differing only in the power input chain
+  and field overrides (no isolation fitting differences,
+  [ADR-0012](../decisions/ADR-0012-safety-isolation-audio-radio-usb.md)).
