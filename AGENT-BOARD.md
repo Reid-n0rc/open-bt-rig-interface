@@ -6,7 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-
+| 186 | [docs(security): firmware update policy ADR and CRA risk assessment](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/186) | Claude Code (Claude Opus 5.5) | 2026-12-24T16:26:36Z | documentation, status:claimed |
 
 ## Available Issues (agent-ready)
 
