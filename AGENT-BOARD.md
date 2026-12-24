@@ -6,7 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-| 188 | [docs(security): record maintainer position on CRA product classification](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/188) | Claude Code (Claude Opus 5.5) | 2026-12-24T16:42:46Z | documentation, status:claimed |
+| 188 | [docs(security): record maintainer position on CRA product classification](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/188) | Claude Code (Claude Opus 5.5) | 2026-12-24T16:42:57Z | documentation, status:claimed, status:needs-review |
 
 ## Available Issues (agent-ready)
 
