@@ -28,6 +28,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Merged | Labels |
 |---:|---|---|---|
+| 185 | [docs(adr): ADR-0017 update signing designed in but not enabled until EU sales (#184)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/185) | 2026-12-24T16:12:01Z | — |
 | 182 | [docs: sync constraints, architecture, roadmap, and ADR index with accepted ADR-0011, ADR-0012, and ADR-0013](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/182) | 2026-12-24T14:19:42Z | — |
 | 160 | [ci: resolve KiCad stock libraries; no DRC before layout (#159)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/160) | 2026-12-23T14:45:48Z | — |
 | 152 | [docs(compliance,reqs): apply accepted ADR-0014 regulatory scope, licensee checklist, and requirement edits](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/152) | 2026-12-23T14:36:15Z | — |
@@ -47,4 +48,3 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 135 | [docs: clarify explicitly delegated agent merges](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/135) | 2026-12-18T18:23:47Z | — |
 | 133 | [ci: fix agent board renderer context](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/133) | 2026-12-18T18:23:43Z | — |
 | 122 | [docs(adr): ADR-0013 4-layer stack-up, isolation on both variants, layout QA gates, proposed (#107)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/122) | 2026-12-18T18:23:39Z | — |
-| 126 | [tools(dev): add agent-neutral local session watchdog with TDD unit tests (#92)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/126) | 2026-12-18T18:17:22Z | — |
