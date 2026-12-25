@@ -49,6 +49,8 @@ typedef struct {
     unsigned saves;
     int save_result;
     int secure_erase_result;
+    unsigned ble_bond_count;
+    unsigned restarts;
 } fake_hal_t;
 
 extern fake_hal_t fake;

@@ -134,48 +134,9 @@ static void session_end(app_t *app, uint8_t reason)
     app->version_ok = false;
 }
 
-static void handle_hello(app_t *app, uint8_t transport, const proto_msg_t *m)
+static void send_device_info_on(app_t *app, uint8_t transport, uint8_t token)
 {
-    const proto_hello_t *h = &m->u.hello;
-    bool ver_ok;
-    if (PROTO_VERSION_MAJOR == 0) {
-        ver_ok = h->proto_major == 0 && h->proto_minor == PROTO_VERSION_MINOR;
-    } else {
-        ver_ok = h->proto_major == PROTO_VERSION_MAJOR;
-    }
-    /* A Bluetooth host is authorized by its bond (the BLE layer delivers RX
-     * only from bonded, encrypted links); a wired host needs AUTH (§15.2). */
-    bool preauth = transport == HAL_TRANSPORT_GATT || transport == HAL_TRANSPORT_L2CAP;
-
-    /* Protect an active authorized session from takeover by an unauthenticated
-     * transport or an incompatible-version HELLO (§4.2, §15.2). */
-    if (app->active && app->authorized) {
-        if (transport != app->active && !preauth) {
-            send_result_on(app, transport, m->type, m->token, PROTO_ERR_NOT_AUTHORIZED);
-            return;
-        }
-        if (!ver_ok) {
-            send_result_on(app, transport, m->type, m->token, PROTO_ERR_VERSION_MISMATCH);
-            return;
-        }
-    }
-
-    session_end(app, PTT_R_LINK_LOST); /* a new HELLO restarts the session */
-
-    app->active = transport;
-    app->authorized = preauth;
-    app->version_ok = ver_ok;
-    uint16_t mp = h->max_payload;
-    if (mp < PROTO_MIN_PAYLOAD_LIMIT) {
-        mp = PROTO_MIN_PAYLOAD_LIMIT;
-    }
-    if (mp > PROTO_MAX_PAYLOAD) {
-        mp = PROTO_MAX_PAYLOAD;
-    }
-    app->peer_max_payload = mp;
-    app->frame_error_reported = false;
-
-    proto_msg_t r = {.type = PROTO_DEVICE_INFO, .token = m->token};
+    proto_msg_t r = {.type = PROTO_DEVICE_INFO, .token = token};
     proto_device_info_t *d = &r.u.device_info;
     d->proto_major = PROTO_VERSION_MAJOR;
     d->proto_minor = PROTO_VERSION_MINOR;
@@ -190,17 +151,77 @@ static void handle_hello(app_t *app, uint8_t transport, const proto_msg_t *m)
     _Static_assert(sizeof(FW_VERSION_BUILD) - 1u <= PROTO_BUILD_MAX, "DEVICE_INFO.build too long");
     d->build.data = (const uint8_t *)FW_VERSION_BUILD;
     d->build.len = (uint16_t)(sizeof(FW_VERSION_BUILD) - 1u);
-    send(app, &r);
+    send_on(app, transport, &r);
+}
 
+static void flush_status_pending(app_t *app)
+{
     if (app->status_pending) {
         app->status_pending = false;
         send_ptt_status(app, 0, &app->pending);
     }
 }
 
+static uint16_t clamp_max_payload(uint16_t mp)
+{
+    if (mp < PROTO_MIN_PAYLOAD_LIMIT) {
+        return PROTO_MIN_PAYLOAD_LIMIT;
+    }
+    if (mp > PROTO_MAX_PAYLOAD) {
+        return PROTO_MAX_PAYLOAD;
+    }
+    return mp;
+}
+
+static void handle_hello(app_t *app, uint8_t transport, const proto_msg_t *m)
+{
+    const proto_hello_t *h = &m->u.hello;
+    bool ver_ok;
+    if (PROTO_VERSION_MAJOR == 0) {
+        ver_ok = h->proto_major == 0 && h->proto_minor == PROTO_VERSION_MINOR;
+    } else {
+        ver_ok = h->proto_major == PROTO_VERSION_MAJOR;
+    }
+    /* A Bluetooth host is authorized by its bond (the BLE layer delivers RX
+     * only from bonded, encrypted links); a wired host needs AUTH (§15.2). */
+    bool preauth = transport == HAL_TRANSPORT_GATT || transport == HAL_TRANSPORT_L2CAP;
+    uint16_t mp = clamp_max_payload(h->max_payload);
+
+    /* Protect an active authorized session from takeover by an incompatible
+     * version or an unauthenticated wired transport (§4.2, §15.2). Always
+     * answer DEVICE_INFO on HELLO regardless of version (§4.2). */
+    if (app->active && app->authorized) {
+        if (!ver_ok) {
+            if (transport == app->pending_transport) {
+                app->pending_transport = 0;
+            }
+            send_device_info_on(app, transport, m->token);
+            return;
+        }
+        if (transport != app->active && !preauth) {
+            app->pending_transport = transport;
+            app->pending_max_payload = mp;
+            send_device_info_on(app, transport, m->token);
+            return;
+        }
+    }
+
+    app->pending_transport = 0;
+    session_end(app, PTT_R_LINK_LOST); /* a new HELLO restarts the session */
+
+    app->active = transport;
+    app->authorized = preauth;
+    app->version_ok = ver_ok;
+    app->peer_max_payload = mp;
+    app->frame_error_reported = false;
+
+    send_device_info_on(app, transport, m->token);
+    flush_status_pending(app);
+}
+
 /* --- CAPS (SPEC §5) --- */
 
-static void send_caps(app_t *app, uint8_t token)
+static void send_caps_on(app_t *app, uint8_t transport, uint8_t token)
 {
     const board_t *b = app->board;
     uint8_t buf[PROTO_MAX_PAYLOAD];
@@ -274,7 +295,23 @@ static void send_caps(app_t *app, uint8_t token)
     proto_msg_t r = {.type = PROTO_CAPS, .token = token};
     r.u.caps.tlvs.data = buf;
     r.u.caps.tlvs.len = (uint16_t)pos;
-    send(app, &r);
+    send_on(app, transport, &r);
+}
+
+static void send_caps(app_t *app, uint8_t token)
+{
+    send_caps_on(app, app->active, token);
+}
+
+static void handle_ping_on(app_t *app, uint8_t transport, const proto_msg_t *m)
+{
+    if (m->u.ping.data.len > PROTO_PING_MAX) {
+        send_result_on(app, transport, m->type, m->token, PROTO_ERR_BAD_LENGTH);
+        return;
+    }
+    proto_msg_t r = {.type = PROTO_PONG, .token = m->token};
+    r.u.pong.data = m->u.ping.data;
+    send_on(app, transport, &r);
 }
 
 /* --- STATUS (SPEC §16.1) --- */
@@ -360,10 +397,10 @@ static void apply_side_effects(app_t *app, uint8_t key)
     } else if (key == PROTO_KEY_BLE_TX_POWER) {
         hal_ble_tx_power_set(ble_power_step_dbm(app->cfg.ble_tx_power));
     } else if (key == PROTO_KEY_WIRED_PROFILE && app->host_link == HAL_LINK_WIRED &&
-               app->cfg.wired_profile != 1) {
+               app->cfg.wired_profile != 1 && app->ptt.port[0].origin == PTT_ORIGIN_NATIVE) {
         /* Leaving the serial profile closes native port 0 (dropping active key
          * while preserving any MAX_TX lockout) before app_native_lines() stops
-         * forwarding port 0. */
+         * forwarding port 0. Never touch a protocol-opened port 0. */
         ptt_port_closed(&app->ptt, 0, ms(app->now_us));
     }
     /* HOST_MODE, WIRED_PROFILE and USB_NET_SUBNET take effect at the next
@@ -418,7 +455,7 @@ static void handle_config_reset(app_t *app, const proto_msg_t *m)
 #define AUTH_REFUSED 2u
 #define AUTH_NO_SLOT 0xFFu
 
-static void handle_auth(app_t *app, const proto_msg_t *m)
+static void handle_auth_on(app_t *app, uint8_t transport, const proto_msg_t *m)
 {
     proto_msg_t r = {.type = PROTO_AUTH_STATUS, .token = m->token};
     r.u.auth_status.state = AUTH_NOT_APPROVED;
@@ -426,23 +463,40 @@ static void handle_auth(app_t *app, const proto_msg_t *m)
     sec_host_id_t id;
     memcpy(id.id, m->u.auth.host_token, sizeof(id.id));
 
-    if (app->active == HAL_TRANSPORT_GATT || app->active == HAL_TRANSPORT_L2CAP) {
+    bool approved = false;
+    if (transport == HAL_TRANSPORT_GATT || transport == HAL_TRANSPORT_L2CAP) {
         r.u.auth_status.state = AUTH_APPROVED; /* the bond already authorizes */
     } else if (sec_wired_host_approved(&id)) {
-        app->authorized = true;
-        r.u.auth_status.state = AUTH_APPROVED;
+        approved = true;
     } else if (pairing_is_open(&app->pairing)) {
         /* Only the local action that opened the window approves a new host. */
         int rc = sec_wired_host_approve(&id, true);
         if (rc == PROTO_OK) {
-            app->authorized = true;
             pairing_bond_added(&app->pairing); /* the approval closes the window */
-            r.u.auth_status.state = AUTH_APPROVED;
+            approved = true;
         } else if (rc == PROTO_ERR_OVERFLOW) {
             r.u.auth_status.state = AUTH_REFUSED; /* no free slot */
         }
     }
-    send(app, &r);
+
+    if (approved) {
+        r.u.auth_status.state = AUTH_APPROVED;
+        if (transport == app->pending_transport) {
+            uint16_t mp = app->pending_max_payload;
+            app->pending_transport = 0;
+            session_end(app, PTT_R_LINK_LOST);
+            app->active = transport;
+            app->authorized = true;
+            app->version_ok = true;
+            app->peer_max_payload = mp;
+            app->frame_error_reported = false;
+            send_on(app, transport, &r);
+            flush_status_pending(app);
+            return;
+        }
+        app->authorized = true;
+    }
+    send_on(app, transport, &r);
 }
 
 static void handle_factory_reset(app_t *app, const proto_msg_t *m)
@@ -458,14 +512,15 @@ static void handle_factory_reset(app_t *app, const proto_msg_t *m)
     }
     cfg_defaults(&app->cfg, app->board);
     int save_rc = persist(app);
-    app->persisted = false;
     reply_result(app, m->type, m->token, save_rc);
+    app->pending_transport = 0;
     session_end(app, PTT_R_LINK_LOST); /* drops PTT, closes ports, stops audio */
     apply_ptt_config(app);
     hal_serial_jack_mode(app->cfg.serial_jack_mode);
     hal_ble_tx_power_set(ble_power_step_dbm(app->cfg.ble_tx_power));
     clock_sync_init(&app->clock);
     pairing_init(&app->pairing);
+    hal_restart();
 }
 
 /* --- Wired-mode availability (SPEC §14) --- */
@@ -556,16 +611,9 @@ static void dispatch(app_t *app, const proto_msg_t *m)
     case PROTO_CAPS_GET:
         send_caps(app, m->token);
         return;
-    case PROTO_PING: {
-        if (m->u.ping.data.len > PROTO_PING_MAX) {
-            rc = PROTO_ERR_BAD_LENGTH;
-            break;
-        }
-        proto_msg_t r = {.type = PROTO_PONG, .token = m->token};
-        r.u.pong.data = m->u.ping.data;
-        send(app, &r);
+    case PROTO_PING:
+        handle_ping_on(app, app->active, m);
         return;
-    }
     case PROTO_STATUS_GET:
         send_status(app, m->token);
         return;
@@ -662,7 +710,7 @@ static void dispatch(app_t *app, const proto_msg_t *m)
         rc = PROTO_ERR_UNSUPPORTED; /* optional module, #17 */
         break;
     case PROTO_AUTH:
-        handle_auth(app, m);
+        handle_auth_on(app, app->active, m);
         return;
     case PROTO_TRUST_LIST_GET:
     case PROTO_TRUST_REMOVE:
@@ -694,7 +742,27 @@ static void on_frame(void *ctx, uint8_t type, uint8_t token, const uint8_t *payl
         return;
     }
     if (transport != app->active) {
-        return; /* no session on this transport: only HELLO is handled */
+        if (transport != app->pending_transport) {
+            return; /* no session on this transport: only HELLO is handled */
+        }
+        if (rc != PROTO_OK) {
+            send_result_on(app, transport, type, token, (uint8_t)rc);
+            return;
+        }
+        switch (m.type) {
+        case PROTO_AUTH:
+            handle_auth_on(app, transport, &m);
+            return;
+        case PROTO_CAPS_GET:
+            send_caps_on(app, transport, m.token);
+            return;
+        case PROTO_PING:
+            handle_ping_on(app, transport, &m);
+            return;
+        default:
+            send_result_on(app, transport, m.type, m.token, PROTO_ERR_NOT_AUTHORIZED);
+            return;
+        }
     }
     if (rc != PROTO_OK) {
         reply_result(app, type, token, rc);
@@ -768,9 +836,10 @@ void app_init(app_t *app, const board_t *board, uint8_t host_link, uint8_t boot_
     for (unsigned i = 0; i <= HAL_TRANSPORT_MAX; i++) {
         proto_rx_init(&app->rx[i], on_frame, on_frame_error, app);
     }
-    /* Power-on opens the pairing window only when factory-fresh (no stored
-     * bonds, SPEC §13.5). Once bonded, a local button press is required. */
-    if ((board->pairing_triggers & BOARD_PAIR_POWER_ON) && sec_bond_count() == 0) {
+    /* Power-on opens the pairing window when factory-fresh (no stored bonds,
+     * SPEC §13.5), or on a buttonless board that has no other local trigger. */
+    if ((board->pairing_triggers & BOARD_PAIR_POWER_ON) &&
+        (sec_bond_count() == 0 || !(board->pairing_triggers & BOARD_PAIR_BUTTON))) {
         pairing_open_local(&app->pairing, app->cfg.pairing_window_s, ms(now_us));
     }
 }
@@ -793,6 +862,9 @@ void app_transport_closed(app_t *app, uint8_t transport, uint64_t now_us)
     }
     app->now_us = now_us;
     proto_rx_reset(&app->rx[transport]);
+    if (transport == app->pending_transport) {
+        app->pending_transport = 0;
+    }
     if (transport == app->active) {
         session_end(app, PTT_R_LINK_LOST); /* loss of the active transport (§8.5) */
     }
@@ -836,6 +908,7 @@ void app_native_lines(app_t *app, uint8_t port, uint8_t lines, uint64_t now_us)
 void app_usb_reset(app_t *app, uint64_t now_us)
 {
     app->now_us = now_us;
+    app->pending_transport = 0;
     if (app->active == HAL_TRANSPORT_CONTROL || app->active == HAL_TRANSPORT_TCP) {
         session_end(app, PTT_R_LINK_LOST); /* a wired session ends on USB reset (§14) */
     }
@@ -845,6 +918,7 @@ void app_usb_reset(app_t *app, uint64_t now_us)
 void app_host_link_changed(app_t *app, uint8_t host_link, uint64_t now_us)
 {
     app->now_us = now_us;
+    app->pending_transport = 0;
     session_end(app, PTT_R_MODE_CHANGE);
     ptt_all_off(&app->ptt, PTT_R_MODE_CHANGE, ms(now_us)); /* REQ-PTT-005 */
     app->host_link = host_link;

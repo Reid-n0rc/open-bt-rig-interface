@@ -6,6 +6,7 @@
  * The Bluetooth parts (transport, link status, TX power) are in ble.c and
  * the status LED in status_led.c.
  */
+#include <stdio.h>
 #include <string.h>
 
 #include "board_pins.h"
@@ -13,6 +14,7 @@
 #include "driver/i2s_std.h"
 #include "driver/uart.h"
 #include "esp_log.h"
+#include "esp_system.h"
 #include "esp_timer.h"
 #include "events.h"
 #include "freertos/FreeRTOS.h"
@@ -23,6 +25,7 @@
 #include "nvs.h"
 #include "proto.h"
 #include "radio_usb.h"
+#include "sdkconfig.h"
 
 static const char *TAG = "hal";
 
@@ -308,4 +311,45 @@ int hal_secure_set(const char *key, const uint8_t *buf, size_t len)
 int hal_secure_erase_all(void)
 {
     return -1;
+}
+
+/* --- BLE bond count (NimBLE NVS store) --- */
+
+unsigned hal_ble_bond_count(void)
+{
+    nvs_handle_t h;
+    esp_err_t err = nvs_open("nimble_bond", NVS_READONLY, &h);
+    if (err == ESP_ERR_NVS_NOT_FOUND) {
+        return 0; /* factory-fresh: no NimBLE bond namespace yet */
+    }
+    if (err != ESP_OK) {
+        return 1; /* fail closed: do not open boot pairing window on NVS error */
+    }
+    unsigned count = 0;
+    for (unsigned i = 1; i <= CONFIG_BT_NIMBLE_MAX_BONDS; i++) {
+        char key[24];
+        size_t len = 0;
+        (void)snprintf(key, sizeof(key), "our_sec_%u", i);
+        bool found = nvs_get_blob(h, key, NULL, &len) == ESP_OK && len > 0;
+        if (!found) {
+            len = 0;
+            (void)snprintf(key, sizeof(key), "peer_sec_%u", i);
+            found = nvs_get_blob(h, key, NULL, &len) == ESP_OK && len > 0;
+        }
+        if (found) {
+            count++;
+        }
+    }
+    nvs_close(h);
+    return count;
+}
+
+/* --- System --- */
+
+void hal_restart(void)
+{
+    gpio_set_level(BOARD_PTT_GPIO, 0);
+    /* Allow queued RESULT notification to drain over BLE/USB with PTT off. */
+    vTaskDelay(pdMS_TO_TICKS(100));
+    esp_restart();
 }

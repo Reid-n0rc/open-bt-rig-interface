@@ -172,11 +172,23 @@ always identify any device: the framing (§3), `HELLO`, `DEVICE_INFO`,
 6. The host reads or sets configuration, opens serial ports, and sets the time
    as needed.
 
-A new `HELLO` restarts the session: the device first does everything it does
-when a session ends (§8.7), then answers. The **active transport** is the one
-that carried the most recent `HELLO`. The device sends every device → host
-message on the active transport only. When the active transport closes, the
-session ends.
+A compatible `HELLO` from an authorized transport (or when no authorized
+session is active) starts or restarts the session: the device first does
+everything it does when a session ends (§8.7), then answers `DEVICE_INFO`.
+An active authorized session is protected from unauthenticated or incompatible
+takeover:
+
+- An incompatible-version `HELLO` still receives `DEVICE_INFO` on its
+  transport, but does not replace or interrupt an active authorized session.
+- While an authorized session is active, a wired host (CDC-ACM control port or
+  TCP) sending a compatible `HELLO` receives `DEVICE_INFO` and enters a pending
+  unauthenticated state without interrupting the active session; only once its
+  `AUTH` succeeds (§15.2) does the previous session end (§8.7) and the wired
+  transport become the active transport.
+
+The **active transport** is the one that owns the current session. The device
+sends unsolicited device → host messages (and session replies) on the active
+transport only. When the active transport closes, the session ends.
 
 | Type | Message | Dir. | Payload |
 |---|---|---|---|
@@ -425,15 +437,20 @@ CAT), so the radio's own timers are the only guard for CAT keying.
 ### 8.2 Keepalive
 
 - While any source that needs a keepalive is active, the host must send
-  `KEEPALIVE` (or repeat `PTT_SET` state 1, or `MODEM_LINES`) at least every
+  `KEEPALIVE` (or repeat `PTT_SET` state 1, or send `MODEM_LINES` on a port
+  that has an active PTT or pass-through line) at least every
   `PTT_KEEPALIVE_MS` / 3. Defaults: timeout 3000 ms, host interval
-  1000 ms; range 500–10 000 ms (`PTT_KEEPALIVE_MS`, §6.1).
+  1000 ms; range 500–10 000 ms (`PTT_KEEPALIVE_MS`, §6.1). `MODEM_LINES`
+  refreshes the keepalive only while that port has an active PTT or
+  pass-through line; idle or unrelated `MODEM_LINES` messages do not mask a
+  stalled host.
 - If `PTT_KEEPALIVE_MS` passes with none of these, the device releases every
   keepalive source (bits 0, 1, 2 and 4), deasserts pass-through lines, and
   sends `PTT_STATUS` with reason `KEEPALIVE_TIMEOUT`. Lines driven by the
   protocol (`MODEM_LINES`) go to BLOCKED (§8.4) and must be seen deasserted
-  before they key again; pass-through lines stay deasserted until the host's
-  next `MODEM_LINES`.
+  before they key again; pass-through lines stay deasserted until all
+  pass-through lines on that port are seen deasserted (`0`), preventing a
+  stuck asserted line from re-keying on a later keepalive or line update.
 - The timeout releases **only protocol-driven sources**. Native RTS/DTR on a
   wired CDC-ACM port (source bit 3) need no keepalive and aren't released by
   it (maintainer approval, 2026-09-28); USB state, their port close (§8.4)
@@ -441,8 +458,10 @@ CAT), so the radio's own timers are the only guard for CAT keying.
 - Rationale: a host app that hangs while the Bluetooth link stays up must not
   hold PTT (REQ-PTT-006). The keepalive is shorter than a typical BLE
   supervision timeout, so it also catches a failing link sooner.
-- Only these three messages count. Audio or CAT traffic doesn't: a stalled
-  control thread must drop PTT even if an audio thread still runs.
+- Only these messages count (`KEEPALIVE`, `PTT_SET` state 1, and `MODEM_LINES`
+  for a port with an active PTT or pass-through line). Audio or CAT traffic
+  doesn't: a stalled control thread must drop PTT even if an audio thread
+  still runs.
 
 ### 8.3 RTS/DTR mapping
 
@@ -917,7 +936,13 @@ can show link quality.
     local action on the device opens it: power-on, or a press of a pairing
     button. `PAIRING.triggers` reports which of these the hardware has; the
     exact trigger and whether a button exists belong to the firmware and
-    hardware issues (#14, #9) **(verify)**.
+    hardware issues (#14, #9) **(verify)**. On hardware with a pairing button
+    (`PAIRING.triggers` bit 1 set), power-on opens the pairing window **only
+    when factory-fresh (no stored bonds)**; once bonded, a local button press
+    is required so reboots or watchdog resets do not reopen a Just Works
+    window (120 s by default). On hardware without a pairing button trigger
+    (`PAIRING.triggers` bit 1 clear), power-on continues to open the pairing
+    window so a bonded device can still pair additional hosts.
   - The window closes after `PAIRING_WINDOW_S` (default 120 s), after the
     first new bond or wired-host approval, or when the host mode changes,
     whichever comes first. The same window approves new **wired** hosts
@@ -948,9 +973,9 @@ Rules for both:
 
 - They carry **the same framed stream** as Bluetooth (§3), with the same
   session rules (§4.2). A host must be **approved** before it can use them
-  (§15.2). Only one session is active at a time: a `HELLO` on
-  another transport takes over, and the device closes the previous one's
-  session (PTT off, §8.7).
+  (§15.2). Only one session is active at a time: once authorized (§4.2), a
+  session on another transport takes over, and the device closes the previous
+  one's session (PTT off, §8.7).
 - Available messages: session, security (§15), `CAPS`, `STATUS`,
   configuration, `PTT_*`, `KEEPALIVE`, clock sync and tone sequences. `CAT_DATA`, `SERIAL_*` and
   `MODEM_LINES` are available only for port 0 in the **network** profile
@@ -1040,7 +1065,8 @@ Consequences, stated plainly:
   device address (10.169.160.1 by default). Registering the service name with IANA is a follow-up **(verify)**.
 - **Port:** TCP **51621** (in the dynamic range, so no registration is
   needed), and the port in the DNS-SD record wins if they differ. One
-  connection at a time; a new connection's `HELLO` takes over (§14).
+  connection at a time; a new connection takes over once authorized
+  (§4.2, §14).
 - Hosts should disable Nagle's algorithm (`TCP_NODELAY`) so PTT and CAT
   aren't delayed. The device does the same.
 - The device doesn't route or forward packets, and listens on nothing but
@@ -1101,9 +1127,10 @@ A wired link has no pairing of its own, so the device approves **hosts**:
 - **Until a host is approved** the device answers only `HELLO`, `CAPS_GET`,
   `PING` and `AUTH`, and refuses every other message with `RESULT`
   `NOT_AUTHORIZED`. The flow: the host sends `AUTH`; the device answers
-  `AUTH_STATUS` state 1 (not approved); the user presses the button (or power
-  cycles the device) to open the window; the host sends `AUTH` again (for
-  example every 2 s) and gets state 0.
+  `AUTH_STATUS` state 1 (not approved); the user presses the button (or
+  power-cycles the device when factory-fresh or on hardware without a button)
+  to open the window; the host sends `AUTH` again (for example every 2 s) and
+  gets state 0.
 - Approval lasts for the session. A new `HELLO` needs a new `AUTH`.
 - The token travels unencrypted over the USB cable. Encrypting the TCP
   transport (the EN 18031-1 level) is planned and costed in #64, not

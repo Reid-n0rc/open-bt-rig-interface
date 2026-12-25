@@ -933,6 +933,7 @@ static void test_trust_list_and_factory_reset(void)
     send_msg(GATT, &f);
     receive(GATT);
     TEST_ASSERT_EQUAL_UINT8(PROTO_OK, result()->code);
+    TEST_ASSERT_EQUAL_UINT(1, fake.restarts);
 }
 
 static void test_wired_host_approval_paths(void)
@@ -1671,7 +1672,8 @@ static void test_power_on_pairing_only_when_factory_fresh(void)
     /* Factory-fresh (0 bonds): power-on opens the pairing window. */
     TEST_ASSERT_TRUE(app_pairing_open(&app));
 
-    /* With stored bonds: boot must NOT auto-open pairing (SPEC §13.5). */
+    /* With stored bonds on a button-equipped board: boot must NOT auto-open
+     * pairing (SPEC §13.5). */
     fake_reset();
     fake_sec.bond_count = 1;
     app_init(&app, &board, HAL_LINK_BLUETOOTH, PTT_R_BOOT, now_us);
@@ -1679,6 +1681,16 @@ static void test_power_on_pairing_only_when_factory_fresh(void)
 
     /* An explicit local pairing button press still opens the window. */
     app_pairing_button(&app, now_us);
+    TEST_ASSERT_TRUE(app_pairing_open(&app));
+
+    /* A buttonless board (BOARD_PAIR_POWER_ON only, no BOARD_PAIR_BUTTON)
+     * must still open the pairing window on boot even when bonded so it is
+     * never permanently locked out. */
+    board_t buttonless = board;
+    buttonless.pairing_triggers = BOARD_PAIR_POWER_ON;
+    fake_reset();
+    fake_sec.bond_count = 2;
+    app_init(&app, &buttonless, HAL_LINK_BLUETOOTH, PTT_R_BOOT, now_us);
     TEST_ASSERT_TRUE(app_pairing_open(&app));
 }
 
@@ -1691,16 +1703,17 @@ static void test_unauthenticated_hello_does_not_disrupt_authorized_session(void)
     TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
     TEST_ASSERT_TRUE(app.authorized);
 
-    /* Unauthenticated wired HELLO on TCP must not tear down GATT or drop PTT. */
+    /* Unauthenticated wired HELLO on TCP answers DEVICE_INFO (SPEC §4.2) and
+     * records TCP as pending without tearing down GATT or dropping PTT. */
     hello(HAL_TRANSPORT_TCP, PROTO_VERSION_MINOR);
     TEST_ASSERT_TRUE(fake.closure);
     TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
     TEST_ASSERT_TRUE(app.authorized);
+    TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_TCP, app.pending_transport);
     TEST_ASSERT_EQUAL_size_t(0, receive(GATT));
     receive(HAL_TRANSPORT_TCP);
-    TEST_ASSERT_NULL(find(PROTO_DEVICE_INFO));
-    TEST_ASSERT_EQUAL_UINT8(PROTO_ERR_NOT_AUTHORIZED, result()->code);
-    TEST_ASSERT_EQUAL_UINT8(PROTO_HELLO, result()->request_type);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+    TEST_ASSERT_NULL(find(PROTO_RESULT));
 
     /* Active authorized wired CONTROL session is also protected from TCP HELLO. */
     wired_session(HAL_TRANSPORT_CONTROL);
@@ -1714,16 +1727,18 @@ static void test_unauthenticated_hello_does_not_disrupt_authorized_session(void)
     TEST_ASSERT_TRUE(fake.closure);
     TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_CONTROL, app.active);
     TEST_ASSERT_TRUE(app.authorized);
+    TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_TCP, app.pending_transport);
     TEST_ASSERT_EQUAL_size_t(0, receive(HAL_TRANSPORT_CONTROL));
     receive(HAL_TRANSPORT_TCP);
-    TEST_ASSERT_NULL(find(PROTO_DEVICE_INFO));
-    TEST_ASSERT_EQUAL_UINT8(PROTO_ERR_NOT_AUTHORIZED, result()->code);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+    TEST_ASSERT_NULL(find(PROTO_RESULT));
 
     /* An unauthorized wired session may still be replaced by another HELLO. */
     app_transport_closed(&app, HAL_TRANSPORT_CONTROL, now_us);
     hello(HAL_TRANSPORT_TCP, PROTO_VERSION_MINOR);
     receive(HAL_TRANSPORT_TCP);
     TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_TCP, app.active);
+    TEST_ASSERT_EQUAL_UINT8(0, app.pending_transport);
     TEST_ASSERT_FALSE(app.authorized);
     hello(HAL_TRANSPORT_CONTROL, PROTO_VERSION_MINOR);
     receive(HAL_TRANSPORT_CONTROL);
@@ -1738,7 +1753,8 @@ static void test_incompatible_hello_does_not_disrupt_authorized_session(void)
     receive(GATT);
     TEST_ASSERT_TRUE(fake.closure);
 
-    /* Incompatible-version HELLO on L2CAP must not drop PTT or end GATT. */
+    /* Incompatible-version HELLO on L2CAP answers DEVICE_INFO (SPEC §4.2) and
+     * must not drop PTT or end GATT. */
     hello(HAL_TRANSPORT_L2CAP, PROTO_VERSION_MINOR + 1);
     TEST_ASSERT_TRUE(fake.closure);
     TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
@@ -1746,19 +1762,201 @@ static void test_incompatible_hello_does_not_disrupt_authorized_session(void)
     TEST_ASSERT_TRUE(app.version_ok);
     TEST_ASSERT_EQUAL_size_t(0, receive(GATT));
     receive(HAL_TRANSPORT_L2CAP);
-    TEST_ASSERT_NULL(find(PROTO_DEVICE_INFO));
-    TEST_ASSERT_EQUAL_UINT8(PROTO_ERR_VERSION_MISMATCH, result()->code);
-    TEST_ASSERT_EQUAL_UINT8(PROTO_HELLO, result()->request_type);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+    TEST_ASSERT_NULL(find(PROTO_RESULT));
 
-    /* Same-transport incompatible-version HELLO is also rejected cleanly. */
+    /* Same-transport incompatible-version HELLO also answers DEVICE_INFO
+     * without disrupting the active session. */
     hello(GATT, PROTO_VERSION_MINOR + 1);
     TEST_ASSERT_TRUE(fake.closure);
     TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
     TEST_ASSERT_TRUE(app.authorized);
     TEST_ASSERT_TRUE(app.version_ok);
     receive(GATT);
-    TEST_ASSERT_NULL(find(PROTO_DEVICE_INFO));
-    TEST_ASSERT_EQUAL_UINT8(PROTO_ERR_VERSION_MISMATCH, result()->code);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+    TEST_ASSERT_NULL(find(PROTO_RESULT));
+
+    /* Bad-version HELLO on a pending wired transport clears pending_transport
+     * while answering DEVICE_INFO and leaving GATT intact. */
+    hello(HAL_TRANSPORT_TCP, PROTO_VERSION_MINOR);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_TCP, app.pending_transport);
+    hello(HAL_TRANSPORT_TCP, PROTO_VERSION_MINOR + 1);
+    TEST_ASSERT_EQUAL_UINT8(0, app.pending_transport);
+    TEST_ASSERT_TRUE(fake.closure);
+    TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+    TEST_ASSERT_NULL(find(PROTO_RESULT));
+}
+
+static void test_pending_wired_takeover_onboarding_and_auth(void)
+{
+    open_session();
+    send_ptt(1, 1);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+
+    /* Wired TCP host sends compatible HELLO with custom max_payload while BLE
+     * is active and keyed. */
+    proto_msg_t h = {.type = PROTO_HELLO, .token = 2};
+    h.u.hello.proto_major = 0;
+    h.u.hello.proto_minor = PROTO_VERSION_MINOR;
+    h.u.hello.max_payload = 512;
+    send_msg(HAL_TRANSPORT_TCP, &h);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_NOT_NULL(find(PROTO_DEVICE_INFO));
+    TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_TCP, app.pending_transport);
+    TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
+    TEST_ASSERT_TRUE(fake.closure);
+
+    /* Unapproved wired PTT_SET on pending transport gets NOT_AUTHORIZED and
+     * never disturbs the active BLE session. */
+    proto_msg_t k = {.type = PROTO_PTT_SET, .token = 3};
+    k.u.ptt_set.state = 0;
+    send_msg(HAL_TRANSPORT_TCP, &k);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_EQUAL_UINT8(PROTO_ERR_NOT_AUTHORIZED, result()->code);
+    TEST_ASSERT_EQUAL_UINT8(PROTO_PTT_SET, result()->request_type);
+    TEST_ASSERT_TRUE(fake.closure);
+    TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
+
+    /* CAPS_GET and PING (valid and bad length) work on the pending transport
+     * (SPEC §15.2) without disturbing BLE. */
+    proto_msg_t c = {.type = PROTO_CAPS_GET, .token = 4};
+    send_msg(HAL_TRANSPORT_TCP, &c);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_NOT_NULL(find(PROTO_CAPS));
+    TEST_ASSERT_EQUAL_UINT8(4, find(PROTO_CAPS)->token);
+
+    const uint8_t ping_bytes[] = {0x11, 0x22, 0x33};
+    proto_msg_t p = {.type = PROTO_PING, .token = 5};
+    p.u.ping.data.data = ping_bytes;
+    p.u.ping.data.len = sizeof(ping_bytes);
+    send_msg(HAL_TRANSPORT_TCP, &p);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_NOT_NULL(find(PROTO_PONG));
+    TEST_ASSERT_EQUAL_MEMORY(ping_bytes, find(PROTO_PONG)->u.pong.data.data, 3);
+
+    static uint8_t big_ping[PROTO_PING_MAX + 1];
+    p.token = 6;
+    p.u.ping.data.data = big_ping;
+    p.u.ping.data.len = sizeof(big_ping);
+    send_msg(HAL_TRANSPORT_TCP, &p);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_EQUAL_UINT8(PROTO_ERR_BAD_LENGTH, result()->code);
+
+    /* Malformed frame on pending transport returns a decode RESULT on TCP. */
+    uint8_t bad_auth[5] = {PROTO_AUTH, 7, 0xAA, 0, 0}; /* AUTH needs 16 bytes */
+    uint16_t crc = proto_crc16(bad_auth, 3);
+    bad_auth[3] = (uint8_t)crc;
+    bad_auth[4] = (uint8_t)(crc >> 8);
+    uint8_t wire[16];
+    size_t n = proto_cobs_encode(bad_auth, sizeof(bad_auth), wire, sizeof(wire));
+    wire[n++] = 0;
+    app_rx(&app, HAL_TRANSPORT_TCP, wire, n, now_us);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_EQUAL_UINT8(PROTO_ERR_BAD_LENGTH, result()->code);
+    TEST_ASSERT_EQUAL_UINT8(7, find(PROTO_RESULT)->token);
+    TEST_ASSERT_TRUE(fake.closure);
+
+    /* AUTH with OVERFLOW during open pairing window -> AUTH_REFUSED, BLE intact. */
+    fake_sec.approve_result = PROTO_ERR_OVERFLOW;
+    auth(HAL_TRANSPORT_TCP, 8);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_EQUAL_UINT8(2, find(PROTO_AUTH_STATUS)->u.auth_status.state);
+    TEST_ASSERT_TRUE(fake.closure);
+    TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
+
+    /* AUTH when pairing window is closed and host not approved -> NOT_APPROVED. */
+    pairing_close(&app.pairing);
+    auth(HAL_TRANSPORT_TCP, 9);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_EQUAL_UINT8(1, find(PROTO_AUTH_STATUS)->u.auth_status.state);
+    TEST_ASSERT_TRUE(fake.closure);
+    TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
+
+    /* Closing the pending transport clears pending_transport cleanly. */
+    app_transport_closed(&app, HAL_TRANSPORT_TCP, now_us);
+    TEST_ASSERT_EQUAL_UINT8(0, app.pending_transport);
+    TEST_ASSERT_TRUE(fake.closure);
+    TEST_ASSERT_EQUAL_UINT8(GATT, app.active);
+    send_msg(HAL_TRANSPORT_TCP, &c);
+    TEST_ASSERT_EQUAL_size_t(0, receive(HAL_TRANSPORT_TCP));
+
+    /* Re-HELLO on TCP, then pre-approved AUTH promotes TCP and drops BLE PTT. */
+    send_msg(HAL_TRANSPORT_TCP, &h);
+    receive(HAL_TRANSPORT_TCP);
+    fake_sec.approved = true;
+    auth(HAL_TRANSPORT_TCP, 10);
+    TEST_ASSERT_FALSE(fake.closure);
+    TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_TCP, app.active);
+    TEST_ASSERT_EQUAL_UINT8(0, app.pending_transport);
+    TEST_ASSERT_TRUE(app.authorized);
+    TEST_ASSERT_TRUE(app.version_ok);
+    TEST_ASSERT_EQUAL_UINT16(512, app.peer_max_payload);
+    receive(GATT);
+    const proto_msg_t *dropped = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(dropped);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_LINK_LOST, dropped->u.ptt_status.reason);
+    receive(HAL_TRANSPORT_TCP);
+    const proto_msg_t *as = find(PROTO_AUTH_STATUS);
+    TEST_ASSERT_NOT_NULL(as);
+    TEST_ASSERT_EQUAL_UINT8(10, as->token);
+    TEST_ASSERT_EQUAL_UINT8(0, as->u.auth_status.state);
+
+    /* Subsequent commands now work on the promoted wired TCP session. */
+    k.u.ptt_set.state = 1;
+    k.token = 11;
+    send_msg(HAL_TRANSPORT_TCP, &k);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_TRUE(fake.closure);
+    TEST_ASSERT_NOT_NULL(find(PROTO_PTT_STATUS));
+}
+
+static void test_pending_wired_takeover_via_pairing_window_and_pending_status(void)
+{
+    /* Path A: wired CONTROL approved via open pairing window takes over from BLE. */
+    open_session();
+    send_ptt(1, 1);
+    receive(GATT);
+    TEST_ASSERT_TRUE(fake.closure);
+    TEST_ASSERT_TRUE(app_pairing_open(&app));
+
+    hello(HAL_TRANSPORT_CONTROL, PROTO_VERSION_MINOR);
+    receive(HAL_TRANSPORT_CONTROL);
+    TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_CONTROL, app.pending_transport);
+
+    fake_sec.approve_result = PROTO_OK;
+    auth(HAL_TRANSPORT_CONTROL, 2);
+    TEST_ASSERT_FALSE(fake.closure);
+    TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_CONTROL, app.active);
+    TEST_ASSERT_EQUAL_UINT8(0, app.pending_transport);
+    TEST_ASSERT_TRUE(app.authorized);
+    TEST_ASSERT_FALSE(app_pairing_open(&app));
+    receive(HAL_TRANSPORT_CONTROL);
+    TEST_ASSERT_EQUAL_UINT8(0, find(PROTO_AUTH_STATUS)->u.auth_status.state);
+
+    /* Path B: pending status queued before pending promotion is flushed on AUTH. */
+    wired_session(HAL_TRANSPORT_CONTROL);
+    hello(HAL_TRANSPORT_TCP, PROTO_VERSION_MINOR);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_TCP, app.pending_transport);
+    app_transport_closed(&app, HAL_TRANSPORT_CONTROL, now_us);
+    app_native_lines(&app, 0, 0, now_us);
+    app_native_lines(&app, 0, PTT_LINE_RTS, now_us);
+    TEST_ASSERT_TRUE(fake.closure);
+    app_fault(&app, now_us);
+    TEST_ASSERT_FALSE(fake.closure);
+    TEST_ASSERT_TRUE(app.status_pending);
+    auth(HAL_TRANSPORT_TCP, 3);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_EQUAL_UINT8(HAL_TRANSPORT_TCP, app.active);
+    TEST_ASSERT_FALSE(app.status_pending);
+    TEST_ASSERT_NOT_NULL(find(PROTO_AUTH_STATUS));
+    const proto_msg_t *ps = find(PROTO_PTT_STATUS);
+    TEST_ASSERT_NOT_NULL(ps);
+    TEST_ASSERT_EQUAL_UINT8(PTT_R_FAULT, ps->u.ptt_status.reason);
 }
 
 static void test_status_authorized_flag(void)
@@ -1831,7 +2029,8 @@ static void test_factory_reset_drops_ptt_ends_session_and_resets_state(void)
     TEST_ASSERT_EQUAL_UINT8(0, ps->u.ptt_status.state);
     TEST_ASSERT_EQUAL_UINT8(PTT_R_LINK_LOST, ps->u.ptt_status.reason);
 
-    /* Session ended, PTT off, ports closed, config/clock/pairing reset. */
+    /* Session ended, PTT off, ports closed, config/clock/pairing reset, restart triggered. */
+    TEST_ASSERT_EQUAL_UINT(1, fake.restarts);
     TEST_ASSERT_FALSE(fake.closure);
     TEST_ASSERT_FALSE(fake.serial_open[0]);
     TEST_ASSERT_EQUAL_UINT8(0, app.active);
@@ -1850,9 +2049,21 @@ static void test_factory_reset_drops_ptt_ends_session_and_resets_state(void)
     TEST_ASSERT_FALSE(fake.closure);
     TEST_ASSERT_EQUAL_size_t(0, receive(GATT));
 
-    /* Persisted configuration was also reset to defaults. */
+    /* Persist rate-limit (1 s, SPEC §12.2) is preserved across FACTORY_RESET. */
+    open_session();
+    config_set(1, PROTO_KEY_BLE_TX_POWER, 0, 11, fill_ble_3);
+    receive(GATT);
+    TEST_ASSERT_EQUAL_UINT8(PROTO_ERR_RATE_LIMITED, result()->code);
+    advance_ms(1000);
+    config_set(1, PROTO_KEY_BLE_TX_POWER, 0, 12, fill_ble_3);
+    receive(GATT);
+    TEST_ASSERT_NOT_NULL(find(PROTO_CONFIG));
+
+    /* Persisted configuration was reset to defaults by FACTORY_RESET (before
+     * the post-rate-limit BLE_TX_POWER write above). */
     app_init(&app, &board, HAL_LINK_BLUETOOTH, PTT_R_BOOT, now_us);
     TEST_ASSERT_EQUAL_UINT32(PTT_MAX_TX_DEFAULT_S, app.cfg.max_tx_s);
+    TEST_ASSERT_EQUAL_INT8(3, app.cfg.ble_tx_power);
 }
 
 static void test_factory_reset_reports_persist_failure_and_still_tears_down(void)
@@ -1885,6 +2096,7 @@ static void test_factory_reset_reports_persist_failure_and_still_tears_down(void
     TEST_ASSERT_EQUAL_UINT8(0, ps->u.ptt_status.state);
     TEST_ASSERT_EQUAL_UINT8(PTT_R_LINK_LOST, ps->u.ptt_status.reason);
 
+    TEST_ASSERT_EQUAL_UINT(1, fake.restarts);
     TEST_ASSERT_FALSE(fake.closure);
     TEST_ASSERT_EQUAL_UINT8(0, app.active);
     TEST_ASSERT_FALSE(app.authorized);
@@ -2393,6 +2605,39 @@ static void test_max_tx_lockout_survives_factory_reset(void)
     TEST_ASSERT_TRUE(fake.closure);
 }
 
+static void test_wired_profile_change_does_not_touch_protocol_port0(void)
+{
+    /* In wired network profile over TCP, port 0 opened via protocol
+     * (PTT_ORIGIN_PROTOCOL) must NOT be closed or relabeled when WIRED_PROFILE
+     * is written. */
+    wired_session(HAL_TRANSPORT_TCP);
+    wired_config_set(HAL_TRANSPORT_TCP, PROTO_KEY_WIRED_PROFILE, 1, fill_wired_profile_0);
+
+    proto_msg_t o = {.type = PROTO_SERIAL_OPEN, .token = 2};
+    o.u.serial_open.port = 0;
+    o.u.serial_open.open = 1;
+    send_msg(HAL_TRANSPORT_TCP, &o);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_EQUAL_UINT8(PROTO_OK, result()->code);
+    TEST_ASSERT_EQUAL_UINT8(PTT_ORIGIN_PROTOCOL, app.ptt.port[0].origin);
+
+    proto_msg_t ml = {.type = PROTO_MODEM_LINES, .token = 0};
+    ml.u.modem_lines.port = 0;
+    ml.u.modem_lines.lines = 0;
+    send_msg(HAL_TRANSPORT_TCP, &ml);
+    ml.u.modem_lines.lines = PTT_LINE_RTS;
+    send_msg(HAL_TRANSPORT_TCP, &ml);
+    receive(HAL_TRANSPORT_TCP);
+    TEST_ASSERT_TRUE(fake.closure);
+    TEST_ASSERT_EQUAL_UINT8(PTT_ORIGIN_PROTOCOL, app.ptt.port[0].origin);
+
+    /* Writing WIRED_PROFILE = 0 must leave protocol-opened port 0 keyed and untouched. */
+    wired_config_set(HAL_TRANSPORT_TCP, PROTO_KEY_WIRED_PROFILE, 3, fill_wired_profile_0);
+    TEST_ASSERT_TRUE(fake.closure);
+    TEST_ASSERT_EQUAL_UINT8(PTT_ORIGIN_PROTOCOL, app.ptt.port[0].origin);
+    TEST_ASSERT_NULL(find(PROTO_PTT_STATUS));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -2456,6 +2701,8 @@ int main(void)
     RUN_TEST(test_power_on_pairing_only_when_factory_fresh);
     RUN_TEST(test_unauthenticated_hello_does_not_disrupt_authorized_session);
     RUN_TEST(test_incompatible_hello_does_not_disrupt_authorized_session);
+    RUN_TEST(test_pending_wired_takeover_onboarding_and_auth);
+    RUN_TEST(test_pending_wired_takeover_via_pairing_window_and_pending_status);
     RUN_TEST(test_status_authorized_flag);
     RUN_TEST(test_factory_reset_drops_ptt_ends_session_and_resets_state);
     RUN_TEST(test_factory_reset_reports_persist_failure_and_still_tears_down);
@@ -2468,5 +2715,6 @@ int main(void)
     RUN_TEST(test_line_asserted_during_lockout_survives_hello);
     RUN_TEST(test_passthrough_max_tx_survives_hello_until_deassert_or_ptt_off);
     RUN_TEST(test_max_tx_lockout_survives_factory_reset);
+    RUN_TEST(test_wired_profile_change_does_not_touch_protocol_port0);
     return UNITY_END();
 }

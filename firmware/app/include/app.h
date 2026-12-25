@@ -45,6 +45,8 @@ typedef struct {
     bool authorized;                     /* bonded (BLE) or approved (wired, #64) */
     bool version_ok;
     uint16_t peer_max_payload;
+    uint8_t pending_transport;           /* wired transport awaiting AUTH while active is busy */
+    uint16_t pending_max_payload;
 
     uint16_t frame_errors;
     bool frame_error_reported;
