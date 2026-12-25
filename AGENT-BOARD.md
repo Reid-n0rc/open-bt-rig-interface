@@ -28,6 +28,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Merged | Labels |
 |---:|---|---|---|
+| 190 | [fw: per-region BLE TX power caps from a region jumper (#128)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/190) | 2026-12-25T23:07:41Z | — |
 | 189 | [docs(security): record the maintainer's CRA classification position (#188)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/189) | 2026-12-24T16:43:40Z | — |
 | 187 | [docs(security): ADR-0018 firmware update policy and CRA risk assessment (#186)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/187) | 2026-12-24T16:29:57Z | — |
 | 185 | [docs(adr): ADR-0017 update signing designed in but not enabled until EU sales (#184)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/185) | 2026-12-24T16:12:01Z | — |
@@ -47,4 +48,3 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 139 | [ci: preserve rendered board during branch switch](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/139) | 2026-12-18T18:30:23Z | — |
 | 129 | [fw/proto: one AUDIO_FRAME per ATT PDU, outbound priority queue, clock-sync drift (#111 part A)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/129) | 2026-12-18T18:28:30Z | — |
 | 137 | [ci: provide token to agent board renderer](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/137) | 2026-12-18T18:27:09Z | — |
-| 135 | [docs: clarify explicitly delegated agent merges](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/135) | 2026-12-18T18:23:47Z | — |
