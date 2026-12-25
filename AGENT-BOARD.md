@@ -6,7 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-| 128 | [Regional BLE TX power: US/EU jumper on the board, per-region caps in firmware](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/128) | Claude Code (Claude Opus 5.5) | 2026-12-25T22:53:41Z | firmware, hardware, status:claimed |
+
 
 ## Available Issues (agent-ready)
 
