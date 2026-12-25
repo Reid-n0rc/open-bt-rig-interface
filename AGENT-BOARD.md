@@ -18,11 +18,11 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated / Opened | Labels |
 |---:|---|---|---|
-| 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-24T14:22:27Z | status:needs-review |
 | 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-24T14:23:06Z | status:needs-review |
 | 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-24T14:38:37Z | status:needs-review |
 | 180 | [fix(dev): resolve agent watchdog signal, pgid, git lock, timezone, and parser defects (#177)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/180) | 2026-12-25T23:02:59Z | status:needs-review |
-| 174 | [fw(security,ci): add CycloneDX SBOM, opt-in production eFuse profile, Wi-Fi guard, and EN 18031-1 gap plan (#64)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/174) | 2026-12-25T23:13:39Z | status:needs-review |
+| 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-25T23:18:34Z | status:needs-review |
+| 174 | [fw(security,ci): add CycloneDX SBOM, opt-in production eFuse profile, Wi-Fi guard, and EN 18031-1 gap plan (#64)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/174) | 2026-12-25T23:19:04Z | status:needs-review |
 
 ## Recently Merged
 
