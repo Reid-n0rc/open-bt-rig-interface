@@ -23,8 +23,17 @@
 #include "nvs.h"
 #include "proto.h"
 #include "radio_usb.h"
+#include "watched_task.h"
 
 static const char *TAG = "hal";
+
+#define BUTTON_POLL_MS 50u
+#define UART_IDLE_DELAY_MS 20u
+
+_Static_assert(BUTTON_POLL_MS <= WATCHED_TASK_WAIT_MS,
+               "button poll interval must not exceed WATCHED_TASK_WAIT_MS");
+_Static_assert(UART_IDLE_DELAY_MS <= WATCHED_TASK_WAIT_MS,
+               "UART idle delay must not exceed WATCHED_TASK_WAIT_MS");
 
 /* --- Time --- */
 
@@ -72,7 +81,8 @@ static void button_task(void *arg)
             (void)evt_post(EVT_PAIR_BUTTON, 0, NULL, 0);
         }
         last = level;
-        vTaskDelay(pdMS_TO_TICKS(50));
+        watched_task_feed();
+        vTaskDelay(pdMS_TO_TICKS(BUTTON_POLL_MS));
     }
 }
 
@@ -84,7 +94,9 @@ void hal_esp_button_init(void)
         .pull_up_en = GPIO_PULLUP_ENABLE,
     };
     ESP_ERROR_CHECK(gpio_config(&io));
-    xTaskCreate(button_task, "button", 2048, NULL, 2, NULL);
+    ESP_ERROR_CHECK(watched_task_create(WTASK_BUTTON, button_task, NULL, NULL) == pdPASS
+                        ? ESP_OK
+                        : ESP_ERR_NO_MEM);
 }
 
 /* --- SERIAL-jack UART (port 0) --- */
@@ -103,20 +115,28 @@ static void uart_rx_task(void *arg)
     (void)arg;
     static uint8_t buf[EVT_DATA_MAX];
     for (;;) {
-        xSemaphoreTake(s_uart_lock, portMAX_DELAY);
         int n = 0;
-        bool installed = s_uart_installed;
-        if (installed) {
-            /* Reads return after a 1 ms gap; the app batches into frames (SPEC §7.3). */
-            n = uart_read_bytes(BOARD_SERIAL_UART, buf, sizeof(buf), pdMS_TO_TICKS(1));
+        bool installed = false;
+        bool got_lock = xSemaphoreTake(s_uart_lock, pdMS_TO_TICKS(WATCHED_TASK_WAIT_MS)) == pdTRUE;
+        if (got_lock) {
+            installed = s_uart_installed;
+            if (installed) {
+                /* Reads return after a 1 ms gap; the app batches into frames (SPEC §7.3). */
+                n = uart_read_bytes(BOARD_SERIAL_UART, buf, sizeof(buf), pdMS_TO_TICKS(1));
+            }
+            xSemaphoreGive(s_uart_lock);
+        } else {
+            ESP_LOGW(TAG, "uart_rx: lock wait timed out");
         }
-        xSemaphoreGive(s_uart_lock);
         if (n > 0) {
             (void)evt_post(EVT_SERIAL_RX, 0, buf, (size_t)n);
-        } else if (!installed) {
-            vTaskDelay(pdMS_TO_TICKS(20));
+        } else if (got_lock && !installed) {
+            vTaskDelay(pdMS_TO_TICKS(UART_IDLE_DELAY_MS));
         } else if (n < 0) {
             vTaskDelay(pdMS_TO_TICKS(1)); /* a driver error: don't spin */
+        }
+        if (got_lock) {
+            watched_task_feed();
         }
     }
 }
@@ -125,7 +145,9 @@ void hal_esp_serial_init(void)
 {
     s_uart_lock = xSemaphoreCreateMutex();
     configASSERT(s_uart_lock);
-    xTaskCreate(uart_rx_task, "uart_rx", 3072, NULL, 5, NULL);
+    ESP_ERROR_CHECK(watched_task_create(WTASK_UART_RX, uart_rx_task, NULL, NULL) == pdPASS
+                        ? ESP_OK
+                        : ESP_ERR_NO_MEM);
 }
 
 int hal_serial_open(uint8_t port, const hal_uart_cfg_t *cfg)
@@ -151,6 +173,10 @@ int hal_serial_open(uint8_t port, const hal_uart_cfg_t *cfg)
     default: u.stop_bits = UART_STOP_BITS_2; break;
     }
     int rc = PROTO_OK;
+    /* uart_rx_task holds s_uart_lock for at most ~1 ms (uart_read_bytes with a
+     * 1 ms timeout). This unbounded wait is an intentional TWDT tripwire: if
+     * uart_rx_task ever stalls while holding the mutex, blocking app_main
+     * forces a fail-safe TWDT reset rather than corrupting UART driver state. */
     xSemaphoreTake(s_uart_lock, portMAX_DELAY);
     if (!s_uart_installed) {
         if (uart_driver_install(BOARD_SERIAL_UART, 1024, 1024, 0, NULL, 0) == ESP_OK) {
@@ -175,6 +201,11 @@ void hal_serial_close(uint8_t port)
         radio_usb_serial_close(port);
         return;
     }
+    /* uart_rx_task holds s_uart_lock for at most ~1 ms (uart_read_bytes with a
+     * 1 ms timeout). This unbounded wait is an intentional TWDT tripwire: if
+     * uart_rx_task ever stalls while holding the mutex, blocking app_main
+     * forces a fail-safe TWDT reset rather than deleting the UART driver out
+     * from under it. */
     xSemaphoreTake(s_uart_lock, portMAX_DELAY);
     if (s_uart_installed) {
         /* Deleting the driver discards both ring buffers (SPEC §7.2). */

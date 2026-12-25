@@ -10,10 +10,12 @@
  * Devices that enumerate or go away are posted to the app task
  * (EVT_RADIO_USB_ATTACH / EVT_RADIO_USB_DETACH); the app decides which
  * interfaces are ports (usb_radio.h). The radio_usb_serial_* and
- * radio_usb_lines_set calls come from the app task through hal.h; a worker
- * task does the USB transfers, whose timeouts are longer than the task
- * watchdog's. Close and line updates are non-blocking (latest-wins) and
- * prioritized ahead of bulk CAT TX; only an open waits, for at most 300 ms.
+ * radio_usb_lines_set calls come from the app task through hal.h; a
+ * TWDT-watched worker task (usb_serial) does the USB transfers so app_main
+ * stays responsive while a hung USB control transfer (>3 s inside the driver's
+ * 5 s timeout) still triggers a fail-safe TWDT reset. Close and line updates
+ * are non-blocking (latest-wins) and prioritized ahead of bulk CAT TX; only an
+ * open waits, for at most 300 ms.
  */
 #ifndef RADIO_USB_H
 #define RADIO_USB_H

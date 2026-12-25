@@ -23,7 +23,11 @@
 #if BOARD_LED_WS2812
 #include "driver/rmt_encoder.h"
 #include "driver/rmt_tx.h"
+#endif
 
+#include "watched_task.h"
+
+#if BOARD_LED_WS2812
 #define RMT_RESOLUTION_HZ 10000000u
 
 static rmt_channel_handle_t s_chan;

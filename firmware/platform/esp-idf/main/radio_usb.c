@@ -34,6 +34,7 @@
 #include "usb/vcp_ch34x.h"
 #include "usb/vcp_cp210x.h"
 #include "usb/vcp_ftdi.h"
+#include "watched_task.h"
 
 static const char *TAG = "radio_usb";
 
@@ -48,6 +49,11 @@ _Static_assert(sizeof(usb_radio_desc_t) <= EVT_DATA_MAX, "a device summary fits 
 #define TX_MAX_RETRIES 5u     /* absorb transient bulk-OUT NAK stalls (~360 ms) */
 #define TX_RETRY_DELAY_MS 10u /* backoff between retries; wakes immediately on PTT/close */
 #define MAX_DEVICES USB_RADIO_MAX_DEVICES
+
+_Static_assert(TX_TIMEOUT_MS <= WATCHED_TASK_WAIT_MS,
+               "USB bulk TX timeout must not exceed WATCHED_TASK_WAIT_MS");
+_Static_assert(TX_RETRY_DELAY_MS <= WATCHED_TASK_WAIT_MS,
+               "USB TX retry backoff must not exceed WATCHED_TASK_WAIT_MS");
 
 /* Per-port coalesced RTS/DTR request: bit 8 marks a pending update, bits 0-1
  * hold DTR/RTS. Latest-wins so PTT-off overwrites stale assertions and never
@@ -300,6 +306,7 @@ static void service_close_and_ptt_off(void)
                             ESP_LOGW(TAG, "port %u: PTT-off (RTS/DTR=0) failed: %s", port,
                                      esp_err_to_name(err));
                         }
+                        watched_task_feed();
                     }
                 }
             }
@@ -308,6 +315,7 @@ static void service_close_and_ptt_off(void)
         for (uint8_t port = 1; port <= USB_RADIO_PORTS; port++) {
             if (close_mask & ((uint32_t)1u << port)) {
                 port_close(port);
+                watched_task_feed();
             }
         }
     }
@@ -340,6 +348,7 @@ static void service_urgent(void)
                 ESP_LOGW(TAG, "port %u: RTS/DTR (0x%02x) not set: %s", port, lines,
                          esp_err_to_name(err));
             }
+            watched_task_feed();
         }
     }
 
@@ -405,6 +414,7 @@ static tx_work_t drain_tx(void)
             continue;
         }
         esp_err_t err = cdc_acm_host_data_tx_blocking(p->hdl, p->tx_buf, p->tx_len, TX_TIMEOUT_MS);
+        watched_task_feed();
         if (err == ESP_OK) {
             p->tx_len = 0;
             p->tx_retries = 0;
@@ -463,20 +473,31 @@ static void serial_task(void *arg)
 {
     (void)arg;
     for (;;) {
+        /* Feed at loop top and between service passes. Idle waits are bounded
+         * to WATCHED_TASK_WAIT_MS; if a radio USB control transfer hangs longer
+         * than CONFIG_ESP_TASK_WDT_TIMEOUT_S inside usb_host_cdc_acm's 5 s
+         * timeout, the TWDT intentionally resets the chip with PTT off. */
+        watched_task_feed();
         service_urgent();
 
         open_cmd_t c;
         if (xQueueReceive(s_open_q, &c, 0) == pdTRUE) {
+            watched_task_feed();
             handle_open(&c);
+            watched_task_feed();
             service_urgent();
         }
 
         tx_work_t tx = drain_tx();
+        watched_task_feed();
         if (tx == TX_WORK_READY || has_urgent_work() || uxQueueMessagesWaiting(s_open_q) > 0) {
             continue;
         }
-        TickType_t wait = tx == TX_WORK_BACKOFF ? pdMS_TO_TICKS(TX_RETRY_DELAY_MS) : portMAX_DELAY;
-        (void)ulTaskNotifyTake(pdTRUE, wait);
+        uint32_t wait_ms = tx == TX_WORK_BACKOFF ? TX_RETRY_DELAY_MS : WATCHED_TASK_WAIT_MS;
+        if (wait_ms > WATCHED_TASK_WAIT_MS) {
+            wait_ms = WATCHED_TASK_WAIT_MS;
+        }
+        (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(wait_ms));
     }
 }
 
@@ -592,8 +613,12 @@ static size_t s_gone_n;
 
 static void post_until_queued(evt_type_t type, uint8_t dev, const void *data, size_t len)
 {
-    /* Attach and detach must reach the app, or a port outlives its chip. */
+    /* Attach and detach must reach the app, or a port outlives its chip.
+     * Feed TWDT while waiting for queue space under heavy CAT RX bursts so
+     * usb_client does not trip a false-positive reset; app_main is itself
+     * TWDT-watched, so a genuinely stuck consumer still triggers a reset. */
     while (!evt_post(type, dev, data, len)) {
+        watched_task_feed();
         vTaskDelay(pdMS_TO_TICKS(5));
     }
 }
@@ -688,16 +713,25 @@ static void client_task(void *arg)
         .async = {.client_event_callback = client_cb, .callback_arg = NULL},
     };
     ESP_ERROR_CHECK(usb_host_client_register(&cfg, &s_client));
+    watched_task_feed();
     for (;;) {
-        (void)usb_host_client_handle_events(s_client, portMAX_DELAY);
+        esp_err_t err =
+            usb_host_client_handle_events(s_client, pdMS_TO_TICKS(WATCHED_TASK_WAIT_MS));
+        if (err != ESP_OK && err != ESP_ERR_TIMEOUT) {
+            ESP_LOGW(TAG, "usb_host_client_handle_events: %s", esp_err_to_name(err));
+            vTaskDelay(pdMS_TO_TICKS(10));
+        }
         for (size_t i = 0; i < s_gone_n; i++) {
             device_gone(s_gone[i]);
+            watched_task_feed();
         }
         s_gone_n = 0;
         for (size_t i = 0; i < s_new_n; i++) {
             device_new(s_new[i]);
+            watched_task_feed();
         }
         s_new_n = 0;
+        watched_task_feed();
     }
 }
 
@@ -709,13 +743,20 @@ static void usb_lib_task(void *arg)
         .intr_flags = ESP_INTR_FLAG_LOWMED,
     };
     ESP_ERROR_CHECK(usb_host_install(&hc));
+    watched_task_feed();
     xTaskNotifyGive(starter);
     for (;;) {
         uint32_t flags = 0;
-        (void)usb_host_lib_handle_events(portMAX_DELAY, &flags);
-        if (flags & USB_HOST_LIB_EVENT_FLAGS_NO_CLIENTS) {
-            (void)usb_host_device_free_all();
+        esp_err_t err = usb_host_lib_handle_events(pdMS_TO_TICKS(WATCHED_TASK_WAIT_MS), &flags);
+        if (err == ESP_OK) {
+            if (flags & USB_HOST_LIB_EVENT_FLAGS_NO_CLIENTS) {
+                (void)usb_host_device_free_all();
+            }
+        } else if (err != ESP_ERR_TIMEOUT) {
+            ESP_LOGW(TAG, "usb_host_lib_handle_events: %s", esp_err_to_name(err));
+            vTaskDelay(pdMS_TO_TICKS(10));
         }
+        watched_task_feed();
     }
 }
 
@@ -733,17 +774,34 @@ esp_err_t radio_usb_start(const usb_radio_t *map)
     if (!s_open_q || !s_open_result) {
         return ESP_ERR_NO_MEM;
     }
-    if (xTaskCreate(usb_lib_task, "usb_lib", 4096, xTaskGetCurrentTaskHandle(), 10, NULL) !=
+    if (watched_task_create(WTASK_USB_LIB, usb_lib_task, xTaskGetCurrentTaskHandle(), NULL) !=
         pdPASS) {
         return ESP_ERR_NO_MEM;
     }
-    (void)ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+    /* Wait up to 2 s in WATCHED_TASK_WAIT_MS slices for usb_lib_task to finish
+     * usb_host_install(), feeding app_main's TWDT on each timeout. Because
+     * usb_lib_task subscribes in watched_trampoline() before usb_host_install(),
+     * a hung install still trips TWDT. */
+    bool usb_ready = false;
+    for (unsigned attempt = 0; attempt < 4u; attempt++) {
+        if (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(WATCHED_TASK_WAIT_MS)) > 0u) {
+            usb_ready = true;
+            break;
+        }
+        watched_task_feed();
+    }
+    if (!usb_ready) {
+        ESP_LOGE(TAG, "usb_lib_task did not signal ready within %u ms",
+                 4u * (unsigned)WATCHED_TASK_WAIT_MS);
+        return ESP_ERR_TIMEOUT;
+    }
+    watched_task_feed();
     esp_err_t err = cdc_acm_host_install(NULL);
     if (err != ESP_OK) {
         return err;
     }
-    if (xTaskCreate(serial_task, "usb_serial", 4096, NULL, 6, &s_serial_task) != pdPASS ||
-        xTaskCreate(client_task, "usb_client", 4096, NULL, 5, NULL) != pdPASS) {
+    if (watched_task_create(WTASK_USB_SERIAL, serial_task, NULL, &s_serial_task) != pdPASS ||
+        watched_task_create(WTASK_USB_CLIENT, client_task, NULL, NULL) != pdPASS) {
         return ESP_ERR_NO_MEM;
     }
     return ESP_OK;
