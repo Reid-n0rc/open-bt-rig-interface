@@ -34,6 +34,16 @@
 #define BOARD_I2S_DOUT_GPIO 7
 #define BOARD_I2S_DIN_GPIO 8
 
+/* Region jumper (#128, ADR-0014 §4): US / EU, selects the BLE TX power cap
+ * (ble_power.h). The dev kit has none, so BOARD_REGION_JUMPER_GPIO stays
+ * undefined: hal_region_jumper() reports ABSENT and the firmware uses the EU
+ * cap. A board with the jumper defines both:
+ *   BOARD_REGION_JUMPER_GPIO      a non-strapping GPIO
+ *   BOARD_REGION_JUMPER_US_LEVEL  the level a fitted US jumper gives (0 or 1);
+ *                                 the internal pull goes the other way (EU)
+ * TODO(#66): the revision A pin and level come from the module sheet and
+ * ADR-0012's GPIO plan; they go in the custom board's header, not here. */
+
 /* DEVICE_INFO: 'D' marks a development kit, not a product variant. */
 #define BOARD_VARIANT 'D'
 #define BOARD_HW_REVISION 'A'

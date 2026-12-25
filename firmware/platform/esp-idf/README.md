@@ -101,40 +101,45 @@ the manual interface override, `MODEM_STATUS`, wired mode (#44), audio
 
 ## BLE TX power cap
 
-One cap for all markets, in [`ble_power.h`](../../app/include/ble_power.h):
-**+6 dBm** (`ESP_PWR_LVL_P6`). It is the highest controller step at or below
-both limits:
+A cap per region, in [`ble_power.h`](../../app/include/ble_power.h) (#128,
+[ADR-0014 §4](../../../docs/decisions/ADR-0014-rev-a-regulatory-scope.md#4-antenna-gain-and-module-integration-obligations)).
+Each is the highest controller step at or below its limit:
 
-- **FCC:** the module's grant covers BLE at 10.3 dBm conducted
-  ([`fcc.md` §1.3](../../../docs/compliance/fcc.md#13-rf-configuration-firmware));
-- **EU:** Espressif's EU-type examination certificate
-  ([0370-RED-4972](../../../docs/references/index.md#espressif-s3-mini1-ce-cert))
-  lists BLE at 9.96 dBm e.i.r.p., and staying at or below it keeps the device
-  under EN 300 328's 10 dBm e.i.r.p. threshold
-  ([`eu.md` §3.1](../../../docs/compliance/eu.md#31-spectrum-art-32-en-300-328),
-  ADR-0009, REQ-REG-008). The conducted limit is 9.96 dBm minus the
-  antenna gain. The PCB antenna's gain isn't published; the working figure is
-  2.33 dBi, the gain of the antenna Espressif used to certify the -1U
-  variant ([module datasheet](../../../docs/references/index.md#esp32s3-mini1-ds)
-  v1.7 §10). **(verify, #59: the exact level against Espressif's EN 300 328
-  test report.)** With it, +9 dBm would be 11.3 dBm e.i.r.p.; +6 dBm is
-  8.3 dBm.
+| Region | Cap | Limit |
+|---|---|---|
+| **US** | **+9 dBm** (`ESP_PWR_LVL_P9`) | The module's FCC grant covers BLE at 10.3 dBm **conducted** ([`fcc.md` §1.3](../../../docs/compliance/fcc.md#13-rf-configuration-firmware)). The PCB antenna can't be changed, so its gain doesn't change this limit |
+| **EU** (default) | **+6 dBm** (`ESP_PWR_LVL_P6`) | Espressif's EU-type examination certificate ([0370-RED-4972](../../../docs/references/index.md#espressif-s3-mini1-ce-cert)) lists BLE at 9.96 dBm **e.i.r.p.**, which keeps the device under EN 300 328's 10 dBm e.i.r.p. threshold ([`eu.md` §3.1](../../../docs/compliance/eu.md#31-spectrum-art-32-en-300-328), ADR-0009, REQ-REG-008). Conducted limit: 9.96 dBm − 3.96 dBi = 6.00 dBm |
+
+The antenna gain is a working figure: **3.96 dBi** for the `-1` PCB antenna,
+from the FCC module manual
+([`module-selection.md`](../../../docs/research/module-selection.md) §3.1),
+replacing the 2.33 dBi of the `-1U` certification antenna. **(verify, #115:**
+a 4.54 dBi figure also appears in that filing; with it the EU cap would become
+**+3 dBm**, and the static asserts in `ble_power.h` fail until it is lowered.)
+
+The region comes from the board's US / EU jumper, read once at boot
+(`hal_region_jumper()`, called from `app_init`; [`BOARD.md`](BOARD.md#region-jumper)).
+An open, unreadable or absent jumper selects **EU**, so an unfitted jumper
+never selects the higher power. The dev kit has no jumper and always uses the
+EU cap.
 
 The ESP32-S3 controller sets power in 3 dB steps from −24 dBm, and the
 applied power may be up to 2 dB below the request
 ([`esp_bt.h`](../../../docs/references/index.md#esp-idf-esp-bt-h-s3)). How
 it is enforced:
 
-- `_Static_assert`s in `ble_power.h` check the cap against both limits, and
-  in `ble.c` that it equals `ESP_PWR_LVL_P6` and that the controller's
-  default level (`CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_EFF`, set to P6 in
-  [`sdkconfig.defaults`](sdkconfig.defaults),
+- `_Static_assert`s in `ble_power.h` check each cap against its limit, that
+  it is the highest step within it and that it is a controller step; in
+  `ble.c`, that the caps are `ESP_PWR_LVL_P6` and `ESP_PWR_LVL_P9` and that
+  the controller's default level (`CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_EFF`,
+  set to P6 in [`sdkconfig.defaults`](sdkconfig.defaults),
   [Kconfig](../../../docs/references/index.md#esp-idf-bt-ctrl-kconfig-s3)) is
-  not above it;
+  not above the lower (EU) cap;
 - the protocol can only lower the power (`CONFIG_SET BLE_TX_POWER` above the
-  cap is `OUT_OF_RANGE`, host-tested in `firmware/test`);
+  active cap is `OUT_OF_RANGE`, a stored value above it isn't loaded, and
+  `CAPS` reports the active cap as `max_dbm`; host-tested in `firmware/test`);
 - after each setting the firmware reads the level back and restarts if it
-  is above the cap.
+  is above the active cap.
 
 ## Watchdogs
 

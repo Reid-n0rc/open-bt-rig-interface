@@ -14,7 +14,7 @@
  *    can connect and read Info briefly (until the idle watchdog disconnects
  *    it so it cannot squat on the single connection slot), cannot write RX
  *    or subscribe to TX, and cannot persist or evict bonds.
- *  - TX power: capped at BLE_TX_POWER_CAP_DBM (ble_power.h).
+ *  - TX power: capped at the region's cap, ble_power_cap_dbm() (ble_power.h, #128).
  *  - L2CAP CoC (SPEC §13.3) comes later; Info reports it absent.
  */
 #include "ble.h"
@@ -40,10 +40,12 @@
 /* The cap must map to the ESP-IDF level it names, and the controller's
  * default level (used before the first esp_ble_tx_power_set) must not be
  * above it. */
-_Static_assert(BLE_DBM_TO_LEVEL(BLE_TX_POWER_CAP_DBM) == ESP_PWR_LVL_P6,
-               "BLE TX power cap must be ESP_PWR_LVL_P6 (+6 dBm)");
-_Static_assert(CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_EFF <= ESP_PWR_LVL_P6,
-               "sdkconfig: the default BLE TX power level is above the cap");
+_Static_assert(BLE_DBM_TO_LEVEL(BLE_TX_POWER_EU_CAP_DBM) == ESP_PWR_LVL_P6,
+               "EU BLE TX power cap must be ESP_PWR_LVL_P6 (+6 dBm)");
+_Static_assert(BLE_DBM_TO_LEVEL(BLE_TX_POWER_US_CAP_DBM) == ESP_PWR_LVL_P9,
+               "US BLE TX power cap must be ESP_PWR_LVL_P9 (+9 dBm)");
+_Static_assert(CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_EFF <= BLE_DBM_TO_LEVEL(BLE_TX_POWER_CAP_DBM),
+               "sdkconfig: the default BLE TX power level is above the lower (EU) cap");
 _Static_assert(CONFIG_BT_NIMBLE_SM_SC_ONLY == 1,
                "sdkconfig: LE Secure Connections Only must be enabled (SPEC §15.1)");
 
@@ -389,16 +391,18 @@ static void apply_tx_power(void)
     if (e1 != ESP_OK || e2 != ESP_OK) {
         ESP_LOGW(TAG, "TX power set failed (%d, %d)", e1, e2);
     }
-    /* Read back: the controller must never run above the cap. */
+    /* Read back: the controller must never run above the active cap. */
     esp_power_level_t adv = esp_ble_tx_power_get(ESP_BLE_PWR_TYPE_ADV);
-    if (adv != ESP_PWR_LVL_INVALID && adv > ESP_PWR_LVL_P6) {
+    esp_power_level_t cap = (esp_power_level_t)BLE_DBM_TO_LEVEL(ble_power_cap_dbm());
+    if (adv != ESP_PWR_LVL_INVALID && adv > cap) {
         ESP_LOGE(TAG, "TX power above the cap; restarting");
         abort();
     }
-    ESP_LOGI(TAG, "BLE TX power %d dBm (cap %d dBm)", capped, BLE_TX_POWER_CAP_DBM);
+    ESP_LOGI(TAG, "BLE TX power %d dBm (%s cap %d dBm)", capped,
+             ble_power_region() == BLE_REGION_US ? "US" : "EU", ble_power_cap_dbm());
 }
 
-/* The controller runs at its default level (the cap, sdkconfig) until the
+/* The controller runs at its default level (the EU cap, sdkconfig) until the
  * host has synced; the requested level is applied then. */
 void hal_ble_tx_power_set(int8_t dbm)
 {

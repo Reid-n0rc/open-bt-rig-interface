@@ -238,7 +238,7 @@ static void send_caps(app_t *app, uint8_t token)
         t.known = true;
         t.tag = PROTO_TLV_BLE_TX_POWER;
         t.v.ble_tx_power.min_dbm = BLE_TX_POWER_MIN_DBM;
-        t.v.ble_tx_power.max_dbm = BLE_TX_POWER_CAP_DBM;
+        t.v.ble_tx_power.max_dbm = ble_power_cap_dbm(); /* the region's cap */
         (void)proto_tlv_put(&t, buf, sizeof(buf), &pos);
     }
     if (b->features & PROTO_F_PAIRING_WINDOW) {
@@ -692,6 +692,7 @@ void app_init(app_t *app, const board_t *board, uint8_t host_link, uint8_t boot_
     app->board = board;
     app->host_link = host_link;
     app->now_us = now_us;
+    ble_power_init(hal_region_jumper()); /* an input, read once; the defaults use it (#128) */
 
     /* PTT first: every output off before anything else runs. */
     cfg_defaults(&app->cfg, board);
