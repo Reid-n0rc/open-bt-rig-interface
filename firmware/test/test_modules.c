@@ -588,6 +588,10 @@ static void test_security_stubs_fail_closed(void)
     TEST_ASSERT_EQUAL_INT(PROTO_ERR_UNSUPPORTED, sec_wired_host_approve(&h, true));
     TEST_ASSERT_FALSE(sec_wired_host_approved(&h));
     TEST_ASSERT_EQUAL_UINT(0, sec_bond_count());
+    fake.ble_bond_count = 3;
+    TEST_ASSERT_EQUAL_UINT(3, sec_bond_count());
+    fake.ble_bond_count = 0;
+    TEST_ASSERT_EQUAL_UINT(0, sec_bond_count());
     fake.secure_erase_result = -1;
     TEST_ASSERT_EQUAL_INT(PROTO_ERR_UNSUPPORTED, sec_factory_reset());
     fake.secure_erase_result = 0;

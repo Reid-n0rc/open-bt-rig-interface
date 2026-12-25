@@ -24,7 +24,7 @@ int sec_wired_host_approve(const sec_host_id_t *host, bool pairing_window_open)
 
 unsigned sec_bond_count(void)
 {
-    return 0;
+    return hal_ble_bond_count();
 }
 
 int sec_factory_reset(void)

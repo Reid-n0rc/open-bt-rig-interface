@@ -11,6 +11,7 @@ typedef struct {
     bool approved;            /* sec_wired_host_approved() */
     int approve_result;       /* sec_wired_host_approve() inside the window */
     unsigned approve_calls;
+    unsigned bond_count;      /* sec_bond_count() */
     int factory_reset_result; /* sec_factory_reset() */
 } fake_security_t;
 

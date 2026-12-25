@@ -129,6 +129,16 @@ void hal_ble_tx_power_set(int8_t dbm)
     fake.ble_sets++;
 }
 
+unsigned hal_ble_bond_count(void)
+{
+    return fake.ble_bond_count;
+}
+
+void hal_restart(void)
+{
+    fake.restarts++;
+}
+
 hal_region_t hal_region_jumper(void)
 {
     fake.region_reads++;

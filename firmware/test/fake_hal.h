@@ -49,6 +49,8 @@ typedef struct {
     unsigned saves;
     int save_result;
     int secure_erase_result;
+    unsigned ble_bond_count;
+    unsigned restarts;
     hal_region_t region_jumper; /* hal_region_jumper(); 0 = ABSENT */
     unsigned region_reads;
 } fake_hal_t;

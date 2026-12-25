@@ -62,6 +62,8 @@ void hal_audio_close(void);
 
 /* Applies a BLE TX power already limited by ble_power_step_dbm(). */
 void hal_ble_tx_power_set(int8_t dbm);
+/* Number of persisted BLE bonds in the platform's bond store. */
+unsigned hal_ble_bond_count(void);
 
 /* --- Region jumper (#128) --- */
 
@@ -120,6 +122,11 @@ int hal_secure_get(const char *key, uint8_t *buf, size_t cap, size_t *len);
 int hal_secure_set(const char *key, const uint8_t *buf, size_t len);
 /* Erases every secret and bond (factory reset). */
 int hal_secure_erase_all(void);
+
+/* --- System --- */
+
+/* Drives PTT safe and restarts the device (SPEC §15.3, factory reset). */
+void hal_restart(void);
 
 #ifdef __cplusplus
 }
