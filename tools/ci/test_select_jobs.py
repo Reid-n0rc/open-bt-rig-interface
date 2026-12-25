@@ -34,6 +34,11 @@ class SelectTests(unittest.TestCase):
         self.assertEqual(sj.select(["firmware/app/src/ptt.c"]),
                          {"full": False, "firmware": True, "protocol": False, "enclosure": False})
 
+    def test_security_and_sbom_tools_select_firmware_only(self):
+        for path in ("tools/security/check_efuse_config.py", "tools/sbom/make_sbom.py"):
+            self.assertEqual(sj.select([path]),
+                             {"full": False, "firmware": True, "protocol": False, "enclosure": False}, path)
+
     def test_protocol_change_feeds_the_firmware_tests(self):
         for path in ("protocol/vectors/caps.json", "tools/protocol/proto_codec.py"):
             self.assertEqual(sj.select([path]),

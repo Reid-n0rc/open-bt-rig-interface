@@ -15,9 +15,9 @@
 #
 # On a release tag the full regression includes ERC/DRC on every KiCad
 # project (kicad-checks.yml, called here), and only once all of it passes does
-# `Release draft` create the GitHub release as a draft, with the firmware
-# and its THIRD_PARTY_NOTICES attached for fw-v* tags. The maintainer
-# publishes it (GOVERNANCE.md).
+# `Release draft` create the GitHub release as a draft, with the firmware, its
+# THIRD_PARTY_NOTICES, and firmware.cdx.json SBOM attached for fw-v* tags. The
+# maintainer publishes it (GOVERNANCE.md).
 # Otherwise the ERC/DRC gate runs on its own (kicad-checks.yml).
 
 name: Checks
@@ -99,6 +99,20 @@ jobs:
 
       - name: Check THIRD_PARTY.md release notices
         run: python tools/notices/notices.py --check
+
+      # #64 / REQ-REG-017: firmware CycloneDX SBOM generator and ledger match.
+      - name: Self-test the SBOM tool
+        run: python -m unittest discover -v -s tools/sbom -p 'test_*.py'
+
+      - name: Check firmware SBOM
+        run: python tools/sbom/make_sbom.py --check
+
+      # #64 / REQ-FW-009 / REQ-REG-016: eFuse default-off & production-profile guard.
+      - name: Self-test the eFuse config check
+        run: python -m unittest discover -v -s tools/security -p 'test_*.py'
+
+      - name: Check default and production sdkconfig profiles
+        run: python tools/security/check_efuse_config.py --check-repo
 
   kicad-version:
     name: KiCad version consistency
@@ -269,6 +283,48 @@ jobs:
           idf.py build
           idf.py size
 
+      # REQ-FW-009 / REQ-REG-016: verify the default dev build burns zero eFuses
+      # and links no Wi-Fi init/start symbols.
+      - name: Verify dev build eFuse and Wi-Fi guards
+        shell: bash
+        run: |
+          . "$IDF_PATH/export.sh"
+          python3 tools/security/check_efuse_config.py \
+            --profile dev \
+            --sdkconfig firmware/platform/esp-idf/sdkconfig \
+            --elf firmware/platform/esp-idf/build/rig_interface.elf \
+            --nm xtensa-esp32s3-elf-nm
+
+      # REQ-REG-017: verify every managed component resolved by idf.py build is
+      # accounted for at its exact pinned version in the firmware SBOM.
+      - name: Verify firmware SBOM against managed components
+        shell: bash
+        run: |
+          python3 tools/sbom/make_sbom.py --check \
+            --managed-components firmware/platform/esp-idf/managed_components
+
+      # ADR-0014 §5 / REQ-FW-009: verify the opt-in commercial production profile
+      # compiles cleanly in an isolated build dir (never uploaded as a public release).
+      - name: Build and verify opt-in production security profile
+        shell: bash
+        env:
+          RIG_PRODUCTION_OPT_IN: "1"
+        run: |
+          . "$IDF_PATH/export.sh"
+          (
+            cd firmware/platform/esp-idf
+            idf.py -B build-prod \
+              -DSDKCONFIG=build-prod/sdkconfig \
+              -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.production" \
+              build
+          )
+          python3 tools/security/check_efuse_config.py \
+            --root . \
+            --profile production \
+            --sdkconfig firmware/platform/esp-idf/build-prod/sdkconfig \
+            --elf firmware/platform/esp-idf/build-prod/rig_interface.elf \
+            --nm xtensa-esp32s3-elf-nm
+
       - name: Upload the firmware
         uses: actions/upload-artifact@v4
         with:
@@ -381,6 +437,18 @@ jobs:
             --output firmware-esp32s3-devkitm1/THIRD_PARTY_NOTICES
           cp firmware-esp32s3-devkitm1/THIRD_PARTY_NOTICES "$TAG-THIRD_PARTY_NOTICES.txt"
 
+      # #64 / REQ-REG-017: ship a CycloneDX 1.5 SBOM inside the firmware zip and
+      # as a standalone release asset.
+      - name: Generate firmware SBOM
+        if: startsWith(github.ref_name, 'fw-v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python tools/sbom/make_sbom.py --release "$TAG" \
+            --timestamp "$(TZ=UTC git show -s --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ HEAD)" \
+            --output firmware-esp32s3-devkitm1/firmware.cdx.json
+          cp firmware-esp32s3-devkitm1/firmware.cdx.json "$TAG-firmware.cdx.json"
+
       - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -389,7 +457,7 @@ jobs:
           assets=()
           if [ -d firmware-esp32s3-devkitm1 ]; then
             (cd firmware-esp32s3-devkitm1 && zip -qr "../$TAG-esp32s3-devkitm1.zip" .)
-            assets+=("$TAG-esp32s3-devkitm1.zip" "$TAG-THIRD_PARTY_NOTICES.txt")
+            assets+=("$TAG-esp32s3-devkitm1.zip" "$TAG-THIRD_PARTY_NOTICES.txt" "$TAG-firmware.cdx.json")
           fi
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
             --title "$TAG" --generate-notes "${assets[@]}"

@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+#
+# ==============================================================================
+# WARNING: NOT FOR SHIPPING UNITS UNTIL SIGNED OTA LANDS (ADR-0017, ADR-0018, #183 / #44)
+# OPT-IN COMMERCIAL PRODUCTION PROFILE ONLY (ADR-0014 §5, Unit Class P)
+# ==============================================================================
+# NEVER flash an image built with this file onto development/self-build (Class D)
+# or RF/EMC test (Class T) units. On first boot the bootloader permanently burns
+# ESP32-S3 eFuses (Secure Boot v2, Flash Encryption in Release mode, Secure ROM
+# Download Mode, JTAG disabled, anti-rollback). eFuse burns are irreversible.
+#
+# Under ADR-0018, this profile is strictly an optional commercial build profile
+# not required by the project; owners keep the ability to build and flash custom
+# firmware on standard units. Public project releases ship ONLY the
+# development-profile image built from sdkconfig.defaults alone. A commercial
+# manufacturer under COMMERCIAL.md that chooses to use this profile must first
+# have signed OTA working (tracked in #183 / #44) and must sign the bootloader
+# and application binaries offline using its own guarded Secure Boot v2 signing
+# key (never committed to this repository) via `espsecure sign-data`.
+#
+# Build command (from firmware/platform/esp-idf; requires BOTH the env var
+# RIG_PRODUCTION_OPT_IN=1 AND an isolated build directory + SDKCONFIG):
+#   RIG_PRODUCTION_OPT_IN=1 idf.py -B build-prod -DSDKCONFIG=build-prod/sdkconfig \
+#     -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.production" build
+# ==============================================================================
+
+# Secure Boot v2 with offline signing (manufacturer HSM via `espsecure sign-data`).
+# Keeping CONFIG_SECURE_BOOT_INSECURE=n keeps JTAG and ROM BASIC disabled.
+# Multi-key signing note: unused Secure Boot v2 key digest slots are permanently
+# revoked on first boot unless explicitly retained or populated before first boot.
+CONFIG_SECURE_BOOT=y
+CONFIG_SECURE_BOOT_V2_ENABLED=y
+CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=n
+CONFIG_SECURE_BOOT_INSECURE=n
+
+# Flash Encryption in Release mode + NVS Encryption (requires encrypted nvs_keys
+# partition in partitions_production.csv; on ESP32-S3 with SOC_HMAC_SUPPORTED=1
+# Flash Encryption key protection must be selected explicitly so NVS does not
+# default to HMAC with CONFIG_NVS_SEC_HMAC_EFUSE_KEY_ID=-1).
+CONFIG_SECURE_FLASH_ENC_ENABLED=y
+CONFIG_SECURE_FLASH_ENCRYPTION_MODE_RELEASE=y
+CONFIG_NVS_ENCRYPTION=y
+CONFIG_NVS_SEC_KEY_PROTECT_USING_FLASH_ENC=y
+
+# Secure ROM Download Mode. Release-mode flash encryption with a
+# device-generated key plus Secure ROM Download Mode makes serial re-flash
+# impossible (the host cannot pre-encrypt an image with the device's key), so a
+# locked unit can only be updated via signed OTA (not yet implemented — tracked
+# in #183 / #44).
+CONFIG_SECURE_ENABLE_SECURE_ROM_DL_MODE=y
+
+# OTA rollback and hardware eFuse anti-rollback (requires ota_0 + ota_1 and no
+# factory partition).
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK=y
+
+# Custom partition table shifted to 0x10000 (64 KB aligned) to leave room for
+# the larger Secure Boot v2 + Flash Encryption second-stage bootloader.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_production.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x10000

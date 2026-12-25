@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Reid Crowe, N0RC
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+#
+# Opt-in commercial production partition table (ADR-0014 §5, Unit Class P).
+# Target: ESP32-S3-MINI-1-N8 (8 MB flash), CONFIG_PARTITION_TABLE_OFFSET=0x10000.
+# - No factory partition (required by CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK=y).
+# - Encrypted nvs_keys partition (required by CONFIG_NVS_ENCRYPTION=y).
+# - Dual 3 MB OTA slots: ota_0 at 0x20000..0x320000, ota_1 at 0x320000..0x620000
+#   (leaves ~1.875 MB margin within 8 MB = 0x800000).
+#
+# Name,   Type, SubType, Offset,   Size,   Flags
+nvs,      data, nvs,     ,         0x6000,
+otadata,  data, ota,     ,         0x2000,
+phy_init, data, phy,     ,         0x1000,
+nvs_key,  data, nvs_keys,,         0x1000, encrypted
+ota_0,    app,  ota_0,   ,         3M,
+ota_1,    app,  ota_1,   ,         3M,
