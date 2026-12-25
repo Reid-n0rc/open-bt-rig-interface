@@ -155,7 +155,7 @@ class RealRepoTests(RepoTestCase):
         self.assertEqual(root_comp["type"], "firmware")
         self.assertEqual(root_comp["bom-ref"], "open-bt-rig-interface-firmware")
         self.assertEqual(root_comp["name"], "open-bt-rig-interface-firmware")
-        self.assertEqual(root_comp["version"], "fw-v1.0.0")
+        self.assertEqual(root_comp["version"], "1.0.0")
         self.assertEqual(root_comp["author"], "Reid Crowe, N0RC")
         self.assertEqual(
             root_comp["licenses"],
@@ -163,7 +163,6 @@ class RealRepoTests(RepoTestCase):
         )
 
         components = bom["components"]
-        names = [c["name"] for c in components]
         # Canonical sort order by (name.casefold(), version)
         sort_keys = [(c["name"].casefold(), c["version"]) for c in components]
         self.assertEqual(sort_keys, sorted(sort_keys))
@@ -183,6 +182,7 @@ class RealRepoTests(RepoTestCase):
             self.assertEqual(comp["type"], "library")
             self.assertEqual(comp["version"], ver)
             self.assertEqual(comp["purl"], f"pkg:generic/{pkg}@{ver}")
+            self.assertNotIn("cpe", comp)
             self.assertEqual(comp["licenses"], [{"license": {"id": "Apache-2.0"}}])
             self.assertTrue(
                 any(
@@ -194,16 +194,49 @@ class RealRepoTests(RepoTestCase):
 
         # SDK + bundled components present (7 rows + 5 expanded usb packages = 12)
         self.assertEqual(len(components), 12)
-        for fragment in (
-            "ESP-IDF",
-            "Apache Mynewt NimBLE",
-            "Mbed TLS",
-            "FreeRTOS Kernel",
-            "Xtensa header files",
-            "TLSF heap allocator",
-            "Picolibc",
-        ):
-            self.assertTrue(any(fragment in n for n in names), f"missing {fragment} in {names}")
+        expected_sdk = {
+            "esp-idf": (
+                "v6.0.3",
+                "pkg:github/espressif/esp-idf@v6.0.3",
+                "cpe:2.3:a:espressif:esp-idf:6.0.3:*:*:*:*:*:*:*",
+            ),
+            "esp-nimble": (
+                "6330413d856dd5427c14a3570e09b2e114d38c53",
+                "pkg:github/espressif/esp-nimble@6330413d856dd5427c14a3570e09b2e114d38c53",
+                None,
+            ),
+            "mbedtls": (
+                "ce3f3485",
+                "pkg:github/espressif/mbedtls@ce3f3485",
+                None,
+            ),
+            "freertos-kernel": (
+                "10.5.1",
+                "pkg:github/freertos/freertos-kernel@V10.5.1",
+                "cpe:2.3:o:amazon:freertos:10.5.1:*:*:*:*:*:*:*",
+            ),
+            "xtensa-headers": (
+                "v6.0.3",
+                "pkg:github/espressif/esp-idf@v6.0.3#components/xtensa",
+                None,
+            ),
+            "tlsf": (
+                "2867f688",
+                "pkg:github/espressif/tlsf@2867f688",
+                None,
+            ),
+            "picolibc": (
+                "1.8.10",
+                "pkg:github/picolibc/picolibc@1.8.10",
+                "cpe:2.3:a:picolibc_project:picolibc:1.8.10:*:*:*:*:*:*:*",
+            ),
+        }
+        for cname, (ver, purl, cpe) in expected_sdk.items():
+            self.assertIn(cname, by_name, f"missing {cname} in {sorted(by_name)}")
+            comp = by_name[cname]
+            self.assertEqual(comp["version"], ver, cname)
+            self.assertEqual(comp.get("purl"), purl, cname)
+            self.assertEqual(comp.get("cpe"), cpe, cname)
 
         # Host-only Unity must NEVER be in the firmware SBOM
         rendered = sb.render_sbom(bom)
@@ -275,7 +308,7 @@ class ValidationTests(RepoTestCase):
         repo = self.repo(ledger=ledger)
         bom, errors = sb.build_sbom(repo.root)
         self.assertEqual(errors, [])
-        freertos = next(c for c in bom["components"] if "FreeRTOS Kernel" in c["name"])
+        freertos = next(c for c in bom["components"] if c["name"] == "freertos-kernel")
         self.assertEqual(freertos["licenses"], [{"expression": "MIT AND BSD-3-Clause"}])
 
     def test_nested_idf_component_yaml_mapping_supported(self) -> None:
@@ -358,7 +391,7 @@ dependencies:
         repo = self.repo(ledger=ledger, texts=texts)
         bom, errors = sb.build_sbom(repo.root)
         self.assertEqual(errors, [])
-        freertos = next(c for c in bom["components"] if "FreeRTOS Kernel" in c["name"])
+        freertos = next(c for c in bom["components"] if c["name"] == "freertos-kernel")
         self.assertEqual(freertos["licenses"], [{"expression": "LicenseRef-Custom"}])
 
     def test_validate_bom_rejects_malformed_license_choices(self) -> None:
@@ -504,6 +537,20 @@ class ManagedComponentsTests(RepoTestCase):
         self.assertEqual(code, 1)
         self.assertIn("does-not-exist", err)
 
+    def test_managed_components_missing_pinned_dep_fails(self) -> None:
+        managed = {
+            "espressif__usb/idf_component.yml": 'version: "1.6.0"\n',
+        }
+        repo = self.repo(managed=managed)
+        code, _, err = self.run_main(
+            "--root", str(repo.root),
+            "--managed-components", str(repo.managed_dir),
+            "--check",
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("espressif/usb_host_cdc_acm", err)
+        self.assertIn("was not found", err)
+
 
 class CliTests(RepoTestCase):
     def test_output_writes_utf8_json_and_release_tag(self) -> None:
@@ -519,7 +566,7 @@ class CliTests(RepoTestCase):
         raw = out_path.read_text(encoding="utf-8")
         self.assertTrue(raw.endswith("\n"))
         bom = json.loads(raw)
-        self.assertEqual(bom["metadata"]["component"]["version"], "fw-v1.2.3")
+        self.assertEqual(bom["metadata"]["component"]["version"], "1.2.3")
         self.assertEqual(bom["bomFormat"], "CycloneDX")
         self.assertEqual(bom["specVersion"], "1.5")
 
@@ -528,15 +575,47 @@ class CliTests(RepoTestCase):
         code, out, err = self.run_main("--root", str(repo.root))
         self.assertEqual(code, 0, err)
         bom = json.loads(out)
-        self.assertEqual(bom["metadata"]["component"]["version"], "dev")
+        self.assertEqual(bom["metadata"]["component"]["version"], "0.0.0-dev")
 
-    def test_timestamp_option_included_when_provided(self) -> None:
+    def test_release_version_normalized_to_semver(self) -> None:
         repo = self.repo()
-        ts = "2026-12-22T12:00:00Z"
-        code, out, err = self.run_main("--root", str(repo.root), "--timestamp", ts)
-        self.assertEqual(code, 0, err)
-        bom = json.loads(out)
-        self.assertEqual(bom["metadata"]["timestamp"], ts)
+        cases = [
+            ("fw-v1.2.3", "1.2.3"),
+            ("v1.2.3", "1.2.3"),
+            ("1.2.3", "1.2.3"),
+            ("fw-v1.2.3-rc.1", "1.2.3-rc.1"),
+            ("v1.2.3-alpha.2+build.9", "1.2.3-alpha.2+build.9"),
+            ("dev", "0.0.0-dev"),
+        ]
+        for raw_release, expected in cases:
+            with self.subTest(release=raw_release):
+                bom, errors = sb.build_sbom(repo.root, release=raw_release)
+                self.assertEqual(errors, [])
+                self.assertEqual(bom["metadata"]["component"]["version"], expected)
+
+    def test_timestamp_option_included_and_normalized_to_utc(self) -> None:
+        repo = self.repo()
+        cases = [
+            ("2026-12-22T12:00:00Z", "2026-12-22T12:00:00Z"),
+            ("2026-12-22T12:00:00+00:00", "2026-12-22T12:00:00Z"),
+            ("2026-12-22T12:00:00-06:00", "2026-12-22T18:00:00Z"),
+            ("2026-12-22T22:30:00-06:00", "2026-12-23T04:30:00Z"),
+            ("2026-12-22T01:30:00+05:30", "2026-12-21T20:00:00Z"),
+        ]
+        for raw_ts, expected_utc in cases:
+            with self.subTest(timestamp=raw_ts):
+                code, out, err = self.run_main("--root", str(repo.root), "--timestamp", raw_ts)
+                self.assertEqual(code, 0, err)
+                bom = json.loads(out)
+                self.assertEqual(bom["metadata"]["timestamp"], expected_utc)
+
+    def test_naive_timestamp_without_timezone_fails(self) -> None:
+        repo = self.repo()
+        code, _, err = self.run_main(
+            "--root", str(repo.root), "--timestamp", "2026-12-22T12:00:00"
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("timestamp", err.lower())
 
     def test_invalid_timestamp_fails(self) -> None:
         repo = self.repo()
@@ -596,6 +675,134 @@ class MalformedInputTests(RepoTestCase):
         code, _, err = self.run_main("--root", str(repo.root), "--check")
         self.assertEqual(code, 1)
         self.assertIn("idf_component.yml", err)
+
+
+class NormalizationTests(RepoTestCase):
+    def test_dynamic_version_and_sha_resolution(self) -> None:
+        nimble_full = "aaaa1111bbbb2222cccc3333dddd4444eeee5555"
+        mbedtls_full = "9999888877776666555544443333222211110000"
+        ledger = f"""\
+## Currently included
+
+| Name | Source | License | Copyright | Used in | Modifications | Obligations | Added in |
+|---|---|---|---|---|---|---|---|
+| ESP-IDF | https://github.com/espressif/esp-idf, tag `v6.2.1` | Apache-2.0 | Copyright Espressif | Firmware binary (`firmware/platform/esp-idf`) | None | Apache-2.0 | #14 |
+| Bundled SDK | NimBLE `{nimble_full}`, mbedtls `{mbedtls_full}`, tlsf `abcdef12` | Apache-2.0 | Per-component | Firmware binary | None | Notices | #14 |
+| esp-usb: `espressif/usb` 1.6.0, `usb_host_cdc_acm` 2.4.1 | https://github.com/espressif/esp-usb | Apache-2.0 | Copyright Espressif | Firmware binary | None | Apache-2.0 | #43 |
+
+## Release notices
+
+| Component | Version | Scope | License | Copyright | Notice file | Ledger entry |
+|---|---|---|---|---|---|---|
+| ESP-IDF (drivers, bootloader) | v6.2.1 (`1234abcd`) | firmware | Apache-2.0 | Copyright Espressif | | ESP-IDF |
+| Apache Mynewt NimBLE (Espressif's esp-nimble) | `aaaa1111` (ESP-IDF v6.2.1 submodule) | firmware | Apache-2.0 | Copyright ASF | | Bundled SDK |
+| Mbed TLS / TF-PSA-Crypto (used under Apache-2.0) | espressif/mbedtls `99998888` (ESP-IDF v6.2.1 submodule) | firmware | Apache-2.0 | Copyright Mbed TLS | | Bundled SDK |
+| FreeRTOS Kernel (ESP-IDF SMP modified) | V11.1.0 (in ESP-IDF v6.2.1) | firmware | MIT | Copyright Amazon | | Bundled SDK |
+| Xtensa header files (ESP32-S3 core configuration) | in ESP-IDF v6.2.1 | firmware | MIT | Copyright Tensilica | | Bundled SDK |
+| TLSF heap allocator | espressif/tlsf `abcdef12` (ESP-IDF v6.2.1 submodule) | firmware | BSD-3-Clause | Copyright Matthew Conte | | Bundled SDK |
+| Picolibc C library (per-file terms) | 1.9.0 (ESP-IDF v6.2.1 toolchain default) | firmware | BSD-3-Clause | Copyright Keith Packard | | Bundled SDK |
+| esp-usb: `espressif/usb`, `usb_host_cdc_acm` | 1.6.0, 2.4.1 | firmware | Apache-2.0 | Copyright Espressif | | esp-usb |
+"""
+        repo = self.repo(ledger=ledger)
+        bom, errors = sb.build_sbom(repo.root)
+        self.assertEqual(errors, [])
+        by_name = {c["name"]: c for c in bom["components"]}
+
+        self.assertEqual(by_name["esp-idf"]["version"], "v6.2.1")
+        self.assertEqual(by_name["esp-idf"]["purl"], "pkg:github/espressif/esp-idf@v6.2.1")
+        self.assertEqual(
+            by_name["esp-idf"]["cpe"],
+            "cpe:2.3:a:espressif:esp-idf:6.2.1:*:*:*:*:*:*:*",
+        )
+        self.assertEqual(by_name["esp-nimble"]["version"], nimble_full)
+        self.assertEqual(
+            by_name["esp-nimble"]["purl"], f"pkg:github/espressif/esp-nimble@{nimble_full}"
+        )
+        self.assertNotIn("cpe", by_name["esp-nimble"])
+
+        self.assertEqual(by_name["mbedtls"]["version"], mbedtls_full)
+        self.assertEqual(
+            by_name["mbedtls"]["purl"], f"pkg:github/espressif/mbedtls@{mbedtls_full}"
+        )
+        self.assertNotIn("cpe", by_name["mbedtls"])
+
+        self.assertEqual(by_name["freertos-kernel"]["version"], "11.1.0")
+        self.assertEqual(
+            by_name["freertos-kernel"]["purl"], "pkg:github/freertos/freertos-kernel@V11.1.0"
+        )
+        self.assertEqual(
+            by_name["freertos-kernel"]["cpe"],
+            "cpe:2.3:o:amazon:freertos:11.1.0:*:*:*:*:*:*:*",
+        )
+
+        self.assertEqual(by_name["xtensa-headers"]["version"], "v6.2.1")
+        self.assertEqual(
+            by_name["xtensa-headers"]["purl"],
+            "pkg:github/espressif/esp-idf@v6.2.1#components/xtensa",
+        )
+        self.assertNotIn("cpe", by_name["xtensa-headers"])
+
+        self.assertEqual(by_name["tlsf"]["version"], "abcdef12")
+        self.assertEqual(by_name["tlsf"]["purl"], "pkg:github/espressif/tlsf@abcdef12")
+        self.assertNotIn("cpe", by_name["tlsf"])
+
+        self.assertEqual(by_name["picolibc"]["version"], "1.9.0")
+        self.assertEqual(by_name["picolibc"]["purl"], "pkg:github/picolibc/picolibc@1.9.0")
+        self.assertEqual(
+            by_name["picolibc"]["cpe"],
+            "cpe:2.3:a:picolibc_project:picolibc:1.9.0:*:*:*:*:*:*:*",
+        )
+
+    def test_nimble_falls_back_to_short_sha_when_no_full_sha_present(self) -> None:
+        ledger = LEDGER.replace(
+            "| FreeRTOS Kernel (ESP-IDF SMP modified) | V10.5.1 (in ESP-IDF v6.0.3) |",
+            "| Apache Mynewt NimBLE (Espressif's esp-nimble) | `deadbeef` (submodule) | firmware | Apache-2.0 | Copyright ASF | | Components bundled with ESP-IDF v6.0.3 that the image links |\n"
+            "| FreeRTOS Kernel (ESP-IDF SMP modified) | V10.5.1 (in ESP-IDF v6.0.3) |",
+        )
+        repo = self.repo(ledger=ledger)
+        bom, errors = sb.build_sbom(repo.root)
+        self.assertEqual(errors, [])
+        nimble = next(c for c in bom["components"] if c["name"] == "esp-nimble")
+        self.assertEqual(nimble["version"], "deadbeef")
+        self.assertEqual(nimble["purl"], "pkg:github/espressif/esp-nimble@deadbeef")
+        self.assertNotIn("cpe", nimble)
+
+    def test_unknown_third_party_row_falls_back_gracefully(self) -> None:
+        ledger = LEDGER.replace(
+            "| FreeRTOS Kernel (ESP-IDF SMP modified) | V10.5.1 (in ESP-IDF v6.0.3) |",
+            "| Custom DSP Lib (fixed-point helper) | 2.3.4 | firmware | MIT | Copyright DSP Authors | | Components bundled with ESP-IDF v6.0.3 that the image links |\n"
+            "| FreeRTOS Kernel (ESP-IDF SMP modified) | V10.5.1 (in ESP-IDF v6.0.3) |",
+        )
+        repo = self.repo(ledger=ledger)
+        bom, errors = sb.build_sbom(repo.root)
+        self.assertEqual(errors, [])
+        custom = next(c for c in bom["components"] if c["name"] == "Custom DSP Lib")
+        self.assertEqual(custom["version"], "2.3.4")
+        self.assertNotIn("cpe", custom)
+        self.assertNotIn("purl", custom)
+
+    def test_cpe_omitted_when_no_concrete_semver(self) -> None:
+        ledger = LEDGER.replace("v6.0.3 (`76f5dedd`)", "`76f5dedd` (unreleased snapshot)")
+        repo = self.repo(ledger=ledger)
+        bom, errors = sb.build_sbom(repo.root)
+        self.assertEqual(errors, [])
+        idf = next(c for c in bom["components"] if c["name"] == "esp-idf")
+        self.assertNotIn("cpe", idf)
+
+    def test_validate_bom_checks_cpe_format(self) -> None:
+        repo = self.repo()
+        bom, errors = sb.build_sbom(repo.root)
+        self.assertEqual(errors, [])
+
+        for bad_cpe in ("", "cpe:/a:espressif:esp-idf:6.0.3", "cpe:2.3:", 12345):
+            with self.subTest(bad_cpe=bad_cpe):
+                mutated = json.loads(json.dumps(bom))
+                mutated["components"][0]["cpe"] = bad_cpe
+                v_errors = sb.validate_bom(mutated, repo.root)
+                self.assertTrue(
+                    any("cpe" in e.lower() for e in v_errors),
+                    f"expected cpe error for {bad_cpe!r}, got {v_errors}",
+                )
 
 
 if __name__ == "__main__":

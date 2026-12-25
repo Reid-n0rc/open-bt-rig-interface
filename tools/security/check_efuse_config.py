@@ -43,7 +43,36 @@ DEV_FORBIDDEN_OPTIONS: tuple[str, ...] = (
     "CONFIG_SECURE_DISABLE_ROM_DL_MODE",
     "CONFIG_SECURE_ENABLE_SECURE_ROM_DL_MODE",
     "CONFIG_NVS_ENCRYPTION",
+    "CONFIG_NVS_SEC_KEY_PROTECT_USING_HMAC",
+    "CONFIG_NVS_SEC_KEY_PROTECT_USING_FLASH_ENC",
     "CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK",
+    "CONFIG_ESP_CRYPTO_FORCE_ECC_CONSTANT_TIME_POINT_MUL",
+)
+
+DEV_FORBIDDEN_PREFIXES: tuple[str, ...] = (
+    "CONFIG_SECURE_",
+    "CONFIG_NVS_SEC_",
+)
+
+DEV_FORBIDDEN_EXACT_OPTIONS: frozenset[str] = frozenset(
+    {
+        "CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK",
+        "CONFIG_NVS_ENCRYPTION",
+        "CONFIG_ESP_CRYPTO_FORCE_ECC_CONSTANT_TIME_POINT_MUL",
+    }
+)
+
+# Verified ESP-IDF v6.0.3 read-only SoC capability/constant symbols present in a
+# resolved esp32s3 development sdkconfig. Disallowed in sdkconfig.defaults.
+DEV_ALLOWED_CAPABILITY_SYMBOLS: frozenset[str] = frozenset(
+    {
+        "CONFIG_SECURE_BOOT_V1_SUPPORTED",
+        "CONFIG_SECURE_BOOT_V2_RSA_SUPPORTED",
+        "CONFIG_SECURE_BOOT_V2_ECC_SUPPORTED",
+        "CONFIG_SECURE_BOOT_V2_PREFERRED",
+        "CONFIG_SECURE_BOOT_IMAGE_DIGEST_LEN",
+        "CONFIG_SECURE_ROM_DL_MODE_ENABLED",
+    }
 )
 
 PROD_REQUIRED_OPTIONS: dict[str, str] = {
@@ -171,16 +200,30 @@ def is_enabled(value: str | None) -> bool:
     return value.strip().lower() not in ("", "n", "0")
 
 
-def check_dev_config(config: dict[str, str], source: Path) -> list[str]:
+def check_dev_config(
+    config: dict[str, str],
+    source: Path,
+    *,
+    allow_capability_symbols: bool = True,
+) -> list[str]:
     """Fail if any eFuse-burning / production-lock option is enabled in a dev config."""
     errors: list[str] = []
-    for opt in DEV_FORBIDDEN_OPTIONS:
-        val = config.get(opt)
-        if is_enabled(val):
-            errors.append(
-                f"{source}: forbidden eFuse/production option enabled in development profile: "
-                f"{opt}={val!r}"
-            )
+    for opt in sorted(config):
+        val = config[opt]
+        if not is_enabled(val):
+            continue
+        is_forbidden = (
+            opt in DEV_FORBIDDEN_EXACT_OPTIONS
+            or any(opt.startswith(prefix) for prefix in DEV_FORBIDDEN_PREFIXES)
+        )
+        if not is_forbidden:
+            continue
+        if allow_capability_symbols and opt in DEV_ALLOWED_CAPABILITY_SYMBOLS:
+            continue
+        errors.append(
+            f"{source}: forbidden eFuse/production option enabled in development profile: "
+            f"{opt}={val!r}"
+        )
     return errors
 
 
@@ -348,7 +391,13 @@ def check_repo(root: Path) -> list[str]:
         errors.append(err)
     else:
         assert dev_text is not None
-        errors.extend(check_dev_config(parse_sdkconfig(dev_text), dev_path))
+        errors.extend(
+            check_dev_config(
+                parse_sdkconfig(dev_text),
+                dev_path,
+                allow_capability_symbols=False,
+            )
+        )
 
     prod_path = esp_dir / "sdkconfig.production"
     prod_text, err = read_text_safe(prod_path)
@@ -388,7 +437,7 @@ def check_resolved_sdkconfig(profile: str, sdkconfig_path: Path, repo_root: Path
     assert text is not None
     cfg = parse_sdkconfig(text)
     if profile == "dev":
-        return check_dev_config(cfg, sdkconfig_path)
+        return check_dev_config(cfg, sdkconfig_path, allow_capability_symbols=True)
     if profile == "production":
         return check_prod_config(
             cfg,

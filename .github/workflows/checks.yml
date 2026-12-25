@@ -295,10 +295,20 @@ jobs:
             --elf firmware/platform/esp-idf/build/rig_interface.elf \
             --nm xtensa-esp32s3-elf-nm
 
+      # REQ-REG-017: verify every managed component resolved by idf.py build is
+      # accounted for at its exact pinned version in the firmware SBOM.
+      - name: Verify firmware SBOM against managed components
+        shell: bash
+        run: |
+          python3 tools/sbom/make_sbom.py --check \
+            --managed-components firmware/platform/esp-idf/managed_components
+
       # ADR-0014 §5 / REQ-FW-009: verify the opt-in commercial production profile
       # compiles cleanly in an isolated build dir (never uploaded as a public release).
       - name: Build and verify opt-in production security profile
         shell: bash
+        env:
+          RIG_PRODUCTION_OPT_IN: "1"
         run: |
           . "$IDF_PATH/export.sh"
           (
@@ -435,6 +445,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           python tools/sbom/make_sbom.py --release "$TAG" \
+            --timestamp "$(TZ=UTC git show -s --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ HEAD)" \
             --output firmware-esp32s3-devkitm1/firmware.cdx.json
           cp firmware-esp32s3-devkitm1/firmware.cdx.json "$TAG-firmware.cdx.json"
 

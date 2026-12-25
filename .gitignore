@@ -17,11 +17,17 @@ hardware/**/production/
 # Firmware build output
 /build/
 firmware/**/build/
+firmware/**/build-*/
 firmware/**/.pio/
 firmware/**/sdkconfig
 firmware/**/sdkconfig.old
 firmware/**/dependencies.lock
 firmware/**/managed_components/
+
+# Signing keys (never commit)
+*.pem
+*.key
+firmware/**/*signing*key*
 
 # Enclosure exports (generated)
 hardware/enclosure/**/*.stl

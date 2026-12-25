@@ -60,6 +60,20 @@ protocol version, the ESP-IDF version and the reset cause, and the device
 advertises as "Rig Interface" with the Rig Interface service UUID
 (SPEC §13.1).
 
+### Opt-in production profile warning
+
+> [!CAUTION]
+> **NEVER load [`sdkconfig.production`](sdkconfig.production) into the default
+> `sdkconfig` or `build/` directory.** ESP-IDF keeps resolved `sdkconfig`
+> settings sticky across later `idf.py build` / `idf.py flash` runs, and
+> flashing a production-profile image burns ESP32-S3 eFuses permanently on
+> first boot. Production builds are **NOT for shipping units until signed OTA
+> lands** ([ADR-0017](../../../docs/decisions/ADR-0017-update-signing-deferred.md),
+> [ADR-0018](../../../docs/decisions/ADR-0018-firmware-update-policy.md), #183).
+> See [`tools/security/README.md`](../../../tools/security/README.md) for the
+> isolated `-B build-prod -DSDKCONFIG=build-prod/sdkconfig` and
+> `RIG_PRODUCTION_OPT_IN=1` build procedure.
+
 ## What runs
 
 | Part | File | Notes |

@@ -24,7 +24,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -43,6 +43,10 @@ REGISTRY_PKG_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 PKG_TOKEN_RE = re.compile(r"^[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?$")
 EXACT_VER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_-]*$")
 URL_RE = re.compile(r"https?://[^\s,)>\]\"']+")
+FULL_SHA_RE = re.compile(r"\b[0-9a-f]{40}\b", re.IGNORECASE)
+SHORT_OR_FULL_SHA_RE = re.compile(r"\b([0-9a-f]{7,40})\b", re.IGNORECASE)
+VERSION_TAG_RE = re.compile(r"\b([vV]?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)\b")
+CONCRETE_SEMVER_RE = re.compile(r"^[vV]?(\d+\.\d+\.\d+)$")
 
 SCHEMA_URL = "http://cyclonedx.org/schema/bom-1.5.schema.json"
 BOM_FORMAT = "CycloneDX"
@@ -380,7 +384,25 @@ def _parse_exact_pin(spec: str) -> str | None:
     return None
 
 
-# --- Timestamp & bom-ref helpers ----------------------------------------------
+# --- Timestamp, version, normalization & bom-ref helpers ----------------------
+
+def _normalize_timestamp(ts: str) -> tuple[str | None, str | None]:
+    """Validate an ISO-8601 timestamp with explicit timezone and normalize to UTC Z."""
+    if "T" not in ts:
+        return None, f"invalid ISO-8601 timestamp {ts!r}: missing 'T' separator"
+    candidate = ts[:-1] + "+00:00" if ts.endswith("Z") else ts
+    try:
+        dt = datetime.fromisoformat(candidate)
+    except ValueError:
+        return None, f"invalid ISO-8601 timestamp {ts!r}"
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        return (
+            None,
+            f"timestamp {ts!r} must include a timezone offset (e.g. Z, +00:00, -06:00)",
+        )
+    dt_utc = dt.astimezone(timezone.utc)
+    return dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"), None
+
 
 def _validate_timestamp(ts: str) -> str | None:
     """Return error string if ts is not a valid ISO-8601 UTC timestamp, else None."""
@@ -394,6 +416,144 @@ def _validate_timestamp(ts: str) -> str | None:
     if dt.tzinfo is None or dt.utcoffset() != timedelta(0):
         return f"timestamp {ts!r} must be in UTC (e.g. 2026-12-22T12:00:00Z)"
     return None
+
+
+def _normalize_release_version(release: str) -> str:
+    """Normalize firmware release tags (e.g. fw-v1.2.3, v1.2.3, dev) to semver."""
+    s = release.strip()
+    if not s or s.lower() == "dev":
+        return "0.0.0-dev"
+    s = re.sub(r"^[A-Za-z]+-(?=[vV]?\d+\.\d+\.\d+)", "", s)
+    s = re.sub(r"^[vV](?=\d+\.\d+\.\d+)", "", s)
+    return s
+
+
+def _extract_full_shas(markdown: str) -> set[str]:
+    """Collect all 40-character hexadecimal git SHAs appearing in THIRD_PARTY.md."""
+    return {m.lower() for m in FULL_SHA_RE.findall(markdown)}
+
+
+def _extract_version_tag(text: str) -> str | None:
+    """Extract the primary version tag (preferring text before any parenthetical note)."""
+    head = text.split("(", 1)[0]
+    match = VERSION_TAG_RE.search(head) or VERSION_TAG_RE.search(text)
+    return match.group(1) if match else None
+
+
+def _extract_sha(text: str, full_shas: set[str]) -> str | None:
+    """Extract a git SHA from a version cell and expand to 40-char SHA if uniquely present."""
+    for segment in (text.split("(", 1)[0], text):
+        candidates = SHORT_OR_FULL_SHA_RE.findall(segment)
+        if not candidates:
+            continue
+        chosen = next((c for c in candidates if any(ch.isdigit() for ch in c)), candidates[0])
+        sha = chosen.lower()
+        if len(sha) == 40:
+            return sha
+        matches = [full for full in full_shas if full.startswith(sha)]
+        if len(matches) == 1:
+            return matches[0]
+        return sha
+    return None
+
+
+def _concrete_semver(tag: str | None) -> str | None:
+    """Return concrete X.Y.Z semver stripped of leading v/V, or None."""
+    if not tag:
+        return None
+    match = CONCRETE_SEMVER_RE.match(tag)
+    return match.group(1) if match else None
+
+
+def _normalize_component(
+    row: NoticeRow, full_shas: set[str]
+) -> tuple[str, str, str | None, str | None]:
+    """Normalize a non-registry THIRD_PARTY.md row into (name, version, purl, cpe)."""
+    base_name = row.name.split("(", 1)[0].strip() or row.name
+    lower_base = base_name.lower()
+    lower_name = row.name.lower()
+
+    if lower_base == "esp-idf" or lower_base.startswith("esp-idf "):
+        tag = _extract_version_tag(row.version)
+        sha = None if tag else _extract_sha(row.version, full_shas)
+        version = tag or sha or row.version
+        purl = (
+            f"pkg:github/espressif/esp-idf@{quote(version, safe='.-_')}"
+            if (tag or sha)
+            else None
+        )
+        semver = _concrete_semver(tag)
+        cpe = f"cpe:2.3:a:espressif:esp-idf:{semver}:*:*:*:*:*:*:*" if semver else None
+        return "esp-idf", version, purl, cpe
+
+    if "nimble" in lower_name:
+        sha = _extract_sha(row.version, full_shas)
+        tag = None if sha else _extract_version_tag(row.version)
+        version = sha or tag or row.version
+        purl = (
+            f"pkg:github/espressif/esp-nimble@{quote(version, safe='.-_')}"
+            if (sha or tag)
+            else None
+        )
+        return "esp-nimble", version, purl, None
+
+    if "mbed tls" in lower_name or "mbedtls" in lower_name:
+        sha = _extract_sha(row.version, full_shas)
+        tag = None if sha else _extract_version_tag(row.version)
+        version = sha or tag or row.version
+        purl = (
+            f"pkg:github/espressif/mbedtls@{quote(version, safe='.-_')}"
+            if (sha or tag)
+            else None
+        )
+        return "mbedtls", version, purl, None
+
+    if "freertos" in lower_name:
+        tag = _extract_version_tag(row.version)
+        if tag:
+            version = tag.lstrip("vV")
+            purl = f"pkg:github/freertos/freertos-kernel@{quote(tag, safe='.-_')}"
+        else:
+            version = row.version
+            purl = None
+        semver = _concrete_semver(tag)
+        cpe = f"cpe:2.3:o:amazon:freertos:{semver}:*:*:*:*:*:*:*" if semver else None
+        return "freertos-kernel", version, purl, cpe
+
+    if "xtensa" in lower_name:
+        tag = _extract_version_tag(row.version)
+        version = tag or row.version
+        purl = (
+            f"pkg:github/espressif/esp-idf@{quote(version, safe='.-_')}#components/xtensa"
+            if tag
+            else None
+        )
+        return "xtensa-headers", version, purl, None
+
+    if "tlsf" in lower_name:
+        sha = _extract_sha(row.version, full_shas)
+        tag = None if sha else _extract_version_tag(row.version)
+        version = sha or tag or row.version
+        purl = (
+            f"pkg:github/espressif/tlsf@{quote(version, safe='.-_')}"
+            if (sha or tag)
+            else None
+        )
+        return "tlsf", version, purl, None
+
+    if "picolibc" in lower_name:
+        tag = _extract_version_tag(row.version)
+        version = tag.lstrip("vV") if tag else row.version
+        purl = (
+            f"pkg:github/picolibc/picolibc@{quote(version, safe='.-_')}"
+            if tag
+            else None
+        )
+        semver = _concrete_semver(tag)
+        cpe = f"cpe:2.3:a:picolibc_project:picolibc:{semver}:*:*:*:*:*:*:*" if semver else None
+        return "picolibc", version, purl, cpe
+
+    return base_name, row.version, None, None
 
 
 def _slug(text: str, allow_dots: bool = False) -> str:
@@ -578,6 +738,14 @@ def validate_bom(bom: dict[str, Any], root: Path) -> list[str]:
             if purl is not None and (not isinstance(purl, str) or not purl.startswith("pkg:")):
                 errors.append(f"{label}: invalid purl {purl!r}")
 
+            cpe = comp.get("cpe")
+            if cpe is not None and (
+                not isinstance(cpe, str)
+                or not cpe.startswith("cpe:2.3:")
+                or len(cpe) <= len("cpe:2.3:")
+            ):
+                errors.append(f"{label}: invalid cpe {cpe!r}")
+
             licenses = comp.get("licenses")
             if not isinstance(licenses, list) or not licenses:
                 errors.append(f"{label}: licenses must be a non-empty array")
@@ -666,8 +834,9 @@ def build_sbom(
     """Build the CycloneDX 1.5 firmware SBOM and return (bom, errors)."""
     errors: list[str] = []
 
+    normalized_timestamp: str | None = None
     if timestamp is not None:
-        ts_err = _validate_timestamp(timestamp)
+        normalized_timestamp, ts_err = _normalize_timestamp(timestamp)
         if ts_err:
             errors.append(ts_err)
 
@@ -676,6 +845,7 @@ def build_sbom(
         notice_rows, ledger = load_notice_rows(markdown)
     except SbomError as exc:
         return {}, errors + [str(exc)]
+    full_shas = _extract_full_shas(markdown)
 
     try:
         idf_yml = _read_utf8(root / IDF_COMPONENT_REL, str(IDF_COMPONENT_REL))
@@ -758,14 +928,23 @@ def build_sbom(
                 components.append(comp)
                 registry_by_name[pkg_name] = comp
         else:
-            bom_ref = _make_library_bom_ref(row.name, row.version, used_refs)
+            comp_name, comp_version, purl, cpe = _normalize_component(row, full_shas)
+            if purl and purl not in used_refs:
+                bom_ref = purl
+                used_refs.add(bom_ref)
+            else:
+                bom_ref = _make_library_bom_ref(comp_name, comp_version, used_refs)
             comp = {
                 "type": "library",
                 "bom-ref": bom_ref,
-                "name": row.name,
-                "version": row.version,
-                "licenses": _format_licenses(row.license),
+                "name": comp_name,
+                "version": comp_version,
             }
+            if cpe:
+                comp["cpe"] = cpe
+            if purl:
+                comp["purl"] = purl
+            comp["licenses"] = _format_licenses(row.license)
             if row.copyright:
                 comp["copyright"] = "\n".join(row.copyright)
             if base_ext_refs:
@@ -811,6 +990,7 @@ def build_sbom(
             errors.append(f"managed-components directory not found: {managed_components}")
         else:
             by_name = {c["name"]: c for c in components}
+            seen_managed: set[str] = set()
             for subdir in sorted(managed_components.iterdir(), key=lambda p: p.name):
                 if not subdir.is_dir():
                     continue
@@ -828,6 +1008,7 @@ def build_sbom(
                     pkg_name = subdir.name.replace("__", "/", 1)
                 else:
                     pkg_name = manifest.get("name") or subdir.name
+                seen_managed.add(pkg_name)
 
                 comp = by_name.get(pkg_name)
                 if comp is None:
@@ -859,12 +1040,21 @@ def build_sbom(
                 if not ext_refs:
                     del comp["externalReferences"]
 
+            for dep_name in sorted(idf_deps):
+                if dep_name == "idf":
+                    continue
+                if dep_name not in seen_managed:
+                    errors.append(
+                        f"idf_component.yml dependency {dep_name!r} was not found in "
+                        f"managed-components directory {managed_components}"
+                    )
+
     # Canonical deterministic ordering.
     components.sort(key=lambda c: (c["name"].casefold(), c["version"], c["bom-ref"]))
 
     metadata: dict[str, Any] = {}
-    if timestamp is not None:
-        metadata["timestamp"] = timestamp
+    if normalized_timestamp is not None:
+        metadata["timestamp"] = normalized_timestamp
     metadata["tools"] = {
         "components": [
             {
@@ -878,7 +1068,7 @@ def build_sbom(
         "type": "firmware",
         "bom-ref": ROOT_BOM_REF,
         "name": ROOT_COMPONENT_NAME,
-        "version": release,
+        "version": _normalize_release_version(release),
         "author": ROOT_AUTHOR,
         "licenses": [{"license": {"id": ROOT_LICENSE_ID}}],
     }
@@ -937,7 +1127,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument(
         "--timestamp",
-        help="optional ISO-8601 UTC timestamp for metadata.timestamp (omitted by default for determinism)",
+        help="optional ISO-8601 timestamp with timezone offset for metadata.timestamp, normalized to UTC Z (omitted by default for determinism)",
     )
     args = ap.parse_args(argv)
 

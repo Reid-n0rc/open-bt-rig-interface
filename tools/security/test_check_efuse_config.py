@@ -164,6 +164,127 @@ class DevProfileTests(unittest.TestCase):
                 self.assertNotEqual(rc, 0, f"Flag {flag}=y should fail --profile dev")
                 self.assertIn(flag, out + err)
 
+    def test_resolved_dev_sdkconfig_allows_verified_esp_idf_v6_capability_symbols(self) -> None:
+        resolved = (
+            'CONFIG_IDF_TARGET="esp32s3"\n'
+            "CONFIG_BT_ENABLED=y\n"
+            "CONFIG_SECURE_BOOT_V1_SUPPORTED=y\n"
+            "CONFIG_SECURE_BOOT_V2_RSA_SUPPORTED=y\n"
+            "CONFIG_SECURE_BOOT_V2_ECC_SUPPORTED=y\n"
+            "CONFIG_SECURE_BOOT_V2_PREFERRED=y\n"
+            "CONFIG_SECURE_BOOT_IMAGE_DIGEST_LEN=32\n"
+            "CONFIG_SECURE_ROM_DL_MODE_ENABLED=y\n"
+            "# CONFIG_SECURE_BOOT is not set\n"
+            "# CONFIG_SECURE_FLASH_ENC_ENABLED is not set\n"
+            "# CONFIG_NVS_ENCRYPTION is not set\n"
+            "# CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK is not set\n"
+            "# CONFIG_ESP_CRYPTO_FORCE_ECC_CONSTANT_TIME_POINT_MUL is not set\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            sdkconfig = Path(tmp) / "sdkconfig"
+            sdkconfig.write_text(resolved, encoding="utf-8")
+            rc, out, err = run_cli("--profile", "dev", "--sdkconfig", str(sdkconfig))
+            self.assertEqual(rc, 0, out + err)
+
+    def test_sdkconfig_defaults_rejects_even_capability_symbols(self) -> None:
+        capability_assignments = (
+            ("CONFIG_SECURE_BOOT_V1_SUPPORTED", "y"),
+            ("CONFIG_SECURE_BOOT_V2_RSA_SUPPORTED", "y"),
+            ("CONFIG_SECURE_BOOT_V2_ECC_SUPPORTED", "y"),
+            ("CONFIG_SECURE_BOOT_V2_PREFERRED", "y"),
+            ("CONFIG_SECURE_BOOT_IMAGE_DIGEST_LEN", "32"),
+            ("CONFIG_SECURE_ROM_DL_MODE_ENABLED", "y"),
+        )
+        for flag, val in capability_assignments:
+            with self.subTest(flag=flag), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                make_fake_repo(root, dev_cfg=VALID_DEV_DEFAULTS + f"{flag}={val}\n")
+                rc, out, err = run_cli("--root", str(root), "--check-repo")
+                self.assertNotEqual(
+                    rc,
+                    0,
+                    f"Capability symbol {flag}={val} must be rejected in sdkconfig.defaults",
+                )
+                self.assertIn(flag, out + err)
+
+    def test_arbitrary_config_secure_options_fail_in_dev_defaults_and_resolved(self) -> None:
+        secure_cases = (
+            ("CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT", "y"),
+            ("CONFIG_SECURE_FLASH_REQUIRE_ALREADY_ENABLED", "y"),
+            ("CONFIG_SECURE_BOOT_SIGNING_KEY", '"signing_key.pem"'),
+            ("CONFIG_SECURE_FUTURE_EFUSE_OPTION", "y"),
+        )
+        for flag, val in secure_cases:
+            with self.subTest(mode="defaults", flag=flag), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                make_fake_repo(root, dev_cfg=VALID_DEV_DEFAULTS + f"{flag}={val}\n")
+                rc, out, err = run_cli("--root", str(root), "--check-repo")
+                self.assertNotEqual(rc, 0, f"{flag}={val} should fail in sdkconfig.defaults")
+                self.assertIn(flag, out + err)
+            with self.subTest(mode="resolved", flag=flag), tempfile.TemporaryDirectory() as tmp:
+                sdkconfig = Path(tmp) / "sdkconfig"
+                sdkconfig.write_text(f"{flag}={val}\n", encoding="utf-8")
+                rc, out, err = run_cli("--profile", "dev", "--sdkconfig", str(sdkconfig))
+                self.assertNotEqual(rc, 0, f"{flag}={val} should fail in resolved dev sdkconfig")
+                self.assertIn(flag, out + err)
+
+    def test_nvs_sec_prefix_options_fail_in_dev_defaults_and_resolved(self) -> None:
+        nvs_sec_cases = (
+            ("CONFIG_NVS_SEC_KEY_PROTECT_USING_HMAC", "y"),
+            ("CONFIG_NVS_SEC_KEY_PROTECT_USING_FLASH_ENC", "y"),
+            ("CONFIG_NVS_SEC_HMAC_EFUSE_KEY_ID", "1"),
+            ("CONFIG_NVS_SEC_FUTURE_OPTION", "y"),
+        )
+        for flag, val in nvs_sec_cases:
+            with self.subTest(mode="defaults", flag=flag), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                make_fake_repo(root, dev_cfg=VALID_DEV_DEFAULTS + f"{flag}={val}\n")
+                rc, out, err = run_cli("--root", str(root), "--check-repo")
+                self.assertNotEqual(rc, 0, f"{flag}={val} should fail in sdkconfig.defaults")
+                self.assertIn(flag, out + err)
+            with self.subTest(mode="resolved", flag=flag), tempfile.TemporaryDirectory() as tmp:
+                sdkconfig = Path(tmp) / "sdkconfig"
+                sdkconfig.write_text(f"{flag}={val}\n", encoding="utf-8")
+                rc, out, err = run_cli("--profile", "dev", "--sdkconfig", str(sdkconfig))
+                self.assertNotEqual(rc, 0, f"{flag}={val} should fail in resolved dev sdkconfig")
+                self.assertIn(flag, out + err)
+
+    def test_anti_rollback_nvs_enc_and_ecc_const_time_fail_in_dev(self) -> None:
+        extra_forbidden = (
+            "CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK",
+            "CONFIG_NVS_ENCRYPTION",
+            "CONFIG_ESP_CRYPTO_FORCE_ECC_CONSTANT_TIME_POINT_MUL",
+        )
+        for flag in extra_forbidden:
+            with self.subTest(mode="defaults", flag=flag), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                make_fake_repo(root, dev_cfg=VALID_DEV_DEFAULTS + f"{flag}=y\n")
+                rc, out, err = run_cli("--root", str(root), "--check-repo")
+                self.assertNotEqual(rc, 0, f"{flag}=y should fail in sdkconfig.defaults")
+                self.assertIn(flag, out + err)
+            with self.subTest(mode="resolved", flag=flag), tempfile.TemporaryDirectory() as tmp:
+                sdkconfig = Path(tmp) / "sdkconfig"
+                sdkconfig.write_text(f"{flag}=y\n", encoding="utf-8")
+                rc, out, err = run_cli("--profile", "dev", "--sdkconfig", str(sdkconfig))
+                self.assertNotEqual(rc, 0, f"{flag}=y should fail in resolved dev sdkconfig")
+                self.assertIn(flag, out + err)
+
+    def test_check_dev_config_allow_capability_symbols_kwarg(self) -> None:
+        cfg = {
+            "CONFIG_SECURE_BOOT_V2_RSA_SUPPORTED": "y",
+            "CONFIG_SECURE_ROM_DL_MODE_ENABLED": "y",
+            "CONFIG_SECURE_BOOT_IMAGE_DIGEST_LEN": "32",
+        }
+        self.assertEqual(guard.check_dev_config(cfg, Path("sdkconfig")), [])
+        self.assertEqual(
+            guard.check_dev_config(cfg, Path("sdkconfig"), allow_capability_symbols=True),
+            [],
+        )
+        errs = guard.check_dev_config(
+            cfg, Path("sdkconfig.defaults"), allow_capability_symbols=False
+        )
+        self.assertEqual(len(errs), 3)
+
 
 class ProductionProfileTests(unittest.TestCase):
     def test_every_missing_required_flag_fails_in_sdkconfig_production(self) -> None:

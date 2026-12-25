@@ -20,7 +20,13 @@ from pathlib import Path
 # Path prefixes per area. The firmware host tests generate the C golden
 # vectors from protocol/vectors/ with tools/protocol/proto_codec.py.
 AREAS: dict[str, tuple[str, ...]] = {
-    "firmware": ("firmware/", "protocol/", "tools/protocol/"),
+    "firmware": (
+        "firmware/",
+        "protocol/",
+        "tools/protocol/",
+        "tools/security/",
+        "tools/sbom/",
+    ),
     "protocol": ("protocol/", "tools/protocol/", "tools/cat_loopback/"),
     "enclosure": ("hardware/enclosure/", "tools/enclosure/"),
 }
