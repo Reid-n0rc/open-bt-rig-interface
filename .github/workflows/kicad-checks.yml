@@ -7,9 +7,15 @@
 # changes, or no boards yet). Rules live in tools/kicad_ci/select_projects.py.
 #
 # ERC and DRC have no --variant option (ADR-0006), so each selected project
-# also gets tools/kicad_ci/check_variant_netlists.py: per-variant fitting and
-# GND / GND_ISO isolation, from `kicad-cli sch export netlist --variant <V>`.
-# It passes when a project declares no design variants.
+# also gets:
+# - tools/kicad_ci/check_variant_netlists.py: per-variant fitting checks from
+#   `kicad-cli sch export netlist --variant <V>` (passes when a project
+#   declares no design variants; optional isolation via --isolated-variant).
+# - tools/kicad_ci/check_critical_locks.py: critical-net lock, layer, keep-out,
+#   stack-up and lock-manifest checks (ADR-0013 Decisions 3 and 5).
+# - tools/kicad_ci/check_pinmap.py: datasheet pin-map checks against symbols,
+#   footprints and netlists (ADR-0013 Decisions 4 and 5). Standalone pin maps
+#   under hardware/lib/pinmaps/ are also validated in the `plan` job.
 
 name: KiCad checks
 
@@ -54,6 +60,9 @@ jobs:
       - name: Self-test the KiCad CI scripts
         run: python -m unittest discover -s tools/kicad_ci -p 'test_*.py' -v
 
+      - name: Validate standalone pin maps
+        run: python tools/kicad_ci/check_pinmap.py --pinmaps-only
+
       - name: Resolve the pinned KiCad image (from KICAD_VERSION)
         id: image
         run: python tools/kicad_ci/select_projects.py --github-output "$GITHUB_OUTPUT" image
@@ -95,17 +104,47 @@ jobs:
       - name: Ensure python3
         run: command -v python3 >/dev/null || (apt-get update && apt-get install -y --no-install-recommends python3)
 
+      # The image's kicad-cli starts with no global library tables, so stock symbols and
+      # footprints (Device:R, Resistor_SMD:...) would fail to resolve (#159). Install the
+      # default tables the image ships, as KiCad does on a first GUI start.
+      - name: Install KiCad's default library tables
+        run: |
+          major="$(kicad-cli version | cut -d. -f1)"
+          cfg="${HOME}/.config/kicad/${major}.0"
+          mkdir -p "$cfg"
+          for t in sym-lib-table fp-lib-table; do
+            src=""
+            for d in /usr/share/kicad/template /usr/share/kicad; do
+              if [ -f "$d/$t" ]; then src="$d/$t"; break; fi
+            done
+            if [ -z "$src" ]; then echo "::error::the KiCad image has no default $t"; exit 1; fi
+            cp "$src" "$cfg/$t"
+            echo "$t: $src -> $cfg/$t ($(grep -c '(lib ' "$cfg/$t") libraries)"
+          done
+
       - name: Run ERC/DRC
         env:
           PROJECT_JSON: ${{ toJSON(matrix.project) }}
         run: python3 tools/kicad_ci/run_checks.py --out kicad-reports
 
-      # Runs even when ERC/DRC found violations, so one push shows both results.
-      - name: Check per-variant netlists (fitting, ground isolation)
+      # Runs even when ERC/DRC found violations, so one push shows all results.
+      - name: Check per-variant netlists (fitting)
         if: ${{ !cancelled() }}
         env:
           PROJECT_JSON: ${{ toJSON(matrix.project) }}
         run: python3 tools/kicad_ci/check_variant_netlists.py --out kicad-reports
+
+      - name: Check critical-net locks
+        if: ${{ !cancelled() }}
+        env:
+          PROJECT_JSON: ${{ toJSON(matrix.project) }}
+        run: python3 tools/kicad_ci/check_critical_locks.py --out kicad-reports
+
+      - name: Check symbol and footprint pin maps
+        if: ${{ !cancelled() }}
+        env:
+          PROJECT_JSON: ${{ toJSON(matrix.project) }}
+        run: python3 tools/kicad_ci/check_pinmap.py --out kicad-reports
 
       - name: Upload reports
         if: always()
@@ -136,6 +175,6 @@ jobs:
             exit 0
           fi
           if [ "$CHECK_RESULT" != "success" ]; then
-            echo "::error::ERC/DRC did not pass ($CHECK_RESULT); see the job summaries and report artifacts"; exit 1
+            echo "::error::KiCad checks did not pass ($CHECK_RESULT); see the job summaries and report artifacts"; exit 1
           fi
-          echo "ERC/DRC passed." >> "$GITHUB_STEP_SUMMARY"
+          echo "KiCad checks passed." >> "$GITHUB_STEP_SUMMARY"

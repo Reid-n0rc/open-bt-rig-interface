@@ -65,6 +65,19 @@ void hal_ble_tx_power_set(int8_t dbm);
 /* Number of persisted BLE bonds in the platform's bond store. */
 unsigned hal_ble_bond_count(void);
 
+/* --- Region jumper (#128) --- */
+
+typedef enum {
+    HAL_REGION_ABSENT = 0, /* no jumper on this board, or it can't be read */
+    HAL_REGION_EU = 1,     /* also an open (unfitted) jumper */
+    HAL_REGION_US = 2,
+} hal_region_t;
+
+/* Reads the US / EU region jumper that selects the BLE TX power cap
+ * (ble_power.h). Called once at boot, from app_init. The jumper's pull holds
+ * it at EU when open, so only a fitted US jumper reads HAL_REGION_US. */
+hal_region_t hal_region_jumper(void);
+
 /* --- Host link --- */
 
 /* Transports (STATUS.transport, SPEC §16.1). */

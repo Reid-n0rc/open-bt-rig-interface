@@ -353,3 +353,42 @@ void hal_restart(void)
     vTaskDelay(pdMS_TO_TICKS(100));
     esp_restart();
 }
+
+/* --- Region jumper (#128): selects the BLE TX power cap (ble_power.h) --- */
+
+#ifdef BOARD_REGION_JUMPER_GPIO
+#include "esp_rom_sys.h"
+
+/* A strapping pin's level at reset selects a boot mode (datasheet §3). */
+_Static_assert(BOARD_REGION_JUMPER_GPIO != 0 && BOARD_REGION_JUMPER_GPIO != 3 &&
+                   BOARD_REGION_JUMPER_GPIO != 45 && BOARD_REGION_JUMPER_GPIO != 46,
+               "board_pins.h: the region jumper must not be on a strapping pin");
+_Static_assert(BOARD_REGION_JUMPER_US_LEVEL == 0 || BOARD_REGION_JUMPER_US_LEVEL == 1,
+               "board_pins.h: BOARD_REGION_JUMPER_US_LEVEL must be 0 or 1");
+
+/* Read once at boot (app_init). The internal pull goes toward EU, so an open
+ * jumper reads EU; only a fitted US jumper selects the higher cap. */
+hal_region_t hal_region_jumper(void)
+{
+    gpio_config_t io = {
+        .pin_bit_mask = 1ull << BOARD_REGION_JUMPER_GPIO,
+        .mode = GPIO_MODE_INPUT,
+        .pull_up_en = BOARD_REGION_JUMPER_US_LEVEL ? GPIO_PULLUP_DISABLE : GPIO_PULLUP_ENABLE,
+        .pull_down_en = BOARD_REGION_JUMPER_US_LEVEL ? GPIO_PULLDOWN_ENABLE : GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE,
+    };
+    if (gpio_config(&io) != ESP_OK) {
+        ESP_LOGW(TAG, "region jumper unreadable: EU cap");
+        return HAL_REGION_ABSENT;
+    }
+    esp_rom_delay_us(100); /* let the pull settle */
+    bool us = gpio_get_level(BOARD_REGION_JUMPER_GPIO) == BOARD_REGION_JUMPER_US_LEVEL;
+    ESP_LOGI(TAG, "region jumper: %s", us ? "US" : "EU");
+    return us ? HAL_REGION_US : HAL_REGION_EU;
+}
+#else
+hal_region_t hal_region_jumper(void)
+{
+    return HAL_REGION_ABSENT; /* no jumper on this board (dev kit): EU cap */
+}
+#endif

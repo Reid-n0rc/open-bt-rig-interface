@@ -28,6 +28,7 @@ AddressSanitizer and UndefinedBehaviorSanitizer; pass
 | `test_proto` | The codec against **every** vector in `protocol/vectors/` (messages both ways, CRC, COBS, invalid frames, the resync stream, GATT Info and chunking), plus limits and error paths |
 | `test_cfg` | Every config key's default, range and errors; the storage format and its checks |
 | `test_app` | Sessions, replies and tokens, version mismatch, frame errors, CAPS, PTT over the protocol, link loss, serial ports and CAT (credit returned as bytes leave, overflow, batching, session end), configuration with persistence, wired-mode rules, security (authorization, AUTH), the pairing window (no message opens it), the LED pattern |
+| `test_ble_power` | Regional BLE TX power (#128): both regions, open/absent jumper → EU, the clamp, `CONFIG_SET`, stored configuration, the boot read and `CAPS` never above the active cap |
 | `test_modules` | BLE TX power cap, pairing window, clock sync, CAT bridge (queues, credit, batching by size and time, overflow, deadlines), audio and security stubs, the reset-reason mapping |
 | `test_fw_version` | `../cmake/fw_version.cmake` (a CMake script) |
 

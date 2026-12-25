@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # ADR-0013: 4-layer JLC04161H-7628 stack-up, no isolation barrier, and the layout and pin-map QA gates
 
-- **Status:** proposed
+- **Status:** accepted (2026-12-23: the maintainer accepted the revision, including every item under "New in this revision", as written)
 - **Date:** 2026-12-18
 - **Issue:** #107 (parent #116)
 - **Supersedes:** parts of [ADR-0006](ADR-0006-variants-and-board-strategy.md), listed in [What this supersedes](#what-this-supersedes-in-adr-0006). The one-board, two-variant strategy stands.
@@ -28,7 +28,7 @@ to match.
   entered the map.
 - **Both new scripts become required checks** once they exist.
 
-### New in this revision (for maintainer review)
+### New in this revision (accepted 2026-12-23)
 
 Choices made while applying those decisions, which the maintainer did not
 pick:

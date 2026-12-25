@@ -341,9 +341,35 @@ class RunTests(unittest.TestCase):
         self.assertIn("nothing to check", out)
         self.assertEqual(self.calls(), [])
 
+    def test_default_no_isolation_passes_without_gnd_iso(self):
+        # ADR-0013: neither Rev A variant has galvanic isolation or a GND_ISO net.
+        comps = [
+            comp("F1", "2A", variants={"R": {"dnp": True}}, fields={"VariantOnly": "M"}),
+            comp("F2", "0.25A", variants={"M": {"dnp": True}}, fields={"VariantOnly": "R"}),
+            comp("R1", "10k"),
+        ]
+        nets = {"GND": "R1.2", "VIN_M": "F1.1", "VIN_R": "F2.1", "+3V3": "R1.1 F1.2 F2.2"}
+        self.add_project(netlist(comps, nets))
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+        self.assertIn("none configured", out)
+        self.assertIn("passed", out)
+        slug = self.PROJECT["slug"]
+        self.assertEqual((self.out / f"{slug}-M.dnp.txt").read_text().split(), ["F2"])
+        self.assertEqual((self.out / f"{slug}-R.dnp.txt").read_text().split(), ["F1"])
+
+    def test_default_no_isolation_still_enforces_fitting(self):
+        comps = [comp("F1", "2A", fields={"VariantOnly": "M"}), comp("R1", "10k")]
+        self.add_project(netlist(comps, {"GND": "R1.2", "VIN": "F1.1 R1.1"}))
+        code, out = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("variant R", out)
+        self.assertIn("F1", out)
+        self.assertNotIn("GND_ISO", out)
+
     def test_good_project_passes_and_exports_each_variant(self):
         self.add_project()
-        code, out = self.run_main("--allow-bridge", "C9")
+        code, out = self.run_main("--isolated-variant", "M", "--allow-bridge", "C9")
         self.assertEqual(code, 0, out)
         calls = self.calls()
         self.assertEqual(len(calls), 3)
@@ -361,17 +387,17 @@ class RunTests(unittest.TestCase):
 
     def test_discovers_projects_without_project_json(self):
         self.add_project()
-        code, out = self.run_main("--allow-bridge", "C9", project=False)
+        code, out = self.run_main("--isolated-variant", "M", "--allow-bridge", "C9", project=False)
         self.assertEqual(code, 0, out)
         self.assertEqual(len(self.calls()), 3)
 
     def test_bridge_fails_the_isolated_variant_only(self):
         self.add_project()
-        code, out = self.run_main()  # C9 not allowed
+        code, out = self.run_main("--isolated-variant", "M")  # C9 not allowed
         self.assertEqual(code, 1)
         self.assertIn("variant M", out)
         self.assertIn("C9", out)
-        self.assertNotIn("R20", out)  # R is not an isolated variant by default
+        self.assertNotIn("R20", out)  # R is not listed in --isolated-variant
         self.assertIn("❌", self.summary.read_text())
 
     def test_isolated_variant_is_configurable(self):
@@ -382,14 +408,14 @@ class RunTests(unittest.TestCase):
 
     def test_ground_names_are_configurable(self):
         self.add_project(netlist([comp("C1")], {"DGND": "C1.1", "RGND": "C1.2"}))
-        code, out = self.run_main("--gnd-net", "DGND", "--iso-net", "RGND")
+        code, out = self.run_main("--isolated-variant", "M", "--gnd-net", "DGND", "--iso-net", "RGND")
         self.assertEqual(code, 1)
         self.assertIn("C1", out)
 
     def test_other_variants_power_part_fitted_fails(self):
         comps = [comp("F1", fields={"VariantOnly": "M"}), comp("C9")]
         self.add_project(netlist(comps, {"GND": "F1.1 C9.1", "GND_ISO": "C9.2"}))
-        code, out = self.run_main("--allow-bridge", "C9")
+        code, out = self.run_main("--isolated-variant", "M", "--allow-bridge", "C9")
         self.assertEqual(code, 1)
         self.assertIn("variant R", out)
         self.assertIn("F1", out)
@@ -408,26 +434,26 @@ class RunTests(unittest.TestCase):
                footprint("F2", variants={"M": True}), footprint("U5", variants={"R": True}),
                footprint("C9"), footprint("R20", variants={"M": True}), footprint("R1")]
         self.add_project(text, pcb=board(fps))
-        code, out = self.run_main("--allow-bridge", "C9")
+        code, out = self.run_main("--isolated-variant", "M", "--allow-bridge", "C9")
         self.assertEqual(code, 0, out)
         self.assertEqual(len(self.calls()), 3)
 
     def test_board_and_schematic_variants_differ(self):
         self.add_project(pcb=board([footprint("R1")], variants=("R", "M", "X")), variants=("default", "R", "M", "X"))
-        code, out = self.run_main("--allow-bridge", "C9")
+        code, out = self.run_main("--isolated-variant", "M", "--allow-bridge", "C9")
         self.assertEqual(code, 1)
         self.assertIn("'X'", out)
 
     def test_board_fitting_differs_from_schematic(self):
         self.add_project(pcb=board([footprint("F1"), footprint("R1")]))
-        code, out = self.run_main("--allow-bridge", "C9")
+        code, out = self.run_main("--isolated-variant", "M", "--allow-bridge", "C9")
         self.assertEqual(code, 1)
         self.assertIn("F1", out)
         self.assertIn("board", out)
 
     def test_export_failure_fails(self):
         self.add_project(variants=("default", "R"))
-        code, out = self.run_main("--allow-bridge", "C9")
+        code, out = self.run_main("--isolated-variant", "M", "--allow-bridge", "C9")
         self.assertEqual(code, 1)
         self.assertIn("variant M", out)
         self.assertIn("exit 3", out)
@@ -435,7 +461,7 @@ class RunTests(unittest.TestCase):
     def test_isolated_variant_not_declared_is_noted(self):
         self.add_project(netlist([comp("R1")], {"GND": "R1.1"}, variants=("A", "B")),
                          variants=("default", "A", "B"))
-        code, out = self.run_main()
+        code, out = self.run_main("--isolated-variant", "M")
         self.assertEqual(code, 0, out)
         self.assertIn("no isolated variant", out)
 

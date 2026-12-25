@@ -51,6 +51,8 @@ typedef struct {
     int secure_erase_result;
     unsigned ble_bond_count;
     unsigned restarts;
+    hal_region_t region_jumper; /* hal_region_jumper(); 0 = ABSENT */
+    unsigned region_reads;
 } fake_hal_t;
 
 extern fake_hal_t fake;

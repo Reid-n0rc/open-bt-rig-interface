@@ -96,6 +96,29 @@ ADR-0003) then don't enumerate. Feed 5 V to VBUS on the adapter, for
 example through a powered hub or an OTG Y-cable, and keep the radio's own
 ground path in mind (the dev kit has no isolation).
 
+## Region jumper
+
+The custom board has a US / EU jumper that selects the BLE TX power cap
+(#128, [README](README.md#ble-tx-power-cap)): US +9 dBm, EU +6 dBm. The
+firmware reads it once at boot through `hal_region_jumper()`, with the
+internal pull toward EU, so an open jumper reads EU. A board with the jumper
+defines in its pin header:
+
+| Define | Meaning |
+|---|---|
+| `BOARD_REGION_JUMPER_GPIO` | The jumper's GPIO. Must not be a strapping pin (GPIO0, 3, 45, 46; checked at build time) |
+| `BOARD_REGION_JUMPER_US_LEVEL` | The level a fitted US jumper gives, 0 or 1. The internal pull goes the other way (EU) |
+
+The **dev kit has no jumper**: `BOARD_REGION_JUMPER_GPIO` is undefined in
+[`board/board_pins.h`](board/board_pins.h), `hal_region_jumper()` reports
+`ABSENT` and the firmware uses the EU cap.
+
+**TODO (#66):** the revision A GPIO and level aren't chosen yet. They come
+from the module sheet and the GPIO plan of
+[ADR-0012](../../../docs/decisions/ADR-0012-safety-isolation-audio-radio-usb.md) and go in the custom board's pin header.
+An external pull toward EU is recommended as well, since the internal pull is
+weak (about 45 kΩ, **verify** in the ESP32-S3 datasheet).
+
 ## Not on the dev kit
 
 - The AUDIO-jack isolation, the RS-232 transceiver and CI-V buffer, the
@@ -105,3 +128,4 @@ ground path in mind (the dev kit has no isolation).
   serial chips as ports 1–4, the PTT closure, RTS/DTR on a radio port, clock
   sync, BLE TX power, the pairing window).
 - A supply-voltage monitor (`STATUS.supply_mv` is 0).
+- The region jumper (EU cap, [above](#region-jumper)).

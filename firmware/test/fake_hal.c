@@ -139,6 +139,12 @@ void hal_restart(void)
     fake.restarts++;
 }
 
+hal_region_t hal_region_jumper(void)
+{
+    fake.region_reads++;
+    return fake.region_jumper;
+}
+
 void hal_transport_send(uint8_t transport, const uint8_t *data, size_t len)
 {
     if (transport > HAL_TRANSPORT_MAX || fake.tx_len[transport] + len > FAKE_TX_MAX) {
