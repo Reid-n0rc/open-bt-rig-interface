@@ -24,6 +24,6 @@ jobs:
         run: |
           set -euo pipefail
           for pr in $(gh api "repos/$REPO/commits/$SHA/pulls" --jq '.[].number'); do
-            checks=$(gh api "repos/$REPO/commits/$SHA/check-runs" --jq '[.check_runs[] | select(.name|test("Firmware host tests|Firmware target build|KiCad ERC/DRC gate|REUSE lint")) | .conclusion] | all(. == "success")')
+            checks=$(gh api "repos/$REPO/commits/$SHA/check-runs" --jq '[.check_runs[] | select(.name == "CI gate" or .name == "KiCad ERC/DRC gate" or .name == "REUSE lint" or .name == "KiCad version consistency" or .name == "Silkscreen revision check") | select(.conclusion == "success") | .name] | unique | contains(["CI gate", "KiCad ERC/DRC gate", "REUSE lint", "KiCad version consistency", "Silkscreen revision check"])')
             [[ "$checks" == true ]] && gh pr edit "$pr" --repo "$REPO" --add-label status:needs-review || true
           done

@@ -9,7 +9,7 @@ version = 1
 # Protocol spec + golden vectors, tools and CI: permissive so any host app
 # (open or commercial) can implement the protocol and interoperate.
 [[annotations]]
-path = ["tools/**", "protocol/**", ".github/**", ".gitignore", "KICAD_VERSION", "REUSE.toml", "CLAUDE.md"]
+path = ["tools/**", "protocol/**", ".github/**", ".gitignore", "KICAD_VERSION", "KICADROUTINGTOOLS_VERSION", "REUSE.toml", "CLAUDE.md"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Reid Crowe, N0RC"
 SPDX-License-Identifier = "MIT"

@@ -1,0 +1,13 @@
+# Pinned drandyhaas/KiCadRoutingTools release and commit for Revision A
+# autorouting of non-critical nets (ADR-0013 Decision 3, REQ-TOOL-005).
+# Always run with KICAD_RIP_PREEXISTING=0 and KICAD_FINALIZE_RIP=0, and
+# never use --rip-existing-nets, --force-reroute, or --undo '*'.
+#
+# KICADROUTINGTOOLS_TAG_COMMIT is the tagged v0.24.18 release commit;
+# KICADROUTINGTOOLS_COMMIT is the later audited `main` commit referenced in
+# ADR-0013 Finding 3b / Decision 3. Always check out KICADROUTINGTOOLS_COMMIT
+# (9aac81066948f53e5c56c6c77e516279a48e0af5).
+KICADROUTINGTOOLS_REPO=drandyhaas/KiCadRoutingTools
+KICADROUTINGTOOLS_TAG=v0.24.18
+KICADROUTINGTOOLS_TAG_COMMIT=e63874dfa7dd5845fb3fb1e4b51c823b40d36faf
+KICADROUTINGTOOLS_COMMIT=9aac81066948f53e5c56c6c77e516279a48e0af5

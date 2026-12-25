@@ -96,6 +96,8 @@ def summary_markdown(project: dict, results: list[dict]) -> str:
         errs = "–" if r["errors"] is None else r["errors"]
         warns = "–" if r["warnings"] is None else r["warnings"]
         lines.append(f"| {r['check'].upper()} | `{r['target']}` | {icons[r['status']]} | {errs} | {warns} | `{r['report']}` |")
+    if project.get("drc_skipped"):
+        lines += ["", f"DRC not run: {project['drc_skipped']}."]
     for r in results:
         if r["status"] == "error":
             lines += ["", f"**{r['check'].upper()} could not run** (kicad-cli exit {r['returncode']}); see the `.log` artifact."]
