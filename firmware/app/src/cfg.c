@@ -33,8 +33,8 @@ void cfg_defaults(cfg_t *cfg, const board_t *board)
     cfg->rx_attenuator = 0;
     cfg->rx_gain = CFG_RX_GAIN_DEFAULT;
     cfg->host_mode = 0;
-    cfg->ble_tx_power = BLE_TX_POWER_CAP_DBM; /* default: the cap */
-    cfg->wired_profile = 1;                   /* serial */
+    cfg->ble_tx_power = ble_power_cap_dbm(); /* default: the region's cap */
+    cfg->wired_profile = 1;                  /* serial */
     for (unsigned i = 0; i < CFG_SERIAL_PORTS; i++) {
         cfg->serial_default[i].baud = CFG_SERIAL_DEFAULT_BAUD; /* 9600 8N1 */
         cfg->serial_default[i].data_bits = 8;
@@ -246,7 +246,7 @@ int cfg_set(cfg_t *cfg, const board_t *board, const proto_config_t *in)
     case PROTO_KEY_BLE_TX_POWER: {
         int dbm = in->value.ble_tx_power.dbm;
         /* The protocol can only lower the power (SPEC §6.3). */
-        if (dbm < BLE_TX_POWER_MIN_DBM || dbm > BLE_TX_POWER_CAP_DBM) {
+        if (dbm < BLE_TX_POWER_MIN_DBM || dbm > ble_power_cap_dbm()) {
             return PROTO_ERR_OUT_OF_RANGE;
         }
         cfg->ble_tx_power = ble_power_step_dbm(dbm); /* the value in effect */

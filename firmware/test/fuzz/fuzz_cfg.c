@@ -94,7 +94,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     FUZZ_ASSERT(rc >= -1 && rc <= (int)records);
 
     FUZZ_ASSERT(cfg.ble_tx_power >= BLE_TX_POWER_MIN_DBM &&
-                cfg.ble_tx_power <= BLE_TX_POWER_CAP_DBM);
+                cfg.ble_tx_power <= ble_power_cap_dbm());
 
     size_t n = cfg_serialize(&cfg, ser, sizeof(ser));
     FUZZ_ASSERT(n >= 6 && n <= CFG_BLOB_MAX);

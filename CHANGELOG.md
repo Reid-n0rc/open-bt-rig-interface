@@ -10,6 +10,16 @@ and tagged independently (see `AGENTS.md`).
 
 ## Unreleased
 
+- Firmware (#128, ADR-0014 §4): regional BLE TX power caps, **US +9 dBm**
+  (`ESP_PWR_LVL_P9`, highest step within the 10.3 dBm conducted FCC grant)
+  and **EU +6 dBm** (9.96 dBm e.i.r.p. EU certificate − 3.96 dBi), selected
+  at boot from the board's region jumper through the new `hal_region_jumper()`.
+  An open, unreadable or absent jumper (the dev kit has none) selects EU. The
+  antenna-gain working figure is now 3.96 dBi (was 2.33 dBi; verify, #115: at
+  4.54 dBi the EU cap would be +3 dBm). `CONFIG_SET BLE_TX_POWER`, the stored
+  configuration and `CAPS` follow the active cap; the protocol still can only
+  lower the power. No protocol change. The revision A jumper pin is open (#66).
+
 - CI (#159): the KiCad ERC/DRC job installs KiCad's default global library
   tables, so stock symbols and footprints resolve; DRC is skipped on a board
   with no footprints yet (schematic PRs run ERC only, ADR-0013 §5).

@@ -98,6 +98,7 @@ fw_test(test_modules)
 fw_test(test_audio)
 fw_test(test_txq)
 fw_test(test_clock_sync)
+fw_test(test_ble_power fake_security.c fake_audio.c)
 
 add_test(NAME test_fw_version
          COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_LIST_DIR}/test_fw_version.cmake)
@@ -119,7 +120,7 @@ if(FW_TEST_COVERAGE)
                 --exclude-unreachable-branches --txt-metric branch --txt ${CMAKE_BINARY_DIR}/coverage.txt
                 --print-summary --fail-under-line 100 --fail-under-branch 100
         DEPENDS test_proto test_ptt test_cfg test_app test_modules test_audio test_txq
-                test_clock_sync
+                test_clock_sync test_ble_power
         USES_TERMINAL
         COMMENT "firmware/app coverage (100% lines and branches required)")
 endif()
