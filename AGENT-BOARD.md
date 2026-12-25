@@ -6,7 +6,7 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Owner | Updated | Labels |
 |---:|---|---|---|---|
-| 177 | [tools: fix agent watchdog defects found in the #126 review](https://github.com/Reid-n0rc/open-bt-rig-interface/issues/177) | Antigravity (Gemini 4 Neon) | 2026-12-23T14:33:19Z | bug, status:claimed |
+
 
 ## Available Issues (agent-ready)
 
@@ -18,15 +18,22 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 
 | # | Item | Updated / Opened | Labels |
 |---:|---|---|---|
-| 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-18T20:34:41Z | status:needs-review |
-| 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-18T20:53:20Z | status:needs-review |
-| 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-21T16:31:34Z | status:needs-review |
-| 174 | [fw(security,ci): add CycloneDX SBOM, opt-in production eFuse profile, Wi-Fi guard, and EN 18031-1 gap plan (#64)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/174) | 2026-12-22T13:28:11Z | status:needs-review |
+| 155 | [fw(esp-idf): BLE control works for Just Works bonds; resend dropped pairing sync (#127)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/155) | 2026-12-24T14:23:06Z | status:needs-review |
+| 180 | [fix(dev): resolve agent watchdog signal, pgid, git lock, timezone, and parser defects (#177)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/180) | 2026-12-25T23:02:59Z | status:needs-review |
+| 174 | [fw(security,ci): add CycloneDX SBOM, opt-in production eFuse profile, Wi-Fi guard, and EN 18031-1 gap plan (#64)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/174) | 2026-12-25T23:19:04Z | status:needs-review |
+| 147 | [fw(esp-idf): subscribe every long-lived task to TWDT with compile-time registry](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/147) | 2026-12-25T23:23:35Z | status:needs-review |
+| 148 | [fw(app): harden boot pairing, session HELLO, FACTORY_RESET, STATUS bit 7, and PTT fail-safe](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/148) | 2026-12-25T23:26:34Z | status:needs-review |
 
 ## Recently Merged
 
 | # | Item | Merged | Labels |
 |---:|---|---|---|
+| 190 | [fw: per-region BLE TX power caps from a region jumper (#128)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/190) | 2026-12-25T23:07:41Z | — |
+| 189 | [docs(security): record the maintainer's CRA classification position (#188)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/189) | 2026-12-24T16:43:40Z | — |
+| 187 | [docs(security): ADR-0018 firmware update policy and CRA risk assessment (#186)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/187) | 2026-12-24T16:29:57Z | — |
+| 185 | [docs(adr): ADR-0017 update signing designed in but not enabled until EU sales (#184)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/185) | 2026-12-24T16:12:01Z | — |
+| 182 | [docs: sync constraints, architecture, roadmap, and ADR index with accepted ADR-0011, ADR-0012, and ADR-0013](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/182) | 2026-12-24T14:19:42Z | — |
+| 160 | [ci: resolve KiCad stock libraries; no DRC before layout (#159)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/160) | 2026-12-23T14:45:48Z | — |
 | 152 | [docs(compliance,reqs): apply accepted ADR-0014 regulatory scope, licensee checklist, and requirement edits](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/152) | 2026-12-23T14:36:15Z | — |
 | 150 | [ci(kicad): add ADR-0013 critical-net lock & pin-map gates, KRT pin, and netlist default](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/150) | 2026-12-23T14:35:23Z | — |
 | 154 | [docs(adr): ADR-0011 revised to the maintainer decisions (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/154) | 2026-12-23T14:32:31Z | — |
@@ -41,9 +48,3 @@ Live dashboard: https://reid-n0rc.github.io/open-bt-rig-interface/
 | 139 | [ci: preserve rendered board during branch switch](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/139) | 2026-12-18T18:30:23Z | — |
 | 129 | [fw/proto: one AUDIO_FRAME per ATT PDU, outbound priority queue, clock-sync drift (#111 part A)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/129) | 2026-12-18T18:28:30Z | — |
 | 137 | [ci: provide token to agent board renderer](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/137) | 2026-12-18T18:27:09Z | — |
-| 135 | [docs: clarify explicitly delegated agent merges](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/135) | 2026-12-18T18:23:47Z | — |
-| 133 | [ci: fix agent board renderer context](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/133) | 2026-12-18T18:23:43Z | — |
-| 122 | [docs(adr): ADR-0013 4-layer stack-up, isolation on both variants, layout QA gates, proposed (#107)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/122) | 2026-12-18T18:23:39Z | — |
-| 126 | [tools(dev): add agent-neutral local session watchdog with TDD unit tests (#92)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/126) | 2026-12-18T18:17:22Z | — |
-| 125 | [docs(adr): ADR-0012 PTT safety, isolation, audio and radio USB, proposed (#106)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/125) | 2026-12-18T18:17:18Z | — |
-| 124 | [docs(adr): ADR-0011 power revision for variants M and R, proposed (#105)](https://github.com/Reid-n0rc/open-bt-rig-interface/pull/124) | 2026-12-18T18:16:34Z | — |
