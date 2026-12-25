@@ -4,7 +4,9 @@
  *
  * Task Watchdog Timer (TWDT) task registry and trampoline.
  */
+#ifndef WATCHED_TASK_ALLOW_RAW_CREATE
 #define WATCHED_TASK_ALLOW_RAW_CREATE
+#endif
 
 #include "watched_task.h"
 
@@ -13,9 +15,13 @@
 #include <stddef.h>
 #include <stdlib.h>
 
+#include "board_pins.h"
+#include "esp_attr.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "esp_task_wdt.h"
+#include "hal/gpio_ll.h"
+#include "soc/gpio_struct.h"
 
 #if !CONFIG_ESP_TASK_WDT_EN || !CONFIG_ESP_TASK_WDT_INIT || !CONFIG_ESP_TASK_WDT_PANIC
 #error "TWDT must be enabled at startup and configured to panic (reset) on timeout"
@@ -46,6 +52,15 @@ typedef struct {
 
 static watched_slot_t s_slots[WTASK_COUNT];
 static _Atomic uint32_t s_subscribed_mask = 0u;
+
+/* Override ESP-IDF's weak TWDT ISR hook so PTT closure deasserts immediately
+ * inside the timeout interrupt before the 50-150 ms panic backtrace prints.
+ * Placed in IRAM with a direct register write (zero flash access, zero locks,
+ * zero logging). */
+void IRAM_ATTR esp_task_wdt_isr_user_handler(void)
+{
+    gpio_ll_set_level(&GPIO, BOARD_PTT_GPIO, 0);
+}
 
 void watched_task_subscribe_self(watched_task_id_t id)
 {

@@ -155,7 +155,20 @@ SPEC §8.5). A firmware lock-up is caught by the ESP32-S3's own watchdogs
   startup with a panic on timeout, if the interrupt or boot watchdog is off,
   or if the task watchdog timeout is above 5 s. No code path deinitializes
   them.
-- A reset leaves PTT off (the pin's pull-down, then the bootloader hook).
+- **On-board GPIO PTT fail-safe:** a reset leaves the **on-board GPIO PTT
+  closure output** (`BOARD_PTT_GPIO`, GPIO4) off through four layers:
+  [`main/watched_task.c`](main/watched_task.c) overrides ESP-IDF's weak
+  `esp_task_wdt_isr_user_handler()` in IRAM to drive `BOARD_PTT_GPIO` low via
+  `gpio_ll_set_level()` immediately in the TWDT interrupt (before the
+  50–150 ms panic backtrace runs), the external pull-down holds the pin low
+  through chip reset and ROM boot, the second-stage bootloader hook drives it
+  low again, and `app_main()` drives it low first on startup.
+- **Radio USB RTS/DTR across reset (#191):** that reset fail-safe covers only
+  the on-board GPIO PTT closure output. An external radio's USB-UART bridge
+  (CP210x, FTDI, CH34x, or native CDC-ACM) may keep RTS/DTR asserted across an
+  ESP32-S3 reset until a USB bus reset/suspend (chip-dependent) or until the
+  port is reopened. Deasserting RTS/DTR at USB attach or cycling radio VBUS is
+  tracked in **#191**.
 - After a watchdog reset, `esp_reset_reason()`
   ([`esp_system.h`](../../../docs/references/index.md#esp-idf-esp-system-h))
   returns `ESP_RST_TASK_WDT`, `ESP_RST_INT_WDT` or `ESP_RST_WDT`; the core maps
@@ -171,32 +184,63 @@ inside the 3 s window (#89):
 
 | Task | Source | Role | Bounded wait |
 |---|---|---|---|
-| `main` (`app_main`) | [`main/main.c`](main/main.c) | App state machine, event loop, `app_tick()`, status LED, BLE publish | ≤ 10 ms (`xQueueReceive`, shorter for the CAT batch deadline) |
+| `main` (`app_main`) | [`main/main.c`](main/main.c) | App state machine, event loop, `app_tick()`, status LED, BLE publish | ≤ 10 ms (`xQueueReceive`, shorter for the CAT batch deadline); bounded startup wait in `radio_usb_start()` (feeds TWDT); intentional `portMAX_DELAY` TWDT tripwire on `s_uart_lock` in `hal_serial_open()`/`hal_serial_close()` |
 | `button` | [`main/hal_esp.c`](main/hal_esp.c) | Polls the pairing button GPIO and posts `EVT_PAIR_BUTTON` | 50 ms (`vTaskDelay`) |
 | `uart_rx` | [`main/hal_esp.c`](main/hal_esp.c) | Reads SERIAL-jack UART1 (port 0) and posts `EVT_SERIAL_RX` | 1 ms open / 20 ms closed (mutex wait ≤ 500 ms) |
 | `usb_lib` | [`main/radio_usb.c`](main/radio_usb.c) | Pumps USB Host Library events (hubs included) | ≤ 500 ms (`usb_host_lib_handle_events`) |
 | `usb_serial` | [`main/radio_usb.c`](main/radio_usb.c) | Opens, closes, and configures radio USB ports 1–4; applies RTS/DTR; drains TX buffers | ≤ 500 ms (`ulTaskNotifyTake`, 10 ms during TX backoff) |
-| `usb_client` | [`main/radio_usb.c`](main/radio_usb.c) | Opens new USB devices, reads descriptors, and posts attach/detach to `app_main` | ≤ 500 ms (`usb_host_client_handle_events`) |
+| `usb_client` | [`main/radio_usb.c`](main/radio_usb.c) | Opens new USB devices, reads descriptors, and posts attach/detach to `app_main` | ≤ 500 ms (`usb_host_client_handle_events`); `post_until_queued()` feeds TWDT during queue-full retries |
 
 - **Reset behavior:** `CONFIG_ESP_TASK_WDT_TIMEOUT_S=3` and
   `CONFIG_ESP_TASK_WDT_PANIC=y` reset the chip if any subscribed task hangs.
   A full chip reset is safer than restarting a single FreeRTOS task that holds
-  driver or USB host state. Any unexpected exit of a long-lived watched task
-  also aborts to force a fail-safe reset. On reboot, the bootloader hook drives
-  PTT low and the next session receives reset reason `WATCHDOG` (SPEC §8.5;
-  aborts report `FAULT`).
+  driver or USB host state. On TWDT expiry, `esp_task_wdt_isr_user_handler()`
+  in [`main/watched_task.c`](main/watched_task.c) drops `BOARD_PTT_GPIO` low
+  in IRAM via `gpio_ll_set_level()` before the 50–150 ms panic backtrace runs.
+  Any unexpected exit of a long-lived watched task also aborts to force a
+  fail-safe reset. On reboot, the bootloader hook and `app_main()` keep the
+  on-board GPIO PTT closure output low, and the next session receives reset
+  reason `WATCHDOG` (SPEC §8.5; aborts report `FAULT`). External USB-UART
+  RTS/DTR state across reset is tracked in **#191**.
+- **Bounded waits and intentional tripwire:**
+  - `radio_usb_start()` bounds its startup wait in `app_main` and feeds the
+    TWDT rather than blocking unboundedly.
+  - `hal_serial_open()` and `hal_serial_close()` acquire `s_uart_lock` with
+    `portMAX_DELAY` as an intentional TWDT tripwire: `uart_rx_task` holds
+    `s_uart_lock` only across a ≤ 1 ms critical section, so stalling there
+    signals a stuck UART driver or deadlock that should trigger a TWDT reset.
+  - `post_until_queued()` in `usb_client` feeds the TWDT during queue-full
+    retries so heavy CAT RX bursts do not false-trip `usb_client`, while
+    `app_main` remains watched and still trips the TWDT if it stops draining
+    the event queue.
 - **USB control-transfer timeout (#89):** `espressif/usb_host_cdc_acm` 2.4.1
   hardcodes `CDC_ACM_CTRL_TIMEOUT_MS = 5000` ms with no Kconfig override.
   Keeping `usb_serial` on the 3 s TWDT intentionally treats a >3 s radio USB
   stall as a fail-safe reset; healthy radios answer `SET_CONTROL_LINE_STATE`
   and `SET_LINE_CODING` in <5 ms.
-- **Compile-time enforcement:** every long-lived task in `main/` is listed in
-  `k_watched_tasks[]` in [`main/watched_task.c`](main/watched_task.c) and
-  created via `watched_task_create()`. `#pragma GCC poison` on `xTaskCreate*`
-  in [`main/watched_task.h`](main/watched_task.h) rejects unregistered direct
-  task creation at compile time. SDK-owned stack tasks (NimBLE's `host_task`
-  and `cdc_acm_host`'s internal task) manage their own blocking loops outside
-  this 6-task `main/` registry.
+- **Compile-time and startup enforcement:** every long-lived task in `main/`
+  is listed in `k_watched_tasks[]` in [`main/watched_task.c`](main/watched_task.c)
+  and created via `watched_task_create()`. [`main/CMakeLists.txt`](main/CMakeLists.txt)
+  adds `-include watched_task.h` so every `main/` translation unit is covered
+  automatically. [`main/watched_task.h`](main/watched_task.h) uses
+  `#pragma GCC poison` on `xTaskCreate*`, `xTaskCreateRestricted*`,
+  `pthread_create`, `xTimerCreate*`, and `esp_timer_create` to reject
+  unregistered direct task and timer creation at compile time. At startup,
+  `app_main()` verifies `watched_task_subscribed_mask()` to confirm all
+  expected tasks subscribed. SDK-owned stack tasks (NimBLE's `host_task` and
+  `cdc_acm_host`'s internal task) manage their own blocking loops outside this
+  6-task `main/` registry.
+- **Testing exception and hardware verification (#90):** automated hung-task
+  TWDT reset verification (QEMU/HIL) is deferred to **#90**; current CI covers
+  ESP-IDF builds and host unit tests (`app_boot_reason()`). Device-verification
+  checklist on real hardware (from the #147 review):
+  - Radio USB attach/detach during heavy CAT bursts.
+  - Radios with internal USB hubs.
+  - RTS/DTR state after an ESP32-S3 reset across CP210x, FTDI, CH34x, and
+    native CDC-ACM bridges (see **#191**).
+  - GPIO4 (`BOARD_PTT_GPIO`) observed on an oscilloscope through a TWDT reset
+    to confirm the immediate low transition in the TWDT ISR before the panic
+    backtrace and no high glitch through reboot.
 
 ## Firmware version
 

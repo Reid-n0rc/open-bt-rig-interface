@@ -7,17 +7,21 @@
  * the TWDT before entering its event loop, and bounds every blocking wait to
  * WATCHED_TASK_WAIT_MS so idle tasks feed well inside the TWDT timeout.
  *
- * Include this header LAST in main/ translation units: unless
- * WATCHED_TASK_ALLOW_RAW_CREATE is defined (only in watched_task.c), raw
- * FreeRTOS xTaskCreate* calls are poisoned at compile time.
+ * Force-included into every main/ translation unit via -include in
+ * main/CMakeLists.txt: unless WATCHED_TASK_ALLOW_RAW_CREATE is defined (only
+ * on watched_task.c), raw FreeRTOS task, pthread, FreeRTOS timer, and
+ * esp_timer creation calls are poisoned at compile time.
  */
 #ifndef WATCHED_TASK_H
 #define WATCHED_TASK_H
 
+#include <pthread.h>
 #include <stdint.h>
 
+#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "freertos/timers.h"
 #include "sdkconfig.h"
 
 /* Maximum blocking wait for any watched task's event loop so idle tasks feed
@@ -67,7 +71,11 @@ BaseType_t watched_task_create(watched_task_id_t id, TaskFunction_t fn, void *ar
 uint32_t watched_task_subscribed_mask(void);
 
 #ifndef WATCHED_TASK_ALLOW_RAW_CREATE
-#pragma GCC poison xTaskCreate xTaskCreatePinnedToCore xTaskCreateStatic xTaskCreateStaticPinnedToCore xTaskCreateWithCaps xTaskCreatePinnedToCoreWithCaps
+#pragma GCC poison xTaskCreate xTaskCreatePinnedToCore xTaskCreateStatic
+#pragma GCC poison xTaskCreateStaticPinnedToCore xTaskCreateWithCaps
+#pragma GCC poison xTaskCreatePinnedToCoreWithCaps xTaskCreateRestricted
+#pragma GCC poison xTaskCreateRestrictedStatic xTaskCreateRestrictedPinnedToCore
+#pragma GCC poison pthread_create xTimerCreate xTimerCreateStatic esp_timer_create
 #endif
 
 #endif /* WATCHED_TASK_H */

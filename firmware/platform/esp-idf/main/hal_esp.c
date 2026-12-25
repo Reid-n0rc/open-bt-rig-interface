@@ -173,6 +173,10 @@ int hal_serial_open(uint8_t port, const hal_uart_cfg_t *cfg)
     default: u.stop_bits = UART_STOP_BITS_2; break;
     }
     int rc = PROTO_OK;
+    /* uart_rx_task holds s_uart_lock for at most ~1 ms (uart_read_bytes with a
+     * 1 ms timeout). This unbounded wait is an intentional TWDT tripwire: if
+     * uart_rx_task ever stalls while holding the mutex, blocking app_main
+     * forces a fail-safe TWDT reset rather than corrupting UART driver state. */
     xSemaphoreTake(s_uart_lock, portMAX_DELAY);
     if (!s_uart_installed) {
         if (uart_driver_install(BOARD_SERIAL_UART, 1024, 1024, 0, NULL, 0) == ESP_OK) {
@@ -197,6 +201,11 @@ void hal_serial_close(uint8_t port)
         radio_usb_serial_close(port);
         return;
     }
+    /* uart_rx_task holds s_uart_lock for at most ~1 ms (uart_read_bytes with a
+     * 1 ms timeout). This unbounded wait is an intentional TWDT tripwire: if
+     * uart_rx_task ever stalls while holding the mutex, blocking app_main
+     * forces a fail-safe TWDT reset rather than deleting the UART driver out
+     * from under it. */
     xSemaphoreTake(s_uart_lock, portMAX_DELAY);
     if (s_uart_installed) {
         /* Deleting the driver discards both ring buffers (SPEC §7.2). */

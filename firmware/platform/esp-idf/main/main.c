@@ -12,6 +12,7 @@
  */
 #include <inttypes.h>
 #include <stdatomic.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "app.h"
@@ -251,6 +252,29 @@ void app_main(void)
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "radio USB host unavailable: %s", esp_err_to_name(err));
     }
+
+    /* Verify every started long-lived task subscribed to the TWDT. Tasks
+     * scheduled on CPU1 may still be entering watched_trampoline(), so poll
+     * up to 500 ms before failing closed. */
+    uint32_t expected_mask = (1u << WTASK_APP) | (1u << WTASK_BUTTON) | (1u << WTASK_UART_RX);
+    if (err == ESP_OK) {
+        expected_mask = (1u << WTASK_COUNT) - 1u;
+    }
+    uint32_t actual_mask = watched_task_subscribed_mask();
+    for (unsigned waited_ms = 0u;
+         (actual_mask & expected_mask) != expected_mask && waited_ms < 500u; waited_ms += 5u) {
+        watched_task_feed();
+        vTaskDelay(pdMS_TO_TICKS(5));
+        actual_mask = watched_task_subscribed_mask();
+    }
+    if ((actual_mask & expected_mask) != expected_mask) {
+        ESP_LOGE(TAG,
+                 "watched tasks failed to subscribe to TWDT (expected 0x%02" PRIx32
+                 ", actual 0x%02" PRIx32 "); resetting",
+                 expected_mask, actual_mask);
+        abort();
+    }
+
     uint8_t info[PROTO_INFO_LEN];
     app_info(&s_app, info);
     ble_publish(info, app_pairing_open(&s_app));

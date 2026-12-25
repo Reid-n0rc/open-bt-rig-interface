@@ -613,8 +613,12 @@ static size_t s_gone_n;
 
 static void post_until_queued(evt_type_t type, uint8_t dev, const void *data, size_t len)
 {
-    /* Attach and detach must reach the app, or a port outlives its chip. */
+    /* Attach and detach must reach the app, or a port outlives its chip.
+     * Feed TWDT while waiting for queue space under heavy CAT RX bursts so
+     * usb_client does not trip a false-positive reset; app_main is itself
+     * TWDT-watched, so a genuinely stuck consumer still triggers a reset. */
     while (!evt_post(type, dev, data, len)) {
+        watched_task_feed();
         vTaskDelay(pdMS_TO_TICKS(5));
     }
 }
@@ -774,7 +778,24 @@ esp_err_t radio_usb_start(const usb_radio_t *map)
         pdPASS) {
         return ESP_ERR_NO_MEM;
     }
-    (void)ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+    /* Wait up to 2 s in WATCHED_TASK_WAIT_MS slices for usb_lib_task to finish
+     * usb_host_install(), feeding app_main's TWDT on each timeout. Because
+     * usb_lib_task subscribes in watched_trampoline() before usb_host_install(),
+     * a hung install still trips TWDT. */
+    bool usb_ready = false;
+    for (unsigned attempt = 0; attempt < 4u; attempt++) {
+        if (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(WATCHED_TASK_WAIT_MS)) > 0u) {
+            usb_ready = true;
+            break;
+        }
+        watched_task_feed();
+    }
+    if (!usb_ready) {
+        ESP_LOGE(TAG, "usb_lib_task did not signal ready within %u ms",
+                 4u * (unsigned)WATCHED_TASK_WAIT_MS);
+        return ESP_ERR_TIMEOUT;
+    }
+    watched_task_feed();
     esp_err_t err = cdc_acm_host_install(NULL);
     if (err != ESP_OK) {
         return err;
