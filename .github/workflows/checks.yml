@@ -58,9 +58,6 @@ jobs:
       - name: Self-test the CI scripts
         run: python -m unittest discover -v -s tools/ci -p 'test_*.py'
 
-      - name: Self-test the dev watchdog helper
-        run: python -m unittest discover -v -s tools/dev -p 'test_*.py'
-
       - name: Select the areas to check
         id: select
         env:
@@ -99,6 +96,19 @@ jobs:
 
       - name: Check THIRD_PARTY.md release notices
         run: python tools/notices/notices.py --check
+
+  dev-watchdog:
+    name: Dev watchdog tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Self-test the dev watchdog helper
+        run: python -m unittest discover -v -s tools/dev -p 'test_*.py'
 
   kicad-version:
     name: KiCad version consistency
@@ -330,7 +340,7 @@ jobs:
 
   gate:
     name: CI gate
-    needs: [changes, reuse, kicad-version, silkscreen, protocol, firmware-host-tests,
+    needs: [changes, reuse, dev-watchdog, kicad-version, silkscreen, protocol, firmware-host-tests,
             firmware-coverage, firmware-fuzz, firmware-target-build, enclosure, kicad-release]
     if: always()
     runs-on: ubuntu-latest

@@ -51,7 +51,7 @@ Pass the command via `--cmd` or as positional arguments after `--`. Any option c
 | `--backoff-initial-seconds <sec>` | `backoff_initial_seconds` | `3600` | Initial backoff when no reset timestamp can be parsed. |
 | `--backoff-max-seconds <sec>` | `backoff_max_seconds` | `18000` | Cap on exponential usage-limit backoff. |
 | `--reset-safety-pad-seconds <sec>` | `reset_safety_pad_seconds` | `5` | Extra padding added after a parsed reset timestamp. |
-| `--kill-grace-seconds <sec>` | `kill_grace_seconds` | `10` | Grace period between `SIGTERM` and `SIGKILL`. |
+| `--kill-grace-seconds <sec>` | `kill_grace_seconds` | `10` | Grace period after `SIGTERM` before `SIGKILL` when cleaning up a child process group. |
 | `--poll-interval-seconds <sec>` | `poll_interval_seconds` | `1` | Working-tree snapshot poll interval. |
 | `--tz <zone>` | `tz` | Local timezone | Timezone for timezone-less reset timestamps (IANA timezone name, e.g. `America/Chicago` or `UTC`). |
 | `--workdir <path>` | `workdir` | `.` | Working directory to run the command in and monitor. |

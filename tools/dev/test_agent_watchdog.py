@@ -51,6 +51,7 @@ class TestUsageLimitDetectionAndParsing(unittest.TestCase):
             "Updated usage limit documentation in docs/spec.md\n",
             'File "app.py", line 429, in handle_request\nAssertionError: boom\n',
             "AssertionError: PTT watchdog resets in 5s\n",
+            "GET /repos 429 Too Many Requests (retried, ok)\n",
         ]
         for text in normal_outputs:
             with self.subTest(text=text):
@@ -60,6 +61,7 @@ class TestUsageLimitDetectionAndParsing(unittest.TestCase):
         samples = [
             "You've hit your limit · resets 3pm (America/Chicago)",
             "Error 429 Too Many Requests",
+            "Error: 429 Too Many Requests",
             "rate limit exceeded",
             "API rate-limited, please retry later",
             "5-hour limit reached",
@@ -72,6 +74,28 @@ class TestUsageLimitDetectionAndParsing(unittest.TestCase):
         for text in samples:
             with self.subTest(text=text):
                 self.assertIsNotNone(wd.detect_usage_limit(text))
+
+    def test_exit_zero_patterns_are_strict_and_exclude_429_and_too_many_requests(self) -> None:
+        self.assertIsNot(wd.DEFAULT_EXIT_ZERO_LIMIT_PATTERNS, wd.DEFAULT_LIMIT_PATTERNS)
+        for text in (
+            "GET /repos 429 Too Many Requests (retried, ok)",
+            "Error: 429 Too Many Requests",
+            '{"error": {"code": 429}}',
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(
+                    wd.detect_usage_limit(text, patterns=wd.DEFAULT_EXIT_ZERO_LIMIT_PATTERNS)
+                )
+        for text in (
+            "You've hit your limit · resets 3pm (America/Chicago)",
+            "Usage limit reached",
+            '{"type":"error","error":{"type":"rate_limit_error"}}',
+            "RESOURCE_EXHAUSTED",
+        ):
+            with self.subTest(text=text):
+                self.assertIsNotNone(
+                    wd.detect_usage_limit(text, patterns=wd.DEFAULT_EXIT_ZERO_LIMIT_PATTERNS)
+                )
 
     def test_detect_usage_limit_custom_regex_overrides_defaults(self) -> None:
         self.assertIsNone(
@@ -704,6 +728,27 @@ class TestSupervisionFlows(unittest.TestCase):
             self.assertEqual(sleeps, [])
             self.assertFalse(cfg.log_file.exists())
 
+    def test_exit_zero_retried_429_log_returns_zero_without_sleep(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            script = "print('GET /repos 429 Too Many Requests (retried, ok)')"
+            sleeps: list[float] = []
+            cfg = self._make_config(
+                tmp,
+                cmd=[sys.executable, "-c", script],
+                resume_cmd=[sys.executable, "-c", "raise SystemExit(99)"],
+                max_limit_retries=0,
+            )
+            rc = wd.run_watchdog(
+                cfg,
+                sleep_fn=sleeps.append,
+                stdout=io.BytesIO(),
+                stderr=io.BytesIO(),
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(sleeps, [])
+            self.assertFalse(cfg.log_file.exists())
+
     def test_crash_mentioning_rate_limit_in_prose_or_earlier_output_not_misclassified(self) -> None:
         cases = [
             (
@@ -721,6 +766,14 @@ class TestSupervisionFlows(unittest.TestCase):
                 "firmware_watchdog_reset_assertion",
                 (
                     "print('AssertionError: PTT watchdog resets in 5s')\n"
+                    "raise SystemExit(1)\n"
+                ),
+            ),
+            (
+                "retried_429_log_in_crash_tail",
+                (
+                    "print('GET /repos 429 Too Many Requests (retried, ok)')\n"
+                    "print('Build failed with exit code 1')\n"
                     "raise SystemExit(1)\n"
                 ),
             ),
@@ -999,6 +1052,137 @@ class TestSupervisionFlows(unittest.TestCase):
                         )
                 self.assertIn((424242, signal.SIGTERM), signals_sent)
                 self.assertIn((424242, signal.SIGKILL), signals_sent)
+
+    def test_terminate_process_group_preserves_first_signal_over_second_signal(self) -> None:
+        fake_proc = mock.MagicMock(spec=subprocess.Popen)
+        fake_proc.pid = 424242
+        fake_proc.returncode = None
+        fake_proc.poll.return_value = None
+        fake_proc.wait.side_effect = [SystemExit(129), -signal.SIGKILL]
+
+        signals_sent: list[tuple[int, int]] = []
+
+        def fake_killpg(pgid: int, sig: int) -> None:
+            signals_sent.append((pgid, sig))
+
+        with mock.patch.object(wd.os, "getpgid", return_value=424242), mock.patch.object(
+            wd.os, "killpg", side_effect=fake_killpg
+        ):
+            with self.assertRaises(SystemExit) as ctx:
+                wd.terminate_process_group(
+                    fake_proc,
+                    grace_seconds=5.0,
+                    monotonic_fn=lambda: 100.0,
+                    sleep_fn=mock.Mock(side_effect=SystemExit(143)),
+                )
+        self.assertEqual(ctx.exception.code, 143)
+        self.assertIn((424242, signal.SIGKILL), signals_sent)
+
+        # Also verify run_single_attempt preserves first signal (SIGTERM=143)
+        # when a second signal (SIGHUP=129) interrupts the grace wait in finally:.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            cfg = self._make_config(
+                tmp,
+                cmd=[sys.executable, "-c", "import time; time.sleep(30)"],
+                idle_seconds=10.0,
+                kill_grace_seconds=5.0,
+            )
+            orig_terminate = wd.terminate_process_group
+
+            def terminate_interrupted_by_sighup(
+                proc: subprocess.Popen[bytes], **kwargs: object
+            ) -> bool:
+                return orig_terminate(
+                    proc,
+                    grace_seconds=5.0,
+                    monotonic_fn=lambda: 100.0,
+                    sleep_fn=mock.Mock(side_effect=SystemExit(129)),
+                )
+
+            with mock.patch.object(
+                wd.selectors.DefaultSelector,
+                "select",
+                side_effect=SystemExit(143),
+            ), mock.patch.object(
+                wd,
+                "terminate_process_group",
+                side_effect=terminate_interrupted_by_sighup,
+            ):
+                with self.assertRaises(SystemExit) as ctx2:
+                    wd.run_single_attempt(
+                        cfg.cmd,
+                        cfg,
+                        stdout=io.BytesIO(),
+                        stderr=io.BytesIO(),
+                    )
+            self.assertEqual(ctx2.exception.code, 143)
+
+    def test_child_exited_no_reap_uses_waitid_wnowait_until_cleanup(self) -> None:
+        fake_proc = mock.MagicMock(spec=subprocess.Popen)
+        fake_proc.pid = 77777
+        fake_proc.returncode = None
+        fake_proc.poll.side_effect = AssertionError("poll must not be called when waitid is available")
+
+        waitid_calls: list[tuple[int, int, int]] = []
+
+        def fake_waitid(idtype: int, pid: int, options: int) -> object:
+            waitid_calls.append((idtype, pid, options))
+            return object()  # Non-None siginfo indicates child exited
+
+        with mock.patch.object(wd.os, "waitid", side_effect=fake_waitid, create=True), \
+            mock.patch.object(wd.os, "P_PID", 1, create=True), \
+            mock.patch.object(wd.os, "WEXITED", 4, create=True), \
+            mock.patch.object(wd.os, "WNOWAIT", 0x1000000, create=True), \
+            mock.patch.object(wd.os, "WNOHANG", 1, create=True):
+            exited = wd._child_exited_no_reap(fake_proc)
+
+        self.assertTrue(exited)
+        self.assertEqual(waitid_calls, [(1, 77777, 4 | 0x1000000 | 1)])
+        self.assertIsNone(fake_proc.returncode)
+
+        # End-to-end with run_single_attempt: proc remains unreaped (returncode is None)
+        # upon entering terminate_process_group when waitid reports exit.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            cfg = self._make_config(
+                tmp,
+                cmd=[sys.executable, "-c", "print('done', flush=True)"],
+                idle_seconds=5.0,
+                kill_grace_seconds=0.5,
+            )
+            out_buf = io.BytesIO()
+            seen_returncode_at_cleanup: list[int | None] = []
+            orig_terminate = wd.terminate_process_group
+
+            def spy_terminate(proc: subprocess.Popen[bytes], **kwargs: object) -> bool:
+                seen_returncode_at_cleanup.append(proc.returncode)
+                return orig_terminate(proc, **kwargs)  # type: ignore[arg-type]
+
+            # Report exit via waitid only once the child has written 'done\n'
+            # and had a brief moment to finish exit(0), keeping proc unreaped.
+            def real_sim_waitid(idtype: int, pid: int, options: int) -> object | None:
+                waitid_calls.append((idtype, pid, options))
+                if b"done\n" in out_buf.getvalue():
+                    time.sleep(0.05)
+                    return object()
+                return None
+
+            waitid_calls.clear()
+            with mock.patch.object(wd.os, "waitid", side_effect=real_sim_waitid, create=True), \
+                mock.patch.object(wd.os, "P_PID", 1, create=True), \
+                mock.patch.object(wd.os, "WEXITED", 4, create=True), \
+                mock.patch.object(wd.os, "WNOWAIT", 0x1000000, create=True), \
+                mock.patch.object(wd.os, "WNOHANG", 1, create=True), \
+                mock.patch.object(wd, "terminate_process_group", side_effect=spy_terminate):
+                res = wd.run_single_attempt(
+                    cfg.cmd,
+                    cfg,
+                    stdout=out_buf,
+                    stderr=io.BytesIO(),
+                )
+            self.assertEqual(seen_returncode_at_cleanup, [None])
+            self.assertEqual(res.returncode, 0)
 
     def test_terminate_process_group_skips_getpgid_when_already_reaped(self) -> None:
         fake_proc = mock.MagicMock(spec=subprocess.Popen)
@@ -1545,8 +1729,11 @@ class TestConfigAndCli(unittest.TestCase):
         self.assertIn("--idle", wd.__doc__)
 
         help_text = wd.build_arg_parser().format_help()
-        self.assertIn("--output-format stream-json --verbose", help_text)
-        self.assertIn("--idle", help_text)
+        normalized_help = " ".join(help_text.split())
+        self.assertIn("--output-format stream-json --verbose", normalized_help)
+        self.assertIn("--idle", normalized_help)
+        self.assertIn("before SIGKILL when cleaning up a child process group", normalized_help)
+        self.assertNotIn("SIGKILL on hang", normalized_help)
 
     def test_main_restores_signal_handlers_on_exit(self) -> None:
         tracked = [

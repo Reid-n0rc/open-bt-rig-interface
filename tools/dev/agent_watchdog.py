@@ -44,19 +44,27 @@ DEFAULT_LIMIT_PATTERNS: tuple[str, ...] = (
     r"\b(?:usage|token|message|session|plan|weekly|daily|hourly|5[- ]?hour)\s+limit\s+(?:reached|exceeded|hit)\b",
     r"\b(?:you(?:'ve| have)\s+)?(?:hit|reached|exceeded)\s+(?:your|the)\s+(?:(?:per[- ]?minute|per[- ]?hour|hourly|daily|weekly|monthly|5[- ]?hour|session|plan|usage|rate|token|message)\s+){0,2}limit\b",
     r"\brate[-_ ]?limit(?:ed|[-_ ]?(?:exceeded|reached|hit|error))\b",
-    r"\b(?:(?:http(?:/\d(?:\.\d)?)?|status(?:_?code)?|error|code)[\"']?\s*[:=\s]\s*429|429\s+too\s+many\s+requests)\b",
-    r"\btoo\s+many\s+requests\b",
+    r'"(?:status_?code|code)"\s*:\s*429\b',
+    r"(?m)^\s*(?:api\s+|http\s+|anthropic\s+|openai\s+|gemini\s+)?error\b[^\n]*(?:\b429\b|too\s+many\s+requests)\b",
     r"\bquota\s+exceeded\b",
     r"\bresource_exhausted\b",
     r"\b(?:out\s+of|exhausted)\s+(?:usage|credits|quota|tokens)\b",
     r"\bresets?\s+(?:(?:at\s+)?(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2})|in\s+\d+(?:\.\d+)?\s*(?:hours?|hrs?|min(?:ute)?s?))\b",
 )
 
-# Exit-code-0 and non-zero checks share the same strict default patterns;
-# exit-code-0 scans a narrower trailing window (EXIT_ZERO_SCAN_BYTES /
-# EXIT_ZERO_SCAN_LINES) than non-zero exits (USAGE_LIMIT_TAIL_BYTES /
-# USAGE_LIMIT_TAIL_LINES).
-DEFAULT_EXIT_ZERO_LIMIT_PATTERNS: tuple[str, ...] = DEFAULT_LIMIT_PATTERNS
+# Strictly narrower default patterns for exit-code-0 checks (scanned over
+# EXIT_ZERO_SCAN_BYTES / EXIT_ZERO_SCAN_LINES): only unambiguous provider CLI
+# usage-limit statements — never HTTP 429 or bare "too many requests" so normal
+# tool/log output from a successful run cannot trigger false backoff.
+DEFAULT_EXIT_ZERO_LIMIT_PATTERNS: tuple[str, ...] = (
+    r"\b(?:usage|token|message|session|plan|weekly|daily|hourly|5[- ]?hour)\s+limit\s+(?:reached|exceeded|hit)\b",
+    r"\b(?:you(?:'ve| have)\s+)?(?:hit|reached|exceeded)\s+(?:your|the)\s+(?:(?:per[- ]?minute|per[- ]?hour|hourly|daily|weekly|monthly|5[- ]?hour|session|plan|usage|rate|token|message)\s+){0,2}limit\b",
+    r"\brate[-_ ]?limit(?:ed|[-_ ]?(?:exceeded|reached|hit|error))\b",
+    r"\bquota\s+exceeded\b",
+    r"\bresource_exhausted\b",
+    r"\b(?:out\s+of|exhausted)\s+(?:usage|credits|quota|tokens)\b",
+    r"\bresets?\s+(?:(?:at\s+)?(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2})|in\s+\d+(?:\.\d+)?\s*(?:hours?|hrs?|min(?:ute)?s?))\b",
+)
 
 DEFAULT_IDLE_MINUTES = 15.0
 DEFAULT_MAX_RESTARTS = 3
@@ -685,6 +693,31 @@ def _reap_process(proc: subprocess.Popen[bytes]) -> None:
         pass
 
 
+def _child_exited_no_reap(proc: subprocess.Popen[bytes]) -> bool:
+    """Return True if ``proc`` has exited, without reaping it when ``os.waitid`` exists.
+
+    Using ``WEXITED | WNOWAIT | WNOHANG`` leaves an exited session leader as a
+    zombie so its PID and PGID stay pinned in the kernel while
+    ``terminate_process_group()`` signals any surviving grandchildren and then
+    reaps ``proc``. Falls back to ``proc.poll() is not None`` on platforms where
+    CPython does not expose ``os.waitid`` (such as macOS).
+    """
+    if proc.returncode is not None:
+        return True
+    waitid = getattr(os, "waitid", None)
+    p_pid = getattr(os, "P_PID", None)
+    wexited = getattr(os, "WEXITED", None)
+    wnowait = getattr(os, "WNOWAIT", None)
+    wnohang = getattr(os, "WNOHANG", None)
+    if None not in (waitid, p_pid, wexited, wnowait, wnohang):
+        try:
+            info = waitid(p_pid, proc.pid, wexited | wnowait | wnohang)
+            return info is not None
+        except OSError:
+            return proc.poll() is not None
+    return proc.poll() is not None
+
+
 def terminate_process_group(
     proc: subprocess.Popen[bytes],
     *,
@@ -751,7 +784,8 @@ def terminate_process_group(
                     break
                 sleep_fn(min(poll_interval, max(0.0, deadline - now)))
     except BaseException as exc:
-        interrupted = exc
+        if interrupted is None:
+            interrupted = exc
         needs_sigkill = True
     finally:
         old_sigmask: set[int] | None = None
@@ -924,6 +958,7 @@ def run_single_attempt(
     timed_out = False
     killed_with_sigkill = False
     group_cleaned = False
+    first_exc: BaseException | None = None
 
     try:
         for pipe, target in ((proc.stdout, out_stream), (proc.stderr, err_stream)):
@@ -937,7 +972,7 @@ def run_single_attempt(
 
         while True:
             now_mono = monotonic_fn()
-            proc_done = proc.poll() is not None
+            proc_done = _child_exited_no_reap(proc)
             if proc_done:
                 _drain_pipes(selector, tail, cfg.tail_bytes)
                 try:
@@ -987,7 +1022,7 @@ def run_single_attempt(
                     workdir_changed = True
                     last_activity = now_mono
 
-            if proc.poll() is None and (now_mono - last_activity) >= cfg.idle_seconds:
+            if not _child_exited_no_reap(proc) and (now_mono - last_activity) >= cfg.idle_seconds:
                 # Re-check working tree once right before declaring a hang.
                 new_snap = snapshot_workdir(cfg.workdir, ignore_paths=ignore)
                 if new_snap != last_snap:
@@ -1014,15 +1049,24 @@ def run_single_attempt(
         if final_snap != last_snap:
             workdir_changed = True
 
+    except BaseException as exc:
+        first_exc = exc
+        raise
     finally:
         try:
             if not group_cleaned:
-                terminate_process_group(
-                    proc,
-                    grace_seconds=cfg.kill_grace_seconds,
-                    monotonic_fn=monotonic_fn,
-                    sleep_fn=sleep_fn,
-                )
+                try:
+                    terminate_process_group(
+                        proc,
+                        grace_seconds=cfg.kill_grace_seconds,
+                        monotonic_fn=monotonic_fn,
+                        sleep_fn=sleep_fn,
+                    )
+                except BaseException:
+                    # Preserve the first signal's exception/exit code if a
+                    # second signal interrupted the grace wait during cleanup.
+                    if first_exc is None:
+                        raise
         finally:
             for key in list(selector.get_map().values()):
                 pipe, _ = key.data
@@ -1311,7 +1355,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--kill-grace-seconds",
         type=float,
         default=None,
-        help=f"Seconds between SIGTERM and SIGKILL on hang (default: {int(DEFAULT_KILL_GRACE_SECONDS)}).",
+        help=(
+            "Seconds after SIGTERM before SIGKILL when cleaning up a child process group "
+            f"(default: {int(DEFAULT_KILL_GRACE_SECONDS)})."
+        ),
     )
     parser.add_argument(
         "--poll-interval-seconds",
