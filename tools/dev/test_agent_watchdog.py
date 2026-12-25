@@ -45,10 +45,57 @@ class TestUsageLimitDetectionAndParsing(unittest.TestCase):
             "Compiling firmware/app/ptt.c...\nAll 24 tests passed.\n",
             "Checking git status...\nNothing to commit, working tree clean.\n",
             "Max retry count configured to 3.\n",
+            "running rate limit tests\n",
+            "fix rate limit handler\n",
+            "checking rate limit docs\n",
+            "Updated usage limit documentation in docs/spec.md\n",
+            'File "app.py", line 429, in handle_request\nAssertionError: boom\n',
+            "AssertionError: PTT watchdog resets in 5s\n",
+            "GET /repos 429 Too Many Requests (retried, ok)\n",
         ]
         for text in normal_outputs:
             with self.subTest(text=text):
                 self.assertIsNone(wd.detect_usage_limit(text))
+
+    def test_detect_usage_limit_matches_real_cli_messages(self) -> None:
+        samples = [
+            "You've hit your limit · resets 3pm (America/Chicago)",
+            "Error 429 Too Many Requests",
+            "Error: 429 Too Many Requests",
+            "rate limit exceeded",
+            "API rate-limited, please retry later",
+            "5-hour limit reached",
+            "You hit your 5-hour limit",
+            "You have exceeded your per-minute rate limit",
+            '{"type":"error","error":{"type":"rate_limit_error","message":"throttled"}}',
+            '{"error": {"code": 429, "status": "RESOURCE_EXHAUSTED"}}',
+            "Out of credits for current billing period",
+        ]
+        for text in samples:
+            with self.subTest(text=text):
+                self.assertIsNotNone(wd.detect_usage_limit(text))
+
+    def test_exit_zero_patterns_are_strict_and_exclude_429_and_too_many_requests(self) -> None:
+        self.assertIsNot(wd.DEFAULT_EXIT_ZERO_LIMIT_PATTERNS, wd.DEFAULT_LIMIT_PATTERNS)
+        for text in (
+            "GET /repos 429 Too Many Requests (retried, ok)",
+            "Error: 429 Too Many Requests",
+            '{"error": {"code": 429}}',
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(
+                    wd.detect_usage_limit(text, patterns=wd.DEFAULT_EXIT_ZERO_LIMIT_PATTERNS)
+                )
+        for text in (
+            "You've hit your limit · resets 3pm (America/Chicago)",
+            "Usage limit reached",
+            '{"type":"error","error":{"type":"rate_limit_error"}}',
+            "RESOURCE_EXHAUSTED",
+        ):
+            with self.subTest(text=text):
+                self.assertIsNotNone(
+                    wd.detect_usage_limit(text, patterns=wd.DEFAULT_EXIT_ZERO_LIMIT_PATTERNS)
+                )
 
     def test_detect_usage_limit_custom_regex_overrides_defaults(self) -> None:
         self.assertIsNone(
@@ -193,6 +240,7 @@ class TestUsageLimitDetectionAndParsing(unittest.TestCase):
             "resets 4pm ( )",
             "resets 4pm (..)",
             "resets 4pm (/bad/tz)",
+            "resets 4pm (America)",
         ):
             with self.subTest(bad_text=bad_text):
                 self.assertIsNone(
@@ -210,6 +258,93 @@ class TestUsageLimitDetectionAndParsing(unittest.TestCase):
             safety_pad_seconds=5.0,
         )
         self.assertEqual(wait, 905.0)
+
+    def test_parse_reset_no_tz_defaults_to_local_timezone_not_utc(self) -> None:
+        # 18:00 UTC on 2026-07-15 is 13:00 CDT (UTC-5) in America/Chicago.
+        # "resets 3pm" with no explicit timezone must mean 15:00 local (2h = 7200s + 5s pad),
+        # NOT 15:00 UTC next day (21h = 75605s)!
+        prev_tz = os.environ.get("TZ")
+        try:
+            os.environ["TZ"] = "America/Chicago"
+            if hasattr(time, "tzset"):
+                time.tzset()
+            now_utc = datetime(2026, 7, 15, 18, 0, 0, tzinfo=timezone.utc)
+            wait = wd.parse_reset_wait_seconds(
+                "You've hit your limit. resets 3pm",
+                now=now_utc,
+                safety_pad_seconds=5.0,
+            )
+            self.assertEqual(wait, 7205.0)
+
+            # Winter (CST, UTC-6): 19:00 UTC == 13:00 CST -> resets 3pm == 2h + 5s pad
+            now_winter_utc = datetime(2026, 12, 18, 19, 0, 0, tzinfo=timezone.utc)
+            wait_winter = wd.parse_reset_wait_seconds(
+                "You've hit your limit. resets 3pm",
+                now=now_winter_utc,
+                safety_pad_seconds=5.0,
+            )
+            self.assertEqual(wait_winter, 7205.0)
+        finally:
+            if prev_tz is None:
+                os.environ.pop("TZ", None)
+            else:
+                os.environ["TZ"] = prev_tz
+            if hasattr(time, "tzset"):
+                time.tzset()
+
+    def test_parse_reset_default_tz_parameter_overrides_local(self) -> None:
+        # 18:00 UTC on 2026-07-15 is 13:00 CDT in America/Chicago -> 3pm is 2h away.
+        now_utc = datetime(2026, 7, 15, 18, 0, 0, tzinfo=timezone.utc)
+        wait_chicago = wd.parse_reset_wait_seconds(
+            "You've hit your limit. resets 3pm",
+            now=now_utc,
+            safety_pad_seconds=5.0,
+            default_tz=ZoneInfo("America/Chicago"),
+        )
+        self.assertEqual(wait_chicago, 7205.0)
+
+        # Same instant with explicit UTC default_tz -> 3pm UTC is next day (21h away).
+        wait_utc = wd.parse_reset_wait_seconds(
+            "You've hit your limit. resets 3pm",
+            now=now_utc,
+            safety_pad_seconds=5.0,
+            default_tz=ZoneInfo("UTC"),
+        )
+        self.assertEqual(wait_utc, 21 * 3600 + 5.0)
+
+    def test_parse_reset_local_tz_dst_transition_fall_back(self) -> None:
+        prev_tz = os.environ.get("TZ")
+        try:
+            os.environ["TZ"] = "America/Chicago"
+            if hasattr(time, "tzset"):
+                time.tzset()
+
+            # 2026-10-31 23:00 CDT == 2026-11-01 04:00 UTC.
+            # Crossing fall-back DST, 2026-11-01 03:00 CST == 09:00 UTC (5.0h, NOT 4.0h).
+            ref_before_dst = datetime(2026, 11, 1, 4, 0, 0, tzinfo=timezone.utc)
+            wait_3am = wd.parse_reset_wait_seconds(
+                "You've hit your limit. resets 3am",
+                now=ref_before_dst,
+                safety_pad_seconds=5.0,
+            )
+            self.assertEqual(wait_3am, 5.0 * 3600 + 5.0)
+
+            # 2026-11-01 01:45 CDT == 06:45 UTC.
+            # 01:30 CST (fold=1) == 07:30 UTC (0.75h later, NOT next day).
+            ref_in_fold0 = datetime(2026, 11, 1, 6, 45, 0, tzinfo=timezone.utc)
+            wait_fold1 = wd.parse_reset_wait_seconds(
+                "You've hit your limit. resets 1:30am",
+                now=ref_in_fold0,
+                safety_pad_seconds=5.0,
+            )
+            self.assertEqual(wait_fold1, 0.75 * 3600 + 5.0)
+        finally:
+            if prev_tz is None:
+                os.environ.pop("TZ", None)
+            else:
+                os.environ["TZ"] = prev_tz
+            if hasattr(time, "tzset"):
+                time.tzset()
 
 
 class TestExponentialBackoff(unittest.TestCase):
@@ -234,13 +369,13 @@ class TestSupervisionFlows(unittest.TestCase):
             "cmd": [sys.executable, "-c", "print('ok')"],
             "resume_cmd": None,
             "limit_regexes": list(wd.DEFAULT_LIMIT_PATTERNS),
-            "idle_seconds": 0.25,
+            "idle_seconds": 1.0,
             "max_restarts": 3,
             "max_limit_retries": 10,
             "backoff_initial_seconds": 3600.0,
             "backoff_max_seconds": 18000.0,
             "reset_safety_pad_seconds": 5.0,
-            "kill_grace_seconds": 0.2,
+            "kill_grace_seconds": 0.5,
             "poll_interval_seconds": 0.05,
             "workdir": tmpdir,
             "log_file": tmpdir / ".agent-watchdog.log",
@@ -310,16 +445,32 @@ class TestSupervisionFlows(unittest.TestCase):
                 tmp,
                 cmd=[sys.executable, "-c", hang_script],
                 resume_cmd=[sys.executable, "-c", resume_script],
-                idle_seconds=0.15,
-                kill_grace_seconds=0.2,
+                idle_seconds=10.0,
+                kill_grace_seconds=50.0,
+                poll_interval_seconds=0.05,
                 max_restarts=2,
             )
             out_buf = io.BytesIO()
-            rc = wd.run_watchdog(cfg, stdout=out_buf, stderr=io.BytesIO())
+            clock = [0.0]
+
+            def fake_monotonic() -> float:
+                # Freeze clock until the hanging child is up, then advance fast
+                # enough to trigger idle timeout without risking false SIGKILL.
+                if b"starting" in out_buf.getvalue() and not cfg.log_file.exists():
+                    clock[0] += 2.0
+                return clock[0]
+
+            rc = wd.run_watchdog(
+                cfg,
+                monotonic_fn=fake_monotonic,
+                stdout=out_buf,
+                stderr=io.BytesIO(),
+            )
             self.assertEqual(rc, 0)
             self.assertIn(b"resumed ok", out_buf.getvalue())
             log_text = cfg.log_file.read_text()
             self.assertIn("event=restart reason=hang attempt=1/2", log_text)
+            self.assertIn("signal=sigterm", log_text)
 
     def test_hang_trapping_sigterm_uses_sigkill_and_enforces_max_restarts(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -337,12 +488,32 @@ class TestSupervisionFlows(unittest.TestCase):
                 tmp,
                 cmd=[sys.executable, "-c", trap_script],
                 resume_cmd=[sys.executable, "-c", trap_script],
-                idle_seconds=0.15,
-                kill_grace_seconds=0.15,
+                idle_seconds=10.0,
+                kill_grace_seconds=6.0,
+                poll_interval_seconds=0.05,
                 max_restarts=1,
             )
-            rc = wd.run_watchdog(cfg, stdout=io.BytesIO(), stderr=io.BytesIO())
-            self.assertNotEqual(rc, 0)
+            out_buf = io.BytesIO()
+            clock = [0.0]
+
+            def fake_monotonic() -> float:
+                # Advance synthetic clock only after the current attempt has
+                # armed SIG_IGN and before its restart/abort has been logged.
+                armed_count = out_buf.getvalue().count(b"sig_ign_armed")
+                logged_count = (
+                    len(cfg.log_file.read_text().splitlines()) if cfg.log_file.exists() else 0
+                )
+                if armed_count > logged_count:
+                    clock[0] += 2.0
+                return clock[0]
+
+            rc = wd.run_watchdog(
+                cfg,
+                monotonic_fn=fake_monotonic,
+                stdout=out_buf,
+                stderr=io.BytesIO(),
+            )
+            self.assertEqual(rc, 128 + signal.SIGKILL)
             self.assertEqual(marker.read_text().splitlines(), ["hung", "hung"])
             log_text = cfg.log_file.read_text()
             self.assertIn("event=restart reason=hang attempt=1/1", log_text)
@@ -387,22 +558,23 @@ class TestSupervisionFlows(unittest.TestCase):
                         stderr=subprocess.DEVNULL,
                     )
 
-                # Silent stdout/stderr for ~0.36s while idle_seconds is 0.18s,
-                # modifying a workdir file every 0.06s so progress is detected.
+                # Silent stdout/stderr for ~1.25s while idle_seconds is 1.2s,
+                # modifying a workdir file every 0.25s with varying byte length
+                # so progress is detected reliably even on coarse-mtime or loaded CI.
                 work_file = tmp / "tracked.txt"
                 silent_worker = (
                     "import time\n"
                     "from pathlib import Path\n"
                     f"p = Path({str(work_file)!r})\n"
-                    "for i in range(6):\n"
-                    "    p.write_text(f'step-{i}\\n')\n"
-                    "    time.sleep(0.06)\n"
+                    "for i in range(5):\n"
+                    "    p.write_text(f'step-{i}-' + 'x' * i + '\\n')\n"
+                    "    time.sleep(0.25)\n"
                 )
                 cfg = self._make_config(
                     tmp,
                     cmd=[sys.executable, "-c", silent_worker],
-                    idle_seconds=0.18,
-                    poll_interval_seconds=0.03,
+                    idle_seconds=1.2,
+                    poll_interval_seconds=0.05,
                     max_restarts=1,
                 )
                 rc = wd.run_watchdog(cfg, stdout=io.BytesIO(), stderr=io.BytesIO())
@@ -556,6 +728,627 @@ class TestSupervisionFlows(unittest.TestCase):
             self.assertEqual(sleeps, [])
             self.assertFalse(cfg.log_file.exists())
 
+    def test_exit_zero_retried_429_log_returns_zero_without_sleep(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            script = "print('GET /repos 429 Too Many Requests (retried, ok)')"
+            sleeps: list[float] = []
+            cfg = self._make_config(
+                tmp,
+                cmd=[sys.executable, "-c", script],
+                resume_cmd=[sys.executable, "-c", "raise SystemExit(99)"],
+                max_limit_retries=0,
+            )
+            rc = wd.run_watchdog(
+                cfg,
+                sleep_fn=sleeps.append,
+                stdout=io.BytesIO(),
+                stderr=io.BytesIO(),
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(sleeps, [])
+            self.assertFalse(cfg.log_file.exists())
+
+    def test_crash_mentioning_rate_limit_in_prose_or_earlier_output_not_misclassified(self) -> None:
+        cases = [
+            (
+                "prose_in_traceback",
+                (
+                    "print('checking rate limit docs')\n"
+                    "print('running rate limit tests')\n"
+                    "print('Traceback (most recent call last):')\n"
+                    "print('  File \"app.py\", line 429, in run')\n"
+                    "print('RuntimeError: fix rate limit handler failed')\n"
+                    "raise SystemExit(1)\n"
+                ),
+            ),
+            (
+                "firmware_watchdog_reset_assertion",
+                (
+                    "print('AssertionError: PTT watchdog resets in 5s')\n"
+                    "raise SystemExit(1)\n"
+                ),
+            ),
+            (
+                "retried_429_log_in_crash_tail",
+                (
+                    "print('GET /repos 429 Too Many Requests (retried, ok)')\n"
+                    "print('Build failed with exit code 1')\n"
+                    "raise SystemExit(1)\n"
+                ),
+            ),
+            (
+                "limit_more_than_4kib_before_crash",
+                (
+                    "print('Error: rate limit exceeded')\n"
+                    "for i in range(120):\n"
+                    "    print(f'build log line {i:03d}: ' + 'x' * 50)\n"
+                    "print('Traceback: ValueError: unrelated build failure')\n"
+                    "raise SystemExit(1)\n"
+                ),
+            ),
+        ]
+        for label, script in cases:
+            with self.subTest(case=label), tempfile.TemporaryDirectory() as td:
+                tmp = Path(td)
+                sleeps: list[float] = []
+                cfg = self._make_config(
+                    tmp,
+                    cmd=[sys.executable, "-c", script],
+                    max_restarts=0,
+                    max_limit_retries=5,
+                )
+                rc = wd.run_watchdog(
+                    cfg,
+                    sleep_fn=sleeps.append,
+                    stdout=io.BytesIO(),
+                    stderr=io.BytesIO(),
+                )
+                self.assertEqual(rc, 1)
+                self.assertEqual(sleeps, [])
+                log_text = cfg.log_file.read_text()
+                self.assertIn("event=abort reason=crash", log_text)
+                self.assertNotIn("reason=usage-limit", log_text)
+
+    def test_crash_with_real_limit_message_at_tail_is_usage_limit(self) -> None:
+        samples = [
+            "You've hit your limit · resets 3pm (America/Chicago)",
+            "Error 429 Too Many Requests",
+            "rate limit exceeded",
+        ]
+        fixed_now = datetime(2026, 7, 15, 18, 0, 0, tzinfo=timezone.utc)
+        for msg in samples:
+            with self.subTest(msg=msg), tempfile.TemporaryDirectory() as td:
+                tmp = Path(td)
+                sleeps: list[float] = []
+                script = f"print({msg!r}); raise SystemExit(1)"
+                cfg = self._make_config(
+                    tmp,
+                    cmd=[sys.executable, "-c", script],
+                    resume_cmd=[sys.executable, "-c", "print('ok')"],
+                    max_restarts=0,
+                    max_limit_retries=2,
+                )
+                rc = wd.run_watchdog(
+                    cfg,
+                    sleep_fn=sleeps.append,
+                    clock_fn=lambda: fixed_now,
+                    stdout=io.BytesIO(),
+                    stderr=io.BytesIO(),
+                )
+                self.assertEqual(rc, 0)
+                self.assertEqual(len(sleeps), 1)
+                log_text = cfg.log_file.read_text()
+                self.assertIn("event=restart reason=usage-limit", log_text)
+
+    def test_child_killed_by_signal_maps_to_128_plus_signal(self) -> None:
+        for sig in (signal.SIGTERM, signal.SIGKILL):
+            with self.subTest(sig=sig.name), tempfile.TemporaryDirectory() as td:
+                tmp = Path(td)
+                script = f"import os, signal; os.kill(os.getpid(), {int(sig)})"
+                cfg = self._make_config(
+                    tmp,
+                    cmd=[sys.executable, "-c", script],
+                    max_restarts=0,
+                )
+                rc = wd.run_watchdog(cfg, stdout=io.BytesIO(), stderr=io.BytesIO())
+                self.assertEqual(rc, 128 + int(sig))
+                log_text = cfg.log_file.read_text()
+                self.assertIn(f"exit_code={128 + int(sig)}", log_text)
+
+    def test_exited_leader_still_kills_surviving_grandchild(self) -> None:
+        for leader_rc in (0, 1):
+            with self.subTest(leader_rc=leader_rc), tempfile.TemporaryDirectory() as td:
+                tmp = Path(td)
+                gc_pid_file = tmp / "grandchild.pid"
+                gc_code = (
+                    "import os, time\n"
+                    "from pathlib import Path\n"
+                    f"p = Path({str(gc_pid_file)!r})\n"
+                    "tmp_p = p.with_suffix('.tmp')\n"
+                    "tmp_p.write_text(str(os.getpid()))\n"
+                    "os.replace(tmp_p, p)\n"
+                    "time.sleep(30)\n"
+                )
+                leader_code = (
+                    "import subprocess, sys, time\n"
+                    "from pathlib import Path\n"
+                    f"subprocess.Popen([sys.executable, '-c', {gc_code!r}], "
+                    "stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
+                    f"p = Path({str(gc_pid_file)!r})\n"
+                    "deadline = time.monotonic() + 10.0\n"
+                    "while not p.exists() and time.monotonic() < deadline:\n"
+                    "    time.sleep(0.02)\n"
+                    f"raise SystemExit({leader_rc})\n"
+                )
+                cfg = self._make_config(
+                    tmp,
+                    cmd=[sys.executable, "-c", leader_code],
+                    max_restarts=0,
+                    kill_grace_seconds=0.5,
+                )
+                gc_pid: int | None = None
+                try:
+                    rc = wd.run_watchdog(cfg, stdout=io.BytesIO(), stderr=io.BytesIO())
+                    self.assertEqual(rc, leader_rc)
+                    gc_pid = int(gc_pid_file.read_text().strip())
+                    with self.assertRaises(ProcessLookupError):
+                        os.kill(gc_pid, 0)
+                finally:
+                    if gc_pid is None and gc_pid_file.exists():
+                        try:
+                            gc_pid = int(gc_pid_file.read_text().strip())
+                        except ValueError:
+                            gc_pid = None
+                    if gc_pid is not None:
+                        try:
+                            os.kill(gc_pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+
+    def test_exited_leader_with_grandchild_inheriting_pipes_does_not_deadlock(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            gc_pid_file = tmp / "grandchild_pipes.pid"
+            gc_code = (
+                "import os, time\n"
+                "from pathlib import Path\n"
+                f"p = Path({str(gc_pid_file)!r})\n"
+                "tmp_p = p.with_suffix('.tmp')\n"
+                "tmp_p.write_text(str(os.getpid()))\n"
+                "os.replace(tmp_p, p)\n"
+                "time.sleep(30)\n"
+            )
+            # Note: grandchild inherits stdout/stderr (no DEVNULL)
+            leader_code = (
+                "import subprocess, sys, time\n"
+                "from pathlib import Path\n"
+                f"subprocess.Popen([sys.executable, '-c', {gc_code!r}])\n"
+                f"p = Path({str(gc_pid_file)!r})\n"
+                "deadline = time.monotonic() + 10.0\n"
+                "while not p.exists() and time.monotonic() < deadline:\n"
+                "    time.sleep(0.02)\n"
+                "print('leader_done', flush=True)\n"
+                "raise SystemExit(0)\n"
+            )
+            cfg = self._make_config(
+                tmp,
+                cmd=[sys.executable, "-c", leader_code],
+                idle_seconds=5.0,
+                max_restarts=0,
+                kill_grace_seconds=0.5,
+            )
+            out_buf = io.BytesIO()
+            gc_pid: int | None = None
+            try:
+                rc = wd.run_watchdog(cfg, stdout=out_buf, stderr=io.BytesIO())
+                self.assertEqual(rc, 0)
+                self.assertIn(b"leader_done", out_buf.getvalue())
+                gc_pid = int(gc_pid_file.read_text().strip())
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(gc_pid, 0)
+            finally:
+                if gc_pid is None and gc_pid_file.exists():
+                    try:
+                        gc_pid = int(gc_pid_file.read_text().strip())
+                    except ValueError:
+                        gc_pid = None
+                if gc_pid is not None:
+                    try:
+                        os.kill(gc_pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+
+    def test_exited_leader_escalates_sigkill_for_sigterm_ignoring_grandchild(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            gc_pid_file = tmp / "grandchild_sigign.pid"
+            gc_code = (
+                "import os, signal, time\n"
+                "from pathlib import Path\n"
+                "signal.signal(signal.SIGTERM, signal.SIG_IGN)\n"
+                f"p = Path({str(gc_pid_file)!r})\n"
+                "tmp_p = p.with_suffix('.tmp')\n"
+                "tmp_p.write_text(str(os.getpid()))\n"
+                "os.replace(tmp_p, p)\n"
+                "time.sleep(30)\n"
+            )
+            leader_code = (
+                "import subprocess, sys, time\n"
+                "from pathlib import Path\n"
+                f"subprocess.Popen([sys.executable, '-c', {gc_code!r}], "
+                "stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
+                f"p = Path({str(gc_pid_file)!r})\n"
+                "deadline = time.monotonic() + 10.0\n"
+                "while not p.exists() and time.monotonic() < deadline:\n"
+                "    time.sleep(0.02)\n"
+                "raise SystemExit(0)\n"
+            )
+            cfg = self._make_config(
+                tmp,
+                cmd=[sys.executable, "-c", leader_code],
+                idle_seconds=1000.0,
+                kill_grace_seconds=4.0,
+                max_restarts=0,
+            )
+            clock = [0.0]
+
+            def fake_monotonic() -> float:
+                if gc_pid_file.exists():
+                    clock[0] += 2.0
+                return clock[0]
+
+            gc_pid: int | None = None
+            try:
+                rc = wd.run_watchdog(
+                    cfg,
+                    monotonic_fn=fake_monotonic,
+                    stdout=io.BytesIO(),
+                    stderr=io.BytesIO(),
+                )
+                self.assertEqual(rc, 0)
+                gc_pid = int(gc_pid_file.read_text().strip())
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(gc_pid, 0)
+            finally:
+                if gc_pid is None and gc_pid_file.exists():
+                    try:
+                        gc_pid = int(gc_pid_file.read_text().strip())
+                    except ValueError:
+                        gc_pid = None
+                if gc_pid is not None:
+                    try:
+                        os.kill(gc_pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+
+    def test_terminate_process_group_guarantees_sigkill_on_second_signal(self) -> None:
+        class _StopRequested(BaseException):
+            pass
+
+        fake_proc = mock.MagicMock(spec=subprocess.Popen)
+        fake_proc.pid = 424242
+        fake_proc.returncode = None
+        fake_proc.poll.return_value = None
+        fake_proc.wait.return_value = -signal.SIGKILL
+
+        signals_sent: list[tuple[int, int]] = []
+
+        def fake_killpg(pgid: int, sig: int) -> None:
+            signals_sent.append((pgid, sig))
+
+        for interrupt_exc in (KeyboardInterrupt(), SystemExit(143), _StopRequested()):
+            signals_sent.clear()
+            with self.subTest(exc=type(interrupt_exc).__name__):
+                with mock.patch.object(wd.os, "getpgid", return_value=424242), mock.patch.object(
+                    wd.os, "killpg", side_effect=fake_killpg
+                ):
+                    with self.assertRaises(type(interrupt_exc)):
+                        wd.terminate_process_group(
+                            fake_proc,
+                            grace_seconds=5.0,
+                            monotonic_fn=lambda: 100.0,
+                            sleep_fn=mock.Mock(side_effect=interrupt_exc),
+                        )
+                self.assertIn((424242, signal.SIGTERM), signals_sent)
+                self.assertIn((424242, signal.SIGKILL), signals_sent)
+
+    def test_terminate_process_group_preserves_first_signal_over_second_signal(self) -> None:
+        fake_proc = mock.MagicMock(spec=subprocess.Popen)
+        fake_proc.pid = 424242
+        fake_proc.returncode = None
+        fake_proc.poll.return_value = None
+        fake_proc.wait.side_effect = [SystemExit(129), -signal.SIGKILL]
+
+        signals_sent: list[tuple[int, int]] = []
+
+        def fake_killpg(pgid: int, sig: int) -> None:
+            signals_sent.append((pgid, sig))
+
+        with mock.patch.object(wd.os, "getpgid", return_value=424242), mock.patch.object(
+            wd.os, "killpg", side_effect=fake_killpg
+        ):
+            with self.assertRaises(SystemExit) as ctx:
+                wd.terminate_process_group(
+                    fake_proc,
+                    grace_seconds=5.0,
+                    monotonic_fn=lambda: 100.0,
+                    sleep_fn=mock.Mock(side_effect=SystemExit(143)),
+                )
+        self.assertEqual(ctx.exception.code, 143)
+        self.assertIn((424242, signal.SIGKILL), signals_sent)
+
+        # Also verify run_single_attempt preserves first signal (SIGTERM=143)
+        # when a second signal (SIGHUP=129) interrupts the grace wait in finally:.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            cfg = self._make_config(
+                tmp,
+                cmd=[sys.executable, "-c", "import time; time.sleep(30)"],
+                idle_seconds=10.0,
+                kill_grace_seconds=5.0,
+            )
+            orig_terminate = wd.terminate_process_group
+
+            def terminate_interrupted_by_sighup(
+                proc: subprocess.Popen[bytes], **kwargs: object
+            ) -> bool:
+                return orig_terminate(
+                    proc,
+                    grace_seconds=5.0,
+                    monotonic_fn=lambda: 100.0,
+                    sleep_fn=mock.Mock(side_effect=SystemExit(129)),
+                )
+
+            with mock.patch.object(
+                wd.selectors.DefaultSelector,
+                "select",
+                side_effect=SystemExit(143),
+            ), mock.patch.object(
+                wd,
+                "terminate_process_group",
+                side_effect=terminate_interrupted_by_sighup,
+            ):
+                with self.assertRaises(SystemExit) as ctx2:
+                    wd.run_single_attempt(
+                        cfg.cmd,
+                        cfg,
+                        stdout=io.BytesIO(),
+                        stderr=io.BytesIO(),
+                    )
+            self.assertEqual(ctx2.exception.code, 143)
+
+    def test_child_exited_no_reap_uses_waitid_wnowait_until_cleanup(self) -> None:
+        fake_proc = mock.MagicMock(spec=subprocess.Popen)
+        fake_proc.pid = 77777
+        fake_proc.returncode = None
+        fake_proc.poll.side_effect = AssertionError("poll must not be called when waitid is available")
+
+        waitid_calls: list[tuple[int, int, int]] = []
+
+        def fake_waitid(idtype: int, pid: int, options: int) -> object:
+            waitid_calls.append((idtype, pid, options))
+            return object()  # Non-None siginfo indicates child exited
+
+        with mock.patch.object(wd.os, "waitid", side_effect=fake_waitid, create=True), \
+            mock.patch.object(wd.os, "P_PID", 1, create=True), \
+            mock.patch.object(wd.os, "WEXITED", 4, create=True), \
+            mock.patch.object(wd.os, "WNOWAIT", 0x1000000, create=True), \
+            mock.patch.object(wd.os, "WNOHANG", 1, create=True):
+            exited = wd._child_exited_no_reap(fake_proc)
+
+        self.assertTrue(exited)
+        self.assertEqual(waitid_calls, [(1, 77777, 4 | 0x1000000 | 1)])
+        self.assertIsNone(fake_proc.returncode)
+
+        # End-to-end with run_single_attempt: proc remains unreaped (returncode is None)
+        # upon entering terminate_process_group when waitid reports exit.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            cfg = self._make_config(
+                tmp,
+                cmd=[sys.executable, "-c", "print('done', flush=True)"],
+                idle_seconds=5.0,
+                kill_grace_seconds=0.5,
+            )
+            out_buf = io.BytesIO()
+            seen_returncode_at_cleanup: list[int | None] = []
+            orig_terminate = wd.terminate_process_group
+
+            def spy_terminate(proc: subprocess.Popen[bytes], **kwargs: object) -> bool:
+                seen_returncode_at_cleanup.append(proc.returncode)
+                return orig_terminate(proc, **kwargs)  # type: ignore[arg-type]
+
+            # Report exit via waitid only once the child has written 'done\n'
+            # and had a brief moment to finish exit(0), keeping proc unreaped.
+            def real_sim_waitid(idtype: int, pid: int, options: int) -> object | None:
+                waitid_calls.append((idtype, pid, options))
+                if b"done\n" in out_buf.getvalue():
+                    time.sleep(0.05)
+                    return object()
+                return None
+
+            waitid_calls.clear()
+            with mock.patch.object(wd.os, "waitid", side_effect=real_sim_waitid, create=True), \
+                mock.patch.object(wd.os, "P_PID", 1, create=True), \
+                mock.patch.object(wd.os, "WEXITED", 4, create=True), \
+                mock.patch.object(wd.os, "WNOWAIT", 0x1000000, create=True), \
+                mock.patch.object(wd.os, "WNOHANG", 1, create=True), \
+                mock.patch.object(wd, "terminate_process_group", side_effect=spy_terminate):
+                res = wd.run_single_attempt(
+                    cfg.cmd,
+                    cfg,
+                    stdout=out_buf,
+                    stderr=io.BytesIO(),
+                )
+            self.assertEqual(seen_returncode_at_cleanup, [None])
+            self.assertEqual(res.returncode, 0)
+
+    def test_terminate_process_group_skips_getpgid_when_already_reaped(self) -> None:
+        fake_proc = mock.MagicMock(spec=subprocess.Popen)
+        fake_proc.pid = 515151
+        fake_proc.returncode = 0
+        fake_proc.poll.return_value = 0
+        fake_proc.wait.return_value = 0
+
+        with mock.patch.object(
+            wd.os, "getpgid", side_effect=AssertionError("must not call getpgid after reap")
+        ), mock.patch.object(wd.os, "killpg", side_effect=ProcessLookupError):
+            killed = wd.terminate_process_group(fake_proc, grace_seconds=0.5)
+        self.assertFalse(killed)
+
+    def test_run_single_attempt_does_not_double_cleanup_on_interrupt(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            cfg = self._make_config(
+                tmp,
+                cmd=[sys.executable, "-c", "print('ok', flush=True)"],
+                idle_seconds=5.0,
+                kill_grace_seconds=0.5,
+            )
+            calls: list[int] = []
+            orig_terminate = wd.terminate_process_group
+
+            def interrupting_terminate(
+                proc: subprocess.Popen[bytes], **kwargs: object
+            ) -> bool:
+                calls.append(proc.pid)
+                orig_terminate(proc, **kwargs)  # type: ignore[arg-type]
+                raise SystemExit(143)
+
+            with mock.patch.object(wd, "terminate_process_group", side_effect=interrupting_terminate):
+                with self.assertRaises(SystemExit) as ctx:
+                    wd.run_single_attempt(
+                        cfg.cmd,
+                        cfg,
+                        stdout=io.BytesIO(),
+                        stderr=io.BytesIO(),
+                    )
+            self.assertEqual(ctx.exception.code, 143)
+            self.assertEqual(len(calls), 1)
+
+    def test_drain_pipes_runs_non_blocking_pass_even_when_preempted_past_deadline(self) -> None:
+        r_fd, w_fd = os.pipe()
+        os.write(w_fd, b"buffered-before-exit\n")
+        os.close(w_fd)
+        r_file = os.fdopen(r_fd, "rb", buffering=0)
+        os.set_blocking(r_fd, False)
+        sel = wd.selectors.DefaultSelector()
+        target = io.BytesIO()
+        tail = bytearray()
+        try:
+            sel.register(r_file, wd.selectors.EVENT_READ, (r_file, target))
+            # Simulate OS preemption: first monotonic() sets deadline=100.2,
+            # second call immediately returns 200.0 (past deadline).
+            with mock.patch.object(wd.time, "monotonic", side_effect=[100.0, 200.0, 200.0]):
+                wd._drain_pipes(sel, tail, 4096, max_duration=0.2)
+            self.assertEqual(target.getvalue(), b"buffered-before-exit\n")
+            self.assertEqual(bytes(tail), b"buffered-before-exit\n")
+        finally:
+            try:
+                sel.close()
+            finally:
+                if not r_file.closed:
+                    r_file.close()
+
+    def test_snapshot_workdir_passes_no_optional_locks_to_all_git_commands(self) -> None:
+        calls: list[list[str]] = []
+
+        def fake_run(cmd: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+            calls.append(list(cmd))
+            if "--is-inside-work-tree" in cmd:
+                return subprocess.CompletedProcess(cmd, 0, "true\n", "")
+            if "--show-toplevel" in cmd:
+                return subprocess.CompletedProcess(cmd, 0, "/tmp/repo\n", "")
+            if "HEAD" in cmd:
+                return subprocess.CompletedProcess(cmd, 0, "deadbeef\n", "")
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+
+        with mock.patch.object(wd.subprocess, "run", side_effect=fake_run):
+            snap = wd.snapshot_workdir(Path("/tmp/repo"))
+        self.assertTrue(snap.is_git)
+        self.assertGreaterEqual(len(calls), 4)
+        for cmd in calls:
+            self.assertEqual(cmd[0], "git")
+            self.assertIn("--no-optional-locks", cmd)
+        status_cmds = [c for c in calls if "status" in c]
+        self.assertEqual(len(status_cmds), 1)
+        self.assertIn("-z", status_cmds[0])
+
+    def test_snapshot_workdir_parses_porcelain_z_special_filenames_and_renames(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            subprocess.run(
+                ["git", "init", "-q"],
+                cwd=repo,
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            orig = repo / "orig file.txt"
+            orig.write_text("v0\n", encoding="utf-8")
+            subprocess.run(
+                ["git", "add", "."],
+                cwd=repo,
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            subprocess.run(
+                [
+                    "git",
+                    "-c",
+                    "user.name=Test",
+                    "-c",
+                    "user.email=test@example.com",
+                    "commit",
+                    "-q",
+                    "-m",
+                    "init",
+                ],
+                cwd=repo,
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+
+            snap_clean = wd.snapshot_workdir(repo)
+
+            # Create an untracked file with spaces, double quotes, and non-ASCII UTF-8
+            special = repo / 'café "draft".txt'
+            special.write_text("hello\n", encoding="utf-8")
+            snap_special = wd.snapshot_workdir(repo)
+            self.assertNotEqual(snap_clean, snap_special)
+            self.assertEqual(snap_special.file_count, 1)
+            self.assertGreater(snap_special.total_size, 0)
+
+            # Updating the special file changes snapshot size/mtime (proves unescaped path was stat'd!)
+            special.write_text("hello world updated!\n", encoding="utf-8")
+            snap_special_updated = wd.snapshot_workdir(repo)
+            self.assertNotEqual(snap_special, snap_special_updated)
+            self.assertGreater(snap_special_updated.total_size, snap_special.total_size)
+
+            # Perform a git mv rename to a name with spaces and quotes
+            renamed = repo / 'renamed "café".txt'
+            subprocess.run(
+                ["git", "mv", str(orig.name), str(renamed.name)],
+                cwd=repo,
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            snap_renamed = wd.snapshot_workdir(repo)
+            self.assertNotEqual(snap_special_updated, snap_renamed)
+            self.assertEqual(snap_renamed.file_count, 2)
+            # Ensure old path was NOT parsed as a bogus separate entry
+            self.assertEqual(len(snap_renamed.status_lines), 2)
+
+            # Modifying the renamed target updates the snapshot
+            renamed.write_text("v0\nmore content in renamed file\n", encoding="utf-8")
+            snap_renamed_edited = wd.snapshot_workdir(repo)
+            self.assertNotEqual(snap_renamed, snap_renamed_edited)
+            self.assertGreater(snap_renamed_edited.total_size, snap_renamed.total_size)
+
     def test_workdir_progress_detected_in_git_subdirectory(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             repo = Path(td)
@@ -631,7 +1424,10 @@ class TestSupervisionFlows(unittest.TestCase):
             child_script = (
                 "import os, time\n"
                 "from pathlib import Path\n"
-                f"Path({str(pid_file)!r}).write_text(str(os.getpid()))\n"
+                f"p = Path({str(pid_file)!r})\n"
+                "tmp_p = p.with_suffix('.tmp')\n"
+                "tmp_p.write_text(str(os.getpid()))\n"
+                "os.replace(tmp_p, p)\n"
                 "print('ready', flush=True)\n"
                 "time.sleep(30)\n"
             )
@@ -639,7 +1435,7 @@ class TestSupervisionFlows(unittest.TestCase):
                 tmp,
                 cmd=[sys.executable, "-c", child_script],
                 idle_seconds=5.0,
-                kill_grace_seconds=0.2,
+                kill_grace_seconds=0.5,
             )
 
             class ExplodingStream(io.BytesIO):
@@ -657,71 +1453,105 @@ class TestSupervisionFlows(unittest.TestCase):
     def test_terminate_process_group_reaps_exited_child_on_process_lookup_error(self) -> None:
         proc = subprocess.Popen(
             [sys.executable, "-c", "pass"],
-            stdout=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
             start_new_session=True,
         )
-        # Wait briefly so OS marks it exited, while Popen hasn't polled it yet.
-        # Patch proc.poll() to return None to exercise the race where the child
-        # exits between poll() and os.getpgid(), ensuring wait() still reaps it.
-        time.sleep(0.05)
-        with mock.patch.object(proc, "poll", return_value=None), mock.patch.object(
-            wd.os, "getpgid", side_effect=ProcessLookupError
-        ):
-            killed = wd.terminate_process_group(proc, grace_seconds=0.1)
+        assert proc.stdout is not None
+        # Deterministically wait until child exits without calling proc.poll()/wait()
+        proc.stdout.read()
+        proc.stdout.close()
+        with mock.patch.object(wd.os, "getpgid", side_effect=ProcessLookupError):
+            killed = wd.terminate_process_group(proc, grace_seconds=0.5)
         self.assertFalse(killed)
         self.assertIsNotNone(proc.returncode)
 
-    def test_sigterm_to_watchdog_terminates_child_process_group(self) -> None:
-        with tempfile.TemporaryDirectory() as td:
-            tmp = Path(td)
-            pid_file = tmp / "child.pid"
-            child_script = (
-                "import os, time\n"
-                "from pathlib import Path\n"
-                f"Path({str(pid_file)!r}).write_text(str(os.getpid()))\n"
-                "print('child_up', flush=True)\n"
-                "time.sleep(30)\n"
-            )
-            watchdog_proc = subprocess.Popen(
-                [
-                    sys.executable,
-                    str(TOOLS_DEV / "agent_watchdog.py"),
-                    "--workdir",
-                    str(tmp),
-                    "--idle-seconds",
-                    "10",
-                    "--kill-grace-seconds",
-                    "0.2",
-                    "--",
-                    sys.executable,
-                    "-c",
-                    child_script,
-                ],
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-            )
-            try:
-                assert watchdog_proc.stdout is not None
-                line = watchdog_proc.stdout.readline()
-                self.assertIn(b"child_up", line)
-                child_pid = int(pid_file.read_text().strip())
+    def test_signals_to_watchdog_terminate_child_and_grandchild_process_group(self) -> None:
+        test_signals = [
+            sig
+            for name in ("SIGTERM", "SIGHUP", "SIGQUIT")
+            if (sig := getattr(signal, name, None)) is not None
+        ]
+        for sig in test_signals:
+            with self.subTest(sig=sig.name), tempfile.TemporaryDirectory() as td:
+                tmp = Path(td)
+                child_pid_file = tmp / "child.pid"
+                gc_pid_file = tmp / "grandchild.pid"
+                gc_script = (
+                    "import os, time\n"
+                    "from pathlib import Path\n"
+                    f"p = Path({str(gc_pid_file)!r})\n"
+                    "tmp_p = p.with_suffix('.tmp')\n"
+                    "tmp_p.write_text(str(os.getpid()))\n"
+                    "os.replace(tmp_p, p)\n"
+                    "time.sleep(30)\n"
+                )
+                child_script = (
+                    "import os, subprocess, sys, time\n"
+                    "from pathlib import Path\n"
+                    f"cp = Path({str(child_pid_file)!r})\n"
+                    "tmp_cp = cp.with_suffix('.tmp')\n"
+                    "tmp_cp.write_text(str(os.getpid()))\n"
+                    "os.replace(tmp_cp, cp)\n"
+                    f"subprocess.Popen([sys.executable, '-c', {gc_script!r}], "
+                    "stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
+                    f"gp = Path({str(gc_pid_file)!r})\n"
+                    "deadline = time.monotonic() + 10.0\n"
+                    "while not gp.exists() and time.monotonic() < deadline:\n"
+                    "    time.sleep(0.02)\n"
+                    "print('tree_up', flush=True)\n"
+                    "time.sleep(30)\n"
+                )
+                watchdog_proc = subprocess.Popen(
+                    [
+                        sys.executable,
+                        str(TOOLS_DEV / "agent_watchdog.py"),
+                        "--workdir",
+                        str(tmp),
+                        "--idle-seconds",
+                        "10",
+                        "--kill-grace-seconds",
+                        "0.5",
+                        "--",
+                        sys.executable,
+                        "-c",
+                        child_script,
+                    ],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                )
+                child_pid: int | None = None
+                gc_pid: int | None = None
+                try:
+                    assert watchdog_proc.stdout is not None
+                    line = watchdog_proc.stdout.readline()
+                    self.assertIn(b"tree_up", line)
+                    child_pid = int(child_pid_file.read_text().strip())
+                    gc_pid = int(gc_pid_file.read_text().strip())
 
-                watchdog_proc.send_signal(signal.SIGTERM)
-                rc = watchdog_proc.wait(timeout=3.0)
-                self.assertEqual(rc, 128 + signal.SIGTERM)
+                    watchdog_proc.send_signal(sig)
+                    rc = watchdog_proc.wait(timeout=5.0)
+                    self.assertEqual(rc, 128 + int(sig))
 
-                # Child must be dead after watchdog exits on SIGTERM
-                with self.assertRaises(ProcessLookupError):
-                    os.kill(child_pid, 0)
-            finally:
-                if watchdog_proc.poll() is None:
-                    watchdog_proc.kill()
-                    watchdog_proc.wait(timeout=2.0)
-                if watchdog_proc.stdout is not None:
-                    watchdog_proc.stdout.close()
-                if watchdog_proc.stderr is not None:
-                    watchdog_proc.stderr.close()
+                    # Both child and grandchild must be dead after watchdog exits
+                    with self.assertRaises(ProcessLookupError):
+                        os.kill(child_pid, 0)
+                    with self.assertRaises(ProcessLookupError):
+                        os.kill(gc_pid, 0)
+                finally:
+                    if watchdog_proc.poll() is None:
+                        watchdog_proc.kill()
+                        watchdog_proc.wait(timeout=2.0)
+                    for pid in (child_pid, gc_pid):
+                        if pid is not None:
+                            try:
+                                os.kill(pid, signal.SIGKILL)
+                            except ProcessLookupError:
+                                pass
+                    if watchdog_proc.stdout is not None:
+                        watchdog_proc.stdout.close()
+                    if watchdog_proc.stderr is not None:
+                        watchdog_proc.stderr.close()
 
 
 class TestConfigAndCli(unittest.TestCase):
@@ -835,6 +1665,108 @@ class TestConfigAndCli(unittest.TestCase):
                 ]
             )
             self.assertEqual(rc, 0)
+
+    def test_tz_option_cli_json_validation_and_watchdog_usage(self) -> None:
+        cfg_default = wd.resolve_config(["--", "echo", "hi"])
+        self.assertIsNone(cfg_default.tz)
+
+        cfg_cli = wd.resolve_config(["--tz", "America/Chicago", "--", "echo", "hi"])
+        self.assertEqual(cfg_cli.tz, "America/Chicago")
+
+        cfg_limit_alias = wd.resolve_config(["--limit-pattern", "CUSTOM_THROTTLE", "--", "echo", "hi"])
+        self.assertEqual(cfg_limit_alias.limit_regexes, ["CUSTOM_THROTTLE"])
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            cfg_path = tmp / "watchdog.json"
+            cfg_path.write_text(json.dumps({"cmd": ["echo", "hi"], "tz": "America/New_York"}))
+            cfg_json = wd.resolve_config(["--config", str(cfg_path)])
+            self.assertEqual(cfg_json.tz, "America/New_York")
+
+            cfg_override = wd.resolve_config(["--config", str(cfg_path), "--tz", "UTC"])
+            self.assertEqual(cfg_override.tz, "UTC")
+
+            # End-to-end: run_watchdog passes cfg.tz to reset parser
+            fixed_now = datetime(2026, 7, 15, 18, 0, 0, tzinfo=timezone.utc)
+            sleeps: list[float] = []
+            cfg_run = wd.WatchdogConfig(
+                cmd=[
+                    sys.executable,
+                    "-c",
+                    "print(\"You've hit your limit. resets 3pm\"); raise SystemExit(1)",
+                ],
+                resume_cmd=[sys.executable, "-c", "print('ok')"],
+                tz="America/Chicago",
+                reset_safety_pad_seconds=5.0,
+                workdir=tmp,
+                log_file=tmp / ".agent-watchdog.log",
+            )
+            rc = wd.run_watchdog(
+                cfg_run,
+                sleep_fn=sleeps.append,
+                clock_fn=lambda: fixed_now,
+                stdout=io.BytesIO(),
+                stderr=io.BytesIO(),
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(sleeps, [7205.0])
+
+        # Invalid timezone (including directory names like "America") rejected cleanly
+        for bad_tz in ("Not/A_Real_Zone", "America"):
+            with self.subTest(bad_tz=bad_tz):
+                with self.assertRaises(ValueError):
+                    wd.resolve_config(["--tz", bad_tz, "--", "echo", "hi"])
+                err = io.StringIO()
+                with mock.patch.object(sys, "stderr", err):
+                    rc = wd.main(["--tz", bad_tz, "--", "echo", "hi"])
+                self.assertEqual(rc, 2)
+                self.assertIn("timezone", err.getvalue().lower())
+
+    def test_docs_and_cli_help_mention_stream_json_buffering_caveat(self) -> None:
+        self.assertIsNotNone(wd.__doc__)
+        assert wd.__doc__ is not None
+        self.assertIn("--output-format stream-json --verbose", wd.__doc__)
+        self.assertIn("--idle", wd.__doc__)
+
+        help_text = wd.build_arg_parser().format_help()
+        normalized_help = " ".join(help_text.split())
+        self.assertIn("--output-format stream-json --verbose", normalized_help)
+        self.assertIn("--idle", normalized_help)
+        self.assertIn("before SIGKILL when cleaning up a child process group", normalized_help)
+        self.assertNotIn("SIGKILL on hang", normalized_help)
+
+    def test_main_restores_signal_handlers_on_exit(self) -> None:
+        tracked = [
+            sig
+            for name in ("SIGTERM", "SIGHUP", "SIGQUIT")
+            if (sig := getattr(signal, name, None)) is not None
+        ]
+        before = {sig: signal.getsignal(sig) for sig in tracked}
+        with tempfile.TemporaryDirectory() as td:
+            rc = wd.main(["--workdir", td, "--", sys.executable, "-c", "pass"])
+        self.assertEqual(rc, 0)
+        after = {sig: signal.getsignal(sig) for sig in tracked}
+        self.assertEqual(before, after)
+
+    def test_main_preserves_ignored_sighup_for_nohup(self) -> None:
+        sighup = getattr(signal, "SIGHUP", None)
+        if sighup is None:
+            self.skipTest("SIGHUP not available on this platform")
+        prev = signal.getsignal(sighup)
+        observed_during_run: list[object] = []
+        try:
+            signal.signal(sighup, signal.SIG_IGN)
+            with mock.patch.object(
+                wd,
+                "run_watchdog",
+                side_effect=lambda _cfg: (observed_during_run.append(signal.getsignal(sighup)), 0)[1],
+            ):
+                rc = wd.main(["--", "echo", "hi"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(observed_during_run, [signal.SIG_IGN])
+            self.assertEqual(signal.getsignal(sighup), signal.SIG_IGN)
+        finally:
+            signal.signal(sighup, prev)
 
 
 if __name__ == "__main__":

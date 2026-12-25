@@ -14,6 +14,12 @@ Supervises any long-running CLI agent or build/automation process:
   wall-clock time with optional TZ), or falls back to capped exponential backoff.
 - Resumes via a configurable resume command and records structured UTC entries
   to a restart log.
+
+Buffering caveat (e.g. ``claude -p``):
+  In plain-text print mode, ``claude -p`` buffers stdout until completion, so
+  silent thinking/tool phases longer than ``--idle`` will be killed as hung
+  unless ``--output-format stream-json --verbose`` is passed (or ``--idle`` is
+  raised above the longest silent phase).
 """
 
 from __future__ import annotations
@@ -35,24 +41,29 @@ from typing import BinaryIO, Callable, Collection, Sequence
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 DEFAULT_LIMIT_PATTERNS: tuple[str, ...] = (
-    r"usage\s+limit",
-    r"hit\s+your\s+limit",
-    r"rate\s+limit",
-    r"quota\s+exceeded",
-    r"limit\s+reached",
-    r"resets?\s+(?:at\s+|in\s+)?(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2}|\d+\s*[hms])",
+    r"\b(?:usage|token|message|session|plan|weekly|daily|hourly|5[- ]?hour)\s+limit\s+(?:reached|exceeded|hit)\b",
+    r"\b(?:you(?:'ve| have)\s+)?(?:hit|reached|exceeded)\s+(?:your|the)\s+(?:(?:per[- ]?minute|per[- ]?hour|hourly|daily|weekly|monthly|5[- ]?hour|session|plan|usage|rate|token|message)\s+){0,2}limit\b",
+    r"\brate[-_ ]?limit(?:ed|[-_ ]?(?:exceeded|reached|hit|error))\b",
+    r'"(?:status_?code|code)"\s*:\s*429\b',
+    r"(?m)^\s*(?:api\s+|http\s+|anthropic\s+|openai\s+|gemini\s+)?error\b[^\n]*(?:\b429\b|too\s+many\s+requests)\b",
+    r"\bquota\s+exceeded\b",
+    r"\bresource_exhausted\b",
+    r"\b(?:out\s+of|exhausted)\s+(?:usage|credits|quota|tokens)\b",
+    r"\bresets?\s+(?:(?:at\s+)?(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2})|in\s+\d+(?:\.\d+)?\s*(?:hours?|hrs?|min(?:ute)?s?))\b",
 )
 
-# Tighter default patterns used when the child exits cleanly (code 0), scanned
-# only over the trailing output window so normal docs/diffs/tests mentioning
-# "rate limit" never trigger false sleeps.
+# Strictly narrower default patterns for exit-code-0 checks (scanned over
+# EXIT_ZERO_SCAN_BYTES / EXIT_ZERO_SCAN_LINES): only unambiguous provider CLI
+# usage-limit statements — never HTTP 429 or bare "too many requests" so normal
+# tool/log output from a successful run cannot trigger false backoff.
 DEFAULT_EXIT_ZERO_LIMIT_PATTERNS: tuple[str, ...] = (
-    r"usage\s+limit\s+(?:reached|exceeded|hit)",
-    r"hit\s+your\s+limit",
-    r"rate\s+limit\s+(?:reached|exceeded|hit)",
-    r"quota\s+exceeded",
-    r"limit\s+reached",
-    r"resets?\s+(?:at\s+|in\s+)?(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2}|\d+\s*[hms])",
+    r"\b(?:usage|token|message|session|plan|weekly|daily|hourly|5[- ]?hour)\s+limit\s+(?:reached|exceeded|hit)\b",
+    r"\b(?:you(?:'ve| have)\s+)?(?:hit|reached|exceeded)\s+(?:your|the)\s+(?:(?:per[- ]?minute|per[- ]?hour|hourly|daily|weekly|monthly|5[- ]?hour|session|plan|usage|rate|token|message)\s+){0,2}limit\b",
+    r"\brate[-_ ]?limit(?:ed|[-_ ]?(?:exceeded|reached|hit|error))\b",
+    r"\bquota\s+exceeded\b",
+    r"\bresource_exhausted\b",
+    r"\b(?:out\s+of|exhausted)\s+(?:usage|credits|quota|tokens)\b",
+    r"\bresets?\s+(?:(?:at\s+)?(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)|\d{1,2}:\d{2})|in\s+\d+(?:\.\d+)?\s*(?:hours?|hrs?|min(?:ute)?s?))\b",
 )
 
 DEFAULT_IDLE_MINUTES = 15.0
@@ -64,11 +75,20 @@ DEFAULT_RESET_SAFETY_PAD_SECONDS = 5.0
 DEFAULT_KILL_GRACE_SECONDS = 10.0
 DEFAULT_POLL_INTERVAL_SECONDS = 1.0
 DEFAULT_TAIL_BYTES = 65536
+USAGE_LIMIT_TAIL_BYTES = 4096
+USAGE_LIMIT_TAIL_LINES = 40
 EXIT_ZERO_SCAN_BYTES = 1024
 EXIT_ZERO_SCAN_LINES = 10
 RESET_WINDOW_MAX_CHARS = 2048
 DEFAULT_MAX_RESET_WAIT_SECONDS = 7 * 86400.0
 MAX_FALLBACK_SCAN_ENTRIES = 5000
+_TERMINATION_SIGNAL_NAMES: tuple[str, ...] = ("SIGTERM", "SIGHUP", "SIGQUIT")
+_CLEANUP_BLOCK_SIGNALS: frozenset[int] = frozenset(
+    sig
+    for name in ("SIGINT", "SIGTERM", "SIGHUP", "SIGQUIT")
+    if (sig := getattr(signal, name, None)) is not None
+)
+_INVALID_TZ = object()
 
 _PIPE_EPOCH_RE = re.compile(r"\|(\d{10,13})(?:\D|$)")
 _ISO8601_RE = re.compile(
@@ -133,6 +153,7 @@ _CONFIG_ALLOWED_KEYS = frozenset(
         "kill_grace_seconds",
         "poll_interval_seconds",
         "tail_bytes",
+        "tz",
         "workdir",
         "log_file",
     }
@@ -155,6 +176,7 @@ class WatchdogConfig:
     kill_grace_seconds: float = DEFAULT_KILL_GRACE_SECONDS
     poll_interval_seconds: float = DEFAULT_POLL_INTERVAL_SECONDS
     tail_bytes: int = DEFAULT_TAIL_BYTES
+    tz: str | None = None
     workdir: Path = Path(".")
     log_file: Path = Path(".agent-watchdog.log")
 
@@ -166,6 +188,13 @@ class WatchdogConfig:
                 re.compile(pat, re.IGNORECASE)
             except re.error as exc:
                 raise ValueError(f"invalid limit regex {pat!r}: {exc}") from exc
+        if self.tz is not None:
+            if not isinstance(self.tz, str) or not self.tz.strip() or self.tz.strip() != self.tz:
+                raise ValueError(f"invalid timezone {self.tz!r}")
+            try:
+                ZoneInfo(self.tz)
+            except (ZoneInfoNotFoundError, ValueError, KeyError, OSError) as exc:
+                raise ValueError(f"invalid timezone {self.tz!r}: {exc}") from exc
         if not self.cmd:
             raise ValueError("cmd must not be empty")
         if self.idle_seconds <= 0:
@@ -188,6 +217,10 @@ class WatchdogConfig:
     @property
     def effective_resume_cmd(self) -> list[str]:
         return list(self.resume_cmd) if self.resume_cmd else list(self.cmd)
+
+    @property
+    def resolved_tz(self) -> tzinfo | None:
+        return ZoneInfo(self.tz) if self.tz is not None else None
 
     @property
     def resolved_log_file(self) -> Path:
@@ -278,19 +311,41 @@ def _extract_reset_window(
     return window
 
 
+def _trailing_output_window(text: str, *, max_bytes: int, max_lines: int) -> str:
+    """Return a bounded trailing slice of non-empty lines from ``text``."""
+    raw = text.encode("utf-8", errors="replace")
+    if len(raw) > max_bytes:
+        tail = raw[-max_bytes:].decode("utf-8", errors="ignore")
+    else:
+        tail = text
+    non_empty = [line for line in tail.splitlines() if line.strip()]
+    return "\n".join(non_empty[-max_lines:])
+
+
 def _trailing_exit_zero_window(text: str) -> str:
     """Return a short trailing slice of output for exit-code-0 usage-limit checks."""
-    tail = text[-EXIT_ZERO_SCAN_BYTES:] if len(text) > EXIT_ZERO_SCAN_BYTES else text
-    non_empty = [line for line in tail.splitlines() if line.strip()]
-    return "\n".join(non_empty[-EXIT_ZERO_SCAN_LINES:])
+    return _trailing_output_window(
+        text,
+        max_bytes=EXIT_ZERO_SCAN_BYTES,
+        max_lines=EXIT_ZERO_SCAN_LINES,
+    )
 
 
-def _parse_timezone(name: str | None, default_tz: tzinfo) -> tzinfo | None:
+def _trailing_usage_limit_window(text: str) -> str:
+    """Return a bounded trailing slice of output for non-zero usage-limit checks."""
+    return _trailing_output_window(
+        text,
+        max_bytes=USAGE_LIMIT_TAIL_BYTES,
+        max_lines=USAGE_LIMIT_TAIL_LINES,
+    )
+
+
+def _parse_timezone(name: str | None, default_tz: tzinfo | None) -> tzinfo | None | object:
     if name is None:
         return default_tz
     cleaned = name.strip()
     if not cleaned:
-        return None
+        return _INVALID_TZ
     upper = cleaned.upper()
     if upper in _TZ_ABBREVS:
         return _TZ_ABBREVS[upper]
@@ -301,11 +356,11 @@ def _parse_timezone(name: str | None, default_tz: tzinfo) -> tzinfo | None:
         minutes = int(offset_match.group(3) or "0")
         if hours <= 23 and minutes < 60:
             return timezone(timedelta(hours=sign * hours, minutes=sign * minutes))
-        return None
+        return _INVALID_TZ
     try:
         return ZoneInfo(cleaned)
-    except (ZoneInfoNotFoundError, ValueError):
-        return None
+    except (ZoneInfoNotFoundError, ValueError, KeyError, OSError):
+        return _INVALID_TZ
 
 
 def _parse_iso8601(token: str) -> datetime | None:
@@ -327,6 +382,7 @@ def parse_reset_wait_seconds(
     text: str,
     *,
     now: datetime | None = None,
+    default_tz: tzinfo | None = None,
     safety_pad_seconds: float = DEFAULT_RESET_SAFETY_PAD_SECONDS,
     max_wait_seconds: float = DEFAULT_MAX_RESET_WAIT_SECONDS,
     limit_patterns: Sequence[str | re.Pattern[str]] = DEFAULT_LIMIT_PATTERNS,
@@ -337,20 +393,27 @@ def parse_reset_wait_seconds(
     1. Pipe-delimited Unix epoch (e.g. ``...|1766078400``)
     2. ISO-8601 timestamp with timezone (e.g. ``2026-12-18T18:00:00Z``)
     3. Relative duration (e.g. ``resets in 2h 15m``, ``try again in 45m``)
-    4. Wall-clock time with optional TZ (e.g. ``resets 4pm (UTC)``), evaluating
-       UTC instants across DST folds and rolling forward to the next day when
-       earlier than ``now``.
+    4. Wall-clock time with optional TZ (e.g. ``resets 4pm (UTC)``), defaulting
+       to ``default_tz`` (or the system local timezone when ``default_tz`` is
+       omitted), evaluating UTC instants across DST folds and rolling forward
+       to the next day when earlier than ``now``.
     """
     if not text:
         return None
 
     scan_text = _extract_reset_window(text, patterns=limit_patterns)
 
-    ref = now if now is not None else _now_utc()
-    if ref.tzinfo is None:
-        ref = ref.replace(tzinfo=timezone.utc)
+    if now is None:
+        ref = datetime.now().astimezone()
+    elif now.tzinfo is None:
+        ref = now.replace(tzinfo=default_tz) if default_tz is not None else now.astimezone()
+    else:
+        ref = now
     ref_utc = ref.astimezone(timezone.utc)
     ref_epoch = ref_utc.timestamp()
+    # Keep None to represent OS local timezone so candidate dates/times apply
+    # full local DST rules at the candidate instant rather than freezing ref's offset.
+    fallback_tz: tzinfo | None = default_tz
 
     # 1. Pipe-delimited Unix epoch (seconds or milliseconds)
     for match in _PIPE_EPOCH_RE.finditer(scan_text):
@@ -405,12 +468,14 @@ def parse_reset_wait_seconds(
                 continue
 
         tz_token = match.group("tz_paren") if match.group("tz_paren") is not None else match.group("tz_bare")
-        tz = _parse_timezone(tz_token, ref.tzinfo or timezone.utc)
-        if tz is None:
+        parsed_tz = _parse_timezone(tz_token, fallback_tz)
+        if parsed_tz is _INVALID_TZ:
             # Explicit parenthesized TZ was invalid -> skip; bare non-TZ word -> default TZ.
             if match.group("tz_paren") is not None:
                 continue
-            tz = ref.tzinfo or timezone.utc
+            tz: tzinfo | None = fallback_tz
+        else:
+            tz = parsed_tz  # type: ignore[assignment]
 
         now_local = ref_utc.astimezone(tz)
         d = now_local.date()
@@ -463,14 +528,44 @@ def _safe_resolve(path: Path) -> Path | None:
 def _run_git(workdir: Path, *args: str) -> subprocess.CompletedProcess[str] | None:
     try:
         return subprocess.run(
-            ["git", "-C", str(workdir), *args],
+            ["git", "--no-optional-locks", "-C", str(workdir), *args],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="surrogateescape",
             timeout=5,
             check=False,
         )
     except (OSError, subprocess.SubprocessError):
         return None
+
+
+def _parse_porcelain_z(output: str) -> list[tuple[str, str]]:
+    """Parse ``git status --porcelain=v1 -z`` into ``(record_key, rel_path)`` pairs.
+
+    Preserves unescaped paths (spaces, quotes, non-ASCII UTF-8) and consumes the
+    second NUL-delimited ``old_path`` token for rename (``R``) and copy (``C``)
+    entries.
+    """
+    entries: list[tuple[str, str]] = []
+    tokens = output.split("\0")
+    idx = 0
+    total = len(tokens)
+    while idx < total:
+        tok = tokens[idx]
+        idx += 1
+        if len(tok) < 4:
+            continue
+        xy = tok[:2]
+        rel_path = tok[3:]
+        if "R" in xy or "C" in xy:
+            old_path = tokens[idx] if idx < total else ""
+            idx += 1
+            record_key = f"{xy} {rel_path}\0{old_path}"
+        else:
+            record_key = tok
+        entries.append((record_key, rel_path))
+    return entries
 
 
 def _stat_path_into(path: Path, ignore_resolved: set[Path]) -> tuple[int, int, int]:
@@ -516,7 +611,8 @@ def snapshot_workdir(
 ) -> WorkdirSnapshot:
     """Take a lightweight snapshot of working-tree state for hang detection.
 
-    In a git repository, combines HEAD SHA + ``git status --porcelain`` +
+    In a git repository, runs git with ``--no-optional-locks`` and combines
+    HEAD SHA + NUL-delimited ``git status --porcelain=v1 -uall -z`` +
     mtimes/sizes of changed/untracked files (resolved against ``--show-toplevel``
     so subdirectories work accurately). Outside git or on git timeout/error,
     falls back to a bounded directory mtime/size scan.
@@ -532,7 +628,7 @@ def snapshot_workdir(
         toplevel_proc = _run_git(workdir, "rev-parse", "--show-toplevel")
         head_proc = _run_git(workdir, "rev-parse", "HEAD") if toplevel_proc is not None else None
         status_proc = (
-            _run_git(workdir, "status", "--porcelain=v1", "-uall")
+            _run_git(workdir, "status", "--porcelain=v1", "-uall", "-z")
             if head_proc is not None
             else None
         )
@@ -550,18 +646,12 @@ def snapshot_workdir(
             max_mtime = 0
             total_size = 0
             if status_proc.returncode == 0:
-                for line in status_proc.stdout.splitlines():
-                    if len(line) < 4:
-                        continue
-                    rel = line[3:]
-                    if " -> " in rel:
-                        rel = rel.split(" -> ", 1)[1]
-                    rel = rel.strip().strip('"')
+                for record_key, rel in _parse_porcelain_z(status_proc.stdout):
                     full = repo_root / rel
                     full_resolved = _safe_resolve(full)
                     if full_resolved is not None and full_resolved in ignore_resolved:
                         continue
-                    filtered_lines.append(line)
+                    filtered_lines.append(record_key)
                     c, m, s = _stat_path_into(full, ignore_resolved)
                     file_count += c
                     if m > max_mtime:
@@ -589,6 +679,13 @@ def snapshot_workdir(
     )
 
 
+def _normalize_exit_code(returncode: int) -> int:
+    """Convert POSIX negative signal return codes (``-sig``) to ``128 + sig``."""
+    if returncode < 0:
+        return 128 + (-returncode)
+    return returncode
+
+
 def _reap_process(proc: subprocess.Popen[bytes]) -> None:
     try:
         proc.wait(timeout=5.0)
@@ -596,51 +693,157 @@ def _reap_process(proc: subprocess.Popen[bytes]) -> None:
         pass
 
 
+def _child_exited_no_reap(proc: subprocess.Popen[bytes]) -> bool:
+    """Return True if ``proc`` has exited, without reaping it when ``os.waitid`` exists.
+
+    Using ``WEXITED | WNOWAIT | WNOHANG`` leaves an exited session leader as a
+    zombie so its PID and PGID stay pinned in the kernel while
+    ``terminate_process_group()`` signals any surviving grandchildren and then
+    reaps ``proc``. Falls back to ``proc.poll() is not None`` on platforms where
+    CPython does not expose ``os.waitid`` (such as macOS).
+    """
+    if proc.returncode is not None:
+        return True
+    waitid = getattr(os, "waitid", None)
+    p_pid = getattr(os, "P_PID", None)
+    wexited = getattr(os, "WEXITED", None)
+    wnowait = getattr(os, "WNOWAIT", None)
+    wnohang = getattr(os, "WNOHANG", None)
+    if None not in (waitid, p_pid, wexited, wnowait, wnohang):
+        try:
+            info = waitid(p_pid, proc.pid, wexited | wnowait | wnohang)
+            return info is not None
+        except OSError:
+            return proc.poll() is not None
+    return proc.poll() is not None
+
+
 def terminate_process_group(
     proc: subprocess.Popen[bytes],
     *,
     grace_seconds: float,
+    poll_interval: float = 0.02,
+    monotonic_fn: Callable[[], float] = time.monotonic,
+    sleep_fn: Callable[[float], None] = time.sleep,
 ) -> bool:
     """Send SIGTERM to child's process group, escalating to SIGKILL after grace.
 
-    Always reaps ``proc`` so exited children are not left as zombies.
-    Returns True if SIGKILL was required, False if SIGTERM sufficed (or child
-    had already exited).
+    Always signals the full process group even if the session leader has
+    already exited (catching surviving grandchildren), reaps ``proc``, and
+    guarantees ``SIGKILL`` escalation even if a second signal interrupts the
+    grace wait.
+
+    Returns True if SIGKILL was required, False if the group exited cleanly
+    before grace elapsed (or was already gone).
     """
-    if proc.poll() is not None:
-        return False
+    pgid = proc.pid
+    interrupted: BaseException | None = None
+    needs_sigkill = False
+    group_gone = False
 
     try:
-        pgid = os.getpgid(proc.pid)
-    except ProcessLookupError:
-        # Leader already exited; best-effort signal to any remaining group members,
-        # then reap the child. (macOS may raise PermissionError on exited pgroups.)
+        if proc.returncode is None:
+            try:
+                pgid = os.getpgid(proc.pid)
+            except ProcessLookupError:
+                # Leader already exited; since child started a new session,
+                # pgid == proc.pid still addresses any surviving descendants.
+                pgid = proc.pid
+
         try:
-            os.killpg(proc.pid, signal.SIGTERM)
-        except (ProcessLookupError, PermissionError):
-            pass
-        _reap_process(proc)
-        return False
+            os.killpg(pgid, signal.SIGTERM)
+        except ProcessLookupError:
+            group_gone = True
+        except PermissionError:
+            # macOS raises EPERM on killpg when only a zombie leader remains.
+            # Reap leader if exited and retry once in case live members exist.
+            proc.poll()
+            try:
+                os.killpg(pgid, signal.SIGTERM)
+            except (ProcessLookupError, PermissionError):
+                group_gone = True
 
-    try:
-        os.killpg(pgid, signal.SIGTERM)
-    except (ProcessLookupError, PermissionError):
-        _reap_process(proc)
-        return False
+        if not group_gone:
+            deadline = monotonic_fn() + grace_seconds
+            while True:
+                proc.poll()
+                try:
+                    os.killpg(pgid, 0)
+                except ProcessLookupError:
+                    break
+                except PermissionError:
+                    proc.poll()
+                    try:
+                        os.killpg(pgid, 0)
+                    except (ProcessLookupError, PermissionError):
+                        break
 
-    try:
-        proc.wait(timeout=grace_seconds)
-        return False
-    except subprocess.TimeoutExpired:
-        pass
+                now = monotonic_fn()
+                if now >= deadline:
+                    needs_sigkill = True
+                    break
+                sleep_fn(min(poll_interval, max(0.0, deadline - now)))
+    except BaseException as exc:
+        if interrupted is None:
+            interrupted = exc
+        needs_sigkill = True
+    finally:
+        old_sigmask: set[int] | None = None
+        has_sigmask = hasattr(signal, "pthread_sigmask") and bool(_CLEANUP_BLOCK_SIGNALS)
+        sigkill_sent = False
+        try:
+            # Atomically block termination signals and guarantee SIGKILL delivery
+            # even if a second/third signal arrives at any bytecode boundary.
+            while True:
+                try:
+                    if has_sigmask and old_sigmask is None:
+                        old_sigmask = signal.pthread_sigmask(
+                            signal.SIG_BLOCK, _CLEANUP_BLOCK_SIGNALS
+                        )
+                    if needs_sigkill and not sigkill_sent:
+                        try:
+                            os.killpg(pgid, signal.SIGKILL)
+                        except (ProcessLookupError, PermissionError):
+                            pass
+                        sigkill_sent = True
+                    break
+                except BaseException as exc:
+                    if interrupted is None:
+                        interrupted = exc
+                    needs_sigkill = True
 
-    try:
-        os.killpg(pgid, signal.SIGKILL)
-    except (ProcessLookupError, PermissionError):
-        pass
+            try:
+                _reap_process(proc)
+            except BaseException as exc:
+                if interrupted is None:
+                    interrupted = exc
+                if not sigkill_sent:
+                    try:
+                        os.killpg(pgid, signal.SIGKILL)
+                    except (ProcessLookupError, PermissionError):
+                        pass
+                    sigkill_sent = True
+                try:
+                    proc.poll()
+                except BaseException:
+                    pass
 
-    _reap_process(proc)
-    return True
+            if needs_sigkill and interrupted is None:
+                # Wait briefly for kernel teardown of SIGKILLed descendants.
+                for _ in range(50):
+                    proc.poll()
+                    try:
+                        os.killpg(pgid, 0)
+                    except (ProcessLookupError, PermissionError):
+                        break
+                    sleep_fn(0.01)
+        finally:
+            if old_sigmask is not None:
+                signal.pthread_sigmask(signal.SIG_SETMASK, old_sigmask)
+
+    if interrupted is not None:
+        raise interrupted
+    return needs_sigkill
 
 
 def append_log_entry(
@@ -680,14 +883,32 @@ def _drain_pipes(
     tail: bytearray,
     tail_bytes: int,
     max_duration: float = 0.2,
-    monotonic_fn: Callable[[], float] = time.monotonic,
 ) -> None:
-    deadline = monotonic_fn() + max_duration
-    while selector.get_map() and monotonic_fn() < deadline:
-        remaining = max(0.005, deadline - monotonic_fn())
-        events = selector.select(timeout=min(0.05, remaining))
+    """Drain remaining buffered stdout/stderr using real wall-monotonic time.
+
+    Always performs at least one non-blocking ``select(timeout=0)`` pass before
+    checking the deadline so OS preemption or synthetic test clocks cannot drop
+    already-buffered output.
+    """
+    deadline = time.monotonic() + max_duration
+    first_pass = True
+    while selector.get_map():
+        if first_pass:
+            first_pass = False
+            timeout = 0.0
+        else:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            timeout = min(0.05, remaining)
+        events = selector.select(timeout=timeout)
         if not events:
-            break
+            if timeout == 0.0:
+                remaining = deadline - time.monotonic()
+                if remaining > 0:
+                    events = selector.select(timeout=min(0.05, remaining))
+            if not events:
+                break
         for key, _ in events:
             pipe, target = key.data
             try:
@@ -713,6 +934,7 @@ def run_single_attempt(
     stdout: BinaryIO | None = None,
     stderr: BinaryIO | None = None,
     monotonic_fn: Callable[[], float] = time.monotonic,
+    sleep_fn: Callable[[float], None] = time.sleep,
 ) -> AttemptResult:
     """Launch ``cmd`` in a new session, stream output, and enforce idle timeout."""
     out_stream = stdout if stdout is not None else sys.stdout.buffer
@@ -735,6 +957,8 @@ def run_single_attempt(
     tail = bytearray()
     timed_out = False
     killed_with_sigkill = False
+    group_cleaned = False
+    first_exc: BaseException | None = None
 
     try:
         for pipe, target in ((proc.stdout, out_stream), (proc.stderr, err_stream)):
@@ -748,9 +972,18 @@ def run_single_attempt(
 
         while True:
             now_mono = monotonic_fn()
-            proc_done = proc.poll() is not None
+            proc_done = _child_exited_no_reap(proc)
             if proc_done:
-                _drain_pipes(selector, tail, cfg.tail_bytes, monotonic_fn=monotonic_fn)
+                _drain_pipes(selector, tail, cfg.tail_bytes)
+                try:
+                    terminate_process_group(
+                        proc,
+                        grace_seconds=cfg.kill_grace_seconds,
+                        monotonic_fn=monotonic_fn,
+                        sleep_fn=sleep_fn,
+                    )
+                finally:
+                    group_cleaned = True
                 break
 
             idle_remaining = cfg.idle_seconds - (now_mono - last_activity)
@@ -789,7 +1022,7 @@ def run_single_attempt(
                     workdir_changed = True
                     last_activity = now_mono
 
-            if proc.poll() is None and (now_mono - last_activity) >= cfg.idle_seconds:
+            if not _child_exited_no_reap(proc) and (now_mono - last_activity) >= cfg.idle_seconds:
                 # Re-check working tree once right before declaring a hang.
                 new_snap = snapshot_workdir(cfg.workdir, ignore_paths=ignore)
                 if new_snap != last_snap:
@@ -799,11 +1032,16 @@ def run_single_attempt(
                     continue
 
                 timed_out = True
-                killed_with_sigkill = terminate_process_group(
-                    proc,
-                    grace_seconds=cfg.kill_grace_seconds,
-                )
-                _drain_pipes(selector, tail, cfg.tail_bytes, monotonic_fn=monotonic_fn)
+                try:
+                    killed_with_sigkill = terminate_process_group(
+                        proc,
+                        grace_seconds=cfg.kill_grace_seconds,
+                        monotonic_fn=monotonic_fn,
+                        sleep_fn=sleep_fn,
+                    )
+                finally:
+                    group_cleaned = True
+                _drain_pipes(selector, tail, cfg.tail_bytes)
                 break
 
         # Final snapshot check so short-lived commands that edited files are tracked.
@@ -811,27 +1049,42 @@ def run_single_attempt(
         if final_snap != last_snap:
             workdir_changed = True
 
-    except BaseException:
-        terminate_process_group(proc, grace_seconds=cfg.kill_grace_seconds)
+    except BaseException as exc:
+        first_exc = exc
         raise
     finally:
-        for key in list(selector.get_map().values()):
-            pipe, _ = key.data
-            try:
-                selector.unregister(key.fileobj)
-            except KeyError:
-                pass
-            try:
-                pipe.close()
-            except OSError:
-                pass
-        selector.close()
-        for pipe in (proc.stdout, proc.stderr):
-            try:
-                if not pipe.closed:
+        try:
+            if not group_cleaned:
+                try:
+                    terminate_process_group(
+                        proc,
+                        grace_seconds=cfg.kill_grace_seconds,
+                        monotonic_fn=monotonic_fn,
+                        sleep_fn=sleep_fn,
+                    )
+                except BaseException:
+                    # Preserve the first signal's exception/exit code if a
+                    # second signal interrupted the grace wait during cleanup.
+                    if first_exc is None:
+                        raise
+        finally:
+            for key in list(selector.get_map().values()):
+                pipe, _ = key.data
+                try:
+                    selector.unregister(key.fileobj)
+                except KeyError:
+                    pass
+                try:
                     pipe.close()
-            except OSError:
-                pass
+                except OSError:
+                    pass
+            selector.close()
+            for pipe in (proc.stdout, proc.stderr):
+                try:
+                    if not pipe.closed:
+                        pipe.close()
+                except OSError:
+                    pass
 
     returncode = proc.returncode if proc.returncode is not None else -signal.SIGKILL
     tail_slice = bytes(tail[-cfg.tail_bytes :])
@@ -891,7 +1144,7 @@ def run_watchdog(
                     attempt=f"{restarts_used}/{cfg.max_restarts}",
                     detail=f"idle timeout {cfg.idle_seconds}s; signal={sig_label}; max restarts reached",
                 )
-                return result.returncode if result.returncode != 0 else 124
+                return _normalize_exit_code(result.returncode) if result.returncode != 0 else 124
 
             restarts_used += 1
             append_log_entry(
@@ -905,14 +1158,14 @@ def run_watchdog(
             current_cmd = cfg.effective_resume_cmd
             continue
 
-        # 2. Usage-limit detected (independent of exit code; on exit 0 only
-        #    inspect a short trailing window to avoid false positives in normal
-        #    docs/test/diff output).
+        # 2. Usage-limit detected (independent of exit code; scan only a
+        #    bounded trailing output window so earlier docs/test/diff output
+        #    cannot misclassify crashes or clean exits as usage limits).
         if result.returncode == 0:
             scan_text = _trailing_exit_zero_window(result.tail_text)
             active_patterns = exit_zero_patterns
         else:
-            scan_text = result.tail_text
+            scan_text = _trailing_usage_limit_window(result.tail_text)
             active_patterns = compiled_patterns
 
         limit_match = detect_usage_limit(scan_text, patterns=active_patterns)
@@ -924,6 +1177,7 @@ def run_watchdog(
             parsed_wait = parse_reset_wait_seconds(
                 scan_text,
                 now=now,
+                default_tz=cfg.resolved_tz,
                 safety_pad_seconds=cfg.reset_safety_pad_seconds,
                 limit_patterns=active_patterns,
             )
@@ -948,7 +1202,7 @@ def run_watchdog(
                     sleep_seconds=int(round(sleep_seconds)),
                     detail=f"max limit retries reached; match={limit_match}",
                 )
-                return result.returncode if result.returncode != 0 else 75
+                return _normalize_exit_code(result.returncode) if result.returncode != 0 else 75
 
             limit_retries_used += 1
             append_log_entry(
@@ -968,7 +1222,8 @@ def run_watchdog(
         if result.returncode == 0:
             return 0
 
-        # 4. Non-zero crash exit
+        # 4. Non-zero crash exit (map negative signal return codes to 128 + signal)
+        exit_code = _normalize_exit_code(result.returncode)
         consecutive_limit_hits = 0
         if restarts_used >= cfg.max_restarts:
             append_log_entry(
@@ -977,10 +1232,10 @@ def run_watchdog(
                 event="abort",
                 reason="crash",
                 attempt=f"{restarts_used}/{cfg.max_restarts}",
-                exit_code=result.returncode,
-                detail=f"child exited with code {result.returncode}; max restarts reached",
+                exit_code=exit_code,
+                detail=f"child exited with code {exit_code}; max restarts reached",
             )
-            return result.returncode
+            return exit_code
 
         restarts_used += 1
         append_log_entry(
@@ -989,8 +1244,8 @@ def run_watchdog(
             event="restart",
             reason="crash",
             attempt=f"{restarts_used}/{cfg.max_restarts}",
-            exit_code=result.returncode,
-            detail=f"child exited with code {result.returncode}",
+            exit_code=exit_code,
+            detail=f"child exited with code {exit_code}",
         )
         current_cmd = cfg.effective_resume_cmd
 
@@ -1009,9 +1264,17 @@ def load_config_file(path: Path) -> dict[str, object]:
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="agent_watchdog.py",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
         description=(
             "Supervise a CLI command with hang detection, process-group cleanup, "
             "usage-limit reset scheduling, and restart logging."
+        ),
+        epilog=(
+            "Buffering note for `claude -p`:\n"
+            "  In plain-text mode, `claude -p` buffers stdout until completion, so silent\n"
+            "  phases longer than --idle will be killed as hung unless you pass\n"
+            "  `--output-format stream-json --verbose` (or raise --idle above the longest\n"
+            "  expected silent phase)."
         ),
     )
     parser.add_argument(
@@ -1032,10 +1295,19 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--limit-regex",
+        "--limit-pattern",
         action="append",
         dest="limit_regexes",
         default=None,
         help="Repeatable regex matching usage/rate-limit output (overrides defaults).",
+    )
+    parser.add_argument(
+        "--tz",
+        default=None,
+        help=(
+            "Default IANA timezone (e.g. America/Chicago, UTC) for reset times "
+            "without an explicit timezone (default: system local timezone)."
+        ),
     )
     parser.add_argument(
         "--idle",
@@ -1083,7 +1355,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--kill-grace-seconds",
         type=float,
         default=None,
-        help=f"Seconds between SIGTERM and SIGKILL on hang (default: {int(DEFAULT_KILL_GRACE_SECONDS)}).",
+        help=(
+            "Seconds after SIGTERM before SIGKILL when cleaning up a child process group "
+            f"(default: {int(DEFAULT_KILL_GRACE_SECONDS)})."
+        ),
     )
     parser.add_argument(
         "--poll-interval-seconds",
@@ -1181,6 +1456,16 @@ def resolve_config(argv: Sequence[str]) -> WatchdogConfig:
             return float(file_cfg[key])  # type: ignore[arg-type]
         return default
 
+    if args.tz is not None:
+        tz_name: str | None = args.tz
+    elif file_cfg.get("tz") is not None:
+        raw_tz = file_cfg["tz"]
+        if not isinstance(raw_tz, str):
+            raise ValueError("tz in config must be a string")
+        tz_name = raw_tz
+    else:
+        tz_name = None
+
     workdir = (
         args.workdir
         if args.workdir is not None
@@ -1231,6 +1516,7 @@ def resolve_config(argv: Sequence[str]) -> WatchdogConfig:
             DEFAULT_POLL_INTERVAL_SECONDS,
         ),
         tail_bytes=_pick_int(None, "tail_bytes", DEFAULT_TAIL_BYTES),
+        tz=tz_name,
         workdir=workdir,
         log_file=raw_log_file,
     )
@@ -1243,19 +1529,30 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"agent_watchdog: {exc}", file=sys.stderr)
         return 2
 
-    def _handle_sigterm(signum: int, _frame: object) -> None:
+    def _handle_termination_signal(signum: int, _frame: object) -> None:
         raise SystemExit(128 + signum)
 
-    prev_sigterm = signal.getsignal(signal.SIGTERM)
-    signal.signal(signal.SIGTERM, _handle_sigterm)
+    prev_handlers: dict[int, object] = {}
+    sighup = getattr(signal, "SIGHUP", None)
     try:
+        for sig_name in _TERMINATION_SIGNAL_NAMES:
+            sig = getattr(signal, sig_name, None)
+            if sig is None:
+                continue
+            current = signal.getsignal(sig)
+            if sig == sighup and current == signal.SIG_IGN:
+                # Preserve nohup / parent-ignored SIGHUP semantics.
+                continue
+            prev_handlers[sig] = current
+            signal.signal(sig, _handle_termination_signal)
         return run_watchdog(cfg)
     except KeyboardInterrupt:
-        return 130
+        return 128 + int(signal.SIGINT)
     except SystemExit as exc:
         return exc.code if isinstance(exc.code, int) else 1
     finally:
-        signal.signal(signal.SIGTERM, prev_sigterm)
+        for sig, prev in prev_handlers.items():
+            signal.signal(sig, prev)  # type: ignore[arg-type]
 
 
 if __name__ == "__main__":
